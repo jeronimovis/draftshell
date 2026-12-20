@@ -184,7 +184,27 @@ body.mapon{--mapW:250px}
 #side .ssr input::placeholder{color:var(--faint)}
 #side .ssr span{font-size:11px;color:var(--dim);white-space:nowrap}
 #sideScroll{flex:1;overflow-y:auto;padding:4px 18px 40px 0}
-#sideText{font-family:var(--font);font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:break-word;color:var(--fg)}
+#sideText{font-family:var(--font);font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;letter-spacing:0;color:var(--fg)}
+/* notes: title line, editable text over the highlights */
+#side .sb svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+#sideLock.open{color:var(--fg)}
+.stitle{display:flex;align-items:baseline;gap:10px;padding-bottom:10px}
+#sideTitle{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--fg);font:inherit;font-size:15px;font-weight:600;padding:0;margin:0}
+#sideTitle::placeholder{color:var(--faint)}
+#sideTitle[readonly]{cursor:default}
+#sideOpenF{color:var(--dim);font-size:11.5px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+#sideOpenF:hover{color:var(--fg)}
+#sed{position:relative}
+#sta{display:none}
+#sed.editing #sta{display:block;position:relative;z-index:1;width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--fg);
+  caret-color:var(--caret);resize:none;outline:none;overflow:hidden;min-height:40vh;font-family:var(--font);font-size:15px;line-height:1.9;
+  white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;letter-spacing:0}
+#sta::placeholder{color:var(--faint)}
+#sed.editing #sideText{position:absolute;inset:0;z-index:0;color:transparent;pointer-events:none}
+/* the editor you are not typing in fades a little */
+.page,#sideScroll{transition:opacity .2s}
+body.noteon .page{opacity:.5}
+body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 #sideText span{text-decoration-thickness:2px;text-underline-offset:5px}
 #sideText .hit{outline:1px solid var(--dim)}
 #sideText .hit.cur{outline:2px solid var(--fg)}
@@ -227,6 +247,7 @@ body.mapon{--mapW:250px}
     <span class="sep"></span>
     <button id="fixDialogue" data-tt="tDialogue" data-t="dialogue"></button>
     <button id="fixQuotes" data-tt="tQuotes" data-t="quotes"></button>
+    <button id="toNote" data-tt="tToNote" data-t="toNote"></button>
   </div>
   <div class="grp">
     <button id="newDoc" data-tt="tNewDoc" data-t="newDocTop"></button>
@@ -321,9 +342,12 @@ body.mapon{--mapW:250px}
 </div></div>
 
 <aside id="side">
-  <div class="shd"><select id="sideSel"></select><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
+  <div class="shd"><select id="sideSel"></select><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
   <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span></div>
-  <div id="sideScroll"><div id="sideText"></div></div>
+  <div id="sideScroll">
+    <div class="stitle" id="sideTitleRow"><input id="sideTitle" type="text" data-tp="titlePh" autocomplete="off"><button id="sideOpenF" data-t="openFile"></button></div>
+    <div id="sed"><div id="sideText"></div><textarea id="sta" spellcheck="false" data-tp="notePh"></textarea></div>
+  </div>
 </aside>
 
 <div class="modal" id="rwStartModal"><div class="box" style="width:min(520px,100%)">
@@ -344,11 +368,6 @@ body.mapon{--mapW:250px}
   <div class="ft"><button class="btn pri" data-close data-t="close"></button></div>
 </div></div>
 
-<div class="modal" id="refModal"><div class="box">
-  <div class="hd"><span data-t="refTitle"></span><button class="x btn" data-close>×</button></div>
-  <div class="bd"><input class="txt" id="refName" data-tp="refName"><textarea id="refText" data-tp="refPaste"></textarea><div class="msg" id="refMsg"></div></div>
-  <div class="ft"><button class="btn" id="refOpen" data-t="openFile" style="margin-right:auto"></button><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="refAdd" data-t="add"></button></div>
-</div></div>
 <input type="file" id="refFile" accept=".md,.txt,text/plain,text/markdown" hidden>
 
 <div class="modal" id="unplacedModal"><div class="box">
@@ -388,7 +407,7 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
-  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -403,7 +422,7 @@ const T = {
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
   sTextLang:'Text language', rewrite:'Rewrite', finishRw:'Finish rewrite', newDocTop:'new document', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start from a blank page, with your current text on the side',
-  rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'side text', tSide:'Show a text next to the editor: a reference, the text before the rewrite, or an older version',
+  rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
   rwExplain2:'Nothing is deleted: the current text is also saved in versions. When you finish, you choose which text to keep.',
@@ -414,11 +433,15 @@ const T = {
   noVers:'No saved versions yet. They are saved when you start a rewrite, finish one, restore a version or replace the original.',
   cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced',
-  sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ Add reference…', tAddRef:'Add a reference', tDelRef:'Remove this reference',
-  cDelRef:'Remove the reference “{0}”?', findPh:'Search in this text', noSide:'Nothing to show yet. Add a reference with +: open a .txt or .md, or paste a text.',
-  refTitle:'Add reference', refName:'Name (optional)', refPaste:'Paste a text here, or open a file.', openFile:'Open file…', add:'Add',
-  refEmpty:'The text is empty.', refAdded:'Reference added: {0}', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
-  refsUnsaved:'Saved — references too big to keep in this browser'
+  sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
+  findPh:'Search in this text', noSide:'No notes yet. Press + to write one, or drag a .txt or .md file onto this panel.',
+  openFile:'open file…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
+  refsUnsaved:'Saved — notes too big to keep in this browser',
+  gNotes:'Notes', gText:'Your text', untitled:'Untitled note', titlePh:'Title', notePh:'Write here, paste a text, or drag a file onto this panel.',
+  tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
+  fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
+  inserted:'Inserted into your text', toNote:'to note', tToNote:'Move the selected text to a new note. With nothing selected: new note',
+  movedToNote:'Moved to a note', kNote:'New note (with text selected: move it to a new note)'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
@@ -433,7 +456,7 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
-  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -448,7 +471,7 @@ const T = {
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
   sTextLang:'Idioma del texto', rewrite:'Reescribir', finishRw:'Terminar reescritura', newDocTop:'documento nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
-  rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'texto al lado', tSide:'Mostrar un texto al lado del editor: una referencia, el texto antes de reescribir o una versión anterior',
+  rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
   rwExplain2:'No se borra nada: el texto actual también se guarda en versiones. Cuando terminás, elegís con qué texto quedarte.',
@@ -459,11 +482,15 @@ const T = {
   noVers:'Todavía no hay versiones guardadas. Se guardan al empezar o terminar una reescritura, al restaurar una versión o al reemplazar el original.',
   cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado',
-  sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Agregar referencia…', tAddRef:'Agregar una referencia', tDelRef:'Quitar esta referencia',
-  cDelRef:'¿Quitar la referencia «{0}»?', findPh:'Buscar en este texto', noSide:'Todavía no hay nada para mostrar. Agregá una referencia con +: abrí un .txt o .md, o pegá un texto.',
-  refTitle:'Agregar referencia', refName:'Nombre (opcional)', refPaste:'Pegá un texto acá, o abrí un archivo.', openFile:'Abrir archivo…', add:'Agregar',
-  refEmpty:'El texto está vacío.', refAdded:'Referencia agregada: {0}', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
-  refsUnsaved:'Guardado — las referencias son demasiado grandes para este navegador'
+  sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
+  findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una, o arrastrá un .txt o .md a este panel.',
+  openFile:'abrir archivo…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
+  refsUnsaved:'Guardado — las notas son demasiado grandes para este navegador',
+  gNotes:'Notas', gText:'Tu texto', untitled:'Nota sin título', titlePh:'Título', notePh:'Escribí acá, pegá un texto o arrastrá un archivo a este panel.',
+  tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
+  fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
+  inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Pasar el texto seleccionado a una nota nueva. Sin nada seleccionado: nota nueva',
+  movedToNote:'Pasado a una nota', kNote:'Nota nueva (con texto seleccionado: lo pasa a una nota nueva)'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -897,7 +924,7 @@ const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 function sideOptions(){
   const o = [];
   if (state.rewrite) o.push({ kind: 'before', key: 'before', label: t('sBefore'), text: state.rewrite.before });
-  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, key: 'ref:' + r.id, label: r.name, text: r.text }));
+  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, key: 'ref:' + r.id, label: r.name || t('untitled'), text: r.text }));
   if (state.original !== null) o.push({ kind: 'orig', key: 'orig', label: t('sOrig'), text: state.original });
   if (state.side?.kind === 'ver'){ const v = verOf(state.side.id); if (v) o.push({ kind: 'ver', id: v.id, key: 'ver:' + v.id, label: `v${v.v} · ${t(v.reason)}`, text: v.text }); }
   return o;
@@ -932,33 +959,71 @@ function findHits(text, q){
   let i = 0; while ((i = T.indexOf(Q, i)) !== -1){ out.push({ s: i, e: i + Q.length }); i += Q.length || 1; }
   return out;
 }
+/* notes: the references you add are notes; locked unless you unlock them */
+const isLocked = r => r.locked !== false;
+function curRefObj(){
+  return state.sideOn && SA && SA.kind === 'ref' && state.side?.kind === 'ref' ? state.refs.find(r => r.id === state.side.id) || null : null;
+}
+let staKey = '';
+const LOCK_C = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const LOCK_O = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>';
+function sizeSta(){
+  if (!$('#sed').classList.contains('editing')) return;
+  const sta = $('#sta'), sc = $('#sideScroll'), y = sc.scrollTop;
+  sta.style.height = 'auto'; sta.style.height = sta.scrollHeight + 'px'; sc.scrollTop = y;
+}
 function renderSide(){
   const el = $('#side');
   el.classList.toggle('on', state.sideOn);
   document.body.classList.toggle('sideon', state.sideOn);
-  if (!state.sideOn) return;
+  if (!state.sideOn){ document.body.classList.remove('sideedit'); return; }
   const opts = sideOptions(), sel = $('#sideSel');
-  const ohtml = opts.map(o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`).join('') + `<option value="__add">${esc(t('addRefOpt'))}</option>`;
+  const opt = o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`;
+  const notes = opts.filter(o => o.kind === 'ref'), mine = opts.filter(o => o.kind !== 'ref');
+  const ohtml = (notes.length ? `<optgroup label="${esc(t('gNotes'))}">${notes.map(opt).join('')}</optgroup>` : '') +
+    (mine.length ? `<optgroup label="${esc(t('gText'))}">${mine.map(opt).join('')}</optgroup>` : '') +
+    `<option value="__add">${esc(t('addRefOpt'))}</option>`;
   if (sel.dataset.h !== ohtml){ sel.innerHTML = ohtml; sel.dataset.h = ohtml; }
   sel.value = SA ? SA.srcKey : '__add';
-  $('#sideDel').style.display = SA && SA.kind === 'ref' ? '' : 'none';
+  // a note: title line, padlock, and (when unlocked) an editable text
+  const ref = curRefObj(), editable = !!ref && !isLocked(ref);
+  const lk = $('#sideLock');
+  lk.style.display = ref ? '' : 'none';
+  if (ref){ lk.innerHTML = editable ? LOCK_O : LOCK_C; lk.title = editable ? t('tUnlocked') : t('tLocked'); lk.classList.toggle('open', editable); }
+  $('#sideDel').style.display = ref ? '' : 'none';
+  $('#sideIns').style.display = SA ? '' : 'none';
+  document.body.classList.toggle('sideedit', editable);
+  const ti = $('#sideTitle');
+  $('#sideTitleRow').style.display = ref ? '' : 'none';
+  if (ref){ ti.readOnly = !editable; if (document.activeElement !== ti) ti.value = ref.name || ''; }
+  $('#sideOpenF').style.display = editable && !ref.text ? '' : 'none';
+  $('#sed').classList.toggle('editing', editable);
+  const sta = $('#sta');
+  if (editable){
+    if (staKey !== SA.srcKey || (document.activeElement !== sta && sta.value !== ref.text)){ sta.value = ref.text; staKey = SA.srcKey; }
+  } else staKey = '';
   if (!SA){ $('#sideText').innerHTML = `<div id="sideEmpty">${esc(t('noSide'))}</div>`; $('#sideFindN').textContent = ''; sideMemo = ''; return; }
   sideHits = findHits(SA.text, findQ);
   if (findIdx >= sideHits.length) findIdx = 0;
   const onSide = mapSide === 'side' && mapKey;
   const memo = [SA.srcKey, SA.cfg, onSide ? mapKey : '', onSide ? mapIdx : '', findQ, findIdx].join('\u0001');
   $('#sideFindN').textContent = findQ ? (sideHits.length ? `${findIdx + 1} / ${sideHits.length}` : '0') : '';
-  if (memo === sideMemo) return;
-  sideMemo = memo;
-  $('#sideText').innerHTML = buildHTML(SA.text, { sent: SA.sentRanges, rep: SA.repRanges, placed: [], occ: onSide ? mapOcc : [], ov: overOf(SA),
-    hits: sideHits, hitIdx: findIdx, key: mapKey, idx: mapIdx }) + '\n';
+  if (memo !== sideMemo){
+    sideMemo = memo;
+    $('#sideText').innerHTML = buildHTML(SA.text, { sent: SA.sentRanges, rep: SA.repRanges, placed: [], occ: onSide ? mapOcc : [], ov: overOf(SA),
+      hits: sideHits, hitIdx: findIdx, key: mapKey, idx: mapIdx }) + '\n';
+  }
+  sizeSta();
 }
 function scrollSideTo(el){
   if (!el) return;
   const sc = $('#sideScroll'), r = el.getBoundingClientRect(), cr = sc.getBoundingClientRect();
   if (r.top < cr.top + 20 || r.bottom > cr.bottom - 20) sc.scrollTop += r.top - cr.top - cr.height / 3;
 }
+/* a note left with no title and no text disappears when you move away from it */
+function pruneEmpty(keep){ state.refs = state.refs.filter(r => r.id === keep || (r.text || '').trim() || (r.name || '').trim()); }
 function openSide(src){
+  pruneEmpty(src ? (src.kind === 'ref' ? src.id : null) : state.side?.id);
   if (src) state.side = src;
   state.sideOn = true;
   if (mapSide === 'side') closeMap(true);
@@ -966,6 +1031,7 @@ function openSide(src){
   $('#sideScroll').scrollTop = 0;
 }
 function closeSide(){
+  pruneEmpty(null);
   state.sideOn = false;
   if (mapSide === 'side') closeMap(true);
   render(); persist();
@@ -1107,7 +1173,8 @@ card.querySelector('.x').onclick = hideCard;
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){
     const other = card.style.display === 'block' || $$('.modal.on').length || $$('.pop').some(x => x.style.display === 'block');
-    if (!other){ if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
+    const inNote = document.activeElement === $('#sta') || document.activeElement === $('#sideTitle');
+    if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
     hideCard(); closeAll();
   }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
@@ -1116,13 +1183,14 @@ document.addEventListener('keydown', e => {
   if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
   if (mod && e.shiftKey && k === 'l'){ e.preventDefault(); $('#copyPrompt').click(); return; }
-  if (e.altKey && !mod && (e.key === 'ArrowDown' || e.key === 'ArrowUp')){
+  if (mod && !e.altKey && (e.code === 'Period' || e.key === '.')){ e.preventDefault(); toNote(); return; }
+  if (e.altKey && !mod && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && document.activeElement !== $('#sta')){
     e.preventDefault();
     const dir = e.key === 'ArrowDown' ? 1 : -1;
     if (mapKey) jumpOcc(mapIdx + dir); else stepSug(dir);
   }
 });
-window.addEventListener('resize', () => { sideMemo = ''; autosize(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
+window.addEventListener('resize', () => { sideMemo = ''; autosize(); sizeSta(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
 
 /* next / previous suggestion of any colour */
 function stepSug(dir){
@@ -1148,6 +1216,7 @@ function toggleKeys(){
     [kb('←') + kb('→') + kb('↑') + kb('↓'), t('kArrows')],
     ['sec', t('kGen')],
     [kb(C, 'Shift', 'L'), t('kCopy')],
+    [kb(C, '.'), t('kNote')],
     [kb(C, 'S'), t('kSave')],
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
@@ -1542,32 +1611,116 @@ function finishRewrite(keep){
 $('#rwKeep').onclick = () => finishRewrite(true);
 $('#rwBack').onclick = () => finishRewrite(false);
 
-/* ---------- side panel: buttons, references, search ---------- */
+/* ---------- side panel: buttons, notes, search ---------- */
 $('#sideBtn').onclick = () => {
   if (state.sideOn){ closeSide(); return; }
   // a word selected in the editor is searched in the side text
   const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
   if (sel && sel.length < 40 && !sel.includes('\n')){ findQ = sel; findIdx = 0; $('#sideFind').value = sel; }
-  if (!sideOptions().length){ openRefModal(); return; }
+  if (!sideOptions().length){ newNote(); focusTitle(); return; }
   openSide();
   if (findQ) scrollSideTo($('#sideText .hit.cur'));
 };
 $('#sideClose').onclick = closeSide;
-$('#sideAdd').onclick = () => openRefModal();
+$('#sideAdd').onclick = () => { newNote(); focusTitle(); };
 $('#sideSel').onchange = e => {
   const v = e.target.value;
-  if (v === '__add'){ e.target.value = SA ? SA.srcKey : '__add'; openRefModal(); return; }
+  if (v === '__add'){ e.target.value = SA ? SA.srcKey : '__add'; newNote(); focusTitle(); return; }
   const [kind, id] = v.split(':');
   openSide({ kind, id: kind === 'ver' ? +id : id });
 };
+/* a new note: empty and editable, unless it comes from a file */
+function newNote(text = '', name = '', locked = false){
+  const id = 'n' + Date.now().toString(36) + (uid++);
+  state.refs.push({ id, name, text, locked });
+  findQ = ''; $('#sideFind').value = '';
+  openSide({ kind: 'ref', id });
+  return id;
+}
+function focusTitle(select){ setTimeout(() => { const ti = $('#sideTitle'); if (ti.readOnly) return; ti.focus(); if (select) ti.select(); }, 0); }
+const firstWords = (tx, n = 4) => (tx.match(WORD_RE) || []).slice(0, n).join(' ');
+/* "to note" button and Ctrl + . : selected text leaves the story for a new note; nothing selected = new note */
+function toNote(){
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  if (document.activeElement !== ta || s === e){ newNote(); focusTitle(); return; }
+  const sel = ta.value.slice(s, e);
+  replaceRange(s, e, ''); afterEdit(true);
+  const id = newNote(sel.replace(/^\n+|\n+$/g, ''), firstWords(sel, 5), false);
+  focusTitle(true);
+  toast(t('movedToNote'), [t('undo'), () => {
+    state.refs = state.refs.filter(x => x.id !== id);
+    if (!sideOptions().length) state.sideOn = false;
+    replaceRange(s, s, sel); afterEdit(true);
+  }]);
+}
+$('#toNote').addEventListener('mousedown', e => e.preventDefault());   // keep the selection in the story
+$('#toNote').onclick = toNote;
+$('#sideLock').onclick = () => {
+  const r = curRefObj(); if (!r) return;
+  r.locked = !isLocked(r);
+  render(); persist();
+  if (!r.locked) $('#sta').focus();
+};
 $('#sideDel').onclick = () => {
-  if (!SA || SA.kind !== 'ref') return;
-  const id = state.side.id, r = state.refs.find(x => x.id === id); if (!r) return;
-  if (!confirm(t('cDelRef', r.name))) return;
-  state.refs = state.refs.filter(x => x.id !== id); state.side = null;
+  const r = curRefObj(); if (!r) return;
+  const i = state.refs.indexOf(r);
+  state.refs.splice(i, 1); state.side = null;
   if (mapSide === 'side') closeMap(true);
   render(); persist();
+  if ((r.text || '').trim() || (r.name || '').trim())
+    toast(t('noteDeleted', short(r.name || t('untitled'), 30)), [t('undo'), () => { state.refs.splice(Math.min(i, state.refs.length), 0, r); openSide({ kind: 'ref', id: r.id }); }]);
 };
+/* insert the note (or the part selected in it) at the cursor of the story */
+$('#sideIns').addEventListener('mousedown', e => e.preventDefault());
+$('#sideIns').onclick = () => {
+  if (!SA) return;
+  const sta = $('#sta'); let str = '';
+  if ($('#sed').classList.contains('editing') && sta.selectionStart !== sta.selectionEnd) str = sta.value.slice(sta.selectionStart, sta.selectionEnd);
+  else { const s = window.getSelection(); if (s && !s.isCollapsed && $('#sideText').contains(s.anchorNode)) str = s.toString(); }
+  if (!str) str = SA.text;
+  if (!str.trim()) return;
+  replaceRange(ta.selectionStart, ta.selectionEnd, str); afterEdit(true);
+  toast(t('inserted'));
+};
+/* typing in a note */
+let sideTmr = null;
+$('#sta').addEventListener('input', () => {
+  const r = curRefObj(); if (!r || isLocked(r)) return;
+  r.text = $('#sta').value; sizeSta();
+  $('#sideOpenF').style.display = r.text ? 'none' : '';
+  setStatus(t('unsaved'));
+  clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 160);
+});
+/* a long text pasted into an empty note is a reference: lock it */
+$('#sta').addEventListener('paste', e => {
+  const r = curRefObj(); if (!r || (r.text || '').trim()) return;
+  const txt = e.clipboardData?.getData('text') || '';
+  if ((txt.match(WORD_RE) || []).length < 80) return;
+  setTimeout(() => {
+    r.locked = true;
+    if (!(r.name || '').trim()){ const l = txt.trim().split('\n')[0].trim(); r.name = l.length <= 60 ? l : firstWords(txt); }
+    $('#sta').blur(); render(); persist();
+    toast(t('lockedPaste'), [t('unlockB'), () => { r.locked = false; render(); persist(); $('#sta').focus(); }]);
+  }, 0);
+});
+$('#sta').addEventListener('click', () => {
+  const sta = $('#sta'); if (!SA || sta.selectionStart !== sta.selectionEnd) return;
+  if (card.style.display === 'block') hideCard();
+  const k = keyAt(sta.selectionStart, SA);
+  if (k) openMap(k, sta.selectionStart, 'side'); else if (mapSide === 'side') closeMap();
+});
+$('#sideTitle').addEventListener('input', e => {
+  const r = curRefObj(); if (!r || isLocked(r)) return;
+  r.name = e.target.value;
+  clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 300);
+});
+$('#sideTitle').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ e.preventDefault(); const sta = $('#sta'); if ($('#sed').classList.contains('editing')){ sta.focus(); sta.setSelectionRange(0, 0); } }
+});
+/* the editor you are not in fades a little */
+function updFocus(){ const a = document.activeElement; document.body.classList.toggle('noteon', a === $('#sta') || (a === $('#sideTitle') && !a.readOnly)); }
+document.addEventListener('focusin', updFocus);
+document.addEventListener('focusout', () => setTimeout(updFocus, 0));
 $('#sideText').addEventListener('click', e => {
   if (!SA) return;
   const s = window.getSelection(); if (s && !s.isCollapsed) return;
@@ -1585,31 +1738,24 @@ $('#sideFind').addEventListener('keydown', e => {
   } else if (e.key === 'Escape' && findQ){ e.stopPropagation(); e.target.value = ''; findQ = ''; renderSide(); }
 });
 
-function openRefModal(){
-  $('#refName').value = ''; $('#refText').value = ''; $('#refMsg').textContent = '';
-  openModal('#refModal'); setTimeout(() => $('#refText').focus(), 30);
-}
-function readRef(f){
+/* a file opened or dropped on the panel: fills an empty note, or becomes a new one; locked */
+function addFileNote(f){
   const r = new FileReader();
   r.onload = () => {
     const tx = String(r.result).replace(/\r\n?/g, '\n').replace(/\n*<!--\s*(?:proofrender|draftshell)[\s\S]*?-->\s*$/, '');
-    $('#refText').value = tx;
-    if (!$('#refName').value.trim()) $('#refName').value = f.name.replace(/\.(md|txt)$/i, '');
+    const name = f.name.replace(/\.(md|txt)$/i, '');
+    const cur = curRefObj();
+    if (cur && !isLocked(cur) && !(cur.text || '').trim()){
+      cur.text = tx; if (!(cur.name || '').trim()) cur.name = name; cur.locked = true;
+      openSide({ kind: 'ref', id: cur.id });
+    } else newNote(tx, name, true);
+    toast(t('fileAdded', short(name, 40)));
   };
   r.readAsText(f, 'utf-8');
 }
-$('#refOpen').onclick = () => $('#refFile').click();
-$('#refFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readRef(f); };
-$('#refAdd').onclick = () => {
-  const tx = $('#refText').value;
-  if (!tx.trim()){ $('#refMsg').textContent = t('refEmpty'); return; }
-  const name = $('#refName').value.trim() || (tx.match(WORD_RE) || []).slice(0, 4).join(' ') || t('reference');
-  const id = 'r' + Date.now().toString(36);
-  state.refs.push({ id, name, text: tx });
-  closeAll(); findQ = ''; $('#sideFind').value = '';
-  openSide({ kind: 'ref', id });
-  toast(t('refAdded', short(name, 40)));
-};
+$('#sideOpenF').addEventListener('mousedown', e => e.preventDefault());
+$('#sideOpenF').onclick = () => $('#refFile').click();
+$('#refFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addFileNote(f); };
 
 /* unplaced */
 $('#unplacedBtn').onclick = () => {
@@ -1678,7 +1824,7 @@ function download(kind){
     const data = { app: 'Draftshell', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
       suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
-      refs: state.refs.map(({ id, name, text }) => ({ id, name, text })),
+      refs: state.refs.map(({ id, name, text, locked }) => ({ id, name, text, locked: locked !== false })),
       rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
     content = ta.value + '\n\n<!-- draftshell\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
     name = baseName() + ' session.md';
@@ -1713,7 +1859,7 @@ function loadFile(f){
         if (Array.isArray(d.refs)) d.refs.forEach(r => {
           if (!r || typeof r.text !== 'string' || state.refs.some(x => x.text === r.text)) return;
           let id = String(r.id || 'r' + Date.now().toString(36)); while (state.refs.some(x => x.id === id)) id += 'x';
-          state.refs.push({ id, name: String(r.name || t('reference')), text: r.text });
+          state.refs.push({ id, name: String(r.name || t('reference')), text: r.text, locked: r.locked !== false });
         });
         state.history = Array.isArray(d.history) ? d.history : [];
         state.vn = d.vn || state.history.reduce((m, h) => Math.max(m, h.v || 0), 0);
@@ -1732,7 +1878,12 @@ let dragN = 0;
 window.addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')){ dragN++; $('#drop').style.display = 'block'; } });
 window.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; $('#drop').style.display = 'none'; } });
 window.addEventListener('dragover', e => e.preventDefault());
-window.addEventListener('drop', e => { e.preventDefault(); dragN = 0; $('#drop').style.display = 'none'; const f = e.dataTransfer.files[0]; if (!f) return; if ($('#refModal').classList.contains('on')) readRef(f); else loadFile(f); });
+window.addEventListener('drop', e => {
+  dragN = 0; $('#drop').style.display = 'none';
+  const f = e.dataTransfer?.files?.[0]; if (!f) return;   // dragging text inside an editor still works
+  e.preventDefault();
+  if (state.sideOn && $('#side').contains(e.target)) addFileNote(f); else loadFile(f);
+});
 
 /* toast */
 let tt = null;
