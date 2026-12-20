@@ -203,8 +203,22 @@ body.mapon{--mapW:250px}
 #sed.editing #sideText{position:absolute;inset:0;z-index:0;color:transparent;pointer-events:none}
 /* the editor you are not typing in fades a little */
 .page,#sideScroll{transition:opacity .2s}
-body.noteon .page{opacity:.5}
-body.sideedit:not(.noteon) #sideScroll{opacity:.6}
+body.noteon:not([data-mdim]) .page{opacity:.5}
+body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
+/* chosen dimming (desktop): normal / dim / ghost. A note you are typing in is always at full strength */
+@media (min-width:1001px){
+  body[data-mdim="1"] .page{opacity:.55}
+  body[data-mdim="2"] .page{opacity:.2}
+  body[data-sdim="1"] #sideScroll{opacity:.55}
+  body[data-sdim="2"] #sideScroll{opacity:.2}
+  body.noteon[data-sdim] #sideScroll{opacity:1}
+}
+/* the dimming square: full, half, empty */
+#sideDim{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--dim)}
+#sideDim:hover{color:var(--fg);background:var(--hover)}
+#sideDim i{width:10px;height:10px;box-shadow:inset 0 0 0 1.5px currentColor}
+#sideDim[data-l="0"] i{background:currentColor}
+#sideDim[data-l="1"] i{background:linear-gradient(to top,currentColor 50%,transparent 50%)}
 #sideText span{text-decoration-thickness:2px;text-underline-offset:5px}
 #sideText .hit{outline:1px solid var(--dim)}
 #sideText .hit.cur{outline:2px solid var(--fg)}
@@ -216,6 +230,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
   #side{left:0;right:0;top:44px;bottom:38px;width:auto;padding:12px 0 0 16px;z-index:25;border-right:0;border-top:1px solid var(--line);
     box-shadow:0 10px 30px rgba(0,0,0,.28)}
   body.sideon #map{z-index:26}
+  #sideDim{display:none}
 }
 #top button.on{color:var(--fg)}
 /* rewrite: hidden (space kept) until the text has 20 words; yellow while a rewrite is on */
@@ -365,7 +380,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 
 <aside id="side">
   <div class="shd"><select id="sideSel"></select><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
-  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span></div>
+  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="sideDim" data-l="0"><i></i></button></div>
   <div id="sideScroll">
     <div class="stitle" id="sideTitleRow"><input id="sideTitle" type="text" data-tp="titlePh" autocomplete="off"><button id="sideOpenF" data-t="openFile"></button></div>
     <div id="sed"><div id="sideText"></div><textarea id="sta" spellcheck="false" data-tp="notePh"></textarea></div>
@@ -463,7 +478,9 @@ const T = {
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
   inserted:'Inserted into your text', toNote:'to note', tToNote:'Copy the selected text to a new note (Ctrl + Shift + . moves it). With nothing selected: new note',
-  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note'
+  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note',
+  dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + G (Alt + Shift + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
+  kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / dim / ghost'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
@@ -512,7 +529,9 @@ const T = {
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
   inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Copiar el texto seleccionado a una nota nueva (Ctrl + Shift + . lo pasa). Sin nada seleccionado: nota nueva',
-  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva'
+  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva',
+  dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + G (Alt + Shift + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
+  kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / atenuado / fantasma'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -539,7 +558,8 @@ const state = {
   rewrite: null,     // {before, at, ai} while rewrite mode is on
   refs: [],          // references {id, name, text}
   side: null,        // what the side panel shows {kind:'before'|'ref'|'orig'|'ver', id}
-  sideOn: false
+  sideOn: false,
+  sideDim: 0, mainDim: 0   // 0 normal, 1 dim, 2 ghost
 };
 let placed = [];     // current suggestions with start/end
 let acceptedAI = []; // accepted AI suggestions, so Ctrl + Z can bring them back
@@ -568,7 +588,7 @@ function restore(){
     const d = JSON.parse(localStorage.getItem(LS) || 'null');
     if (!d) return;
     ta.value = d.text || '';
-    for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','palette','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
+    for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','palette','textLang','history','vn','rewrite','refs','side','sideOn','sideDim','mainDim']) if (d[k] !== undefined) state[k] = d[k];
     if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
   } catch(e){}
@@ -597,6 +617,8 @@ function cleanState(){
     .map(r => ({ id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false }));
   if (!S.side || typeof S.side !== 'object') S.side = null;
   S.sideOn = !!S.sideOn;
+  S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
+  S.mainDim = [0, 1, 2].includes(+S.mainDim) ? +S.mainDim : 0;
 }
 
 /* ---------- stopwords ---------- */
@@ -1263,6 +1285,7 @@ document.addEventListener('keydown', e => {
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
   if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
@@ -1307,6 +1330,8 @@ function toggleKeys(){
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'T'), t('kTheme')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'G'), t('kDimS')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'Shift', 'G'), t('kDimM')],
     [kb(C, 'K'), t('kKeys')]
   ];
   $('#keysTable').innerHTML = rows.map(([a, b]) => a === 'sec' ? `<tr class="sec"><td colspan="2">${b}</td></tr>` : `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
@@ -2030,7 +2055,25 @@ function syncSettings(){
   $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#highC').checked = !!state.hc;
   applyI18n();
   if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
+  applyDim();
 }
+/* dimming: the notes panel (Alt + G, or the square next to the search) and your text (Alt + Shift + G). Desktop only */
+const DIMS = ['dimN', 'dimD', 'dimG'];
+function applyDim(){
+  const b = document.body;
+  if (state.sideDim) b.dataset.sdim = state.sideDim; else delete b.dataset.sdim;
+  if (state.mainDim) b.dataset.mdim = state.mainDim; else delete b.dataset.mdim;
+  const btn = $('#sideDim'); btn.dataset.l = state.sideDim; btn.title = t('tDim', t(DIMS[state.sideDim]));
+}
+function cycleDim(which){
+  if (narrow()) return;
+  const k = which === 'main' ? 'mainDim' : 'sideDim';
+  state[k] = (state[k] + 1) % 3;
+  applyDim(); persist();
+  toast(t(which === 'main' ? 'dimMain' : 'dimSide', t(DIMS[state[k]])));
+}
+$('#sideDim').addEventListener('mousedown', e => e.preventDefault());   // keep the cursor where it was
+$('#sideDim').onclick = () => cycleDim('side');
 $$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.l; syncSettings(); render(); persist(); });
 $$('#tlangSeg button').forEach(b => b.onclick = () => { state.textLang = b.dataset.l; closeMap(true); syncSettings(); render(); persist(); });
 $('#longN').onchange = e => { state.longN = Math.max(5, +e.target.value || 30); render(); persist(); };
