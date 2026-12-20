@@ -31,6 +31,7 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 - **Spellcheck with any AI.** A free alternative to Grammarly or LanguageTool. Copy the prompt, paste it into Claude, Gemini, ChatGPT or any other AI, and paste the answer back. Each suggestion appears as an underline on the exact word, comma or space that changes: red for errors, amber for punctuation, blue for style. Click it, read the explanation, then Accept or Ignore.
 - **Built-in rules.** Double spaces, `...` → `…`, spaces before punctuation, repeated words, dialogue hyphens → raya (—), and more. Instant, with no AI.
 - **Fiction toolbar.** Raya, « », “ ”, …, ¿ ?, ¡ !, plus one-click dialogue and quote conversion.
+- **Dictionaries.** Ctrl + right-click a word, or press F2, to look it up in the RAE's DLE, WordReference or Cambridge: definitions, synonyms and translation, in a new tab. Spanish dictionaries come first in a Spanish text, English ones in an English text.
 - **Files and versions.** Download the text as .txt or .md, or the whole editing session (text, suggestions, notes, versions, a rewrite in progress) to continue later. Every text you replace is kept in versions, with date and time.
 - **Spanish and English.** The interface and the rules follow your device's language, or the one you choose.
 - **Eight colour themes, three modes.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox and Typewriter, each in light, mid and dark. Alt + T changes the theme. Draftshell dark by default.
@@ -72,6 +73,7 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 - **Revisión ortográfica con cualquier IA.** Una alternativa gratis a Grammarly o LanguageTool. Copiá el prompt, pegalo en Claude, Gemini, ChatGPT o cualquier otra IA, y pegá la respuesta. Cada sugerencia aparece subrayada justo en la palabra, la coma o el espacio que cambia: rojo para errores, ámbar para puntuación, azul para estilo. Hacé clic, leé la explicación y elegí Aceptar o Ignorar.
 - **Reglas incorporadas.** Espacios dobles, `...` → `…`, espacios antes de los signos, palabras repetidas, guiones de diálogo → raya (—), y más. Al instante, sin IA.
 - **Barra para ficción.** Raya, « », “ ”, …, ¿ ?, ¡ !, y conversión de diálogos y comillas con un clic.
+- **Diccionarios.** Ctrl + clic derecho sobre una palabra, o F2, para buscarla en el DLE de la RAE, WordReference o Cambridge: definiciones, sinónimos y traducción, en una pestaña nueva. En un texto en español van primero los diccionarios en español; en uno en inglés, los de inglés.
 - **Archivos y versiones.** Descargá el texto en .txt o .md, o la sesión de edición completa (texto, sugerencias, notas, versiones, una reescritura en curso) para seguir después. Cada texto que reemplazás queda en versiones, con fecha y hora.
 - **Español e inglés.** La interfaz y las reglas siguen el idioma de tu dispositivo, o el que elijas.
 - **Ocho temas de colores, tres modos.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox y Typewriter, cada uno en claro, medio y oscuro. Alt + T cambia el tema. Draftshell oscuro por defecto.
