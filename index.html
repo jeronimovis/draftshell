@@ -158,6 +158,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #freqPop button.item{display:flex;justify-content:space-between;gap:14px}
 #freqPop button.item span:last-child{color:var(--dim)}
 #aiPop{top:44px;bottom:auto;min-width:200px}
+#dicPop{bottom:auto;min-width:260px}
+#dicPop input{display:block;width:calc(100% - 24px);margin:10px 12px 6px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:5px 8px;outline:none}
+#dicPop .item b{display:inline-block;width:18px;color:var(--dim);font-weight:400}
+#dicPop .item:focus{background:var(--hover);outline:none}
 #aiPop .hd2{padding:10px 14px 6px;color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
 #aiPop .item{display:flex !important;justify-content:space-between;gap:14px}
 #aiPop .item span:last-child{color:var(--dim)}
@@ -262,6 +266,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
     <button id="fixDialogue" data-tt="tDialogue" data-t="dialogue"></button>
     <button id="fixQuotes" data-tt="tQuotes" data-t="quotes"></button>
     <button id="toNote" data-tt="tToNote" data-t="toNote"></button>
+    <button id="dicBtn" data-tt="tDic" data-t="dic"></button>
   </div>
   <div class="grp">
     <button id="newDoc" class="tic" data-tt="tNewDoc"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-t="newDocTop"></span></button>
@@ -350,6 +355,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 
 <div class="pop" id="freqPop"></div>
 <div class="pop" id="aiPop"></div>
+<div class="pop" id="dicPop"></div>
 
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
@@ -457,7 +463,7 @@ const T = {
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
   inserted:'Inserted into your text', toNote:'to note', tToNote:'Copy the selected text to a new note (Ctrl + Shift + . moves it). With nothing selected: new note',
-  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note'
+  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
@@ -506,7 +512,7 @@ const T = {
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
   inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Copiar el texto seleccionado a una nota nueva (Ctrl + Shift + . lo pasa). Sin nada seleccionado: nota nueva',
-  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva'
+  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -1253,6 +1259,7 @@ document.addEventListener('keydown', e => {
     if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
     hideCard(); closeAll();
   }
+  if (e.key === 'F2'){ e.preventDefault(); if (document.activeElement === $('#sta')) dicSide(); else dicMain(); return; }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
@@ -1295,6 +1302,7 @@ function toggleKeys(){
     [kb(C, 'Shift', 'L'), t('kCopy')],
     [kb(C, '.'), t('kNote')],
     [kb(C, 'Shift', '.'), t('kMove')],
+    [kb('F2'), t('kDic')],
     [kb(C, 'S'), t('kSave')],
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
@@ -1877,6 +1885,111 @@ function addFileNote(f){
 $('#sideOpenF').addEventListener('mousedown', e => e.preventDefault());
 $('#sideOpenF').onclick = () => $('#refFile').click();
 $('#refFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addFileNote(f); };
+
+/* ---------- dictionary menu: F2, Ctrl + right-click, or the "dict." button ---------- */
+const camW = w => encodeURIComponent(w.toLowerCase().replace(/\s+/g, '-'));
+const DIC = {
+  dle:  { name: 'DLE', sub: 'dDefSyn', url: w => 'https://dle.rae.es/' + encodeURIComponent(w.toLowerCase()) },
+  cam:  { name: 'Cambridge', sub: 'dDef', url: w => 'https://dictionary.cambridge.org/dictionary/english/' + camW(w) },
+  camS: { name: 'Cambridge', sub: 'dSyn', url: w => 'https://dictionary.cambridge.org/thesaurus/' + camW(w) },
+  wrSyn: { name: 'WordReference', sub: 'dSyn', url: w => 'https://www.wordreference.com/sinonimos/' + encodeURIComponent(w.toLowerCase()) },
+  wrES: { name: 'WordReference', sub: 'ES → EN', url: w => 'https://www.wordreference.com/es/en/translation.asp?spen=' + encodeURIComponent(w) },
+  wrEN: { name: 'WordReference', sub: 'EN → ES', url: w => 'https://www.wordreference.com/es/translation.asp?tranword=' + encodeURIComponent(w) }
+};
+let dicFrom = null;
+const cleanSel = x => { x = x.trim(); return x && x.length <= 60 && !x.includes('\n') ? x : ''; };
+function wordAt(text, p){
+  for (const m of text.matchAll(WORD_RE)){ if (m.index > p) break; if (p <= m.index + m[0].length) return m[0].replace(/['’\-]+$/, ''); }
+  return '';
+}
+/* the text offset under the pointer, read from the highlight layer under a textarea */
+function offsetUnder(x, y, over, root){
+  const a = over.style.pointerEvents, b = root.style.pointerEvents;
+  over.style.pointerEvents = 'none'; root.style.pointerEvents = 'auto';
+  try { return offsetAt(x, y, root); } finally { over.style.pointerEvents = a; root.style.pointerEvents = b; }
+}
+/* screen position of character p in a highlight layer */
+function caretPoint(root, p){
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, acc = 0;
+  while ((n = tw.nextNode())){
+    const len = n.data.length;
+    if (p <= acc + len){
+      const o = Math.max(0, Math.min(p - acc, len)), r = document.createRange();
+      r.setStart(n, o); r.setEnd(n, Math.min(o + 1, len));
+      const b = r.getClientRects()[0];
+      if (b) return { x: b.left, y: b.bottom };
+    }
+    acc += len;
+  }
+  return null;
+}
+function openDic(word, lang, x, y, from){
+  dicFrom = from || null;
+  const pop = $('#dicPop'), order = lang === 'es' ? ['dle', 'wrSyn', 'cam', 'camS', 'wrES'] : ['cam', 'camS', 'dle', 'wrSyn', 'wrEN'];
+  pop.innerHTML = '<input id="dicWord" type="text" autocomplete="off" spellcheck="false">' +
+    order.map((k, i) => `<button class="item" data-k="${k}"><b>${i + 1}</b>${DIC[k].name} <small>${esc(t(DIC[k].sub))}</small></button>`).join('');
+  const inp = $('#dicWord'); inp.value = word;
+  closeAll(); pop.style.display = 'block';
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let top = y + 8; if (top + h > window.innerHeight - 46) top = Math.max(52, y - h - 28);
+  pop.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px'; pop.style.top = top + 'px';
+  // on a phone, don't pop up the keyboard: the word is usually right
+  if (matchMedia('(pointer: coarse)').matches) pop.querySelector('.item').focus(); else { inp.focus(); inp.select(); }
+}
+function goDic(k){
+  const w = $('#dicWord').value.trim(); if (!w) return;
+  window.open(DIC[k].url(w), '_blank', 'noopener');
+  closeDic();
+}
+function closeDic(){ $('#dicPop').style.display = 'none'; if (dicFrom) dicFrom.focus(); dicFrom = null; }
+$('#dicPop').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) goDic(b.dataset.k); });
+$('#dicPop').addEventListener('keydown', e => {
+  const items = $$('#dicPop .item'), i = items.indexOf(document.activeElement);
+  if (/^[1-5]$/.test(e.key)){ e.preventDefault(); goDic(items[+e.key - 1].dataset.k); }
+  else if (e.key === 'Enter' && i < 0){ e.preventDefault(); goDic(items[0].dataset.k); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault(); const d = e.key === 'ArrowDown' ? 1 : -1;
+    items[i < 0 ? (d > 0 ? 0 : items.length - 1) : (i + d + items.length) % items.length].focus();
+  }
+  else if (e.key === 'Escape'){ e.preventDefault(); closeDic(); }
+  else return;
+  e.stopPropagation();
+});
+/* the word: the selection if you clicked inside it (or used F2 / the button), otherwise the word under the pointer or cursor */
+function dicMain(x, y){
+  hideCard();
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  let w = s !== e ? cleanSel(ta.value.slice(s, e)) : '', p = s;
+  if (x !== undefined){ const q = offsetUnder(x, y, ta, bd); if (q >= 0 && !(s !== e && q >= s && q <= e)){ w = ''; p = q; } }
+  if (!w) w = wordAt(ta.value, p);
+  if (!w){ toast(t('noWord')); return; }
+  if (x === undefined){ const pt = caretPoint(bd, p); x = pt ? pt.x : window.innerWidth / 2; y = pt ? pt.y : 120; }
+  openDic(w, curLang, x, y, ta);
+}
+function dicSide(x, y){
+  if (!SA) return;
+  const sta = $('#sta'), root = $('#sideText'), editing = $('#sed').classList.contains('editing');
+  const text = editing ? sta.value : SA.text;
+  let w = '', p = -1;
+  if (editing){
+    const s = sta.selectionStart, e = sta.selectionEnd; p = s;
+    if (s !== e) w = cleanSel(text.slice(s, e));
+    if (x !== undefined){ const q = offsetUnder(x, y, sta, root); if (q >= 0 && !(s !== e && q >= s && q <= e)){ w = ''; p = q; } }
+  } else {
+    const sel = window.getSelection(); if (sel && !sel.isCollapsed && root.contains(sel.anchorNode)) w = cleanSel(sel.toString());
+    if (!w && x !== undefined) p = offsetAt(x, y, root);
+  }
+  if (!w && p >= 0) w = wordAt(text, p);
+  if (!w){ toast(t('noWord')); return; }
+  if (x === undefined){ const pt = p >= 0 ? caretPoint(root, p) : null; x = pt ? pt.x : window.innerWidth / 2; y = pt ? pt.y : 120; }
+  openDic(w, SA.lang, x, y, editing ? sta : null);
+}
+const dicClick = fn => e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); fn(e.clientX, e.clientY); };
+ta.addEventListener('contextmenu', dicClick(dicMain));
+$('#sta').addEventListener('contextmenu', dicClick(dicSide));
+$('#sideText').addEventListener('contextmenu', dicClick(dicSide));
+$('#dicBtn').addEventListener('mousedown', e => e.preventDefault());
+$('#dicBtn').onclick = e => { e.stopPropagation(); if (document.activeElement === $('#sta')) dicSide(); else dicMain(); };
 
 /* unplaced */
 $('#unplacedBtn').onclick = () => {

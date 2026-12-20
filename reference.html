@@ -201,6 +201,7 @@ footer a{color:var(--fg)}
     <li><a href="#rep"><en>Repetitions</en><es>Repeticiones</es></a></li>
     <li><a href="#spell"><en>Spellcheck</en><es>Revisión ortográfica</es></a></li>
     <li><a href="#tools"><en>Fiction toolbar</en><es>Barra para ficción</es></a></li>
+    <li><a href="#dict"><en>Dictionaries</en><es>Diccionarios</es></a></li>
     <li><a href="#files"><en>Files and versions</en><es>Archivos y versiones</es></a></li>
     <li><a href="#settings"><en>Settings and themes</en><es>Ajustes y temas</es></a></li>
     <li><a href="#keys"><en>Keyboard</en><es>Teclado</es></a></li>
@@ -571,7 +572,7 @@ footer a{color:var(--fg)}
   </div>
 
   <h4><en>Built-in rules</en><es>Reglas incorporadas</es></h4>
-  <p class="lead"><en>These work instantly, without an AI, and open the same card, marked <i>rule</i>. When an AI suggestion covers the same words, the AI one wins. Lists (several lines in a row starting with “- ”) are not flagged as dialogue. Which rules apply depends on the language of your text, detected on its own (see Settings).</en><es>Funcionan al instante, sin IA, y abren la misma tarjeta, marcada <i>regla</i>. Cuando una sugerencia de la IA cubre las mismas palabras, gana la de la IA. Las listas (varias líneas seguidas que empiezan con «- ») no se marcan como diálogo. Qué reglas se aplican depende del idioma de tu texto, que se detecta solo (ver Ajustes).</es></p>
+  <p class="lead"><en>These work instantly, without an AI, and open the same card, marked <i>rule</i>. When an AI suggestion covers the same words, the AI one wins. Lists (several lines in a row starting with “- ”) are not flagged as dialogue, and a <code>---</code> line is never touched. When two rules cover the same words, one shows at a time; the other appears once you fix it. Which rules apply depends on the language of your text, detected on its own (see Settings).</en><es>Funcionan al instante, sin IA, y abren la misma tarjeta, marcada <i>regla</i>. Cuando una sugerencia de la IA cubre las mismas palabras, gana la de la IA. Las listas (varias líneas seguidas que empiezan con «- ») no se marcan como diálogo, y una línea <code>---</code> nunca se toca. Cuando dos reglas marcan las mismas palabras, se muestra una por vez; la otra aparece cuando corregís la primera. Qué reglas se aplican depende del idioma de tu texto, que se detecta solo (ver Ajustes).</es></p>
   <table>
     <tr><th><en>Rule</en><es>Regla</es></th><th><en>Example</en><es>Ejemplo</es></th><th><en>Language</en><es>Idioma</es></th></tr>
     <tr><td><en>Double space</en><es>Espacio doble</es></td><td><code>y··volví</code> → <code>y·volví</code></td><td><en>both</en><es>ambos</es></td></tr>
@@ -604,7 +605,7 @@ footer a{color:var(--fg)}
         <div class="row"><b><en>after</en><es>después</es></b><span>—Ya sé -respondió él.<br>—La próxima…</span></div>
       </div></div>
       <h3><span class="n">2</span><en>dialogue</en><es>diálogo</es></h3>
-      <p><en>Hyphens and dashes at the start of lines become rayas with no space after. Selected lines, or the whole text when nothing is selected.</en><es>Los guiones al principio de línea pasan a ser rayas sin espacio después. En las líneas seleccionadas, o en todo el texto si no hay selección.</es></p>
+      <p><en>Hyphens and dashes at the start of lines become rayas with no space after. Selected lines, or the whole text when nothing is selected. On the whole text, lists (several lines in a row starting with “- ”) and <code>---</code> lines are left alone; select the lines to convert them anyway.</en><es>Los guiones al principio de línea pasan a ser rayas sin espacio después. En las líneas seleccionadas, o en todo el texto si no hay selección. En todo el texto, las listas (varias líneas seguidas que empiezan con «- ») y las líneas <code>---</code> no se tocan; seleccioná esas líneas para convertirlas igual.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="ba">
@@ -616,7 +617,51 @@ footer a{color:var(--fg)}
       <p><en>Straight quotes become « » in Spanish or “ ” in English (and ’ for English apostrophes). Selection, or whole text.</en><es>Las comillas rectas pasan a « » en español o “ ” en inglés (y ’ para los apóstrofos en inglés). Selección o todo el texto.</es></p>
     </div>
   </div>
-  <div class="tip"><p><en><b>to note</b>, the last button, copies the selected text to a new note. See Notes and references.</en><es><b>a nota</b>, el último botón, copia el texto seleccionado a una nota nueva. Ver Notas y referencias.</es></p></div>
+  <div class="tip"><p><en><b>to note</b> copies the selected text to a new note (see Notes and references). <b>dict.</b>, the last button, looks up the selected word in a dictionary (see Dictionaries).</en><es><b>a nota</b> copia el texto seleccionado a una nota nueva (ver Notas y referencias). <b>dicc.</b>, el último botón, busca la palabra seleccionada en un diccionario (ver Diccionarios).</es></p></div>
+</section>
+
+<!-- ============ DICTIONARIES ============ -->
+<section id="dict">
+  <h2><en>Dictionaries</en><es>Diccionarios</es> <small><en>look up a word without leaving your text</en><es>buscá una palabra sin salir de tu texto</es></small></h2>
+  <p class="lead"><en>Definitions, synonyms and translations from the RAE, WordReference and Cambridge, each one a click away. The page opens in a new tab with the word already searched.</en><es>Definiciones, sinónimos y traducciones de la RAE, WordReference y Cambridge, cada una a un clic. La página se abre en una pestaña nueva con la palabra ya buscada.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col">
+        <p style="margin:0">El perro de mi <span class="ring cur" style="position:relative">amigo</span> corre por el parque todos los días.</p>
+        <div class="bar bot"><span><en>Ctrl + right-click · F2 · dict.</en><es>Ctrl + clic derecho · F2 · dicc.</es></span><span></span></div>
+      </div></div>
+      <h3><span class="n">1</span><en>Open the menu</en><es>Abrí el menú</es></h3>
+      <p><en><kbd>Ctrl</kbd> + right-click on a word (on a Mac, <kbd>⌘</kbd> + right-click or <kbd>Ctrl</kbd> + click). <kbd>F2</kbd> does the same for the word at the cursor, and <b>dict.</b>, top left, for the selected word, handy on a phone. A plain right-click still opens the browser's menu. It works in your text and in the notes panel. With text selected, it looks up the selection (one line, up to 60 characters).</en><es><kbd>Ctrl</kbd> + clic derecho sobre una palabra (en Mac, <kbd>⌘</kbd> + clic derecho o <kbd>Ctrl</kbd> + clic). <kbd>F2</kbd> hace lo mismo con la palabra del cursor, y <b>dicc.</b>, arriba a la izquierda, con la palabra seleccionada, práctico en el teléfono. El clic derecho solo sigue abriendo el menú del navegador. Funciona en tu texto y en el panel de notas. Con texto seleccionado, busca la selección (una línea, hasta 60 caracteres).</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="pop" style="min-width:210px">
+        <div class="it"><span style="flex:1;border:1px solid var(--a-line);padding:0 6px">amigo</span></div>
+        <div class="it ring cur"><span><span class="lab">1</span>&nbsp; DLE <small><en>definition &amp; synonyms</en><es>definición y sinónimos</es></small></span></div>
+        <div class="it"><span><span class="lab">2</span>&nbsp; WordReference <small><en>synonyms</en><es>sinónimos</es></small></span></div>
+        <div class="it"><span><span class="lab">3</span>&nbsp; Cambridge <small><en>definition</en><es>definición</es></small></span></div>
+        <div class="it"><span><span class="lab">4</span>&nbsp; Cambridge <small><en>synonyms</en><es>sinónimos</es></small></span></div>
+        <div class="it"><span><span class="lab">5</span>&nbsp; WordReference <small>ES → EN</small></span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>Pick a dictionary</en><es>Elegí un diccionario</es></h3>
+      <p><en>The word waits in the box at the top, selected: type over it to search another form, for example a verb in the infinitive. Press <kbd>1</kbd>–<kbd>5</kbd>, or <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, or click. <kbd>Enter</kbd> alone opens the first one. <kbd>Esc</kbd> closes the menu.</en><es>La palabra espera en el recuadro de arriba, seleccionada: escribí encima para buscar otra forma, por ejemplo un verbo en infinitivo. Apretá <kbd>1</kbd>–<kbd>5</kbd>, o <kbd>↑</kbd> <kbd>↓</kbd> y <kbd>Enter</kbd>, o hacé clic. <kbd>Enter</kbd> solo abre el primero. <kbd>Esc</kbd> cierra el menú.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="ba">
+        <div class="row"><b>ES</b><span>DLE · WordReference · Cambridge · Cambridge · ES → EN</span></div>
+        <div class="row" style="margin-top:10px"><b>EN</b><span>Cambridge · Cambridge · DLE · WordReference · EN → ES</span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>The order follows the language</en><es>El orden sigue al idioma</es></h3>
+      <p><en>In a Spanish text the Spanish dictionaries come first and the translation goes ES → EN. In an English text Cambridge comes first and the translation goes EN → ES. A note uses its own language.</en><es>En un texto en español van primero los diccionarios en español y la traducción va de ES a EN. En un texto en inglés va primero Cambridge y la traducción va de EN a ES. Una nota usa su propio idioma.</es></p>
+    </div>
+  </div>
+  <table>
+    <tr><th><en>Dictionary</en><es>Diccionario</es></th><th><en>What you get</en><es>Qué encontrás</es></th></tr>
+    <tr><td>DLE</td><td><en>The RAE's dictionary: definitions, with synonyms and antonyms on the same page.</en><es>El diccionario de la RAE: definiciones, con sinónimos y antónimos en la misma página.</es></td></tr>
+    <tr><td><en>WordReference · synonyms</en><es>WordReference · sinónimos</es></td><td><en>Spanish synonyms, grouped by meaning.</en><es>Sinónimos en español, agrupados por significado.</es></td></tr>
+    <tr><td><en>Cambridge · definition</en><es>Cambridge · definición</es></td><td><en>English definitions with examples, level (A1–C2) and UK / US pronunciation.</en><es>Definiciones en inglés con ejemplos, nivel (A1–C2) y pronunciación británica y estadounidense.</es></td></tr>
+    <tr><td><en>Cambridge · synonyms</en><es>Cambridge · sinónimos</es></td><td><en>The Cambridge thesaurus: English synonyms and related words.</en><es>El tesauro de Cambridge: sinónimos y palabras relacionadas en inglés.</es></td></tr>
+    <tr><td>WordReference · ES ↔ EN</td><td><en>Translation, with the forum threads where native speakers discuss usage.</en><es>Traducción, con los hilos del foro donde hablantes nativos discuten el uso.</es></td></tr>
+  </table>
 </section>
 
 <!-- ============ FILES ============ -->
@@ -654,7 +699,7 @@ ventanas fue…
         <p style="margin:8px 0 0;color:var(--a-dim)"><en>Folder icon, or drag the file onto the page</en><es>Ícono de carpeta, o arrastrá el archivo a la página</es></p>
       </div></div>
       <h3><span class="n">3</span><en>Open</en><es>Abrir</es></h3>
-      <p><en>A session file brings back everything it saved; a rewrite in progress continues where you left it. Its notes join the ones you already have, padlocks included. A plain .txt or .md starts clean, and your notes stay. To open a file as a note instead, drag it onto the notes panel.</en><es>Un archivo de sesión recupera todo lo que guardó; una reescritura en curso sigue donde la dejaste. Sus notas se suman a las que ya tenés, con su candado. Un .txt o .md común empieza de cero, y tus notas se quedan. Para abrir un archivo como nota, arrastralo al panel de notas.</es></p>
+      <p><en>A session file brings back everything it saved; a rewrite in progress continues where you left it. Its notes join the ones you already have, padlocks included. A plain .txt or .md starts clean, and your notes stay. To open a file as a note instead, drag it onto the notes panel. Only .txt and .md files under 5 MB open.</en><es>Un archivo de sesión recupera todo lo que guardó; una reescritura en curso sigue donde la dejaste. Sus notas se suman a las que ya tenés, con su candado. Un .txt o .md común empieza de cero, y tus notas se quedan. Para abrir un archivo como nota, arrastralo al panel de notas. Solo se abren archivos .txt y .md de menos de 5 MB.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="modal" style="max-width:300px">
@@ -736,6 +781,9 @@ ventanas fue…
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td><en>Spellcheck: copy the prompt and open the AI menu</en><es>Ortografía: copiar el prompt y abrir el menú de IA</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td><en>Copy the selected text to a new note; with nothing selected, a new note</en><es>Copiar el texto seleccionado a una nota nueva; sin selección, una nota nueva</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></td><td><en>Move the selected text to a new note</en><es>Pasar el texto seleccionado a una nota nueva</es></td></tr>
+    <tr><td><kbd>F2</kbd></td><td><en>Look up the word at the cursor, or the selected text, in a dictionary</en><es>Buscar en un diccionario la palabra del cursor, o el texto seleccionado</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <en>right-click</en><es>clic derecho</es></td><td><en>Look up the word you click on in a dictionary</en><es>Buscar en un diccionario la palabra en la que hacés clic</es></td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>5</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></td><td><en>In the dictionary menu: open a dictionary (Enter alone opens the first)</en><es>En el menú de diccionarios: abrir un diccionario (Enter solo abre el primero)</es></td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>T</kbd></td><td><en>Next colour theme</en><es>Siguiente tema de colores</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td><en>Show or hide the list of shortcuts in the editor</en><es>Mostrar u ocultar la lista de atajos en el editor</es></td></tr>
     <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window or the map; from a note, back to your text; on a phone, the notes panel</en><es>Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto; en el teléfono, el panel de notas</es></td></tr>
@@ -775,6 +823,8 @@ ventanas fue…
     <tr><td><en>I went back to the wrong text</en><es>Volví al texto equivocado</es></td><td><en>Click <b>Undo</b> in the message at the bottom. Later, open <b>versions</b>: the text you left is there, ready to restore.</en><es>Hacé clic en <b>Deshacer</b> en el mensaje de abajo. Más tarde, abrí <b>versiones</b>: el texto que dejaste está ahí, listo para restaurar.</es></td></tr>
     <tr><td><en>My notes are gone</en><es>Desaparecieron mis notas</es></td><td><en>Very long notes may not fit in the browser's storage; the status line says so when it happens. Open your last session download: it has them.</en><es>Las notas muy largas pueden no entrar en el almacenamiento del navegador; la línea de estado lo avisa cuando pasa. Abrí tu última descarga de sesión: ahí están.</es></td></tr>
     <tr><td><en>I can't edit a note</en><es>No puedo editar una nota</es></td><td><en>It's locked. Click the padlock at the top of the panel.</en><es>Está bloqueada. Hacé clic en el candado de arriba del panel.</es></td></tr>
+    <tr><td><en>The dictionary doesn't find the word</en><es>El diccionario no encuentra la palabra</es></td><td><en>Change it in the menu's box to its basic form (infinitive, singular) before picking the dictionary.</en><es>Cambiala en el recuadro del menú por su forma básica (infinitivo, singular) antes de elegir el diccionario.</es></td></tr>
+    <tr><td><en>A file won't open</en><es>Un archivo no se abre</es></td><td><en>Only .txt and .md files under 5 MB. Save other documents as plain text first.</en><es>Solo archivos .txt y .md de menos de 5 MB. Guardá otros documentos como texto plano primero.</es></td></tr>
     <tr><td><en>Too many colours</en><es>Demasiados colores</es></td><td><en>Lower the repetition range, or switch Repetitions off for a while.</en><es>Bajá el rango de repetición, o desactivá Repeticiones por un rato.</es></td></tr>
   </table>
 </section>
