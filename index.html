@@ -40,6 +40,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #top{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;
   padding:0 18px;font-size:12px;color:var(--dim);opacity:.45;transition:opacity .2s;z-index:20;background:var(--bg)}
 #top:hover,#top:focus-within{opacity:1}
+/* high contrast: buttons and labels bright, nothing faded */
+[data-theme="dark"][data-contrast="high"]{--dim:#c4c4c4; --faint:#6e6e6e; --line:#4a4a4a; --brand:#d2d2d2}
+[data-theme="light"][data-contrast="high"]{--dim:#383838; --faint:#8c8c8c; --line:#b4b4b0; --brand:#262626}
+[data-contrast="high"] #top{opacity:1}
+[data-contrast="high"] .count[data-n="0"]{opacity:.75}
 #top .grp{display:flex;align-items:center;gap:2px}
 #top button{padding:6px 9px;color:var(--dim)}
 #top button:hover{color:var(--fg);background:var(--hover)}
@@ -233,7 +238,20 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 #toast.act{pointer-events:auto}
 #toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
-@media (max-width:720px){#top .grp{flex:none}#top button{white-space:nowrap}#top .tic span{display:none}#top .tic{padding:6px 8px}#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
+@media (max-width:720px){
+  /* phone: nuevo, notas (with its word), the fiction buttons, then corregir, ia, versiones; bigger icons, no fading */
+  #top{opacity:1;justify-content:flex-start}
+  #top .grp{display:contents}
+  #top .grp > *{order:3;flex:none}
+  #newDoc{order:1 !important} #sideBtn{order:2 !important}
+  #copyPrompt{order:4 !important} #pasteResult{order:5 !important} #showVers{order:6 !important}
+  #top .grp:last-child .sep{display:none}
+  #top button{white-space:nowrap}
+  #top .tic span{display:none} #top #sideBtn span{display:inline}
+  #top .tic{padding:8px 10px} #top .tic svg{width:17px;height:17px}
+  #sideBtn{margin-right:6px}
+}
+@media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
 </style>
 </head>
 <body>
@@ -311,6 +329,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 
 <div class="pop" id="setPop" style="left:74px;min-width:280px">
   <div class="row"><label data-t="language"></label><div class="seg" id="langSeg"><button data-l="auto" data-t="auto"></button><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
+  <div class="row"><label data-t="sHC"></label><input type="checkbox" id="highC"></div>
   <div class="row"><label data-t="sTextLang"></label><div class="seg" id="tlangSeg"><button data-l="auto" data-t="auto"></button><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
   <hr>
   <div class="row"><label data-t="longFrom"></label><span><input type="number" id="longN" min="10" max="120"> <span data-t="wordsU"></span></span></div>
@@ -408,7 +427,7 @@ const T = {
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
-  sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
+  sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
   clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
@@ -457,7 +476,7 @@ const T = {
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
-  sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
+  sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
   clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
@@ -506,7 +525,7 @@ function applyI18n(){
 
 /* ---------- state ---------- */
 const state = {
-  lang: 'auto', longN: 30, repN: 50,
+  lang: 'auto', longN: 30, repN: 50, hc: false,
   show: { ai: true, rules: true, rep: true, long: true, over: true },
   ai: [],          // {id, find, replace, type, severity, note, before}
   ignored: [],     // keys
@@ -545,7 +564,7 @@ function restore(){
     const d = JSON.parse(localStorage.getItem(LS) || 'null');
     if (!d) return;
     ta.value = d.text || '';
-    for (const k of ['lang','longN','repN','ai','ignored','original','theme','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
+    for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
     if (!d.langV2) state.lang = 'auto';
     if (d.show) Object.assign(state.show, d.show);
     state.ai.forEach(s => { s.id = uid++; });
@@ -1792,7 +1811,7 @@ function syncSettings(){
   $$('#tlangSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.textLang));
   $('#longN').value = state.longN; $('#repN').value = state.repN;
   $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
-  $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over;
+  $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#highC').checked = !!state.hc;
   applyI18n();
 }
 $$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.l; syncSettings(); render(); persist(); });
@@ -1812,8 +1831,10 @@ $('#newDoc').onclick = () => {
 /* theme */
 function applyTheme(){
   document.documentElement.dataset.theme = state.theme;
+  if (state.hc) document.documentElement.dataset.contrast = 'high'; else delete document.documentElement.dataset.contrast;
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = state.theme === 'dark' ? '#191919' : '#fbfbf9';
 }
+$('#highC').onchange = e => { state.hc = e.target.checked; applyTheme(); persist(); if (mapKey) drawMap(); };
 $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); persist(); if (mapKey) drawMap(); };
 
 /* download / open */
