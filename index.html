@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* popovers & modals */
 .pop{position:fixed;bottom:44px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);
-  font-size:12px;z-index:40;display:none;min-width:220px}
+  font-size:12px;z-index:40;display:none;min-width:220px;max-width:calc(100vw - 16px)}
 .pop button.item{display:block;width:100%;text-align:left;padding:9px 14px;color:var(--fg)}
 .pop button.item:hover{background:var(--hover)}
 .pop button.item small{color:var(--dim);margin-left:6px}
@@ -316,14 +316,14 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
   </div>
 </div>
 
-<div class="pop" id="savePop" style="left:44px">
+<div class="pop" id="savePop">
   <button class="item" data-dl="txt"><span data-t="text"></span> <small>.txt</small></button>
   <button class="item" data-dl="md"><span data-t="text"></span> <small>.md</small></button>
   <hr>
   <button class="item" data-dl="session"><span data-t="session"></span> <small>.md</small></button>
 </div>
 
-<div class="pop" id="setPop" style="left:74px;min-width:280px">
+<div class="pop" id="setPop" style="min-width:min(280px,calc(100vw - 16px))">
   <div class="row"><label data-t="language"></label><div class="seg" id="langSeg"><button data-l="auto" data-t="auto"></button><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
   <div class="row"><label data-t="sHC"></label><input type="checkbox" id="highC"></div>
   <div class="row"><label data-t="sTextLang"></label><div class="seg" id="tlangSeg"><button data-l="auto" data-t="auto"></button><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
@@ -457,7 +457,7 @@ const T = {
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
   inserted:'Inserted into your text', toNote:'to note', tToNote:'Copy the selected text to a new note (Ctrl + Shift + . moves it). With nothing selected: new note',
-  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note'
+  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
@@ -506,7 +506,7 @@ const T = {
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
   inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Copiar el texto seleccionado a una nota nueva (Ctrl + Shift + . lo pasa). Sin nada seleccionado: nota nueva',
-  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva'
+  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -536,6 +536,7 @@ const state = {
   sideOn: false
 };
 let placed = [];     // current suggestions with start/end
+let acceptedAI = []; // accepted AI suggestions, so Ctrl + Z can bring them back
 let repRanges = [];  // {start,end,key,color,count}
 let sentRanges = []; // {start,end,words}
 let activeId = null;
@@ -563,10 +564,33 @@ function restore(){
     ta.value = d.text || '';
     for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','palette','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
     if (!d.langV2) state.lang = 'auto';
-    if (d.show) Object.assign(state.show, d.show);
-    state.ai.forEach(s => { s.id = uid++; });
-    if (state.rewrite) (state.rewrite.ai || []).forEach(s => { s.id = uid++; });
+    if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
   } catch(e){}
+  cleanState();
+}
+/* whatever comes from the browser or a session file is checked before it is used */
+const SEVS = ['error','punct','style'];
+const asStr = (x, d = '') => typeof x === 'string' ? x : d;
+const cleanAI = l => (Array.isArray(l) ? l : []).filter(s => s && typeof s.find === 'string' && typeof s.replace === 'string' && s.find && s.find !== s.replace)
+  .map(s => ({ find: s.find, replace: s.replace, type: asStr(s.type), severity: SEVS.includes(s.severity) ? s.severity : 'style', note: asStr(s.note), before: asStr(s.before), id: uid++ }));
+function cleanState(){
+  const S = state, num = (x, d) => Number.isFinite(+x) && +x > 0 ? +x : d;
+  if (!['auto','es','en'].includes(S.lang)) S.lang = 'auto';
+  if (!['auto','es','en'].includes(S.textLang)) S.textLang = 'auto';
+  S.longN = num(S.longN, 30); S.repN = num(S.repN, 50); S.hc = !!S.hc;
+  for (const k of Object.keys(S.show)) S.show[k] = S.show[k] !== false;
+  S.ai = cleanAI(S.ai);
+  S.ignored = Array.isArray(S.ignored) ? S.ignored.filter(k => typeof k === 'string') : [];
+  S.original = typeof S.original === 'string' ? S.original : null;
+  S.history = (Array.isArray(S.history) ? S.history : []).filter(h => h && typeof h.text === 'string')
+    .map((h, i) => ({ id: num(h.id, i + 1), v: num(h.v, i + 1), at: asStr(h.at, new Date().toISOString()), reason: asStr(h.reason, 'rReplaced'), text: h.text }));
+  S.vn = Math.max(num(S.vn, 0), 0, ...S.history.map(h => h.v));
+  S.rewrite = S.rewrite && typeof S.rewrite === 'object' && typeof S.rewrite.before === 'string'
+    ? { before: S.rewrite.before, at: asStr(S.rewrite.at, new Date().toISOString()), ai: cleanAI(S.rewrite.ai) } : null;
+  S.refs = (Array.isArray(S.refs) ? S.refs : []).filter(r => r && typeof r.text === 'string')
+    .map(r => ({ id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false }));
+  if (!S.side || typeof S.side !== 'object') S.side = null;
+  S.sideOn = !!S.sideOn;
 }
 
 /* ---------- stopwords ---------- */
@@ -773,7 +797,7 @@ function ruleSuggestions(text){
     const find = text.slice(start, end);
     const key = 'r|' + rule + '|' + text.slice(Math.max(0,start-12), start) + '|' + find;
     if (state.ignored.includes(key)) return;
-    out.push(withMark({ id: 'r' + rule + start, start, end, find, replace, type, severity, note, source: 'rule', key }, text));
+    out.push(withMark({ id: 'r:' + rule + ':' + start, start, end, find, replace, type, severity, note, source: 'rule', key }, text));
   };
   const es = curLang === 'es';
   let m;
@@ -790,7 +814,7 @@ function ruleSuggestions(text){
   if (es){
     const lines = text.split('\n'), lineAt = p => text.slice(0, p).split('\n').length - 1;
     const isItem = l => /^[ \t]*[-–*+] \S/.test(l || '');
-    run(/^([ \t]*)([-–]) ?(?=\S)/gm, m => { const n = lineAt(m.index); if (isItem(lines[n-1]) || isItem(lines[n+1])) return; add(m.index + m[1].length, m.index + m[0].length, '—', 'typography', 'punct', 'En el diálogo se usa raya (—), sin espacio después.', 'dlg'); });
+    run(/^([ \t]*)([-–]) ?(?=[^\s\-–—])/gm, m => { const n = lineAt(m.index); if (isItem(lines[n-1]) || isItem(lines[n+1])) return; add(m.index + m[1].length, m.index + m[0].length, '—', 'typography', 'punct', 'En el diálogo se usa raya (—), sin espacio después.', 'dlg'); });
     run(/^([ \t]*)— +(?=\S)/gm, m => add(m.index + m[1].length, m.index + m[0].length, '—', 'spacing', 'punct', 'Sin espacio después de la raya que abre el diálogo.', 'dsp2'));
   } else {
     run(/(?<![\p{L}\p{N}.'’])i(?=[\s,;:!?'’]|$)/gu, m => add(m.index, m.index+1, 'I', 'spelling', 'error', 'The pronoun "I" is always capitalized.', 'ii'));
@@ -898,7 +922,7 @@ function buildHTML(text, o){
     const bgs = [];
     if (R) bgs.push(`linear-gradient(rgba(${R.color.join(',')},var(--repA)),rgba(${R.color.join(',')},var(--repA)))`);
     if (Lr) bgs.push(`linear-gradient(var(${Lr.very ? '--vlong' : '--long'}),var(${Lr.very ? '--vlong' : '--long'}))`);
-    let cls = S ? `u-${S.severity}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
+    let cls = S ? `u-${SEVS.includes(S.severity) ? S.severity : 'style'}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
     if (hi >= 0) cls += ' hit' + (hi === o.hitIdx ? ' cur' : '');
     let st = bgs.length ? `background:${bgs.join(',')};` : '';
     if (fi >= 0) st += `box-shadow:inset 0 0 0 ${fi === o.idx ? 2 : 1}px rgb(${mc});`;
@@ -913,10 +937,14 @@ function render(){
   curLang = mainLang();
   MA = analyzeText(text, curLang);
   ({ TOK, FAM, OVER, overTh, sentRanges, repRanges } = MA);
+  syncAccepted(text);
   const ai = state.show.ai ? placeAI(text) : (placeAI(text), []);
   const rules = state.show.rules ? ruleSuggestions(text) : [];
-  // AI wins over rules on overlap
-  const rs = rules.filter(r => !ai.some(a => r.start < a.end && r.end > a.start));
+  // AI wins over rules on overlap; between rules the earlier (then longer) one wins, the other shows up once it's fixed
+  const rs = [];
+  rules.filter(r => !ai.some(a => r.start < a.end && r.end > a.start))
+    .sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start))
+    .forEach(r => { if (!rs.some(x => r.start < x.end && r.end > x.start)) rs.push(r); });
   placed = [...ai, ...rs].sort((a,b) => a.start - b.start);
 
   ensureSide();
@@ -931,6 +959,19 @@ function render(){
   autosize();
   updateBars();
   if (mapKey) updateMap();
+}
+
+/* accepted AI suggestions come back when Ctrl + Z brings their words back, and leave again on redo */
+function syncAccepted(text){
+  const at = (p, x) => text.slice(p, p + x.length) === x;
+  const hasFind = s => at(s.accAt, s.accFind) && (!at(s.accAt, s.replace) || s.accFind.length >= s.replace.length);
+  const back = acceptedAI.filter(hasFind);
+  if (back.length){ acceptedAI = acceptedAI.filter(s => !back.includes(s)); state.ai.push(...back); }
+  state.ai = state.ai.filter(s => {
+    if (s.accAt === undefined || hasFind(s)) return true;
+    if (at(s.accAt, s.replace)){ acceptedAI.push(s); return false; }
+    delete s.accAt; delete s.accFind; return true;
+  });
 }
 
 /* ---------- side panel ---------- */
@@ -982,7 +1023,7 @@ const isLocked = r => r.locked !== false;
 function curRefObj(){
   return state.sideOn && SA && SA.kind === 'ref' && state.side?.kind === 'ref' ? state.refs.find(r => r.id === state.side.id) || null : null;
 }
-let staKey = '';
+let staKey = '', tiKey = '';
 const LOCK_C = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const LOCK_O = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>';
 function sizeSta(){
@@ -998,11 +1039,11 @@ function renderSide(){
   const opts = sideOptions(), sel = $('#sideSel');
   const opt = o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`;
   const notes = opts.filter(o => o.kind === 'ref'), mine = opts.filter(o => o.kind !== 'ref');
-  const ohtml = (notes.length ? `<optgroup label="${esc(t('gNotes'))}">${notes.map(opt).join('')}</optgroup>` : '') +
+  const ohtml = (SA ? '' : '<option value="" disabled>—</option>') + (notes.length ? `<optgroup label="${esc(t('gNotes'))}">${notes.map(opt).join('')}</optgroup>` : '') +
     (mine.length ? `<optgroup label="${esc(t('gText'))}">${mine.map(opt).join('')}</optgroup>` : '') +
     `<option value="__add">${esc(t('addRefOpt'))}</option>`;
   if (sel.dataset.h !== ohtml){ sel.innerHTML = ohtml; sel.dataset.h = ohtml; }
-  sel.value = SA ? SA.srcKey : '__add';
+  sel.value = SA ? SA.srcKey : '';
   // a note: title line, padlock, and (when unlocked) an editable text
   const ref = curRefObj(), editable = !!ref && !isLocked(ref);
   const lk = $('#sideLock');
@@ -1013,7 +1054,7 @@ function renderSide(){
   document.body.classList.toggle('sideedit', editable);
   const ti = $('#sideTitle');
   $('#sideTitleRow').style.display = ref ? '' : 'none';
-  if (ref){ ti.readOnly = !editable; if (document.activeElement !== ti) ti.value = ref.name || ''; }
+  if (ref){ ti.readOnly = !editable; if (tiKey !== SA.srcKey || document.activeElement !== ti){ ti.value = ref.name || ''; tiKey = SA.srcKey; } } else tiKey = '';
   $('#sideOpenF').style.display = editable && !ref.text ? '' : 'none';
   $('#sed').classList.toggle('editing', editable);
   const sta = $('#sta');
@@ -1117,7 +1158,10 @@ function showCard(sug){
   let left = r.left + window.scrollX;
   left = Math.max(12, Math.min(left, window.scrollX + document.documentElement.clientWidth - w - 12));
   let top = r.bottom + window.scrollY + 8;
-  if (r.bottom + card.offsetHeight + 60 > window.innerHeight) top = r.top + window.scrollY - card.offsetHeight - 8;
+  if (r.bottom + card.offsetHeight + 60 > window.innerHeight){
+    const up = r.top + window.scrollY - card.offsetHeight - 8;
+    if (up >= window.scrollY + 52) top = up;   // above only if it clears the top bar
+  }
   card.style.left = left + 'px'; card.style.top = top + 'px';
 }
 function hideCard(){ if (activeId === null && card.style.display !== 'block') return; activeId = null; card.style.display = 'none'; render(); }
@@ -1134,7 +1178,11 @@ function replaceRange(start, end, str){
 function accept(){
   const s = current(); if (!s) return;
   const id = s.id;
-  if (s.source === 'ai') state.ai = state.ai.filter(x => x.id !== id);
+  if (s.source === 'ai'){
+    const sug = state.ai.find(x => x.id === id);
+    state.ai = state.ai.filter(x => x.id !== id);
+    if (sug){ sug.accAt = s.start; sug.accFind = ta.value.slice(s.start, s.end); acceptedAI.push(sug); if (acceptedAI.length > 100) acceptedAI.shift(); }
+  }
   activeId = null; card.style.display = 'none';
   replaceRange(s.start, s.end, s.replace);
   afterEdit(true);
@@ -1149,12 +1197,18 @@ function showNext(a, b){
 function ignore(){
   const s = current(); if (!s) return;
   if (s.source === 'ai'){
-    state.ignored.push('a|' + s.find + '|' + s.replace);
+    state.ignored.push(aiKey(s.find, s.replace));
     state.ai = state.ai.filter(x => x.id !== s.id);
   } else state.ignored.push(s.key);
   activeId = null; card.style.display = 'none';
   render(); persist();
   showNext(s.start, s.end);
+}
+/* run fn once a smooth scroll has stopped */
+function afterScroll(fn){
+  let last = window.scrollY, still = 0, n = 0;
+  const tick = () => { const y = window.scrollY; still = y === last ? still + 1 : 0; last = y; if (still >= 4 || ++n > 150) fn(); else requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
 }
 function nextAfter(pos, sev, quiet){
   const list = placed.filter(p => !sev || p.severity === sev);
@@ -1164,7 +1218,7 @@ function nextAfter(pos, sev, quiet){
   ta.focus(); ta.setSelectionRange(n.ms, n.ms);
   showCard(n);
   const el = bd.querySelector(`[data-s="${CSS.escape(String(n.id))}"]`);
-  if (el){ const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollBy({ top: r.top - window.innerHeight/3, behavior: 'smooth' }); setTimeout(() => { const s = current(); if (s) showCard(s); }, 320); }
+  if (el){ const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollBy({ top: r.top - window.innerHeight/3, behavior: 'smooth' }); afterScroll(() => { const s = current(); if (s) showCard(s); }); }
 }
 
 /* ---------- events ---------- */
@@ -1200,9 +1254,9 @@ document.addEventListener('keydown', e => {
     hideCard(); closeAll();
   }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
-  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
-  if (card.style.display === 'block' && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
+  if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
   if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
   if (mod && e.shiftKey && k === 'l'){ e.preventDefault(); $('#copyPrompt').click(); return; }
@@ -1403,7 +1457,18 @@ function transformScope(fn, lineBased){
   if (before === after){ toast(t('nothingChange')); return; }
   replaceRange(s, e, after); afterEdit(true); toast(t('done'));
 }
-$('#fixDialogue').onclick = () => transformScope(t => t.replace(/^([ \t]*)[-–—] ?(?=\S)/gm, '$1—'), true);
+/* hyphens at line start become rayas. A "---" line is left alone, and so is a Markdown list
+   ("- item" next to another "- item") unless you selected it */
+$('#fixDialogue').onclick = () => {
+  const picked = ta.selectionStart !== ta.selectionEnd;
+  transformScope(tx => {
+    const lines = tx.split('\n'), isItem = l => /^[ \t]*[-–*+] \S/.test(l || '');
+    return lines.map((l, i) => {
+      if (!picked && /^[ \t]*[-–]/.test(l) && (isItem(lines[i-1]) || isItem(lines[i+1]))) return l;
+      return l.replace(/^([ \t]*)[-–—] ?(?=[^\s\-–—])/, '$1—');
+    }).join('\n');
+  }, true);
+};
 $('#fixQuotes').onclick = () => transformScope(t => {
   const [o, c] = mainLang() === 'es' ? ['«','»'] : ['“','”'];
   // opening quote: at the start, or after a space or opening punctuation; otherwise closing
@@ -1413,8 +1478,15 @@ $('#fixQuotes').onclick = () => transformScope(t => {
 });
 
 /* AI prompt */
+const aiKey = (f, r) => 'a|' + JSON.stringify([f, r]);
+const aiKeyParts = k => {
+  const b = k.slice(2);
+  if (b[0] === '['){ try { const p = JSON.parse(b); if (Array.isArray(p)) return p; } catch(e){} }
+  const [, f, ...r] = k.split('|'); return [f, r.join('|')];   // older lists
+};
+const isIgnoredAI = (f, r) => state.ignored.includes(aiKey(f, r)) || state.ignored.includes('a|' + f + '|' + r);
 function buildPrompt(){
-  const ign = state.ignored.filter(k => k.startsWith('a|')).map(k => { const [, f, r] = k.split('|'); return `- "${f}" → "${r}"`; });
+  const ign = state.ignored.filter(k => k.startsWith('a|')).map(k => { const [f, r] = aiKeyParts(k); return `- "${f}" → "${r}"`; });
   return `You are a careful proofreader. First identify the language of the text below. Write every "note" in that same language.
 
 Find typos, spelling mistakes (including missing or wrong accents), grammar and agreement errors, and punctuation problems. Flag obvious repetitions and clumsy wording too, but only sparingly.
@@ -1479,15 +1551,33 @@ function showAIMenu(ok){
 }
 $('#pasteResult').onclick = () => { $('#pasteArea').value = ''; $('#pasteMsg').textContent = ''; $('#keepOld').checked = false; openModal('#pasteModal'); setTimeout(() => $('#pasteArea').focus(), 30); };
 function parseAI(raw){
-  let j = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/,'').trim();
-  const a = j.indexOf('['), b = j.lastIndexOf(']');
-  if (a < 0 || b < a) throw new Error(t('noList'));
-  j = j.slice(a, b + 1);
-  try { return JSON.parse(j); }
-  catch(e){
-    try { return JSON.parse(repairJSON(j)); }
-    catch(e2){ throw new Error(e.message); }
+  let src = raw.trim();
+  // a fenced block with the list wins over any [brackets] in the chat around it
+  const fenced = [...src.matchAll(/```[a-z]*[ \t]*\n?([\s\S]*?)```/gi)].map(m => m[1]).find(x => /\[\s*[{\]]/.test(x));
+  if (fenced) src = fenced;
+  const a = src.search(/\[\s*[{\]]/);
+  if (a < 0) throw new Error(t('noList'));
+  const cands = [], e = balancedEnd(src, a), b = src.lastIndexOf(']');
+  if (e > a) cands.push(src.slice(a, e + 1));
+  if (b > a && b !== e) cands.push(src.slice(a, b + 1));
+  let err = null;
+  for (const c of cands){
+    try { return JSON.parse(c); } catch(x){ err = err || x; }
+    try { return JSON.parse(repairJSON(c)); } catch(_){}
   }
+  throw new Error(err ? err.message : t('noList'));
+}
+/* where the list that starts at i ends (strings skipped) */
+function balancedEnd(s, i){
+  let d = 0, inS = false;
+  for (; i < s.length; i++){
+    const c = s[i];
+    if (inS){ if (c === '\\') i++; else if (c === '"') inS = false; continue; }
+    if (c === '"') inS = true;
+    else if (c === '[' || c === '{') d++;
+    else if (c === ']' || c === '}'){ if (--d === 0) return i; }
+  }
+  return -1;
 }
 /* Fix the usual AI mistakes: unescaped " inside text, raw line breaks inside text, trailing commas */
 function repairJSON(t){
@@ -1522,7 +1612,7 @@ $('#applyPaste').onclick = () => {
     (/spell|gramm|agree|accent/i.test(type || '') ? 'error' : /punct|typo/i.test(type || '') ? 'punct' : 'style');
   for (const it of items){
     if (!it || typeof it.find !== 'string' || typeof it.replace !== 'string' || it.find === it.replace){ skipped++; continue; }
-    if (state.ignored.includes('a|' + it.find + '|' + it.replace)){ skipped++; continue; }
+    if (isIgnoredAI(it.find, it.replace)){ skipped++; continue; }
     if (state.ai.some(x => x.find === it.find && x.replace === it.replace)){ skipped++; continue; }
     const hits = findAll(text, it.find);
     const free = hits.find(([j, len]) => !taken.some(([a,b]) => j < b && j + len > a)) || hits[0];
@@ -1551,7 +1641,7 @@ const stripAI = l => (l || []).map(({ find, replace, type, severity, note, befor
 function snap(){ return JSON.stringify({ text: ta.value, rewrite: state.rewrite, ai: stripAI(state.ai), side: state.side, sideOn: state.sideOn }); }
 function unsnap(sv){
   const d = JSON.parse(sv);
-  ta.value = d.text; state.rewrite = d.rewrite; state.side = d.side; state.sideOn = d.sideOn;
+  acceptedAI = []; ta.value = d.text; state.rewrite = d.rewrite; state.side = d.side; state.sideOn = d.sideOn;
   state.ai = d.ai.map(x => ({ ...x, id: uid++ }));
   if (state.rewrite) state.rewrite.ai = (state.rewrite.ai || []).map(x => ({ ...x, id: uid++ }));
   activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
@@ -1561,7 +1651,7 @@ const wc = x => { const n = (x.match(WORD_RE) || []).length; return n + ' ' + (n
 function restoreText(text, label){
   const sv = snap();
   if (ta.value !== text) addVersion(ta.value, 'rReplaced');
-  ta.value = text; state.ai = [];
+  ta.value = text; state.ai = []; acceptedAI = [];
   activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
   render(); persist(); window.scrollTo(0, 0);
   toast(t('restored', label), [t('undo'), () => unsnap(sv)]);
@@ -1607,7 +1697,7 @@ $('#rwStartGo').onclick = () => {
   const sv = snap();
   addVersion(ta.value, 'rBefore');
   state.rewrite = { before: ta.value, at: new Date().toISOString(), ai: state.ai };
-  state.ai = []; activeId = null; card.style.display = 'none';
+  state.ai = []; acceptedAI = []; activeId = null; card.style.display = 'none';
   ta.value = '';
   state.side = { kind: 'before' }; state.sideOn = !narrow();   // on a phone the old text waits behind "side text"
   closeMap(true); render(); persist(); window.scrollTo(0, 0); $('#sideScroll').scrollTop = 0; ta.focus();
@@ -1627,7 +1717,7 @@ function finishRewrite(keep){
     ta.value = state.rewrite.before;
     state.ai = state.rewrite.ai || [];
   }
-  state.rewrite = null;
+  state.rewrite = null; acceptedAI = [];
   if (state.side?.kind === 'before'){ state.side = null; if (!state.refs.length) state.sideOn = false; }
   activeId = null; card.style.display = 'none'; closeMap(true);
   render(); persist(); window.scrollTo(0, 0);
@@ -1650,7 +1740,7 @@ $('#sideClose').onclick = closeSide;
 $('#sideAdd').onclick = () => { newNote(); focusTitle(); };
 $('#sideSel').onchange = e => {
   const v = e.target.value;
-  if (v === '__add'){ e.target.value = SA ? SA.srcKey : '__add'; newNote(); focusTitle(); return; }
+  if (v === '__add'){ e.target.value = SA ? SA.srcKey : ''; newNote(); focusTitle(); return; }
   const [kind, id] = v.split(':');
   openSide({ kind, id: kind === 'ver' ? +id : id });
 };
@@ -1666,9 +1756,13 @@ function focusTitle(select){ setTimeout(() => { const ti = $('#sideTitle'); if (
 const firstWords = (tx, n = 4) => (tx.match(WORD_RE) || []).slice(0, n).join(' ');
 /* "to note" button and Ctrl + . copy the selected text to a new note; Ctrl + Shift + . moves it out of the story.
    Nothing selected = new blank note */
-function toNote(move){
+let taBlur = null;
+ta.addEventListener('blur', () => { taBlur = { s: ta.selectionStart, e: ta.selectionEnd, at: Date.now() }; });
+function toNote(move, fromBtn){
   const s = ta.selectionStart, e = ta.selectionEnd;
-  if (document.activeElement !== ta || s === e){ newNote(); focusTitle(); return; }
+  // on a phone the tap can take focus from the story first: a selection it had a moment ago still counts
+  const recent = fromBtn && taBlur && Date.now() - taBlur.at < 2000 && taBlur.s === s && taBlur.e === e;
+  if ((document.activeElement !== ta && !recent) || s === e){ newNote(); focusTitle(); return; }
   const sel = ta.value.slice(s, e);
   if (move){ replaceRange(s, e, ''); afterEdit(true); }
   const id = newNote(sel.replace(/^\n+|\n+$/g, ''), firstWords(sel, 5), false);
@@ -1680,7 +1774,7 @@ function toNote(move){
   }]);
 }
 $('#toNote').addEventListener('mousedown', e => e.preventDefault());   // keep the selection in the story
-$('#toNote').onclick = () => toNote(false);
+$('#toNote').onclick = () => toNote(false, true);
 $('#sideLock').onclick = () => {
   const r = curRefObj(); if (!r) return;
   r.locked = !isLocked(r);
@@ -1766,9 +1860,10 @@ $('#sideFind').addEventListener('keydown', e => {
 
 /* a file opened or dropped on the panel: fills an empty note, or becomes a new one; locked */
 function addFileNote(f){
+  if (!textFileOk(f)){ toast(t('notText')); return; }
   const r = new FileReader();
   r.onload = () => {
-    const tx = String(r.result).replace(/\r\n?/g, '\n').replace(/\n*<!--\s*(?:proofrender|draftshell)[\s\S]*?-->\s*$/, '');
+    let tx = String(r.result).replace(/\r\n?/g, '\n'); const ss = splitSession(tx); if (ss) tx = ss.body;
     const name = f.name.replace(/\.(md|txt)$/i, '');
     const cur = curRefObj();
     if (cur && !isLocked(cur) && !(cur.text || '').trim()){
@@ -1798,13 +1893,18 @@ $('#unplacedBtn').onclick = () => {
 $('#dropUnplaced').onclick = () => { state.ai = state.ai.filter(s => !s.unplaced); closeAll(); render(); persist(); };
 
 /* modals / popovers */
-function openModal(sel){ closeAll(); $(sel).classList.add('on'); }
+function openModal(sel){ hideCard(); closeAll(); $(sel).classList.add('on'); }
 function closeAll(){ $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
 $$('[data-close]').forEach(b => b.onclick = closeAll);
 $$('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) closeAll(); }));
-function togglePop(id){ const p = $(id); const on = p.style.display === 'block'; closeAll(); if (!on) p.style.display = 'block'; }
-$('#saveBtn').onclick = e => { e.stopPropagation(); togglePop('#savePop'); };
-$('#setBtn').onclick = e => { e.stopPropagation(); syncSettings(); togglePop('#setPop'); };
+function togglePop(id, btn){
+  const p = $(id); const on = p.style.display === 'block'; closeAll();
+  if (on) return;
+  p.style.display = 'block';
+  if (btn){ const r = btn.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8)) + 'px'; }
+}
+$('#saveBtn').onclick = e => { e.stopPropagation(); togglePop('#savePop', e.currentTarget); };
+$('#setBtn').onclick = e => { e.stopPropagation(); syncSettings(); togglePop('#setPop', e.currentTarget); };
 $$('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
 document.addEventListener('click', () => $$('.pop').forEach(p => p.style.display = 'none'));
 
@@ -1827,7 +1927,7 @@ $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); re
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
 $('#newDoc').onclick = () => {
   if (ta.value.trim() && !confirm(t('cNew'))) return;
-  ta.value = ''; state.ai = []; state.ignored = []; state.original = null; state.history = []; state.vn = 0; state.rewrite = null;
+  ta.value = ''; state.ai = []; acceptedAI = []; state.ignored = []; state.original = null; state.history = []; state.vn = 0; state.rewrite = null;
   if (state.side?.kind !== 'ref') state.side = null;
   closeMap(true); closeAll(); hideCard(); render(); persist();
 };
@@ -1907,23 +2007,37 @@ function download(kind){
 $$('[data-dl]').forEach(b => b.onclick = () => download(b.dataset.dl));
 $('#openBtn').onclick = () => $('#fileIn').click();
 $('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) loadFile(f); e.target.value = ''; };
+/* the session data at the end of a .md: only the last marker counts, so the text itself may mention it */
+function splitSession(text){
+  const re = /<!--\s*(?:proofrender|draftshell)\b/g; let m, last = null;
+  while ((m = re.exec(text)) !== null) last = m;
+  if (!last) return null;
+  const mm = text.slice(last.index).match(/^<!--\s*(?:proofrender|draftshell)\s*([\s\S]*?)-->\s*$/);
+  if (!mm) return null;
+  let s = last.index; while (s > 0 && text[s - 1] === '\n') s--;
+  return { body: text.slice(0, s), json: mm[1] };
+}
+const MAX_FILE = 5 * 1024 * 1024;
+const textFileOk = f => f.size <= MAX_FILE && (/\.(md|txt|markdown|text)$/i.test(f.name) || /^text\//.test(f.type || ''));
 function loadFile(f){
+  if (!textFileOk(f)){ toast(t('notText')); return; }
   const r = new FileReader();
   r.onload = () => {
     let text = String(r.result).replace(/\r\n?/g, '\n');
     if (ta.value.trim() && !confirm(t('cReplace', f.name))) return;
-    const m = text.match(/\n*<!--\s*(?:proofrender|draftshell)\s*([\s\S]*?)-->\s*$/);
-    state.ai = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
+    const sess = splitSession(text);
+    state.ai = []; acceptedAI = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
     if (state.side?.kind !== 'ref') state.side = null;
     let damaged = false;
-    if (m){
+    if (sess){
+      text = sess.body;   // the session block never goes into the editor, even when it can't be read
       try {
-        const d = JSON.parse(m[1]);
-        text = text.slice(0, m.index);
+        const d = JSON.parse(sess.json);
+        if (!d || typeof d !== 'object') throw new Error('not an object');
         if (d.lang) state.lang = d.lang; if (d.longN) state.longN = d.longN; if (d.repN) state.repN = d.repN;
-        if (d.show) Object.assign(state.show, d.show);
+        if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
         state.original = d.original ?? null; state.ignored = d.ignored || [];
-        state.ai = (d.suggestions || []).map(s => ({ ...s, id: uid++ }));
+        state.ai = d.suggestions || [];
         if (d.textLang) state.textLang = d.textLang;
         // references from the session join the ones already here (same text = same reference)
         if (Array.isArray(d.refs)) d.refs.forEach(r => {
@@ -1931,13 +2045,14 @@ function loadFile(f){
           let id = String(r.id || 'r' + Date.now().toString(36)); while (state.refs.some(x => x.id === id)) id += 'x';
           state.refs.push({ id, name: String(r.name || t('reference')), text: r.text, locked: r.locked !== false });
         });
-        state.history = Array.isArray(d.history) ? d.history : [];
-        state.vn = d.vn || state.history.reduce((m, h) => Math.max(m, h.v || 0), 0);
+        state.history = d.history || [];
+        state.vn = d.vn || 0;
         if (d.rewrite && typeof d.rewrite.before === 'string'){
-          state.rewrite = { before: d.rewrite.before, at: d.rewrite.at || new Date().toISOString(), ai: (d.rewrite.ai || []).map(s => ({ ...s, id: uid++ })) };
+          state.rewrite = { before: d.rewrite.before, at: d.rewrite.at, ai: d.rewrite.ai };
           state.side = { kind: 'before' }; state.sideOn = !narrow();
         }
       } catch(err){ damaged = true; }
+      cleanState();
     }
     ta.value = text; closeMap(true); hideCard(); syncSettings(); render(); persist(); window.scrollTo(0, 0);
     toast(damaged ? t('damaged') : t('opened', f.name));
@@ -1967,7 +2082,7 @@ function toast(s, act){
 
 /* start */
 restore(); if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
-if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); if (mapKey) drawMap(); });
+if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); sizeSta(); if (mapKey) drawMap(); });
 ta.focus();
 
 /* installable web app: offline copy of the page */
