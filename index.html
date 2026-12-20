@@ -44,6 +44,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #top button{padding:6px 9px;color:var(--dim)}
 #top button:hover{color:var(--fg);background:var(--hover)}
 #top .sep{width:1px;height:14px;background:var(--faint);margin:0 8px}
+#top .tic{display:inline-flex;align-items:center;gap:6px}
+#top .tic svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
 
 /* page */
 .page{max-width:740px;margin:0 auto;padding:110px 40px 180px}
@@ -231,7 +233,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 #toast.act{pointer-events:auto}
 #toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
-@media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
+@media (max-width:720px){#top .grp{flex:none}#top button{white-space:nowrap}#top .tic span{display:none}#top .tic{padding:6px 8px}#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
 </style>
 </head>
 <body>
@@ -250,13 +252,13 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
     <button id="toNote" data-tt="tToNote" data-t="toNote"></button>
   </div>
   <div class="grp">
-    <button id="newDoc" data-tt="tNewDoc" data-t="newDocTop"></button>
-    <button id="sideBtn" data-tt="tSide" data-t="side"></button>
+    <button id="newDoc" class="tic" data-tt="tNewDoc"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-t="newDocTop"></span></button>
+    <button id="sideBtn" class="tic" data-tt="tSide"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-t="side"></span></button>
     <span class="sep"></span>
-    <button id="copyPrompt" data-tt="tCopy" data-t="copyPrompt"></button>
-    <button id="pasteResult" data-tt="pasteTitle" data-t="pasteResult"></button>
+    <button id="copyPrompt" class="tic" data-tt="tCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span data-t="copyPrompt"></span></button>
+    <button id="pasteResult" class="tic" data-tt="pasteTitle"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16"/><path d="M9 3h6v4H9z"/></svg><span data-t="pasteResult"></span></button>
     <span class="sep"></span>
-    <button id="showVers" data-tt="tVers" data-t="versions"></button>
+    <button id="showVers" class="tic" data-tt="tVers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span data-t="versions"></span></button>
   </div>
 </div>
 
@@ -337,7 +339,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
-  <div class="bd"><textarea id="pasteArea" placeholder='[{"find": "...", "replace": "...", ...}]'></textarea><div class="msg" id="pasteMsg"></div></div>
+  <div class="bd"><p data-t="pasteHelp" style="color:var(--dim)"></p><textarea id="pasteArea" placeholder='[{"find": "...", "replace": "...", ...}]'></textarea><div class="msg" id="pasteMsg"></div></div>
   <div class="ft"><label class="keep"><input type="checkbox" id="keepOld"> <span data-t="keepOld"></span></label><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="applyPaste" data-t="apply"></button></div>
 </div></div>
 
@@ -398,8 +400,8 @@ const T = {
   tRaya:'Raya (dialogue dash)', tAngle:'Angle quotes', tCurly:'Curly quotes', tEll:'Ellipsis', tQ:'Question marks', tEx:'Exclamation marks',
   dialogue:'dialogue', tDialogue:'Turn hyphens at line start into rayas (selection, or whole text)',
   quotes:'quotes', tQuotes:'Turn straight quotes into « » or “ ” (selection, or whole text)',
-  copyPrompt:'copy for corrections', tCopy:'Copy the prompt with your text, to paste into an AI',
-  pasteResult:'paste AI result', pasteTitle:"Paste the AI's answer",
+  copyPrompt:'correct', tCopy:'Copy the prompt with your text, to paste into an AI',
+  pasteResult:'ai', pasteTitle:"Paste the AI's answer", pasteHelp:'Copy your text with “correct”, paste that prompt into an AI, then paste the result here.',
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
   tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / dark', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
@@ -421,7 +423,7 @@ const T = {
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
-  sTextLang:'Text language', rewrite:'Rewrite', finishRw:'Finish rewrite', newDocTop:'new document', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start from a blank page, with your current text on the side',
+  sTextLang:'Text language', rewrite:'Rewrite', finishRw:'Finish rewrite', newDocTop:'new', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start from a blank page, with your current text on the side',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
@@ -440,15 +442,15 @@ const T = {
   gNotes:'Notes', gText:'Your text', untitled:'Untitled note', titlePh:'Title', notePh:'Write here, paste a text, or drag a file onto this panel.',
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
-  inserted:'Inserted into your text', toNote:'to note', tToNote:'Move the selected text to a new note. With nothing selected: new note',
-  movedToNote:'Moved to a note', kNote:'New note (with text selected: move it to a new note)'
+  inserted:'Inserted into your text', toNote:'to note', tToNote:'Copy the selected text to a new note (Ctrl + Shift + . moves it). With nothing selected: new note',
+  movedToNote:'Moved to a note', copiedToNote:'Copied to a note', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
   dialogue:'diálogo', tDialogue:'Cambiar guiones al principio de línea por rayas (selección o todo el texto)',
   quotes:'comillas', tQuotes:'Cambiar comillas rectas por « » o “ ” (selección o todo el texto)',
-  copyPrompt:'copiar para corregir', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
-  pasteResult:'pegar resultado de IA', pasteTitle:'Pegá la respuesta de la IA',
+  copyPrompt:'corregir', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
+  pasteResult:'ia', pasteTitle:'Pegá la respuesta de la IA', pasteHelp:'Copiá tu texto con «corregir», pegá ese prompt en una IA y luego pegá acá el resultado.',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
   tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / oscuro', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
@@ -470,7 +472,7 @@ const T = {
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
-  sTextLang:'Idioma del texto', rewrite:'Reescribir', finishRw:'Terminar reescritura', newDocTop:'documento nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
+  sTextLang:'Idioma del texto', rewrite:'Reescribir', finishRw:'Terminar reescritura', newDocTop:'nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
@@ -489,8 +491,8 @@ const T = {
   gNotes:'Notas', gText:'Tu texto', untitled:'Nota sin título', titlePh:'Título', notePh:'Escribí acá, pegá un texto o arrastrá un archivo a este panel.',
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
-  inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Pasar el texto seleccionado a una nota nueva. Sin nada seleccionado: nota nueva',
-  movedToNote:'Pasado a una nota', kNote:'Nota nueva (con texto seleccionado: lo pasa a una nota nueva)'
+  inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Copiar el texto seleccionado a una nota nueva (Ctrl + Shift + . lo pasa). Sin nada seleccionado: nota nueva',
+  movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -1183,7 +1185,7 @@ document.addEventListener('keydown', e => {
   if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
   if (mod && e.shiftKey && k === 'l'){ e.preventDefault(); $('#copyPrompt').click(); return; }
-  if (mod && !e.altKey && (e.code === 'Period' || e.key === '.')){ e.preventDefault(); toNote(); return; }
+  if (mod && !e.altKey && (e.code === 'Period' || e.key === '.')){ e.preventDefault(); toNote(e.shiftKey); return; }
   if (e.altKey && !mod && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && document.activeElement !== $('#sta')){
     e.preventDefault();
     const dir = e.key === 'ArrowDown' ? 1 : -1;
@@ -1217,6 +1219,7 @@ function toggleKeys(){
     ['sec', t('kGen')],
     [kb(C, 'Shift', 'L'), t('kCopy')],
     [kb(C, '.'), t('kNote')],
+    [kb(C, 'Shift', '.'), t('kMove')],
     [kb(C, 'S'), t('kSave')],
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
@@ -1639,22 +1642,23 @@ function newNote(text = '', name = '', locked = false){
 }
 function focusTitle(select){ setTimeout(() => { const ti = $('#sideTitle'); if (ti.readOnly) return; ti.focus(); if (select) ti.select(); }, 0); }
 const firstWords = (tx, n = 4) => (tx.match(WORD_RE) || []).slice(0, n).join(' ');
-/* "to note" button and Ctrl + . : selected text leaves the story for a new note; nothing selected = new note */
-function toNote(){
+/* "to note" button and Ctrl + . copy the selected text to a new note; Ctrl + Shift + . moves it out of the story.
+   Nothing selected = new blank note */
+function toNote(move){
   const s = ta.selectionStart, e = ta.selectionEnd;
   if (document.activeElement !== ta || s === e){ newNote(); focusTitle(); return; }
   const sel = ta.value.slice(s, e);
-  replaceRange(s, e, ''); afterEdit(true);
+  if (move){ replaceRange(s, e, ''); afterEdit(true); }
   const id = newNote(sel.replace(/^\n+|\n+$/g, ''), firstWords(sel, 5), false);
   focusTitle(true);
-  toast(t('movedToNote'), [t('undo'), () => {
+  toast(t(move ? 'movedToNote' : 'copiedToNote'), [t('undo'), () => {
     state.refs = state.refs.filter(x => x.id !== id);
     if (!sideOptions().length) state.sideOn = false;
-    replaceRange(s, s, sel); afterEdit(true);
+    if (move){ replaceRange(s, s, sel); afterEdit(true); } else { render(); persist(); }
   }]);
 }
 $('#toNote').addEventListener('mousedown', e => e.preventDefault());   // keep the selection in the story
-$('#toNote').onclick = toNote;
+$('#toNote').onclick = () => toNote(false);
 $('#sideLock').onclick = () => {
   const r = curRefObj(); if (!r) return;
   r.locked = !isLocked(r);
