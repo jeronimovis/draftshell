@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ProofRender</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2226%22%20fill%3D%22%2324282d%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2253%22%20height%3D%2253%22%20rx%3D%224%22%20fill%3D%22%23e9e7e2%22/%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M30.8%2028.6H47.2C54.6%2028.6%2058.6%2032.2%2058.6%2037.4C58.6%2042.8%2054.4%2046.2%2047.2%2046.2H42.6V57.2L46.6%2058.1V58.9H30.8V58.1L34.1%2057.2V30.3L30.8%2029.4ZM42.6%2030.3V44.5H46.2C50%2044.5%2050.4%2041.2%2050.4%2037.4C50.4%2033.6%2050%2030.3%2046.2%2030.3Z%22%20fill%3D%22%2324282d%22/%3E%3Cpath%20d%3D%22M82.2%2021.2H102M82.2%2036.8H102M82.2%2052.2H102M82.2%2067.8H102M21.2%2083.2H102M21.2%2098.8H46%22%20stroke%3D%22%23e9e7e2%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.82%22/%3E%3Crect%20x%3D%2253%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22/%3E%3Crect%20x%3D%2263%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22%20opacity%3D%220.6%22/%3E%3Crect%20x%3D%2273%22%20y%3D%2295.55%22%20width%3D%226.5%22%20height%3D%226.5%22%20rx%3D%221%22%20fill%3D%22%23e5737a%22%20opacity%3D%220.3%22/%3E%3C/svg%3E">
+<title>Draftshell</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%23e3b964'/%3E%3Cpolyline points='13,39 28,20 43,39' fill='none' stroke='%23191919' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#191919">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="ProofRender">
+<meta name="apple-mobile-web-app-title" content="Draftshell">
 <style>
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2")}
@@ -21,14 +21,14 @@
   --panel:#1f1f1f; --hover:#262626; --caret:#e8e8e8; --sel:rgba(255,255,255,.14);
   --err:#e5737a; --punct:#e3b964; --style:#7f9ff0;
   --long:rgba(255,255,255,.045); --vlong:rgba(255,255,255,.085);
-  --repA:.24;
+  --repA:.24; --brand:#a3a3a3;
 }
 [data-theme="light"]{
   --bg:#fbfbf9; --fg:#262626; --dim:#9a9a9a; --faint:#d6d6d2; --line:#e8e8e4;
   --panel:#ffffff; --hover:#f0f0ec; --caret:#111; --sel:rgba(0,0,0,.1);
   --err:#c8323c; --punct:#b07a10; --style:#3559c7;
   --long:rgba(0,0,0,.04); --vlong:rgba(0,0,0,.08);
-  --repA:.2;
+  --repA:.2; --brand:#6a6a6a;
 }
 *{box-sizing:border-box;border-radius:0 !important}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font)}
@@ -67,6 +67,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ic{width:30px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
 .ic:hover{color:var(--fg);background:var(--hover)}
 .ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+#brand{display:inline-flex;align-items:center;gap:7px;padding:0 10px 0 4px;margin-right:4px;user-select:none}
+#brand svg{width:16px;height:16px;display:block}
+#brand b{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;font-size:15px;letter-spacing:.5px;line-height:1;color:var(--brand)}
 #status{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .count{display:inline-flex;align-items:center;gap:6px;padding:5px 8px}
 .count:hover{background:var(--hover);color:var(--fg)}
@@ -208,7 +211,7 @@ body.mapon{--mapW:250px}
 #toast.act{pointer-events:auto}
 #toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
-@media (max-width:720px){.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
+@media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
 </style>
 </head>
 <body>
@@ -252,6 +255,7 @@ body.mapon{--mapW:250px}
 
 <div id="bottom">
   <div class="grp">
+    <span id="brand" title="Draftshell · writer interface"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" fill="var(--punct)"/><polyline points="13,39 28,20 43,39" fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="square"/></svg><b>DRAFTSHELL</b></span>
     <button class="ic" id="openBtn" data-tt="tOpen">
       <svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></button>
     <button class="ic" id="saveBtn" data-tt="tDownload">
@@ -1588,7 +1592,7 @@ function openRefModal(){
 function readRef(f){
   const r = new FileReader();
   r.onload = () => {
-    const tx = String(r.result).replace(/\r\n?/g, '\n').replace(/\n*<!--\s*proofrender[\s\S]*?-->\s*$/, '');
+    const tx = String(r.result).replace(/\r\n?/g, '\n').replace(/\n*<!--\s*(?:proofrender|draftshell)[\s\S]*?-->\s*$/, '');
     $('#refText').value = tx;
     if (!$('#refName').value.trim()) $('#refName').value = f.name.replace(/\.(md|txt)$/i, '');
   };
@@ -1666,17 +1670,17 @@ $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' 
 function baseName(){
   const first = (ta.value.match(WORD_RE) || []).slice(0, 4).join(' ');
   const n = first.normalize('NFC').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().replace(/\s+/g, ' ');
-  return n || 'ProofRender';
+  return n || 'Draftshell';
 }
 function download(kind){
   let content, name;
   if (kind === 'session'){
-    const data = { app: 'ProofRender', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
+    const data = { app: 'Draftshell', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
       suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
       refs: state.refs.map(({ id, name, text }) => ({ id, name, text })),
       rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
-    content = ta.value + '\n\n<!-- proofrender\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
+    content = ta.value + '\n\n<!-- draftshell\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
     name = baseName() + ' session.md';
   } else { content = ta.value; name = baseName() + '.' + kind; }
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -1692,7 +1696,7 @@ function loadFile(f){
   r.onload = () => {
     let text = String(r.result).replace(/\r\n?/g, '\n');
     if (ta.value.trim() && !confirm(t('cReplace', f.name))) return;
-    const m = text.match(/\n*<!--\s*proofrender\s*([\s\S]*?)-->\s*$/);
+    const m = text.match(/\n*<!--\s*(?:proofrender|draftshell)\s*([\s\S]*?)-->\s*$/);
     state.ai = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
     if (state.side?.kind !== 'ref') state.side = null;
     let damaged = false;

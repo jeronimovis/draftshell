@@ -1,6 +1,6 @@
-/* ProofRender service worker: lets the app install and open offline.
+/* Draftshell service worker: lets the app install and open offline.
    Change VERSION whenever you upload new files, so old copies are replaced. */
-const VERSION = 'proofrender-v1';
+const VERSION = 'draftshell-v1';
 const FILES = [
   './',
   'index.html',

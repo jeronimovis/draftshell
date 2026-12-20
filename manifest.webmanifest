@@ -1,7 +1,7 @@
 {
-  "name": "ProofRender",
-  "short_name": "ProofRender",
-  "description": "Writing editor with AI corrections, repetitions and long-sentence highlighting.",
+  "name": "Draftshell",
+  "short_name": "Draftshell",
+  "description": "Writer interface: write, rewrite with your old draft beside you, see repetitions and long sentences, and check your text with any AI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

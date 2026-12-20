@@ -1,8 +1,15 @@
-<p align="center"><img src="assets/logo.svg" alt="ProofRender" width="560"></p>
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+<img src="assets/logo.svg" alt="Draftshell" width="560">
+</picture>
+</p>
+
+<p align="center"><b>writer interface</b></p>
 
 <p align="center">
-<a href="https://jeronimovis.github.io/ProofRender/"><b>Open ProofRender</b></a> ·
-<a href="https://jeronimovis.github.io/ProofRender/reference.html">Reference</a> ·
+<a href="https://jeronimovis.github.io/draftshell/"><b>Open Draftshell</b></a> ·
+<a href="https://jeronimovis.github.io/draftshell/reference.html">Reference</a> ·
 <a href="#español">Español</a>
 </p>
 
@@ -10,7 +17,7 @@
 
 ## English
 
-ProofRender is a minimal proofreading editor for writers. It works with any AI you already use: you copy a prompt, paste the AI's answer back, and go through the corrections one by one, accepting the ones you want and ignoring the ones you wrote that way on purpose. It also finds repetitions, long sentences and overused words on its own, without an AI.
+Draftshell is a minimal proofreading editor for writers. It works with any AI you already use: you copy a prompt, paste the AI's answer back, and go through the corrections one by one, accepting the ones you want and ignoring the ones you wrote that way on purpose. It also finds repetitions, long sentences and overused words on its own, without an AI.
 
 It runs in the browser: open the page and start writing. There is nothing to install and no account to create, and your text stays in your own browser.
 
@@ -31,12 +38,12 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 
 ### How to use it
 
-1. Open ProofRender and write or paste your text.
+1. Open Draftshell and write or paste your text.
 2. Click **copy for corrections**. A menu opens with Claude, Gemini, ChatGPT, DeepSeek, Copilot and Grok: pick one, it opens in a new tab, and paste the prompt there.
 3. Copy the AI's whole answer, click **paste AI result**, paste it and click **Apply**.
 4. Click the underlines, or the coloured counters at the bottom right, to go through the corrections.
 
-The full guide is in the [reference](https://jeronimovis.github.io/ProofRender/reference.html).
+The full guide is in the [reference](https://jeronimovis.github.io/draftshell/reference.html).
 
 ### Files
 
@@ -44,13 +51,14 @@ The full guide is in the [reference](https://jeronimovis.github.io/ProofRender/r
 |---|---|
 | `index.html` | The editor |
 | `reference.html` | The reference, in English and Spanish |
-| `assets/logo.svg` | The logo |
+| `assets/logo.svg`, `assets/logo-dark.svg` | The logo, for light and dark backgrounds |
+| `assets/icon.svg` | The icon |
 
 ---
 
 ## Español
 
-ProofRender es un editor minimalista para corregir textos, pensado para quien escribe. Funciona con cualquier IA que ya uses: copiás un prompt, pegás de vuelta la respuesta de la IA y recorrés las correcciones una por una, aceptando las que querés e ignorando lo que escribiste así a propósito. Además encuentra repeticiones, oraciones largas y palabras sobreusadas por su cuenta, sin IA.
+Draftshell es un editor minimalista para corregir textos, pensado para quien escribe. Funciona con cualquier IA que ya uses: copiás un prompt, pegás de vuelta la respuesta de la IA y recorrés las correcciones una por una, aceptando las que querés e ignorando lo que escribiste así a propósito. Además encuentra repeticiones, oraciones largas y palabras sobreusadas por su cuenta, sin IA.
 
 Funciona en el navegador: abrís la página y empezás a escribir. No hay nada que instalar ni cuenta que crear, y tu texto queda en tu propio navegador.
 
@@ -71,12 +79,12 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 
 ### Cómo se usa
 
-1. Abrí ProofRender y escribí o pegá tu texto.
+1. Abrí Draftshell y escribí o pegá tu texto.
 2. Hacé clic en **copiar para corregir**. Se abre un menú con Claude, Gemini, ChatGPT, DeepSeek, Copilot y Grok: elegí uno, se abre en una pestaña nueva, y pegá ahí el prompt.
 3. Copiá la respuesta completa de la IA, hacé clic en **pegar resultado de IA**, pegala y hacé clic en **Aplicar**.
 4. Hacé clic en los subrayados, o en los contadores de colores de abajo a la derecha, para recorrer las correcciones.
 
-La guía completa está en la [referencia](https://jeronimovis.github.io/ProofRender/reference.html).
+La guía completa está en la [referencia](https://jeronimovis.github.io/draftshell/reference.html).
 
 ### Archivos
 
@@ -84,7 +92,8 @@ La guía completa está en la [referencia](https://jeronimovis.github.io/ProofRe
 |---|---|
 | `index.html` | El editor |
 | `reference.html` | La referencia, en inglés y español |
-| `assets/logo.svg` | El logo |
+| `assets/logo.svg`, `assets/logo-dark.svg` | El logo, para fondos claros y oscuros |
+| `assets/icon.svg` | El ícono |
 
 ---
 
