@@ -17,31 +17,31 @@
 
 ## English
 
-Draftshell is a minimal proofreading editor for writers. It works with any AI you already use: you copy a prompt, paste the AI's answer back, and go through the corrections one by one, accepting the ones you want and ignoring the ones you wrote that way on purpose. It also finds repetitions, long sentences and overused words on its own, without an AI.
+Draftshell is a minimal editor for writers, made for writing and rewriting. Start a text again on a blank page with the old version beside you, keep notes and references at hand, and see repetitions, long sentences and overused words as you type. It also works as a free spellchecker with any AI you already use: you accept or ignore each suggestion, and the AI never writes your text.
 
 It runs in the browser: open the page and start writing. There is nothing to install and no account to create, and your text stays in your own browser.
 
 ### What it does
 
-- **AI corrections you control.** Copy the prompt, paste it into Claude, Gemini, ChatGPT or any other AI, and paste the answer back. Each correction appears as an underline on the exact word, comma or space that changes. Click it, read the explanation, then Accept or Ignore. The AI writes each explanation in the language of your text.
-- **Three colours.** Red for errors (spelling, accents, grammar), amber for punctuation and typography, blue for style.
-- **Built-in rules.** Double spaces, `...` → `…`, spaces before punctuation, repeated words, dialogue hyphens → raya (—), and more. Instant, with no AI.
+- **Rewrite mode.** Start again on a blank page while your old text stays beside you to read, with its own scroll. When you finish, you choose which text to keep; the other one is saved in versions.
+- **Notes and references.** A side panel for notes (a character's background, a scene for later) and for any text you want at hand. Copy or move a passage from your story to a note, and back, in one click.
 - **Repetitions and word families.** Words repeated close together share a colour. Words with the same root count as one: *cansado, cansaba, cansador*.
-- **Repetition map.** Click a repeated word to see a small drawing of the whole text with every use marked, and the count: how many in the text, how many close together.
-- **Overused words** and a **most used words** list.
-- **Long sentences** shaded, with the word count in the status line.
+- **Repetition map.** Click a repeated word to see a small drawing of the whole text with every use marked. During a rewrite it compares both texts: how often a word came up before, and how often it comes up now.
+- **Overused words**, a **most used words** list, and **long sentences** shaded, with the word count in the status line.
+- **Spellcheck with any AI.** A free alternative to Grammarly or LanguageTool. Copy the prompt, paste it into Claude, Gemini, ChatGPT or any other AI, and paste the answer back. Each suggestion appears as an underline on the exact word, comma or space that changes: red for errors, amber for punctuation, blue for style. Click it, read the explanation, then Accept or Ignore.
+- **Built-in rules.** Double spaces, `...` → `…`, spaces before punctuation, repeated words, dialogue hyphens → raya (—), and more. Instant, with no AI.
 - **Fiction toolbar.** Raya, « », “ ”, …, ¿ ?, ¡ !, plus one-click dialogue and quote conversion.
-- **Files.** Download the text as .txt or .md, or the whole editing session (text, pending suggestions, ignored list, original) to continue later.
+- **Files and versions.** Download the text as .txt or .md, or the whole editing session (text, suggestions, notes, versions, a rewrite in progress) to continue later. Every text you replace is kept in versions, with date and time.
 - **Spanish and English.** The interface and the rules follow your device's language, or the one you choose.
-- **Dark and light.** Dark by default.
+- **Eight colour themes, three modes.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox and Typewriter, each in light, mid and dark. Alt + T changes the theme. Draftshell dark by default.
 - **Keyboard shortcuts.** Accept, ignore, move between suggestions and more. Press Ctrl + K to see them all.
 
 ### How to use it
 
 1. Open Draftshell and write or paste your text.
-2. Click **copy for corrections**. A menu opens with Claude, Gemini, ChatGPT, DeepSeek, Copilot and Grok: pick one, it opens in a new tab, and paste the prompt there.
-3. Copy the AI's whole answer, click **paste AI result**, paste it and click **Apply**.
-4. Click the underlines, or the coloured counters at the bottom right, to go through the corrections.
+2. To start again from scratch, click **rewrite** (it shows up once your text has 20 words). Your text moves to the side and you write on a blank page. Click **finish** to choose which text to keep.
+3. Click **notes** to open the side panel and write notes or add references.
+4. To spellcheck, click **spellcheck**, pick an AI from the menu and paste the prompt there. Copy the AI's whole answer, click **results**, paste it and click **Apply**. Then click the underlines to accept or ignore each suggestion.
 
 The full guide is in the [reference](https://jeronimovis.github.io/draftshell/reference.html).
 
@@ -58,31 +58,31 @@ The full guide is in the [reference](https://jeronimovis.github.io/draftshell/re
 
 ## Español
 
-Draftshell es un editor minimalista para corregir textos, pensado para quien escribe. Funciona con cualquier IA que ya uses: copiás un prompt, pegás de vuelta la respuesta de la IA y recorrés las correcciones una por una, aceptando las que querés e ignorando lo que escribiste así a propósito. Además encuentra repeticiones, oraciones largas y palabras sobreusadas por su cuenta, sin IA.
+Draftshell es un editor minimalista pensado para quien escribe y reescribe. Empezá un texto de nuevo en una página en blanco con la versión anterior al lado, tené a mano notas y referencias, y mirá las repeticiones, las oraciones largas y las palabras sobreusadas mientras escribís. También funciona como corrector ortográfico gratis con cualquier IA que ya uses: aceptás o ignorás cada sugerencia, y la IA nunca escribe tu texto.
 
 Funciona en el navegador: abrís la página y empezás a escribir. No hay nada que instalar ni cuenta que crear, y tu texto queda en tu propio navegador.
 
 ### Qué hace
 
-- **Correcciones de IA que controlás vos.** Copiá el prompt, pegalo en Claude, Gemini, ChatGPT o cualquier otra IA, y pegá la respuesta. Cada corrección aparece subrayada justo en la palabra, la coma o el espacio que cambia. Hacé clic, leé la explicación y elegí Aceptar o Ignorar. La IA escribe cada explicación en el idioma de tu texto.
-- **Tres colores.** Rojo para errores (ortografía, tildes, gramática), ámbar para puntuación y tipografía, azul para estilo.
-- **Reglas incorporadas.** Espacios dobles, `...` → `…`, espacios antes de los signos, palabras repetidas, guiones de diálogo → raya (—), y más. Al instante, sin IA.
+- **Modo reescritura.** Empezá de nuevo en una página en blanco con tu texto anterior al lado para leerlo, con su propio desplazamiento. Al terminar, elegís con qué texto quedarte; el otro queda guardado en versiones.
+- **Notas y referencias.** Un panel lateral para notas (la historia de un personaje, una escena para más adelante) y para cualquier texto que quieras tener a mano. Copiá o pasá un fragmento del cuento a una nota, y de vuelta, con un clic.
 - **Repeticiones y familias de palabras.** Las palabras repetidas cerca comparten un color. Las que tienen la misma raíz cuentan como una: *cansado, cansaba, cansador*.
-- **Mapa de repeticiones.** Hacé clic en una palabra repetida para ver un dibujo chico de todo el texto con cada aparición marcada, y la cuenta: cuántas en el texto y cuántas cerca.
-- **Palabras sobreusadas** y una lista de **palabras más usadas**.
-- **Oraciones largas** sombreadas, con la cantidad de palabras en la línea de estado.
+- **Mapa de repeticiones.** Hacé clic en una palabra repetida para ver un dibujo chico de todo el texto con cada aparición marcada. Durante una reescritura compara los dos textos: cuántas veces aparecía una palabra antes y cuántas aparece ahora.
+- **Palabras sobreusadas**, una lista de **palabras más usadas** y **oraciones largas** sombreadas, con la cantidad de palabras en la línea de estado.
+- **Revisión ortográfica con cualquier IA.** Una alternativa gratis a Grammarly o LanguageTool. Copiá el prompt, pegalo en Claude, Gemini, ChatGPT o cualquier otra IA, y pegá la respuesta. Cada sugerencia aparece subrayada justo en la palabra, la coma o el espacio que cambia: rojo para errores, ámbar para puntuación, azul para estilo. Hacé clic, leé la explicación y elegí Aceptar o Ignorar.
+- **Reglas incorporadas.** Espacios dobles, `...` → `…`, espacios antes de los signos, palabras repetidas, guiones de diálogo → raya (—), y más. Al instante, sin IA.
 - **Barra para ficción.** Raya, « », “ ”, …, ¿ ?, ¡ !, y conversión de diálogos y comillas con un clic.
-- **Archivos.** Descargá el texto en .txt o .md, o la sesión de edición completa (texto, sugerencias pendientes, ignoradas, original) para seguir después.
+- **Archivos y versiones.** Descargá el texto en .txt o .md, o la sesión de edición completa (texto, sugerencias, notas, versiones, una reescritura en curso) para seguir después. Cada texto que reemplazás queda en versiones, con fecha y hora.
 - **Español e inglés.** La interfaz y las reglas siguen el idioma de tu dispositivo, o el que elijas.
-- **Oscuro y claro.** Oscuro por defecto.
+- **Ocho temas de colores, tres modos.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox y Typewriter, cada uno en claro, medio y oscuro. Alt + T cambia el tema. Draftshell oscuro por defecto.
 - **Atajos de teclado.** Aceptar, ignorar, pasar de una sugerencia a otra y más. Apretá Ctrl + K para verlos todos.
 
 ### Cómo se usa
 
 1. Abrí Draftshell y escribí o pegá tu texto.
-2. Hacé clic en **copiar para corregir**. Se abre un menú con Claude, Gemini, ChatGPT, DeepSeek, Copilot y Grok: elegí uno, se abre en una pestaña nueva, y pegá ahí el prompt.
-3. Copiá la respuesta completa de la IA, hacé clic en **pegar resultado de IA**, pegala y hacé clic en **Aplicar**.
-4. Hacé clic en los subrayados, o en los contadores de colores de abajo a la derecha, para recorrer las correcciones.
+2. Para empezar de cero, hacé clic en **reescribir** (aparece cuando tu texto llega a 20 palabras). Tu texto pasa al costado y escribís en una página en blanco. Hacé clic en **terminar** para elegir con qué texto quedarte.
+3. Hacé clic en **notas** para abrir el panel lateral y escribir notas o agregar referencias.
+4. Para revisar la ortografía, hacé clic en **ortografía**, elegí una IA del menú y pegá ahí el prompt. Copiá la respuesta completa de la IA, hacé clic en **resultados**, pegala y hacé clic en **Aplicar**. Después hacé clic en los subrayados para aceptar o ignorar cada sugerencia.
 
 La guía completa está en la [referencia](https://jeronimovis.github.io/draftshell/reference.html).
 

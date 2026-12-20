@@ -16,20 +16,8 @@
 :root{
   --font:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
-[data-theme="dark"]{
-  --bg:#191919; --fg:#d2d2d2; --dim:#6a6a6a; --faint:#3a3a3a; --line:#2a2a2a;
-  --panel:#1f1f1f; --hover:#262626; --caret:#e8e8e8; --sel:rgba(255,255,255,.14);
-  --err:#e5737a; --punct:#e3b964; --style:#7f9ff0;
-  --long:rgba(255,255,255,.045); --vlong:rgba(255,255,255,.085);
-  --repA:.24; --brand:#a3a3a3;
-}
-[data-theme="light"]{
-  --bg:#fbfbf9; --fg:#262626; --dim:#9a9a9a; --faint:#d6d6d2; --line:#e8e8e4;
-  --panel:#ffffff; --hover:#f0f0ec; --caret:#111; --sel:rgba(0,0,0,.1);
-  --err:#c8323c; --punct:#b07a10; --style:#3559c7;
-  --long:rgba(0,0,0,.04); --vlong:rgba(0,0,0,.08);
-  --repA:.2; --brand:#6a6a6a;
-}
+/* colours: Draftshell dark until the script sets the chosen theme (see THEMES) */
+html{--bg:#191919;--fg:#d2d2d2;--dim:#6a6a6a;--faint:#3a3a3a;--line:#2a2a2a;--panel:#1f1f1f;--hover:#262626;--caret:#e8e8e8;--sel:rgba(255,255,255,.14);--err:#e5737a;--punct:#e3b964;--style:#7f9ff0;--long:rgba(255,255,255,.045);--vlong:rgba(255,255,255,.085);--repA:.24;--brand:#a3a3a3}
 *{box-sizing:border-box;border-radius:0 !important}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font)}
 body{min-height:100vh;transition:background .2s,color .2s}
@@ -41,8 +29,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   padding:0 18px;font-size:12px;color:var(--dim);opacity:.45;transition:opacity .2s;z-index:20;background:var(--bg)}
 #top:hover,#top:focus-within{opacity:1}
 /* high contrast: buttons and labels bright, nothing faded */
-[data-theme="dark"][data-contrast="high"]{--dim:#c4c4c4; --faint:#6e6e6e; --line:#4a4a4a; --brand:#d2d2d2}
-[data-theme="light"][data-contrast="high"]{--dim:#383838; --faint:#8c8c8c; --line:#b4b4b0; --brand:#262626}
 [data-contrast="high"] #top{opacity:1}
 [data-contrast="high"] .count[data-n="0"]{opacity:.75}
 #top .grp{display:flex;align-items:center;gap:2px}
@@ -74,6 +60,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ic{width:30px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
 .ic:hover{color:var(--fg);background:var(--hover)}
 .ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+/* the theme square: the theme's text colour, a gap, then a ring in the icons' colour */
+#palSq{width:11px;height:11px;background:var(--fg);box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--dim)}
+#palBtn:hover #palSq{box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--fg)}
 #brand{display:inline-flex;align-items:center;gap:7px;padding:0 10px 0 4px;margin-right:4px;user-select:none}
 #brand svg{width:16px;height:16px;display:block}
 #brand b{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;font-size:15px;letter-spacing:.5px;line-height:1;color:var(--brand)}
@@ -225,6 +214,10 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
   body.sideon #map{z-index:26}
 }
 #top button.on{color:var(--fg)}
+/* rewrite: hidden (space kept) until the text has 20 words; yellow while a rewrite is on */
+#rwTop{transition:opacity .3s,color .2s}
+#rwTop.later{visibility:hidden;opacity:0}
+#top #rwTop.going,#top #rwTop.going:hover{color:var(--punct)}
 #rwTag{display:none;padding:5px 8px;color:var(--punct);white-space:nowrap}
 #rwTag:hover{background:var(--hover)}
 .ulist .vbtns{display:flex;gap:6px;flex-shrink:0}
@@ -239,12 +232,13 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
 #toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
 @media (max-width:720px){
-  /* phone: nuevo, notas (with its word), the fiction buttons, then corregir, ia, versiones; bigger icons, no fading */
+  /* phone: nuevo, notas (with its word), the fiction buttons, then reescribir, ortografía, resultados, versiones; bigger icons, no fading */
   #top{opacity:1;justify-content:flex-start}
   #top .grp{display:contents}
   #top .grp > *{order:3;flex:none}
   #newDoc{order:1 !important} #sideBtn{order:2 !important}
-  #copyPrompt{order:4 !important} #pasteResult{order:5 !important} #showVers{order:6 !important}
+  #rwTop{order:4 !important} #copyPrompt{order:5 !important} #pasteResult{order:6 !important} #showVers{order:7 !important}
+  #top #rwTop.later{display:none}
   #top .grp:last-child .sep{display:none}
   #top button{white-space:nowrap}
   #top .tic span{display:none} #top #sideBtn span{display:inline}
@@ -272,6 +266,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
   <div class="grp">
     <button id="newDoc" class="tic" data-tt="tNewDoc"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-t="newDocTop"></span></button>
     <button id="sideBtn" class="tic" data-tt="tSide"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-t="side"></span></button>
+    <button id="rwTop" class="tic later"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><path d="M5 8h4M5 11h4M5 14h3"/><rect x="13" y="4" width="8" height="16"/><path d="M15.5 7.5v4.5"/></svg><span id="rwTopL"></span></button>
     <span class="sep"></span>
     <button id="copyPrompt" class="tic" data-tt="tCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span data-t="copyPrompt"></span></button>
     <button id="pasteResult" class="tic" data-tt="pasteTitle"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16"/><path d="M9 3h6v4H9z"/></svg><span data-t="pasteResult"></span></button>
@@ -305,6 +300,7 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
       <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><path d="M14 5v4M8 15v4"/></svg></button>
     <button class="ic" id="themeBtn" data-tt="tTheme">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14" /><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <button class="ic" id="palBtn"><span id="palSq"></span></button>
     <a class="ic" id="helpBtn" href="reference.html" target="_blank" rel="noopener" data-tt="tHelp">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"/></svg></a>
     <button id="rwTag" data-tt="tRwTag" data-t="rewriting"></button>
@@ -342,7 +338,6 @@ body.sideedit:not(.noteon) #sideScroll{opacity:.6}
   <div class="row"><label data-t="sOver"></label><input type="checkbox" id="showOver"></div>
   <hr>
   <button class="item" id="clearIgnored"><span data-t="clearIgn"></span> <small id="ignN"></small></button>
-  <button class="item" id="rwBtn" data-tt="tRewrite"></button>
 </div>
 
 <aside id="map">
@@ -419,16 +414,16 @@ const T = {
   tRaya:'Raya (dialogue dash)', tAngle:'Angle quotes', tCurly:'Curly quotes', tEll:'Ellipsis', tQ:'Question marks', tEx:'Exclamation marks',
   dialogue:'dialogue', tDialogue:'Turn hyphens at line start into rayas (selection, or whole text)',
   quotes:'quotes', tQuotes:'Turn straight quotes into « » or “ ” (selection, or whole text)',
-  copyPrompt:'correct', tCopy:'Copy the prompt with your text, to paste into an AI',
-  pasteResult:'ai', pasteTitle:"Paste the AI's answer", pasteHelp:'Copy your text with “correct”, paste that prompt into an AI, then paste the result here.',
+  copyPrompt:'spellcheck', tCopy:'Copy a spellcheck prompt with your text, to paste into any AI chat',
+  pasteResult:'results', pasteTitle:'Paste the spellcheck results', pasteHelp:'Click “spellcheck”, paste that prompt into an AI chat, then paste its whole answer here.',
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
-  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / dark', tHelp:'Help (reference)',
+  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / mid / dark (Alt + T changes the theme)', m_light:'light', m_mid:'mid', m_dark:'dark', kTheme:'Next colour theme', tPal:'Theme: {0} · Alt + T (Shift + click: previous)', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
-  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Copy for corrections and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -442,7 +437,7 @@ const T = {
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
-  sTextLang:'Text language', rewrite:'Rewrite', finishRw:'Finish rewrite', newDocTop:'new', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start from a blank page, with your current text on the side',
+  sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish', newDocTop:'new', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
@@ -450,7 +445,7 @@ const T = {
   start:'Start rewrite', rwEndTitle:'Finish rewrite', rwEndQ:'Which text do you want to keep working on? The other one is saved in versions.',
   keepNew:'Keep the new text', goBack:'Go back to the old text', stay:'Keep rewriting', undo:'Undo',
   rwStarted:'Rewrite mode on', rwKept:'Kept the new text', rwBack:'Back to the old text — the new one is in versions', rwEmptyBack:'Rewrite closed — back to your text',
-  versTitle:'Versions', vOrig:'Original (before the AI corrections)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
+  versTitle:'Versions', vOrig:'Original (before the last spellcheck)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
   noVers:'No saved versions yet. They are saved when you start a rewrite, finish one, restore a version or replace the original.',
   cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced',
@@ -468,16 +463,16 @@ const T = {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
   dialogue:'diálogo', tDialogue:'Cambiar guiones al principio de línea por rayas (selección o todo el texto)',
   quotes:'comillas', tQuotes:'Cambiar comillas rectas por « » o “ ” (selección o todo el texto)',
-  copyPrompt:'corregir', tCopy:'Copiar el prompt con tu texto, para pegarlo en una IA',
-  pasteResult:'ia', pasteTitle:'Pegá la respuesta de la IA', pasteHelp:'Copiá tu texto con «corregir», pegá ese prompt en una IA y luego pegá acá el resultado.',
+  copyPrompt:'ortografía', tCopy:'Copiar un prompt de revisión con tu texto, para pegarlo en cualquier chat de IA',
+  pasteResult:'resultados', pasteTitle:'Pegá los resultados de la revisión', pasteHelp:'Hacé clic en «ortografía», pegá ese prompt en un chat de IA y después pegá acá su respuesta completa.',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
-  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / oscuro', tHelp:'Ayuda (referencia)',
+  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / medio / oscuro (Alt + T cambia el tema)', m_light:'claro', m_mid:'medio', m_dark:'oscuro', kTheme:'Siguiente tema de colores', tPal:'Tema: {0} · Alt + T (Shift + clic: anterior)', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
-  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Copiar para corregir y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -491,7 +486,7 @@ const T = {
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
-  sTextLang:'Idioma del texto', rewrite:'Reescribir', finishRw:'Terminar reescritura', newDocTop:'nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezar en una página en blanco, con tu texto actual al lado',
+  sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar', newDocTop:'nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
@@ -499,7 +494,7 @@ const T = {
   start:'Empezar a reescribir', rwEndTitle:'Terminar la reescritura', rwEndQ:'¿Con qué texto querés seguir trabajando? El otro queda guardado en versiones.',
   keepNew:'Quedarme con el texto nuevo', goBack:'Volver al texto anterior', stay:'Seguir reescribiendo', undo:'Deshacer',
   rwStarted:'Modo reescritura activado', rwKept:'Te quedaste con el texto nuevo', rwBack:'Volviste al texto anterior — el nuevo está en versiones', rwEmptyBack:'Reescritura cerrada — volviste a tu texto',
-  versTitle:'Versiones', vOrig:'Original (antes de las correcciones de la IA)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
+  versTitle:'Versiones', vOrig:'Original (antes de la última revisión)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
   noVers:'Todavía no hay versiones guardadas. Se guardan al empezar o terminar una reescritura, al restaurar una versión o al reemplazar el original.',
   cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado',
@@ -530,7 +525,8 @@ const state = {
   ai: [],          // {id, find, replace, type, severity, note, before}
   ignored: [],     // keys
   original: null,
-  theme: 'dark',
+  theme: 'dark',     // mode: light / mid / dark
+  palette: 'draftshell',
   textLang: 'auto',  // language of the text being analysed: auto / es / en
   history: [],       // saved versions {id, v, at, reason, text}
   vn: 0,             // last version number
@@ -547,6 +543,7 @@ let TOK = [], FAM = new Map(), OVER = new Set(), overTh = 4;
 let MA = null, SA = null, curLang = 'en';   // analysis of the main text / of the side text
 let mapKey = null, mapOcc = [], mapIdx = 0, mapSide = 'main';
 let uid = 1;
+let rwShown = false;   // the rewrite button, once shown, stays until the editor is empty
 
 /* ---------- storage ---------- */
 const LS = 'proofrender:v1';
@@ -564,7 +561,7 @@ function restore(){
     const d = JSON.parse(localStorage.getItem(LS) || 'null');
     if (!d) return;
     ta.value = d.text || '';
-    for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
+    for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','palette','textLang','history','vn','rewrite','refs','side','sideOn']) if (d[k] !== undefined) state[k] = d[k];
     if (!d.langV2) state.lang = 'auto';
     if (d.show) Object.assign(state.show, d.show);
     state.ai.forEach(s => { s.id = uid++; });
@@ -1080,7 +1077,11 @@ function updateBars(){
   const wt = state.show.ai ? state.ai.filter(s => s.waiting).length : 0;
   const wb = $('#waiting'); wb.style.display = wt ? 'inline-block' : 'none'; wb.textContent = t('waiting', wt);
   $('#ignN').textContent = state.ignored.length ? '(' + state.ignored.length + ')' : '';
-  const rb = $('#rwBtn'); rb.textContent = state.rewrite ? t('finishRw') : t('rewrite'); rb.classList.toggle('on', !!state.rewrite);
+  if (!ta.value.trim()) rwShown = false; else if (w >= 20) rwShown = true;
+  const rb = $('#rwTop'), going = !!state.rewrite;
+  rb.classList.toggle('later', !going && !rwShown); rb.classList.toggle('going', going);
+  $('#rwTopL').textContent = going ? t('finishRw') : t('rewrite');
+  rb.title = going ? t('tFinishRw') : t('tRewrite');
   $('#rwTag').style.display = state.rewrite ? 'inline-block' : 'none';
   $('#sideBtn').classList.toggle('on', state.sideOn);
   caretInfo();
@@ -1199,6 +1200,7 @@ document.addEventListener('keydown', e => {
     hideCard(); closeAll();
   }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (card.style.display === 'block' && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
   if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
@@ -1242,6 +1244,7 @@ function toggleKeys(){
     [kb(C, 'S'), t('kSave')],
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'T'), t('kTheme')],
     [kb(C, 'K'), t('kKeys')]
   ];
   $('#keysTable').innerHTML = rows.map(([a, b]) => a === 'sec' ? `<tr class="sec"><td colspan="2">${b}</td></tr>` : `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
@@ -1593,7 +1596,7 @@ function openVersions(){
 $('#showVers').onclick = openVersions;
 
 /* ---------- rewrite mode ---------- */
-$('#rwBtn').onclick = () => {
+$('#rwTop').onclick = () => {
   if (state.rewrite) return endRewrite();
   if (!ta.value.trim()){ toast(t('needText')); return; }
   openModal('#rwStartModal');
@@ -1813,6 +1816,7 @@ function syncSettings(){
   $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
   $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#highC').checked = !!state.hc;
   applyI18n();
+  if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
 }
 $$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.l; syncSettings(); render(); persist(); });
 $$('#tlangSeg button').forEach(b => b.onclick = () => { state.textLang = b.dataset.l; closeMap(true); syncSettings(); render(); persist(); });
@@ -1828,14 +1832,55 @@ $('#newDoc').onclick = () => {
   closeMap(true); closeAll(); hideCard(); render(); persist();
 };
 
-/* theme */
+/* theme: 8 colour themes x 3 modes. Each mode: background, text, dim, error, punctuation, style.
+   Everything else (lines, hover, panels...) is mixed from those. */
+const THEMES = {
+ draftshell: ['Draftshell',
+  ['#fbfbf9','#262626','#9a9a9a','#c8323c','#b07a10','#3559c7'], ['#3a3a39','#e8e8e4','#9a9a96','#ff8f95','#f0c878','#9db6ff'], ['#191919','#d2d2d2','#6a6a6a','#e5737a','#e3b964','#7f9ff0']],
+ phosphor: ['Phosphor',
+  ['#eef5ec','#1f3a26','#6f8f76','#c03a2b','#9a7a00','#2a6f97'], ['#1f3a28','#b8f0c2','#6f9c7a','#ff9a8e','#f0e08a','#8fd8f0'], ['#0b130d','#8be09a','#3e6b48','#ff7a6e','#e6d36a','#6fc6e8']],
+ amber: ['Amber',
+  ['#fbf3df','#4a3510','#a08a5a','#c0392b','#a06a00','#3a5fb0'], ['#3d2b10','#ffd08a','#a98448','#ff8a7a','#fff0b0','#a8c4ff'], ['#140e06','#f2b54a','#7d5c24','#ff6f5e','#ffe08a','#8fb4ff']],
+ wordperfect: ['WordPerfect',
+  ['#f4f5fb','#14207a','#8088c0','#c62828','#9a7400','#00838f'], ['#2f44c4','#ffffff','#aab4f0','#ffb0b0','#fff080','#a0f0ff'], ['#12229a','#e6e6f0','#8f97d6','#ff8a8a','#ffe066','#7fe0ff']],
+ commodore: ['Commodore',
+  ['#ebe8fb','#352879','#8a80c8','#c0392b','#8a7a00','#1a8a7a'], ['#6c5eb5','#f4f2ff','#c4bdf0','#ffc0b8','#fff3a0','#b0fff0'], ['#352879','#c2bbf7','#7f74d4','#ff8a80','#f0e070','#80e0d0']],
+ solarized: ['Solarized',
+  ['#fdf6e3','#586e75','#93a1a1','#dc322f','#b58900','#268bd2'], ['#3f5a62','#fdf6e3','#a7b5b5','#ff8a80','#f0c850','#8fc8ff'], ['#002b36','#93a1a1','#586e75','#e0605a','#b58900','#268bd2']],
+ gruvbox: ['Gruvbox',
+  ['#fbf1c7','#3c3836','#928374','#9d0006','#b57614','#076678'], ['#504945','#fbf1c7','#bdae93','#ff8a7a','#fabd2f','#9fc7b8'], ['#282828','#ebdbb2','#928374','#fb4934','#fabd2f','#83a598']],
+ typewriter: ['Typewriter',
+  ['#f5efe2','#2b2620','#9a8e7a','#b5432f','#a8761a','#3e5f8a'], ['#4a4238','#f0e6d2','#b0a48e','#ff9a80','#f0c070','#adc4e4'], ['#1d1914','#dccfb4','#7d705c','#e07a5f','#d9a441','#8fa8c8']]
+};
+const MODES = ['light', 'mid', 'dark'];
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixC = (a, b, k) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v * k + B[i] * (1 - k)).toString(16).padStart(2, '0')).join(''); };
+const rgba = (h, a) => `rgba(${hx(h).join(',')},${a})`;
 function applyTheme(){
-  document.documentElement.dataset.theme = state.theme;
-  if (state.hc) document.documentElement.dataset.contrast = 'high'; else delete document.documentElement.dataset.contrast;
-  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = state.theme === 'dark' ? '#191919' : '#fbfbf9';
+  if (!THEMES[state.palette]) state.palette = 'draftshell';
+  if (!MODES.includes(state.theme)) state.theme = 'dark';
+  const mi = MODES.indexOf(state.theme), light = mi === 0, hc = !!state.hc;
+  const [bg, fg, dim, err, punct, style] = THEMES[state.palette][1 + mi];
+  const v = { bg, fg, err, punct, style, caret: fg,
+    dim: hc ? mixC(fg, bg, .85) : dim,
+    faint: mixC(fg, bg, hc ? .45 : .18), line: mixC(fg, bg, hc ? .3 : .1),
+    panel: light ? mixC('#ffffff', bg, .6) : mixC(fg, bg, .04), hover: mixC(fg, bg, .08),
+    sel: rgba(fg, .16), long: rgba(fg, .05), vlong: rgba(fg, .09),
+    repA: light ? .2 : mi === 1 ? .28 : .24, brand: hc ? fg : mixC(fg, bg, .75) };
+  let el = document.getElementById('themeVars');
+  if (!el){ el = document.createElement('style'); el.id = 'themeVars'; document.head.appendChild(el); }
+  el.textContent = 'html{' + Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(';') + '}';
+  const r = document.documentElement;
+  r.dataset.theme = state.theme; r.dataset.palette = state.palette;
+  if (hc) r.dataset.contrast = 'high'; else delete r.dataset.contrast;
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = bg;
+  $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
 }
+function themeChanged(){ applyTheme(); persist(); if (mapKey) drawMap(); toast(THEMES[state.palette][0] + ' · ' + t('m_' + state.theme)); }
+function nextPalette(dir = 1){ const ks = Object.keys(THEMES); state.palette = ks[(ks.indexOf(state.palette) + dir + ks.length) % ks.length]; themeChanged(); }
+$('#palBtn').onclick = e => nextPalette(e.shiftKey ? -1 : 1);
 $('#highC').onchange = e => { state.hc = e.target.checked; applyTheme(); persist(); if (mapKey) drawMap(); };
-$('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); persist(); if (mapKey) drawMap(); };
+$('#themeBtn').onclick = () => { state.theme = MODES[(MODES.indexOf(state.theme) + 1) % MODES.length]; themeChanged(); };
 
 /* download / open */
 function baseName(){
