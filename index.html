@@ -546,7 +546,7 @@ const T = {
   miss1:'A local file from this session is missing', missN:'{0} local files from this session are missing', missMore:'Still missing: {0}',
   mdHint:'Blank? Some sites refuse to show here.', mdHintOut:'open in a new tab', mdHintRead:'reader view',
   tMdSrc:'{0} · click to change the file or link', tMdSkin:'Colours: {0} · click to change', skTheme:'theme colours', skInv:'theme colours, inverted', skOrig:'original colours',
-  tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab', tMdLoad:'Reload the page', tMdLoadF:'Reload “{0}” from your computer', reloaded:'Reloaded', pickAgain:'Find “{0}” once more to update it', noAccess:'The browser didn’t allow reading the file', sameFile:'Added as a new note. Another note has “{0}” too', updOld:'Update that one instead',
+  tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab', tMdLoad:'Reload the page', docsGo:'Text copied. Paste it into the new document', docsBlock:'Text copied. The browser blocked the new tab', docsFail:'Couldn’t copy the text', tMdLoadF:'Reload “{0}” from your computer', reloaded:'Reloaded', pickAgain:'Find “{0}” once more to update it', noAccess:'The browser didn’t allow reading the file', sameFile:'Added as a new note. Another note has “{0}” too', updOld:'Update that one instead',
   reading:'Reading the page…', noRead:'Couldn’t get the text of this page', relLink:'That link goes to another file on your computer',
   openFile:'open…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
   refsUnsaved:'Text saved — notes and versions not saved',
@@ -611,7 +611,7 @@ const T = {
   miss1:'Falta un archivo local de esta sesión', missN:'Faltan {0} archivos locales de esta sesión', missMore:'Todavía faltan: {0}',
   mdHint:'¿No se ve? Algunos sitios no se dejan mostrar acá.', mdHintOut:'abrir en otra pestaña', mdHintRead:'vista de lectura',
   tMdSrc:'{0} · clic para cambiar el archivo o el link', tMdSkin:'Colores: {0} · clic para cambiar', skTheme:'colores del tema', skInv:'colores del tema, invertidos', skOrig:'colores originales',
-  tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña', tMdLoad:'Recargar la página', tMdLoadF:'Recargar «{0}» desde tu computadora', reloaded:'Recargado', pickAgain:'Buscá «{0}» una vez más para actualizarlo', noAccess:'El navegador no permitió leer el archivo', sameFile:'Agregado como nota nueva. Otra nota también tiene «{0}»', updOld:'Mejor actualizar esa',
+  tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña', tMdLoad:'Recargar la página', docsGo:'Texto copiado. Pegalo en el documento nuevo', docsBlock:'Texto copiado. El navegador bloqueó la pestaña nueva', docsFail:'No se pudo copiar el texto', tMdLoadF:'Recargar «{0}» desde tu computadora', reloaded:'Recargado', pickAgain:'Buscá «{0}» una vez más para actualizarlo', noAccess:'El navegador no permitió leer el archivo', sameFile:'Agregado como nota nueva. Otra nota también tiene «{0}»', updOld:'Mejor actualizar esa',
   reading:'Leyendo la página…', noRead:'No pude obtener el texto de esta página', relLink:'Ese link va a otro archivo de tu computadora',
   openFile:'abrir…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
   refsUnsaved:'Texto guardado — notas y versiones sin guardar',
@@ -1432,6 +1432,7 @@ document.addEventListener('keydown', e => {
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
+  if (e.altKey && !mod && !e.shiftKey && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) toDocs(); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
   if (mod && !e.altKey && k === 's'){ e.preventDefault(); download(e.shiftKey ? 'txt' : 'session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
@@ -1698,6 +1699,13 @@ async function copyText(t){
     let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
     x.remove(); return ok;
   }
+}
+/* Alt + Enter, a hidden one: the manuscript is finished. Copy it and open a blank Google Doc to paste it into */
+async function toDocs(){
+  if (!ta.value.trim()){ toast(t('needText')); return; }
+  if (!await copyText(ta.value)){ toast(t('docsFail')); return; }
+  const go = () => { const w = window.open('https://docs.new/', '_blank'); if (w) w.opener = null; return w; };
+  if (go()) toast(t('docsGo')); else toast(t('docsBlock'), [t('openB'), go]);
 }
 $('#copyPrompt').onclick = async e => {
   e.stopPropagation();
