@@ -549,7 +549,8 @@ const T = {
   tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab',
   reading:'Reading the page…', noRead:'Couldn’t get the text of this page', relLink:'That link goes to another file on your computer',
   openFile:'open…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
-  refsUnsaved:'Saved — notes too big to keep in this browser',
+  refsUnsaved:'Text saved — notes and versions not saved',
+  bulkFail:'This browser has no room for your notes and versions. Save everything to a file.', bulkStuck:'Your notes and versions couldn’t be loaded. Reload the page.', kSaveB:'Save',
   gNotes:'Notes', gText:'Your text', untitled:'Untitled note', titlePh:'Title', notePh:'Write here, paste a text, or drag a file onto this panel.',
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
@@ -613,7 +614,8 @@ const T = {
   tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña',
   reading:'Leyendo la página…', noRead:'No pude obtener el texto de esta página', relLink:'Ese link va a otro archivo de tu computadora',
   openFile:'abrir…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
-  refsUnsaved:'Guardado — las notas son demasiado grandes para este navegador',
+  refsUnsaved:'Texto guardado — notas y versiones sin guardar',
+  bulkFail:'No hay lugar en este navegador para tus notas y versiones. Guardá todo en un archivo.', bulkStuck:'No pude cargar tus notas y versiones. Recargá la página.', kSaveB:'Guardar',
   gNotes:'Notas', gText:'Tu texto', untitled:'Nota sin título', titlePh:'Título', notePh:'Escribí acá, pegá un texto o arrastrá un archivo a este panel.',
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
@@ -663,23 +665,58 @@ let rwShown = false;   // the rewrite button, once shown, stays until the editor
 
 /* ---------- storage ---------- */
 const LS = 'proofrender:v1';
+/* localStorage holds about 5 million characters, shared by every page of the site. When everything doesn't fit there,
+   the bulky part (notes, versions, original, text before a rewrite) goes to IndexedDB, with the panel's files.
+   The text you are writing always stays in localStorage */
+const BULK = '!bulk';
+let ready = false;       // nothing is saved until the saved work has been read
+let bulkIn = null;       // the bulky part as it is in IndexedDB now (null: not used)
+let bulkBusy = false, bulkStuck = false, bulkWarned = false;
+const putLS = o => { try { localStorage.setItem(LS, typeof o === 'string' ? o : JSON.stringify(o)); return true; } catch(e){ return false; } };
 function persist(){
-  const data = { text: ta.value, ...state, langV2: true };
-  try { localStorage.setItem(LS, JSON.stringify(data)); setStatus(t('saved')); }
-  catch(e){
-    // references can be long: if the browser refuses, keep everything else
-    try { localStorage.setItem(LS, JSON.stringify({ ...data, refs: [] })); setStatus(t('refsUnsaved')); }
-    catch(_){ setStatus(t('unsaved')); }
+  if (!ready) return;
+  const { refs, history, original, rewrite, ...rest } = state, core = { text: ta.value, ...rest, langV2: true };
+  if (bulkStuck){ putLS({ ...core, big: true }); setStatus(t('refsUnsaved')); return; }   // the notes couldn't be read: leave their copy alone
+  const bulk = JSON.stringify({ refs, history, original, rewrite });
+  if (putLS(JSON.stringify(core).slice(0, -1) + ',' + bulk.slice(1))){
+    if (bulkIn !== null && !bulkBusy){ bulkIn = null; dbDo('readwrite', x => x.delete(BULK)).catch(() => {}); }
+    setStatus(t('saved')); return;
   }
+  // too much for localStorage. The notes are written first; only then does localStorage let go of them
+  const okCore = bulkIn !== null && putLS({ ...core, big: true });
+  if (bulk === bulkIn){ setStatus(t(okCore ? 'saved' : 'unsaved')); return; }
+  if (bulkBusy) return;   // what changed meanwhile is saved when the write under way ends
+  bulkBusy = true;
+  dbDo('readwrite', x => x.put({ json: bulk, at: Date.now() }, BULK)).then(() => { bulkBusy = false; bulkIn = bulk; persist(); }, () => {
+    bulkBusy = false;
+    // no IndexedDB: keep as much as fits, short notes and links first
+    if (bulkIn === null){
+      const few = refs.filter(r => isMedia(r) || r.text.length < 20000);
+      [{ refs: few, history, original }, { refs: few, original }, { refs: few }, { refs: [] }].some(x => putLS({ ...core, rewrite, ...x })) || putLS(core);
+    }
+    setStatus(t('refsUnsaved'));
+    if (!bulkWarned){ bulkWarned = true; toast(t('bulkFail'), [t('kSaveB'), () => download('session')]); }
+  });
 }
-function restore(){
+async function restore(){
   try {
     const d = JSON.parse(localStorage.getItem(LS) || 'null');
     if (!d) return;
+    const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
-    for (const k of ['lang','longN','repN','hc','ai','ignored','original','theme','palette','textLang','history','vn','rewrite','refs','side','sideOn','sideDim','mainDim']) if (d[k] !== undefined) state[k] = d[k];
+    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim']);
     if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
+    if (d.big){
+      ta.readOnly = true; applyTheme();
+      const get = () => dbDo('readonly', x => x.get(BULK));
+      try {
+        const v = await get().catch(() => new Promise(ok => setTimeout(ok, 400)).then(() => { dbP = null; return get(); }));
+        if (v){ Object.assign(d, JSON.parse(v.json)); bulkIn = v.json; }
+      } catch(e){ bulkStuck = true; }
+      ta.readOnly = false;
+    }
+    take(['original','history','rewrite','refs']);
   } catch(e){}
   cleanState();
 }
@@ -910,6 +947,20 @@ function labelOf(occ){
 }
 
 /* ---------- built-in rules ---------- */
+/* hyphen lines in a row: a list, or dialogue? Dialogue has ¿ ¡, or most of its lines end like sentences */
+function listTest(lines, isItem){
+  const memo = new Map();
+  return n => {
+    if (!isItem(lines[n-1]) && !isItem(lines[n+1])) return false;
+    if (memo.has(n)) return memo.get(n);
+    const hy = l => /^[ \t]*[-–*+] ?[^\s\-–—]/.test(l || '');
+    let a = n, b = n; while (hy(lines[a-1])) a--; while (hy(lines[b+1])) b++;
+    const run = lines.slice(a, b + 1), ends = run.filter(l => /[.!?…]["»”’)]*\s*$/.test(l)).length;
+    const list = !run.some(l => /[¿¡]/.test(l)) && ends * 2 <= run.length;
+    for (let i = a; i <= b; i++) memo.set(i, list);
+    return list;
+  };
+}
 function ruleSuggestions(text){
   const out = [];
   const add = (start, end, replace, type, severity, note, rule) => {
@@ -931,9 +982,10 @@ function ruleSuggestions(text){
     add(m.index, m.index + m[0].length, m[1], 'repetition', 'error', es ? 'Palabra repetida.' : 'Repeated word.', 'rw');
   });
   if (es){
-    const lines = text.split('\n'), lineAt = p => text.slice(0, p).split('\n').length - 1;
-    const isItem = l => /^[ \t]*[-–*+] \S/.test(l || '');
-    run(/^([ \t]*)([-–]) ?(?=[^\s\-–—])/gm, m => { const n = lineAt(m.index); if (isItem(lines[n-1]) || isItem(lines[n+1])) return; add(m.index + m[1].length, m.index + m[0].length, '—', 'typography', 'punct', 'En el diálogo se usa raya (—), sin espacio después.', 'dlg'); });
+    const lines = text.split('\n'); let ln = 0, lp = 0;   // matches come in order: count lines as they go
+    const lineAt = p => { let i; while ((i = text.indexOf('\n', lp)) !== -1 && i < p){ ln++; lp = i + 1; } return ln; };
+    const isItem = l => /^[ \t]*[-–*+] \S/.test(l || ''), isList = listTest(lines, isItem);
+    run(/^([ \t]*)([-–]) ?(?=[^\s\-–—])/gm, m => { const n = lineAt(m.index); if (isList(n)) return; add(m.index + m[1].length, m.index + m[0].length, '—', 'typography', 'punct', 'En el diálogo se usa raya (—), sin espacio después.', 'dlg'); });
     run(/^([ \t]*)— +(?=\S)/gm, m => add(m.index + m[1].length, m.index + m[0].length, '—', 'spacing', 'punct', 'Sin espacio después de la raya que abre el diálogo.', 'dsp2'));
   } else {
     run(/(?<![\p{L}\p{N}.'’])i(?=[\s,;:!?'’]|$)/gu, m => add(m.index, m.index+1, 'I', 'spelling', 'error', 'The pronoun "I" is always capitalized.', 'ii'));
@@ -1084,11 +1136,13 @@ function render(){
 function syncAccepted(text){
   const at = (p, x) => text.slice(p, p + x.length) === x;
   const hasFind = s => at(s.accAt, s.accFind) && (!at(s.accAt, s.replace) || s.accFind.length >= s.replace.length);
+  // an empty replacement matches anywhere: look at the words around it too
+  const isDone = s => at(s.accAt, s.replace) && (s.replace !== '' || (text.slice(Math.max(0, s.accAt - 20), s.accAt) === s.accPre && text.slice(s.accAt, s.accAt + 20) === s.accPost));
   const back = acceptedAI.filter(hasFind);
   if (back.length){ acceptedAI = acceptedAI.filter(s => !back.includes(s)); state.ai.push(...back); }
   state.ai = state.ai.filter(s => {
     if (s.accAt === undefined || hasFind(s)) return true;
-    if (at(s.accAt, s.replace)){ acceptedAI.push(s); return false; }
+    if (isDone(s)){ acceptedAI.push(s); return false; }
     delete s.accAt; delete s.accFind; return true;
   });
 }
@@ -1301,7 +1355,7 @@ function accept(){
   if (s.source === 'ai'){
     const sug = state.ai.find(x => x.id === id);
     state.ai = state.ai.filter(x => x.id !== id);
-    if (sug){ sug.accAt = s.start; sug.accFind = ta.value.slice(s.start, s.end); acceptedAI.push(sug); if (acceptedAI.length > 100) acceptedAI.shift(); }
+    if (sug){ sug.accAt = s.start; sug.accFind = ta.value.slice(s.start, s.end); sug.accPre = ta.value.slice(Math.max(0, s.start - 20), s.start); sug.accPost = ta.value.slice(s.end, s.end + 20); acceptedAI.push(sug); if (acceptedAI.length > 100) acceptedAI.shift(); }
   }
   activeId = null; card.style.display = 'none';
   replaceRange(s.start, s.end, s.replace);
@@ -1373,7 +1427,7 @@ document.addEventListener('keydown', e => {
     if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
     hideCard(); closeAll();
   }
-  if (e.key === 'F2'){ e.preventDefault(); if (document.activeElement === $('#sta')) dicSide(); else dicMain(); return; }
+  if (e.key === 'F2'){ e.preventDefault(); dicHere(); return; }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
@@ -1583,10 +1637,10 @@ function transformScope(fn, lineBased){
   if (before === after){ toast(t('nothingChange')); return; }
   replaceRange(s, e, after); afterEdit(true); toast(t('done'));
 }
-/* hyphens at line start become rayas. A "---" line is left alone, and so is a Markdown list
-   ("- item" next to another "- item") unless you selected it */
+/* hyphens at line start become rayas. A "---" line is left alone. In an English text, so is a Markdown list
+   ("- item" next to another "- item") unless you selected it; in Spanish every hyphen changes */
 $('#fixDialogue').onclick = () => {
-  const picked = ta.selectionStart !== ta.selectionEnd;
+  const picked = ta.selectionStart !== ta.selectionEnd || mainLang() === 'es';
   transformScope(tx => {
     const lines = tx.split('\n'), isItem = l => /^[ \t]*[-–*+] \S/.test(l || '');
     return lines.map((l, i) => {
@@ -2008,7 +2062,7 @@ const dbGet = k => dbDo('readonly', s => s.get(k)).catch(() => undefined);
 const dbPut = (k, v) => dbDo('readwrite', s => s.put({ ...v, at: Date.now() }, k)).catch(() => {});
 /* copies nobody has used for half a year go */
 function dbTidy(){
-  const keep = new Set(state.refs.flatMap(r => [r.id, 'r:' + r.id])), old = Date.now() - 183 * 864e5;
+  const keep = new Set([BULK].concat(state.refs.flatMap(r => [r.id, 'r:' + r.id]))), old = Date.now() - 183 * 864e5;
   dbDo('readwrite', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (!keep.has(c.key) && !(c.value.at > old)) c.delete(); c.continue(); }; return null; }).catch(() => {});
 }
 async function loadFileOf(r){
@@ -2045,7 +2099,7 @@ function special(url){
   }
   if (h === 'drive.google.com' && (m = u.pathname.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{20,})/))) return { kind: 'doc', name: 'Google Drive', src: `https://drive.google.com/file/d/${m[1]}/preview` };
   m = h === 'youtu.be' ? u.pathname.match(/^\/([\w-]{11})/) : h === 'youtube.com' ? (u.pathname === '/watch' ? [0, u.searchParams.get('v')] : u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)) : null;
-  if (m && m[1]){ const s = parseInt(u.searchParams.get('t') || u.searchParams.get('start') || 0, 10); return { kind: 'video', name: 'YouTube', src: `https://www.youtube.com/embed/${m[1]}${s ? '?start=' + s : ''}` }; }
+  if (m && m[1]){ const [, hh, mm, ss] = (u.searchParams.get('t') || u.searchParams.get('start') || '').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/) || [], s = (+hh || 0) * 3600 + (+mm || 0) * 60 + (+ss || 0); return { kind: 'video', name: 'YouTube', src: `https://www.youtube.com/embed/${m[1]}${s ? '?start=' + s : ''}` }; }
   return null;
 }
 function nameOf(url){
@@ -2162,8 +2216,16 @@ async function addLink(raw, target){
   moreMissing();
   return true;
 }
-/* old web pages in Spanish are often not UTF-8 */
-const decode = buf => { const x = new TextDecoder('utf-8').decode(buf); return x.includes('\ufffd') ? new TextDecoder('windows-1252').decode(buf) : x; };
+/* old texts and web pages in Spanish are often not UTF-8 */
+function decode(buf){
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+  if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(buf);
+  if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(buf);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch(e){}
+  // not clean UTF-8: a damaged UTF-8 file still has more good accents than bad ones
+  const x = new TextDecoder('utf-8').decode(buf), n = re => (x.match(re) || []).length;
+  return n(/[\u0080-\ufffc]/g) > n(/\ufffd/g) ? x : new TextDecoder('windows-1252').decode(buf);
+}
 const MIME = { svg: 'image/svg+xml', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', pdf: 'application/pdf' };
 /* a file opened or dropped on the panel. Text goes into the session whole; pictures and pages, only by name */
 async function addFileNote(f, target){
@@ -2205,7 +2267,7 @@ const BOX = 'allow-scripts allow-forms allow-modals allow-popups allow-popups-to
 function makeFrame(r, key, st){
   const f = { key };
   if (r.media === 'img'){
-    const d = f.el = document.createElement('div'), i = new Image(); d.className = 'mf pic'; i.alt = r.name || '';
+    const d = f.el = document.createElement('div'), i = new Image(); d.className = 'mf pic'; d.tabIndex = 0; i.alt = r.name || '';
     i.onerror = () => { dropFrame(r.id); files.set(r.id, 'broken'); render(); };
     i.src = r.url || (f.blob = URL.createObjectURL(st.blob));
     i.onclick = e => { const b = i.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
@@ -2666,6 +2728,12 @@ function dicMain(x, y){
   if (x === undefined){ const pt = caretPoint(bd, p); x = pt ? pt.x : window.innerWidth / 2; y = pt ? pt.y : 120; }
   openDic(w, curLang, x, y, ta);
 }
+/* the part selected in a text of the panel that isn't being edited */
+function sideRange(){
+  const s = window.getSelection();
+  return document.activeElement !== ta && s && s.rangeCount && !s.isCollapsed && $('#sideText').contains(s.anchorNode) ? s.getRangeAt(0) : null;
+}
+const dicHere = () => { if (document.activeElement === $('#sta') || sideRange()) dicSide(); else dicMain(); };
 function dicSide(x, y){
   if (!SA) return;
   const sta = $('#sta'), root = $('#sideText'), editing = $('#sed').classList.contains('editing');
@@ -2677,7 +2745,8 @@ function dicSide(x, y){
     if (x !== undefined){ const q = offsetUnder(x, y, sta, root); if (q >= 0 && !(s !== e && q >= s && q <= e)){ w = ''; p = q; } }
   } else {
     const sel = window.getSelection(); if (sel && !sel.isCollapsed && root.contains(sel.anchorNode)) w = cleanSel(sel.toString());
-    if (!w && x !== undefined) p = offsetAt(x, y, root);
+    if (x !== undefined){ if (!w) p = offsetAt(x, y, root); }
+    else { const r = sideRange(); if (r && root.contains(r.startContainer)){ const q = document.createRange(); q.setStart(root, 0); q.setEnd(r.startContainer, r.startOffset); p = q.toString().length; } }
   }
   if (!w && p >= 0) w = wordAt(text, p);
   if (!w){ toast(t('noWord')); return; }
@@ -2689,7 +2758,7 @@ ta.addEventListener('contextmenu', dicClick(dicMain));
 $('#sta').addEventListener('contextmenu', dicClick(dicSide));
 $('#sideText').addEventListener('contextmenu', dicClick(dicSide));
 $('#dicBtn').addEventListener('mousedown', e => e.preventDefault());
-$('#dicBtn').onclick = e => { e.stopPropagation(); if (document.activeElement === $('#sta')) dicSide(); else dicMain(); };
+$('#dicBtn').onclick = e => { e.stopPropagation(); dicHere(); };
 
 /* unplaced */
 $('#unplacedBtn').onclick = () => {
@@ -2860,7 +2929,7 @@ function loadFile(f){
   if (!textFileOk(f)){ toast(t('notText')); return; }
   const r = new FileReader();
   r.onload = () => {
-    let text = String(r.result).replace(/\r\n?/g, '\n');
+    let text = decode(r.result).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
     if (ta.value.trim() && !confirm(t('cReplace', f.name))) return;
     const sess = splitSession(text);
     state.ai = []; acceptedAI = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
@@ -2897,7 +2966,7 @@ function loadFile(f){
     toast(damaged ? t('damaged') : t('opened', f.name));
     wakeReaders(); askMissing();
   };
-  r.readAsText(f, 'utf-8');
+  r.readAsArrayBuffer(f);
 }
 let dragN = 0;
 window.addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')){ dragN++; $('#drop').style.display = 'block'; document.body.classList.add('dragging'); } });
@@ -2921,10 +2990,14 @@ function toast(s, act){
 }
 
 /* start */
-restore(); if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
-wakeReaders(); setTimeout(dbTidy, 4000);
-if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); sizeSta(); if (mapKey) drawMap(); });
-ta.focus();
+restore().then(() => {
+  ready = true;
+  if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
+  wakeReaders(); if (!bulkStuck) setTimeout(dbTidy, 4000);
+  if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); sizeSta(); if (mapKey) drawMap(); });
+  ta.focus();
+  if (bulkStuck) toast(t('bulkStuck'), ['↻', () => location.reload()]);
+});
 
 /* installable web app: offline copy of the page */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost'))
