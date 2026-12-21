@@ -1432,7 +1432,7 @@ document.addEventListener('keydown', e => {
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
-  if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://app.simplenote.com/' : 'https://docs.new/', e.shiftKey ? 'noteGo' : 'docsGo'); return; }
+  if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
   if (mod && !e.altKey && k === 's'){ e.preventDefault(); download(e.shiftKey ? 'txt' : 'session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
@@ -1700,7 +1700,7 @@ async function copyText(t){
     x.remove(); return ok;
   }
 }
-/* hidden: the manuscript is finished. Copy it and open a blank Google Doc (Alt + Enter) or Simplenote (Alt + Shift + Enter) to paste it into */
+/* hidden: the manuscript is finished. Copy it and open Simplenote (Alt + Enter) or a blank Google Doc (Alt + Shift + Enter) to paste it into */
 async function sendOut(url, msg){
   if (!ta.value.trim()){ toast(t('needText')); return; }
   if (!await copyText(ta.value)){ toast(t('docsFail')); return; }
