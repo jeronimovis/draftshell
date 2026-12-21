@@ -223,11 +223,11 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   body[data-sdim="2"] #sideScroll{opacity:.2}
   body.noteon[data-sdim] #sideScroll,body.mediaon[data-sdim] #sideScroll{opacity:1}
   /* dimming your text dims the interface too (bars, logo, notes header), except in high contrast. The mouse or Tab brings a bar back */
-  #top .grp,#bottom .grp,#side .shd,#side .ssr{transition:opacity .2s}
-  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr){opacity:.55}
-  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr){opacity:.25}
-  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover .grp,#side .shd:hover,#side .ssr:hover,
-    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) .grp,#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible)){opacity:1}
+  #top .grp,#bottom .grp,#side .shd,#side .ssr,#map > *{transition:opacity .2s}
+  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr,#map > *){opacity:.55}
+  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr,#map > *){opacity:.25}
+  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover .grp,#side .shd:hover,#side .ssr:hover,#map:hover > *,
+    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) .grp,#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible),#map:has(:focus-visible) > *){opacity:1}
 }
 /* the dimming square: full, half, empty */
 #sideDim{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--dim)}
@@ -2126,8 +2126,8 @@ function makeFrame(r, key, st){
     const e = f.el = document.createElement('iframe'); e.className = 'mf ' + r.media; e.title = r.name || '';
     e.setAttribute('sandbox', r.media === 'web' ? BOX + ' allow-same-origin' : BOX);
     e.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write');
-    if (r.media === 'html') f.blob = URL.createObjectURL(new Blob([withKit(st.html, r)], { type: 'text/html;charset=utf-8' }));
-    e.src = f.blob || (special(r.url) || { src: r.url }).src;
+    // srcdoc, because a blob: address can't change its #part and links inside the page would do nothing
+    if (r.media === 'html') e.srcdoc = withKit(st.html, r); else e.src = (special(r.url) || { src: r.url }).src;
   }
   $('#mdStage').appendChild(f.el);
   return f;
@@ -2331,8 +2331,10 @@ function frameKit(V){
     const a = !e.defaultPrevented && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
     const h = a.getAttribute('href').trim();
     if (/^(https?:)?\/\//i.test(h)){ if (a.target !== '_blank'){ e.preventDefault(); W.open(h.replace(/^\/\//, 'https://'), '_blank', 'noopener'); } }
-    else if (h[0] === '#'){   // the browser won't jump inside this kind of page by itself
-      e.preventDefault(); let id = h.slice(1); try { id = decodeURIComponent(id); } catch(_){}
+    else if (h[0] === '#'){   // links inside the page: change its address, so pages that show one part at a time notice
+      e.preventDefault(); const was = W.location.hash; try { W.location.hash = h; } catch(_){}
+      if (W.location.hash !== was) return;
+      let id = h.slice(1); try { id = decodeURIComponent(id); } catch(_){}
       const to = id && (D.getElementById(id) || D.getElementsByName(id)[0]); if (to) to.scrollIntoView(); else if (!id || id === 'top') W.scrollTo(0, 0);
     }
     else if (h && !/^[a-z][a-z\d+.-]*:/i.test(h)){ e.preventDefault(); tell({ ds: 'rel' }); }
