@@ -1679,13 +1679,14 @@ function transformScope(fn, lineBased){
   replaceRange(s, e, after); afterEdit(true); toast(t('done'));
 }
 /* hyphens at line start become rayas. A "---" line is left alone. In an English text, so is a Markdown list
-   ("- item" next to another "- item") unless you selected it; in Spanish every hyphen changes */
+   ("- item" next to another "- item") unless you selected it. In Spanish, where dialogue looks the same, the lines have to read like a list */
 $('#fixDialogue').onclick = () => {
-  const picked = ta.selectionStart !== ta.selectionEnd || mainLang() === 'es';
+  const picked = ta.selectionStart !== ta.selectionEnd, es = mainLang() === 'es';
   transformScope(tx => {
     const lines = tx.split('\n'), isItem = l => /^[ \t]*[-–*+] \S/.test(l || '');
+    const isList = es ? listTest(lines, isItem) : i => isItem(lines[i-1]) || isItem(lines[i+1]);
     return lines.map((l, i) => {
-      if (!picked && /^[ \t]*[-–]/.test(l) && (isItem(lines[i-1]) || isItem(lines[i+1]))) return l;
+      if (!picked && /^[ \t]*[-–]/.test(l) && isList(i)) return l;
       return l.replace(/^([ \t]*)[-–—] ?(?=[^\s\-–—])/, '$1—');
     }).join('\n');
   }, true);
