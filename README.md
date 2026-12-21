@@ -24,7 +24,7 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 ### What it does
 
 - **Rewrite mode.** Start again on a blank page while your old text stays beside you to read, with its own scroll. When you finish, you choose which text to keep; the other one is saved in versions.
-- **Notes and references.** A side panel for notes (a character's background, a scene for later) and for any text you want at hand. Copy or move a passage from your story to a note, and back, in one click.
+- **Notes and references.** A side panel for notes (a character's background, a scene for later) and for references: texts, web pages, images, PDFs, YouTube videos and shared Google Docs, from your computer or from a link, in the colours of your theme. A text file with one link per line adds them all at once. Copy or move a passage from your story to a note, and back, in one click.
 - **Repetitions and word families.** Words repeated close together share a colour. Words with the same root count as one: *cansado, cansaba, cansador*.
 - **Repetition map.** Click a repeated word to see a small drawing of the whole text with every use marked. During a rewrite it compares both texts: how often a word came up before, and how often it comes up now.
 - **Overused words**, a **most used words** list, and **long sentences** shaded, with the word count in the status line.
@@ -32,17 +32,18 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 - **Built-in rules.** Double spaces, `...` → `…`, spaces before punctuation, repeated words, dialogue hyphens → raya (—), and more. Instant, with no AI.
 - **Fiction toolbar.** Raya, « », “ ”, …, ¿ ?, ¡ !, plus one-click dialogue and quote conversion.
 - **Dictionaries.** Ctrl + right-click a word, or press F2, to look it up in the RAE's DLE, WordReference or Cambridge: definitions, synonyms and translation, in a new tab. Spanish dictionaries come first in a Spanish text, English ones in an English text.
-- **Files and versions.** Download the text as .txt or .md, or the whole editing session (text, suggestions, notes, versions, a rewrite in progress) to continue later. Every text you replace is kept in versions, with date and time.
+- **Files and versions.** Every download is a .txt file that opens anywhere: everything, to continue later (text, suggestions, notes, versions, a rewrite in progress), only the text, or the list of links in your notes panel. Every text you replace is kept in versions, with date and time.
 - **Spanish and English.** The interface and the rules follow your device's language, or the one you choose.
 - **Eight colour themes, three modes.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox and Typewriter, each in light, mid and dark. Alt + T changes the theme. Draftshell dark by default.
-- **Keyboard shortcuts.** Accept, ignore, move between suggestions and more. Press Ctrl + K to see them all.
+- **Keyboard shortcuts.** Accept, ignore, move between suggestions, save and more. Press Ctrl + K to see them all.
 
 ### How to use it
 
 1. Open Draftshell and write or paste your text.
 2. To start again from scratch, click **rewrite** (it shows up once your text has 20 words). Your text moves to the side and you write on a blank page. Click **finish** to choose which text to keep.
-3. Click **notes** to open the side panel and write notes or add references.
+3. Click **notes** to open the side panel and write notes. In a blank note, **open…** adds a file or a link as a reference.
 4. To spellcheck, click **spellcheck**, pick an AI from the menu and paste the prompt there. Copy the AI's whole answer, click **results**, paste it and click **Apply**. Then click the underlines to accept or ignore each suggestion.
+5. Press **Ctrl + S** to download a copy with everything in it. To continue later, open it with the folder icon.
 
 The full guide is in the [reference](https://jeronimovis.github.io/draftshell/reference.html).
 
@@ -66,7 +67,7 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 ### Qué hace
 
 - **Modo reescritura.** Empezá de nuevo en una página en blanco con tu texto anterior al lado para leerlo, con su propio desplazamiento. Al terminar, elegís con qué texto quedarte; el otro queda guardado en versiones.
-- **Notas y referencias.** Un panel lateral para notas (la historia de un personaje, una escena para más adelante) y para cualquier texto que quieras tener a mano. Copiá o pasá un fragmento del cuento a una nota, y de vuelta, con un clic.
+- **Notas y referencias.** Un panel lateral para notas (la historia de un personaje, una escena para más adelante) y para referencias: textos, páginas web, imágenes, PDF, videos de YouTube y Google Docs compartidos, desde tu computadora o desde un link, con los colores de tu tema. Un archivo de texto con un link por línea los agrega todos juntos. Copiá o pasá un fragmento del cuento a una nota, y de vuelta, con un clic.
 - **Repeticiones y familias de palabras.** Las palabras repetidas cerca comparten un color. Las que tienen la misma raíz cuentan como una: *cansado, cansaba, cansador*.
 - **Mapa de repeticiones.** Hacé clic en una palabra repetida para ver un dibujo chico de todo el texto con cada aparición marcada. Durante una reescritura compara los dos textos: cuántas veces aparecía una palabra antes y cuántas aparece ahora.
 - **Palabras sobreusadas**, una lista de **palabras más usadas** y **oraciones largas** sombreadas, con la cantidad de palabras en la línea de estado.
@@ -74,17 +75,18 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 - **Reglas incorporadas.** Espacios dobles, `...` → `…`, espacios antes de los signos, palabras repetidas, guiones de diálogo → raya (—), y más. Al instante, sin IA.
 - **Barra para ficción.** Raya, « », “ ”, …, ¿ ?, ¡ !, y conversión de diálogos y comillas con un clic.
 - **Diccionarios.** Ctrl + clic derecho sobre una palabra, o F2, para buscarla en el DLE de la RAE, WordReference o Cambridge: definiciones, sinónimos y traducción, en una pestaña nueva. En un texto en español van primero los diccionarios en español; en uno en inglés, los de inglés.
-- **Archivos y versiones.** Descargá el texto en .txt o .md, o la sesión de edición completa (texto, sugerencias, notas, versiones, una reescritura en curso) para seguir después. Cada texto que reemplazás queda en versiones, con fecha y hora.
+- **Archivos y versiones.** Todas las descargas son archivos .txt que se abren en cualquier lado: todo, para seguir después (texto, sugerencias, notas, versiones, una reescritura en curso), solo el texto, o la lista de links de tu panel de notas. Cada texto que reemplazás queda en versiones, con fecha y hora.
 - **Español e inglés.** La interfaz y las reglas siguen el idioma de tu dispositivo, o el que elijas.
 - **Ocho temas de colores, tres modos.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox y Typewriter, cada uno en claro, medio y oscuro. Alt + T cambia el tema. Draftshell oscuro por defecto.
-- **Atajos de teclado.** Aceptar, ignorar, pasar de una sugerencia a otra y más. Apretá Ctrl + K para verlos todos.
+- **Atajos de teclado.** Aceptar, ignorar, pasar de una sugerencia a otra, guardar y más. Apretá Ctrl + K para verlos todos.
 
 ### Cómo se usa
 
 1. Abrí Draftshell y escribí o pegá tu texto.
 2. Para empezar de cero, hacé clic en **reescribir** (aparece cuando tu texto llega a 20 palabras). Tu texto pasa al costado y escribís en una página en blanco. Hacé clic en **terminar** para elegir con qué texto quedarte.
-3. Hacé clic en **notas** para abrir el panel lateral y escribir notas o agregar referencias.
+3. Hacé clic en **notas** para abrir el panel lateral y escribir notas. En una nota en blanco, **abrir…** agrega un archivo o un link como referencia.
 4. Para revisar la ortografía, hacé clic en **ortografía**, elegí una IA del menú y pegá ahí el prompt. Copiá la respuesta completa de la IA, hacé clic en **resultados**, pegala y hacé clic en **Aplicar**. Después hacé clic en los subrayados para aceptar o ignorar cada sugerencia.
+5. Apretá **Ctrl + S** para descargar una copia con todo. Para seguir después, abrila con el ícono de carpeta.
 
 La guía completa está en la [referencia](https://jeronimovis.github.io/draftshell/reference.html).
 

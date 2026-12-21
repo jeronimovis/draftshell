@@ -264,6 +264,8 @@ body.dragging .mf{pointer-events:none}
 #side .mb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
 #mdSkin[data-l="1"] .a,#mdSkin[data-l="1"] .b,#mdSkin[data-l="2"] .b{fill:currentColor}
 #srcPop{bottom:auto;min-width:240px}
+#savePop .item{display:flex;justify-content:space-between;gap:22px;white-space:nowrap}
+@media (hover:none){#savePop small{display:none}}
 #srcPop form{display:flex;gap:6px;padding:12px 12px 0}
 #srcPop input{flex:1;min-width:0;width:230px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:5px 8px;outline:none}
 #srcPop .btn{padding:5px 10px}
@@ -386,10 +388,9 @@ body.dragging .mf{pointer-events:none}
 </div>
 
 <div class="pop" id="savePop">
-  <button class="item" data-dl="txt"><span data-t="text"></span> <small>.txt</small></button>
-  <button class="item" data-dl="md"><span data-t="text"></span> <small>.md</small></button>
-  <hr>
-  <button class="item" data-dl="session"><span data-t="session"></span> <small>.md</small></button>
+  <button class="item" data-dl="session"><span data-t="dlAll"></span><small data-k="S"></small></button>
+  <button class="item" data-dl="txt"><span data-t="dlText"></span><small data-k="Shift + S"></small></button>
+  <button class="item" data-dl="links"><span data-t="dlLinks"></span></button>
 </div>
 
 <div class="pop" id="setPop" style="min-width:min(280px,calc(100vw - 16px))">
@@ -454,6 +455,12 @@ body.dragging .mf{pointer-events:none}
   <div class="ft"><button class="btn" data-close data-t="stay"></button><button class="btn" id="rwBack" data-t="goBack"></button><button class="btn pri" id="rwKeep" data-t="keepNew"></button></div>
 </div></div>
 
+<div class="modal" id="listModal"><div class="box" style="width:min(520px,100%)">
+  <div class="hd"><span data-t="listTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><p id="listQ"></p><p id="listAsk" data-t="listAsk" style="margin:0"></p></div>
+  <div class="ft"><button class="btn" id="listText" data-t="listText"></button><button class="btn pri" id="listAdd"></button></div>
+</div></div>
+
 <div class="modal" id="verModal"><div class="box">
   <div class="hd"><span data-t="versTitle"></span><button class="x btn" data-close>×</button></div>
   <div class="bd"><div class="ulist" id="verList"></div></div>
@@ -500,7 +507,7 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
-  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Download the editing session', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save everything, to continue later', kSaveT:'Save only the text', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -512,7 +519,7 @@ const T = {
   loaded:'{0} suggestions loaded', loaded1:'1 suggestion loaded', wtN:' · {0} waiting', unN:' · {0} unplaced', skN:' · {0} skipped',
  
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
-  cNew:'Start a new document? Download the session first if you want to keep it.', downloaded:'Downloaded {0}',
+  cNew:'Start a new document? If you want to keep this one, save it first (Ctrl + S).', downloaded:'Downloaded {0}',
   cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
   sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish', newDocTop:'new', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
@@ -528,6 +535,10 @@ const T = {
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
+  dlAll:'Everything, to continue later', dlText:'Only the text', dlLinks:'My links', fSession:'session',
+  fWarn:'Draftshell needs everything below this line. Please don’t change it.', listTop:'one link per line; what comes before the link is its title',
+  listTitle:'A list of links', listHas:'“{0}” has {1} links.', listHas1:'“{0}” has 1 link.', listDup:'{0} of them are already in the panel.', listDup1:'One of them is already in the panel.', listDupAll:'All of them are already in the panel.',
+  listAsk:'Add each one as a separate reference, or open the file as a text?', listText:'Open as text', listAdd:'Add {0} links', listAdd1:'Add 1 link', listDoneN:'{0} links added', listDone1:'1 link added',
   openF:'Open file', openL:'Open link', openLs:'page, image, Google Docs', pics:'images', openB:'Open', opening:'Opening…',
   linkHelp:'A web page, an image, a Google Doc shared with “anyone with the link”, or a YouTube video.', badLink:'That isn’t a web address. For something on your computer, use “Open file”.',
   notSide:'The panel opens .txt, .md, .html, .pdf and images (up to 25 MB; texts, 5 MB; PDFs, 100 MB)', findFile:'Find the file', pasteLink:'Paste a link', findB:'Find',
@@ -560,7 +571,7 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
-  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Descargar la sesión de edición', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar todo, para seguir después', kSaveT:'Guardar solo el texto', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -572,7 +583,7 @@ const T = {
   loaded:'{0} sugerencias cargadas', loaded1:'1 sugerencia cargada', wtN:' · {0} en espera', unN:' · {0} sin ubicar', skN:' · {0} salteadas',
  
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
-  cNew:'¿Empezar un documento nuevo? Si querés conservar este, descargá la sesión primero.', downloaded:'Descargado: {0}',
+  cNew:'¿Empezar un documento nuevo? Si querés conservar este, guardalo primero (Ctrl + S).', downloaded:'Descargado: {0}',
   cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
   sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar', newDocTop:'nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
@@ -588,6 +599,10 @@ const T = {
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
+  dlAll:'Todo, para seguir después', dlText:'Solo el texto', dlLinks:'Mis links', fSession:'sesión',
+  fWarn:'Draftshell necesita todo lo que sigue. Por favor, no lo cambies.', listTop:'un link por línea; lo que va antes del link es su título',
+  listTitle:'Una lista de links', listHas:'«{0}» tiene {1} links.', listHas1:'«{0}» tiene 1 link.', listDup:'{0} ya están en el panel.', listDup1:'Uno ya está en el panel.', listDupAll:'Todos ya están en el panel.',
+  listAsk:'¿Agregás cada uno como una referencia o abrís el archivo como texto?', listText:'Abrir como texto', listAdd:'Agregar {0} links', listAdd1:'Agregar 1 link', listDoneN:'{0} links agregados', listDone1:'1 link agregado',
   openF:'Abrir archivo', openL:'Abrir link', openLs:'página, imagen, Google Docs', pics:'imágenes', openB:'Abrir', opening:'Abriendo…',
   linkHelp:'Una página web, una imagen, un Google Doc compartido con «cualquier persona con el enlace» o un video de YouTube.', badLink:'Eso no es una dirección web. Para algo de tu computadora, usá «Abrir archivo».',
   notSide:'El panel abre .txt, .md, .html, .pdf e imágenes (hasta 25 MB; los textos, 5 MB; los PDF, 100 MB)', findFile:'Buscar el archivo', pasteLink:'Pegar un link', findB:'Buscar',
@@ -689,7 +704,7 @@ function cleanState(){
     ? { before: S.rewrite.before, at: asStr(S.rewrite.at, new Date().toISOString()), ai: cleanAI(S.rewrite.ai) } : null;
   S.refs = (Array.isArray(S.refs) ? S.refs : []).filter(r => r && typeof r.text === 'string')
     .map(r => { const o = { id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false };
-      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, [0, 1, 2].includes(r.skin) ? { skin: r.skin } : {});
+      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, r.fresh ? { fresh: true } : {}, [0, 1, 2].includes(r.skin) ? { skin: r.skin } : {});
       return o; }).filter(r => !r.media || r.url || (r.file && r.media !== 'web'));
   if (!S.side || typeof S.side !== 'object') S.side = null;
   S.sideOn = !!S.sideOn;
@@ -1364,7 +1379,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
-  if (mod && !e.shiftKey && k === 's'){ e.preventDefault(); download('session'); return; }
+  if (mod && !e.altKey && k === 's'){ e.preventDefault(); download(e.shiftKey ? 'txt' : 'session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
   if (mod && e.shiftKey && k === 'l'){ e.preventDefault(); $('#copyPrompt').click(); return; }
   if (mod && !e.altKey && (e.code === 'Period' || e.key === '.')){ e.preventDefault(); toNote(e.shiftKey); return; }
@@ -1404,6 +1419,7 @@ function toggleKeys(){
     [kb(C, 'Shift', '.'), t('kMove')],
     [kb('F2'), t('kDic')],
     [kb(C, 'S'), t('kSave')],
+    [kb(C, 'Shift', 'S'), t('kSaveT')],
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'T'), t('kTheme')],
@@ -2043,13 +2059,90 @@ const probeImg = (url, ms) => new Promise(ok => { const i = new Image(), end = v
   i.onload = () => end(true); i.onerror = () => end(false); i.src = url; });
 const fetchT = (url, ms) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal, credentials: 'omit' }).finally(() => clearTimeout(tm)); };
 
+/* ---------- a file of links: every line is a link, with or without a title. One line of anything else and it's a normal text ---------- */
+const LIST_TAG = '# Draftshell · ';
+function linkList(text){
+  const out = [];
+  for (let l of text.replace(/^\ufeff/, '').split('\n')){
+    l = l.trim(); if (!l || l[0] === '#') continue;
+    l = l.replace(/^([-*+•]|\d+[.)])\s+/, '');
+    let m = l.match(/^\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)\)$/), url, name;
+    if (m){ name = m[1]; url = m[2]; }
+    else if ((m = l.match(/^(.*?)<?((?:https?:\/\/|www\.)[^\s<>]+)>?[,;]?$/i))){ name = m[1]; url = m[2]; }
+    else if ((m = l.match(/^<?((?:https?:\/\/|www\.)[^\s<>]+)>?\s+(.+)$/i))){ url = m[1]; name = m[2]; }
+    else return null;
+    name = name.trim().replace(/^[\s:|=–—-]+|[\s:|=–—-]+$/g, ''); url = normUrl(url.replace(/[,;]$/, ''));
+    // a long sentence that happens to end in a link is ordinary text
+    if (!url || name.length > 120 || /https?:\/\//i.test(name)) return null;
+    if (!out.some(x => x.url === url)) out.push({ url, name });
+  }
+  return out.length > 1 || (out.length && text.includes(LIST_TAG)) ? out : null;
+}
+let listDone = null;
+function askList(file, n, dup){
+  openModal('#listModal');
+  $('#listQ').textContent = t(n + dup === 1 ? 'listHas1' : 'listHas', short(file, 60), n + dup) + (dup ? ' ' + t(!n ? 'listDupAll' : dup === 1 ? 'listDup1' : 'listDup', dup) : '');
+  $('#listAsk').style.display = n ? '' : 'none';
+  $('#listAdd').style.display = n ? '' : 'none'; $('#listAdd').textContent = t(n === 1 ? 'listAdd1' : 'listAdd', n);
+  $(n ? '#listAdd' : '#listText').focus();
+  return new Promise(ok => { listDone = ok; });
+}
+const answerList = v => { const f = listDone; listDone = null; closeAll(); if (f) f(v); };
+$('#listAdd').onclick = () => answerList('add'); $('#listText').onclick = () => answerList('text');
+/* true: the file was a list and it's been dealt with. false: open it as text */
+async function tryList(text, file){
+  const all = linkList(text); if (!all) return false;
+  const fresh = all.filter(x => !state.refs.some(r => r.url === x.url)), a = await askList(file, fresh.length, all.length - fresh.length);
+  if (a === 'text') return false;
+  if (a !== 'add') return true;
+  const before = state.side, ids = fresh.map(({ url, name }) => {
+    const sp = special(url), id = 'n' + Date.now().toString(36) + (uid++);
+    state.refs.push({ id, name: name || nameOf(url), text: '', locked: true, media: 'web', url, ...(sp ? (sp.kind === 'video' ? { skin: 0 } : {}) : { fresh: true }) });
+    return id;
+  });
+  findQ = ''; $('#sideFind').value = '';
+  openSide({ kind: 'ref', id: ids[0] });
+  toast(t(ids.length === 1 ? 'listDone1' : 'listDoneN', ids.length), [t('undo'), () => {
+    ids.forEach(dropFrame); state.refs = state.refs.filter(r => !ids.includes(r.id)); state.side = before;
+    if (!sideOptions().length) state.sideOn = false;
+    render(); persist();
+  }]);
+  return true;
+}
+/* what a link leads to: a picture, a text file, or a page */
+async function kindOf(url){
+  const path = new URL(url).pathname;
+  if (TEXT_X.test(path)){
+    const text = await fetchT(url, 8000).then(r => r.ok && !/html/i.test(r.headers.get('content-type') || '') ? r.text() : null).catch(() => null);
+    if (text !== null) return { text: text.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n') };
+  } else if (await probeImg(url, IMG_X.test(path) ? 9000 : 3000)) return { media: 'img' };
+  return { media: 'web' };
+}
+/* links from a list find out what they are the first time you look at them */
+const settling = new Set();
+async function settle(r){
+  if (settling.has(r.id)) return; settling.add(r.id);
+  const url = r.url, k = await kindOf(url); settling.delete(r.id);
+  if (!state.refs.includes(r) || r.url !== url) return;
+  delete r.fresh;
+  if (k.text !== undefined){ for (const x of ['media', 'url', 'file', 'skin', 'reader']) delete r[x]; r.text = k.text; dropFrame(r.id); }
+  else r.media = k.media;
+  render(); persist();
+}
+/* the links of the panel as a list that opens again here */
+const linkRefs = () => state.refs.filter(r => isMedia(r) && r.url);
+const listText = () => LIST_TAG + t('listTop') + '\n\n' + linkRefs().map(r => {
+  const n = short((r.name || '').replace(/\s+/g, ' ').trim(), 110);
+  return n && n !== nameOf(r.url) && !/https?:\/\/|^#/i.test(n) ? n + ': ' + r.url : r.url;
+}).join('\n') + '\n';
+
 /* put a page, picture or text in the note being filled (an empty one, or one whose file is missing), or in a new one */
 function putRef(props, target){
   const cur = curRefObj();
   let r = target && state.refs.find(x => x.id === target);
   if (!r && cur && !isMedia(cur) && !isLocked(cur) && !(cur.text || '').trim()) r = cur;
   const { name, ...rest } = props;
-  if (r){ for (const k of ['media', 'url', 'file', 'skin', 'reader']) delete r[k]; readers.delete(r.id); dropFrame(r.id); }
+  if (r){ for (const k of ['media', 'url', 'file', 'skin', 'reader', 'fresh']) delete r[k]; readers.delete(r.id); dropFrame(r.id); }
   else { r = { id: 'n' + Date.now().toString(36) + (uid++), name: '', text: '', locked: true }; state.refs.push(r); }
   Object.assign(r, { text: '', locked: true }, rest); if (!(r.name || '').trim()) r.name = name;
   tiKey = '';   // show the new title even if the cursor is on it
@@ -2057,14 +2150,10 @@ function putRef(props, target){
 }
 async function addLink(raw, target){
   const url = normUrl(raw); if (!url) return false;
-  const path = new URL(url).pathname, sp = special(url);
-  let media = 'web', text = null;
-  if (!sp){
-    toast(t('opening'));
-    if (TEXT_X.test(path)) text = await fetchT(url, 8000).then(r => r.ok && !/html/i.test(r.headers.get('content-type') || '') ? r.text() : null).catch(() => null);
-    else if (await probeImg(url, IMG_X.test(path) ? 9000 : 3000)) media = 'img';
-  }
-  const r = putRef(text !== null ? { text: text.replace(/\r\n?/g, '\n'), name: nameOf(url) } : { media, url, name: nameOf(url) }, target);
+  const sp = special(url); let k = { media: 'web' };
+  if (!sp){ toast(t('opening')); k = await kindOf(url); }
+  if (k.text !== undefined && await tryList(k.text, nameOf(url))) return true;
+  const r = putRef(k.text !== undefined ? { text: k.text, name: nameOf(url) } : { media: k.media, url, name: nameOf(url) }, target);
   if (sp && sp.kind === 'video') r.skin = 0;
   files.delete(r.id);
   findQ = ''; $('#sideFind').value = '';
@@ -2083,7 +2172,7 @@ async function addFileNote(f, target){
   let buf; try { buf = await f.arrayBuffer(); } catch(e){ toast(t('notSide')); return null; }
   let r;
   if (kind === 'text'){
-    let tx = decode(buf).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); const ss = splitSession(tx); if (ss) tx = ss.body;
+    let tx = decode(buf).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); const ss = splitSession(tx); if (ss) tx = ss.body; else if (await tryList(tx, f.name)) return null;
     r = putRef({ text: tx, name: f.name.replace(/\.(md|txt)$/i, '') }, target);
     toast(t('fileAdded', short(r.name, 40)));
   } else {
@@ -2140,6 +2229,7 @@ function renderMedia(r){
   const on = isMedia(r) && !r.reader;
   let f = null, msg = '';
   if (on){
+    if (r.fresh) settle(r);
     let st = files.get(r.id);
     if (!r.url && !st){ loadFileOf(r).then(() => render()); st = 'loading'; }
     if (st === 'missing') msg = t('mMissing', r.file);
@@ -2300,7 +2390,7 @@ window.addEventListener('message', e => {
   if (d.ds === 'rel') toast(t('relLink'));
   if (d.ds !== 'key') return;
   if (d.k === 'theme') nextPalette(); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side');
-  else if (d.k === 'save') download('session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
+  else if (d.k === 'save') download(d.shift ? 'txt' : 'session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
 });
 /* what can't be recoloured from inside. Images: a filter from black and white to two theme colours, keeping a little hue.
    Pages from other sites: browsers refuse that filter there, so the page is inverted when needed and two layers over it
@@ -2344,7 +2434,7 @@ function frameKit(V){
   });
   D.addEventListener('keydown', e => {
     if (e.defaultPrevented) return;
-    const alt = e.altKey && !e.ctrlKey && !e.metaKey, mod = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
+    const alt = e.altKey && !e.ctrlKey && !e.metaKey, mod = (e.ctrlKey || e.metaKey) && !e.altKey;
     const k = alt && e.code === 'KeyT' ? 'theme' : alt && e.code === 'KeyG' ? 'dim' : mod && e.key.toLowerCase() === 's' ? 'save' : e.key === 'Escape' ? 'esc' : '';
     if (!k) return;
     if (k !== 'esc') e.preventDefault();
@@ -2617,7 +2707,7 @@ $('#dropUnplaced').onclick = () => { state.ai = state.ai.filter(s => !s.unplaced
 
 /* modals / popovers */
 function openModal(sel){ hideCard(); closeAll(); $(sel).classList.add('on'); }
-function closeAll(){ $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
+function closeAll(){ if (listDone){ const f = listDone; listDone = null; f(null); } $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
 $$('[data-close]').forEach(b => b.onclick = closeAll);
 $$('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) closeAll(); }));
 function togglePop(id, btn){
@@ -2626,7 +2716,8 @@ function togglePop(id, btn){
   p.style.display = 'block';
   if (btn){ const r = btn.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8)) + 'px'; }
 }
-$('#saveBtn').onclick = e => { e.stopPropagation(); togglePop('#savePop', e.currentTarget); };
+$('#saveBtn').onclick = e => { e.stopPropagation(); $('#savePop [data-dl=links]').style.display = linkRefs().length ? '' : 'none';
+  $$('#savePop [data-k]').forEach(x => x.textContent = (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + ' + x.dataset.k); togglePop('#savePop', e.currentTarget); };
 $('#setBtn').onclick = e => { e.stopPropagation(); syncSettings(); togglePop('#setPop', e.currentTarget); };
 $$('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
 document.addEventListener('click', () => $$('.pop').forEach(p => p.style.display = 'none'));
@@ -2737,13 +2828,15 @@ function download(kind){
     const data = { app: 'Draftshell', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
       suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
-      refs: state.refs.map(({ id, name, text, locked, media, url, file, skin, reader }) => media
-        ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined } : { id, name, text, locked: locked !== false }),
+      refs: state.refs.map(({ id, name, text, locked, media, url, file, skin, reader, fresh }) => media
+        ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined, fresh: fresh || undefined } : { id, name, text, locked: locked !== false }),
       rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
-    content = ta.value + '\n\n<!-- draftshell\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
-    name = baseName() + ' session.md';
-  } else { content = ta.value; name = baseName() + '.' + kind; }
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    content = ta.value + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
+    name = baseName() + ' ' + t('fSession') + '.txt';
+  } else if (kind === 'links'){ content = listText(); name = baseName() + ' links.txt'; }
+  else { content = ta.value; name = baseName() + '.txt'; }
+  // the mark at the start (BOM) tells Word and Notepad how to read the accents
+  const blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   closeAll(); toast(t('downloaded', name));
@@ -2759,7 +2852,7 @@ function splitSession(text){
   const mm = text.slice(last.index).match(/^<!--\s*(?:proofrender|draftshell)\s*([\s\S]*?)-->\s*$/);
   if (!mm) return null;
   let s = last.index; while (s > 0 && text[s - 1] === '\n') s--;
-  return { body: text.slice(0, s), json: mm[1] };
+  return { body: text.slice(0, s), json: mm[1].slice(Math.max(0, mm[1].indexOf('{'))) };   // a line for people comes before the data
 }
 const MAX_FILE = 5 * 1024 * 1024;
 const textFileOk = f => f.size <= MAX_FILE && (/\.(md|txt|markdown|text)$/i.test(f.name) || /^text\//.test(f.type || ''));
