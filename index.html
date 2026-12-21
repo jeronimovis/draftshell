@@ -431,7 +431,7 @@ body.dragging .mf{pointer-events:none}
 
 <aside id="side">
   <div class="shd"><select id="sideSel"></select><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
-  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="mdSrc"></button><button class="mb" id="mdSkin"><svg viewBox="0 0 24 24"><path class="a" stroke="none" d="M12 3s-6.500 7-6.500 11.500a6.500 6.500 0 0 0 6.500 6.500z"/><path class="b" stroke="none" d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-6.500 6.500z"/><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg></button><button class="mb" id="mdRead"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></button><button class="mb" id="mdOut" data-tt="tMdOut"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button><button id="sideDim" data-l="0"><i></i></button></div>
+  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="mdSrc"></button><button class="mb" id="mdSkin"><svg viewBox="0 0 24 24"><path class="a" stroke="none" d="M12 3s-6.500 7-6.500 11.500a6.500 6.500 0 0 0 6.500 6.500z"/><path class="b" stroke="none" d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-6.500 6.500z"/><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg></button><button class="mb" id="mdRead"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></button><button class="mb" id="mdLoad"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.300L20 9.400"/><path d="M20 4v5.400h-5.400"/></svg></button><button class="mb" id="mdOut" data-tt="tMdOut"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button><button id="sideDim" data-l="0"><i></i></button></div>
   <div id="sideScroll">
     <div class="stitle" id="sideTitleRow"><input id="sideTitle" type="text" data-tp="titlePh" autocomplete="off"><button id="sideOpenF" data-t="openFile"></button></div>
     <div id="sed"><div id="sideText"></div><textarea id="sta" spellcheck="false" data-tp="notePh"></textarea></div>
@@ -546,7 +546,7 @@ const T = {
   miss1:'A local file from this session is missing', missN:'{0} local files from this session are missing', missMore:'Still missing: {0}',
   mdHint:'Blank? Some sites refuse to show here.', mdHintOut:'open in a new tab', mdHintRead:'reader view',
   tMdSrc:'{0} · click to change the file or link', tMdSkin:'Colours: {0} · click to change', skTheme:'theme colours', skInv:'theme colours, inverted', skOrig:'original colours',
-  tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab',
+  tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab', tMdLoad:'Reload the page', tMdLoadF:'Reload “{0}” from your computer', reloaded:'Reloaded', pickAgain:'Find “{0}” once more to update it', noAccess:'The browser didn’t allow reading the file', sameFile:'Added as a new note. Another note has “{0}” too', updOld:'Update that one instead',
   reading:'Reading the page…', noRead:'Couldn’t get the text of this page', relLink:'That link goes to another file on your computer',
   openFile:'open…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
   refsUnsaved:'Text saved — notes and versions not saved',
@@ -611,7 +611,7 @@ const T = {
   miss1:'Falta un archivo local de esta sesión', missN:'Faltan {0} archivos locales de esta sesión', missMore:'Todavía faltan: {0}',
   mdHint:'¿No se ve? Algunos sitios no se dejan mostrar acá.', mdHintOut:'abrir en otra pestaña', mdHintRead:'vista de lectura',
   tMdSrc:'{0} · clic para cambiar el archivo o el link', tMdSkin:'Colores: {0} · clic para cambiar', skTheme:'colores del tema', skInv:'colores del tema, invertidos', skOrig:'colores originales',
-  tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña',
+  tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña', tMdLoad:'Recargar la página', tMdLoadF:'Recargar «{0}» desde tu computadora', reloaded:'Recargado', pickAgain:'Buscá «{0}» una vez más para actualizarlo', noAccess:'El navegador no permitió leer el archivo', sameFile:'Agregado como nota nueva. Otra nota también tiene «{0}»', updOld:'Mejor actualizar esa',
   reading:'Leyendo la página…', noRead:'No pude obtener el texto de esta página', relLink:'Ese link va a otro archivo de tu computadora',
   openFile:'abrir…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
   refsUnsaved:'Texto guardado — notas y versiones sin guardar',
@@ -741,7 +741,7 @@ function cleanState(){
     ? { before: S.rewrite.before, at: asStr(S.rewrite.at, new Date().toISOString()), ai: cleanAI(S.rewrite.ai) } : null;
   S.refs = (Array.isArray(S.refs) ? S.refs : []).filter(r => r && typeof r.text === 'string')
     .map(r => { const o = { id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false };
-      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, r.fresh ? { fresh: true } : {}, [0, 1, 2].includes(r.skin) ? { skin: r.skin } : {});
+      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, r.fresh ? { fresh: true } : {}, r.bust > 0 ? { bust: +r.bust } : {}, [0, 1, 2].includes(r.skin) ? { skin: r.skin } : {});
       return o; }).filter(r => !r.media || r.url || (r.file && r.media !== 'web'));
   if (!S.side || typeof S.side !== 'object') S.side = null;
   S.sideOn = !!S.sideOn;
@@ -2059,7 +2059,7 @@ const db = () => dbP || (dbP = new Promise((ok, no) => { const q = indexedDB.ope
 const dbDo = (mode, fn) => db().then(d => new Promise((ok, no) => { const tx = d.transaction('files', mode), q = fn(tx.objectStore('files'));
   tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }));
 const dbGet = k => dbDo('readonly', s => s.get(k)).catch(() => undefined);
-const dbPut = (k, v) => dbDo('readwrite', s => s.put({ ...v, at: Date.now() }, k)).catch(() => {});
+const dbPut = (k, v) => dbDo('readwrite', s => s.put({ ...v, at: Date.now() }, k)).catch(() => { if (v.h){ const { h, ...rest } = v; return dbPut(k, rest); } });
 /* copies nobody has used for half a year go */
 function dbTidy(){
   const keep = new Set([BULK].concat(state.refs.flatMap(r => [r.id, 'r:' + r.id]))), old = Date.now() - 183 * 864e5;
@@ -2102,6 +2102,11 @@ function special(url){
   if (m && m[1]){ const [, hh, mm, ss] = (u.searchParams.get('t') || u.searchParams.get('start') || '').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/) || [], s = (+hh || 0) * 3600 + (+mm || 0) * 60 + (+ss || 0); return { kind: 'video', name: 'YouTube', src: `https://www.youtube.com/embed/${m[1]}${s ? '?start=' + s : ''}` }; }
   return null;
 }
+/* after ↻ the address carries a mark, so the browser can't answer with an old copy */
+function srcUrl(r){
+  if (!r.bust || special(r.url)) return r.url;
+  const u = new URL(r.url); u.search += (u.search ? '&' : '?') + 'ds=' + r.bust; return u.href;
+}
 function nameOf(url){
   const s = special(url); if (s) return s.name;
   const u = new URL(url), host = u.hostname.replace(/^www\./, '');
@@ -2111,7 +2116,7 @@ function nameOf(url){
 }
 const probeImg = (url, ms) => new Promise(ok => { const i = new Image(), end = v => { clearTimeout(tm); ok(v); }; const tm = setTimeout(() => ok(false), ms);
   i.onload = () => end(true); i.onerror = () => end(false); i.src = url; });
-const fetchT = (url, ms) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal, credentials: 'omit' }).finally(() => clearTimeout(tm)); };
+const fetchT = (url, ms, cache = 'default') => { const c = new AbortController(), tm = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal, credentials: 'omit', cache }).finally(() => clearTimeout(tm)); };
 
 /* ---------- a file of links: every line is a link, with or without a title. One line of anything else and it's a normal text ---------- */
 const LIST_TAG = '# Draftshell · ';
@@ -2179,7 +2184,7 @@ async function settle(r){
   const url = r.url, k = await kindOf(url); settling.delete(r.id);
   if (!state.refs.includes(r) || r.url !== url) return;
   delete r.fresh;
-  if (k.text !== undefined){ for (const x of ['media', 'url', 'file', 'skin', 'reader']) delete r[x]; r.text = k.text; dropFrame(r.id); }
+  if (k.text !== undefined){ for (const x of ['media', 'url', 'file', 'skin', 'reader', 'bust']) delete r[x]; r.text = k.text; dropFrame(r.id); }
   else r.media = k.media;
   render(); persist();
 }
@@ -2196,7 +2201,7 @@ function putRef(props, target){
   let r = target && state.refs.find(x => x.id === target);
   if (!r && cur && !isMedia(cur) && !isLocked(cur) && !(cur.text || '').trim()) r = cur;
   const { name, ...rest } = props;
-  if (r){ for (const k of ['media', 'url', 'file', 'skin', 'reader', 'fresh']) delete r[k]; readers.delete(r.id); dropFrame(r.id); }
+  if (r){ for (const k of ['media', 'url', 'file', 'skin', 'reader', 'fresh', 'bust']) delete r[k]; readers.delete(r.id); dropFrame(r.id); }
   else { r = { id: 'n' + Date.now().toString(36) + (uid++), name: '', text: '', locked: true }; state.refs.push(r); }
   Object.assign(r, { text: '', locked: true }, rest); if (!(r.name || '').trim()) r.name = name;
   tiKey = '';   // show the new title even if the cursor is on it
@@ -2228,7 +2233,7 @@ function decode(buf){
 }
 const MIME = { svg: 'image/svg+xml', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', pdf: 'application/pdf' };
 /* a file opened or dropped on the panel. Text goes into the session whole; pictures and pages, only by name */
-async function addFileNote(f, target){
+async function addFileNote(f, target, h){
   const kind = IMG_X.test(f.name) ? 'img' : HTML_X.test(f.name) ? 'html' : PDF_X.test(f.name) ? 'pdf' : textFileOk(f) ? 'text' : '';
   if (!kind || f.size > (kind === 'pdf' ? MAX_PDF : MAX_MEDIA)){ toast(t('notSide')); return null; }
   let buf; try { buf = await f.arrayBuffer(); } catch(e){ toast(t('notSide')); return null; }
@@ -2238,11 +2243,14 @@ async function addFileNote(f, target){
     r = putRef({ text: tx, name: f.name.replace(/\.(md|txt)$/i, '') }, target);
     toast(t('fileAdded', short(r.name, 40)));
   } else {
-    const v = { name: f.name }; let name = f.name.replace(/\.[^.]+$/, '');
+    const v = h ? { name: f.name, h } : { name: f.name }; let name = f.name.replace(/\.[^.]+$/, '');
     if (kind === 'html'){ v.html = decode(buf); const d = new DOMParser().parseFromString(v.html, 'text/html'); name = short((d.title || '').trim(), 80) || name; }
     else v.blob = new Blob([buf], { type: MIME[f.name.split('.').pop().toLowerCase()] });
-    r = putRef({ media: kind, file: f.name, name }, target);
+    // the same file again: only its content changes; title, colours and reader view stay
+    r = target && state.refs.find(x => x.id === target && x.media === kind && !x.url && x.file === f.name);
+    if (r) dropFrame(r.id); else r = putRef({ media: kind, file: f.name, name }, target);
     v.n = ++frameN; files.set(r.id, v); dbPut(r.id, v);
+    if (r.reader){ const tx = await readText(r); if (tx) readers.set(r.id, tx); else r.reader = false; }
   }
   findQ = ''; $('#sideFind').value = '';
   openSide({ kind: 'ref', id: r.id });
@@ -2268,8 +2276,8 @@ function makeFrame(r, key, st){
   const f = { key };
   if (r.media === 'img'){
     const d = f.el = document.createElement('div'), i = new Image(); d.className = 'mf pic'; d.tabIndex = 0; i.alt = r.name || '';
-    i.onerror = () => { dropFrame(r.id); files.set(r.id, 'broken'); render(); };
-    i.src = r.url || (f.blob = URL.createObjectURL(st.blob));
+    i.onerror = () => { dropFrame(r.id); if (r.bust){ delete r.bust; render(); persist(); return; } files.set(r.id, 'broken'); render(); };
+    i.src = (r.url && srcUrl(r)) || (f.blob = URL.createObjectURL(st.blob));
     i.onclick = e => { const b = i.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
       d.classList.toggle('full'); d.scrollTo(i.offsetWidth * x - d.clientWidth / 2, i.offsetHeight * y - d.clientHeight / 2); };
     d.appendChild(i);
@@ -2281,7 +2289,7 @@ function makeFrame(r, key, st){
     // srcdoc, because a blob: address can't change its #part and links inside the page would do nothing
     if (r.media === 'html') e.srcdoc = withKit(st.html, r);
     else if (r.media === 'pdf') e.src = f.blob = URL.createObjectURL(st.blob);
-    else e.src = (special(r.url) || { src: r.url }).src;
+    else e.src = (special(r.url) || { src: srcUrl(r) }).src;
   }
   $('#mdStage').appendChild(f.el);
   return f;
@@ -2297,7 +2305,7 @@ function renderMedia(r){
     if (st === 'missing') msg = t('mMissing', r.file);
     else if (st === 'broken') msg = t('mBroken');
     else if (r.url || st !== 'loading'){
-      const key = r.media + '|' + (r.url || st.n || 0);
+      const key = r.media + '|' + (r.url ? srcUrl(r) : st.n || 0);
       f = frames.get(r.id);
       if (!f || f.key !== key){ dropFrame(r.id); f = makeFrame(r, key, st); f.skin = skinOf(r); frames.set(r.id, f); }
       f.used = Date.now();
@@ -2323,6 +2331,8 @@ function renderMediaBar(r){
   if (m) bs.title = t('tMdSkin', t(skinName(r)));
   const br = $('#mdRead'); br.style.display = m && !/^(img|pdf)$/.test(r.media) && !isVideo(r) && !bad ? '' : 'none'; br.classList.toggle('open', !!rd); br.classList.toggle('busy', reading === r?.id && !!r);
   br.title = !m ? '' : rd ? t('tMdPage') : r.media === 'web' ? t('tMdReadW') : t('tMdRead');
+  const bl = $('#mdLoad'); bl.style.display = m && (r.url || !bad) ? '' : 'none'; bl.classList.toggle('busy', !!r && reloading === r.id);
+  if (m) bl.title = r.url ? t('tMdLoad') : t('tMdLoadF', r.file);
   $('#mdOut').style.display = m && r.url ? '' : 'none';
 }
 const skinName = r => { const s = skinOf(r); return s === 0 ? 'skOrig' : s === 2 ? 'skInv' : 'skTheme'; };
@@ -2331,6 +2341,50 @@ $('#mdSkin').onclick = () => { const r = curRefObj(); if (!isMedia(r)) return;
   r.skin = r.media === 'html' ? (skinOf(r) ? 0 : 1) : (skinOf(r) + 1) % 3; render(); persist(); toast(t(skinName(r))); };
 const openOut = () => { const r = curRefObj(); if (r && r.url) window.open(r.url, '_blank', 'noopener'); };
 $('#mdOut').onclick = openOut; $('#mdHintOut').onclick = openOut;
+
+/* reload: a link is asked for again without the browser's saved copy; a local file is read again from the disk.
+   Chrome and Edge remember where the file is; other browsers ask for it each time */
+let reloading = null;
+async function reloadRef(){
+  const r = curRefObj(); if (!isMedia(r) || reloading || reading) return;
+  const id = r.id, y = $('#sideScroll').scrollTop, here = () => state.side?.id === id && state.refs.includes(r);
+  reloading = id; render();
+  try {
+    if (r.url) await reloadLink(r);
+    else {
+      const st = await loadFileOf(r); let f = null;
+      if (st.h) try {
+        const ask = { mode: 'read' };
+        if (await st.h.queryPermission(ask) !== 'granted' && await st.h.requestPermission(ask) !== 'granted'){ toast(t('noAccess')); return; }
+        f = await st.h.getFile();
+      } catch(e){}   // moved or renamed: find it again
+      if (!here()) return;
+      if (!f){ srcFor = id; toast(t('pickAgain', short(r.file, 40))); pickFile(); return; }
+      if (!await addFileNote(f, id, st.h)) return;
+    }
+    if (here()){ if (r.reader) $('#sideScroll').scrollTop = y; toast(t('reloaded')); }
+  } finally { reloading = null; render(); }
+}
+async function reloadLink(r){
+  // a page on Draftshell's own site: its styles, scripts and data are refreshed too
+  try {
+    const w = frames.get(r.id).el.contentWindow, own = w.performance.getEntriesByType('resource')
+      .filter(x => /^(link|script|fetch|xmlhttprequest)$/.test(x.initiatorType) && x.name.startsWith(location.origin + '/')).slice(0, 40);
+    await Promise.race([Promise.all(own.map(x => w.fetch(x.name, { cache: 'reload' }).then(q => q.arrayBuffer()).catch(() => {}))), new Promise(ok => setTimeout(ok, 5000))]);
+  } catch(e){}
+  if (!state.refs.includes(r)) return;
+  if (!special(r.url)) r.bust = Date.now();
+  if (files.get(r.id) === 'broken') files.delete(r.id);
+  dropFrame(r.id);
+  if (r.reader){
+    const tx = await readText(r);
+    if (tx){ readers.set(r.id, tx); if (r.media === 'web') dbPut('r:' + r.id, { text: tx }); }
+    else r.reader = false;   // no text this time: show the page
+  }
+  render(); persist();
+}
+$('#mdLoad').addEventListener('mousedown', e => e.preventDefault());
+$('#mdLoad').onclick = reloadRef;
 
 /* reader view: only the text, with search, repetitions and the map */
 function htmlText(html, web){
@@ -2365,11 +2419,11 @@ function mdText(md){
 async function readText(r){
   if (r.media === 'html'){ const st = await loadFileOf(r); return st.html !== undefined ? htmlText(st.html) : ''; }
   const sp = special(r.url);
-  const own = await fetchT(sp?.text || r.url, 8000).then(async x => { if (!x.ok) return ''; const c = x.headers.get('content-type') || '', b = await x.text();
+  const own = await fetchT(sp?.text || srcUrl(r), 8000, r.bust ? 'no-cache' : 'default').then(async x => { if (!x.ok) return ''; const c = x.headers.get('content-type') || '', b = await x.text();
     return /html/i.test(c) ? (sp ? '' : htmlText(b, true)) : /text\//i.test(c) ? b.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').trim() : ''; }).catch(() => '');
   if (own && (sp || own.length > 400)) return own;
   // most sites don't let another page read them: r.jina.ai reads the page and sends back its text
-  const j = await fetchT('https://r.jina.ai/' + (sp?.text || r.url), 40000).then(x => x.ok ? x.text() : '').catch(() => '');
+  const j = await fetchT('https://r.jina.ai/' + (sp?.text || srcUrl(r)), 40000).then(x => x.ok ? x.text() : '').catch(() => '');
   return mdText(j.replace(/^[\s\S]*?\nMarkdown Content:\n/, '')) || own;
 }
 async function toReader(){
@@ -2420,7 +2474,18 @@ function srcMenu(btn, target){
   pop.querySelector('[data-k=file]').onclick = () => { closeAll(); pickFile(); };
   pop.querySelector('[data-k=link]').onclick = () => { linkBox(); place(); };
 }
-const pickFile = () => $('#refFile').click();
+/* Chrome and Edge give a link to the file, so ↻ can read it again later; the others only give the file */
+const canLink = 'showOpenFilePicker' in window;
+async function pickFile(){
+  if (!canLink){ $('#refFile').click(); return; }
+  let hs;
+  try {
+    hs = await window.showOpenFilePicker({ multiple: true, types: [{ description: 'Draftshell', accept: { 'text/plain': ['.txt', '.md'], 'text/html': ['.html', '.htm'],
+      'application/pdf': ['.pdf'], 'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.avif', '.bmp'] } }] });
+  } catch(e){ if (e.name !== 'AbortError') $('#refFile').click(); return; }
+  const l = await Promise.all(hs.map(h => h.getFile().then(f => [f, h], () => null)));
+  takeFiles(l.filter(Boolean));
+}
 function linkBox(){
   const pop = $('#srcPop');
   pop.innerHTML = `<form><input type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"><button class="btn" type="submit">${esc(t('openB'))}</button></form><div class="lm">${esc(t('linkHelp'))}</div>`;
@@ -2437,15 +2502,26 @@ srcBtn('#mdSrc', () => curRefObj()?.id);
 $('#mdFind').onclick = () => { srcFor = curRefObj()?.id || null; pickFile(); };
 $('#mdLink').onclick = e => { e.stopPropagation(); srcMenu(e.currentTarget, curRefObj()?.id); $('#srcPop [data-k=link]').click(); };
 $('#srcPop').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); closeAll(); } });
-$('#refFile').onchange = async e => {
-  const fs = [...e.target.files], id = srcFor; e.target.value = ''; srcFor = null; if (!fs.length) return;
+$('#refFile').onchange = e => { const l = [...e.target.files].map(f => [f]); e.target.value = ''; takeFiles(l); };
+async function takeFiles(l){
+  const id = srcFor; srcFor = null; if (!l.length) return;
   const cur = id && state.refs.find(r => r.id === id), waiting = cur && files.get(id) === 'missing' ? await missingRefs() : [];
   // several missing files picked at once find their own notes by name
-  const plan = fs.map(f => { const w = waiting.find(r => r.file === f.name); if (w) waiting.splice(waiting.indexOf(w), 1); return [f, w?.id]; });
+  const plan = l.map(([f, h]) => { const w = waiting.find(r => r.file === f.name); if (w) waiting.splice(waiting.indexOf(w), 1); return [f, w?.id, h]; });
   if (id && !plan.some(p => p[1] === id)){ const p = plan.find(p => !p[1]); if (p) p[1] = id; }
-  for (const [f, to] of plan) await addFileNote(f, to);
+  for (const [f, to, h] of plan) await addFileNote(f, to, h);
   if (id) moreMissing();
-};
+}
+/* a file dropped on the panel is a new note; if another note has a file with that name, offer to update it */
+async function dropFile(f, link){
+  const same = x => isMedia(x) && !x.url && x.file === f.name, cur = curRefObj(), old = same(cur) ? cur : state.refs.find(same);
+  const h = await link, r = await addFileNote(f, null, h);
+  if (!old || !r || r === old || !same(r)) return;
+  toast(t('sameFile', short(f.name, 40)), [t('updOld'), () => {
+    if (!state.refs.includes(old)) return;
+    state.refs = state.refs.filter(x => x !== r); dropFrame(r.id); addFileNote(f, old.id, h);
+  }]);
+}
 /* messages from a local page in the panel: shortcuts pressed inside it */
 window.addEventListener('message', e => {
   const d = e.data; if (!d || !d.ds || ![...frames.values()].some(f => f.el.contentWindow && f.el.contentWindow === e.source)) return;
@@ -2976,7 +3052,10 @@ window.addEventListener('drop', e => {
   dragN = 0; $('#drop').style.display = 'none'; document.body.classList.remove('dragging');
   const f = e.dataTransfer?.files?.[0]; if (!f) return;   // dragging text inside an editor still works
   e.preventDefault();
-  if (state.sideOn && $('#side').contains(e.target)) addFileNote(f); else loadFile(f);
+  if (state.sideOn && $('#side').contains(e.target)){
+    const it = canLink && [...e.dataTransfer.items].find(x => x.kind === 'file');
+    dropFile(f, it && it.getAsFileSystemHandle ? it.getAsFileSystemHandle().then(h => h && h.kind === 'file' ? h : null, () => null) : null);
+  } else loadFile(f);
 });
 
 /* toast */
