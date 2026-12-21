@@ -243,8 +243,8 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
 #mdStage{position:relative;flex:1;min-height:0}
 .mf{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;color-scheme:light}
 .mf.on{visibility:visible}
-.mf.web,.mf.html[data-skin="0"]{background:#fff}
-#mdStage:not(.lt) .mf.web[data-skin="1"],#mdStage.lt .mf.web[data-skin="2"]{filter:invert(1) hue-rotate(180deg)}
+.mf.web,.mf.pdf,.mf.html[data-skin="0"]{background:#fff}
+#mdStage:not(.lt) :is(.mf.web,.mf.pdf)[data-skin="1"],#mdStage.lt :is(.mf.web,.mf.pdf)[data-skin="2"]{filter:invert(1) hue-rotate(180deg)}
 #mdStage.tint{isolation:isolate}
 #mdMul,#mdScr{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
 #mdMul{mix-blend-mode:multiply} #mdScr{mix-blend-mode:screen}
@@ -460,7 +460,7 @@ body.dragging .mf{pointer-events:none}
   <div class="ft"><button class="btn pri" data-close data-t="close"></button></div>
 </div></div>
 
-<input type="file" id="refFile" accept=".md,.txt,.html,.htm,.png,.jpg,.jpeg,.gif,.webp,.svg,.avif,.bmp,text/plain,text/markdown,text/html,image/*" multiple hidden>
+<input type="file" id="refFile" accept=".md,.txt,.html,.htm,.pdf,.png,.jpg,.jpeg,.gif,.webp,.svg,.avif,.bmp,text/plain,text/markdown,text/html,image/*" multiple hidden>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fImg1" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix"/></filter><filter id="fImg2" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix"/></filter></defs></svg>
 
 <div class="modal" id="unplacedModal"><div class="box">
@@ -530,7 +530,7 @@ const T = {
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
   openF:'Open file', openL:'Open link', openLs:'page, image, Google Docs', pics:'images', openB:'Open', opening:'Opening…',
   linkHelp:'A web page, an image, a Google Doc shared with “anyone with the link”, or a YouTube video.', badLink:'That isn’t a web address. For something on your computer, use “Open file”.',
-  notSide:'The panel opens .txt, .md, .html and images (up to 25 MB; texts, 5 MB)', findFile:'Find the file', pasteLink:'Paste a link', findB:'Find',
+  notSide:'The panel opens .txt, .md, .html, .pdf and images (up to 25 MB; texts, 5 MB; PDFs, 100 MB)', findFile:'Find the file', pasteLink:'Paste a link', findB:'Find',
   mMissing:'This session uses “{0}”, a file from a computer. This browser has no copy of it. Find it again, or paste a web link to it.', mBroken:'This image didn’t load. Paste its link again or open it from your computer.',
   miss1:'A local file from this session is missing', missN:'{0} local files from this session are missing', missMore:'Still missing: {0}',
   mdHint:'Blank? Some sites refuse to show here.', mdHintOut:'open in a new tab', mdHintRead:'reader view',
@@ -590,7 +590,7 @@ const T = {
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
   openF:'Abrir archivo', openL:'Abrir link', openLs:'página, imagen, Google Docs', pics:'imágenes', openB:'Abrir', opening:'Abriendo…',
   linkHelp:'Una página web, una imagen, un Google Doc compartido con «cualquier persona con el enlace» o un video de YouTube.', badLink:'Eso no es una dirección web. Para algo de tu computadora, usá «Abrir archivo».',
-  notSide:'El panel abre .txt, .md, .html e imágenes (hasta 25 MB; los textos, 5 MB)', findFile:'Buscar el archivo', pasteLink:'Pegar un link', findB:'Buscar',
+  notSide:'El panel abre .txt, .md, .html, .pdf e imágenes (hasta 25 MB; los textos, 5 MB; los PDF, 100 MB)', findFile:'Buscar el archivo', pasteLink:'Pegar un link', findB:'Buscar',
   mMissing:'Esta sesión usa «{0}», un archivo de una computadora. Este navegador no tiene una copia. Buscalo de nuevo o pegá un link web.', mBroken:'La imagen no cargó. Pegá el link de nuevo o abrila desde tu computadora.',
   miss1:'Falta un archivo local de esta sesión', missN:'Faltan {0} archivos locales de esta sesión', missMore:'Todavía faltan: {0}',
   mdHint:'¿No se ve? Algunos sitios no se dejan mostrar acá.', mdHintOut:'abrir en otra pestaña', mdHintRead:'vista de lectura',
@@ -1972,10 +1972,10 @@ $('#sideFind').addEventListener('keydown', e => {
 });
 
 /* ---------- links, images and web pages in the panel ----------
-   A reference can also be {media:'img'|'html'|'web'} with a url, or the name of a local file.
+   A reference can also be {media:'img'|'html'|'pdf'|'web'} with a url, or the name of a local file.
    The session keeps the url or the file name; a copy of each local file stays in this browser (IndexedDB) */
-const IMG_X = /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i, HTML_X = /\.html?$/i, TEXT_X = /\.(md|txt|markdown|text)$/i;
-const MEDIA = ['img', 'html', 'web'], MAX_MEDIA = 25 * 1024 * 1024;
+const IMG_X = /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i, HTML_X = /\.html?$/i, PDF_X = /\.pdf$/i, TEXT_X = /\.(md|txt|markdown|text)$/i;
+const MEDIA = ['img', 'html', 'pdf', 'web'], MAX_MEDIA = 25 * 1024 * 1024, MAX_PDF = 100 * 1024 * 1024;
 const isMedia = r => !!r && MEDIA.includes(r.media);
 const files = new Map();     // id → {name, html | blob} · 'loading' · 'missing' · 'broken'
 const readers = new Map();   // id → text of the reader view
@@ -2075,11 +2075,11 @@ async function addLink(raw, target){
 }
 /* old web pages in Spanish are often not UTF-8 */
 const decode = buf => { const x = new TextDecoder('utf-8').decode(buf); return x.includes('\ufffd') ? new TextDecoder('windows-1252').decode(buf) : x; };
-const MIME = { svg: 'image/svg+xml', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp' };
+const MIME = { svg: 'image/svg+xml', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp', pdf: 'application/pdf' };
 /* a file opened or dropped on the panel. Text goes into the session whole; pictures and pages, only by name */
 async function addFileNote(f, target){
-  const kind = IMG_X.test(f.name) ? 'img' : HTML_X.test(f.name) ? 'html' : textFileOk(f) ? 'text' : '';
-  if (!kind || f.size > MAX_MEDIA){ toast(t('notSide')); return null; }
+  const kind = IMG_X.test(f.name) ? 'img' : HTML_X.test(f.name) ? 'html' : PDF_X.test(f.name) ? 'pdf' : textFileOk(f) ? 'text' : '';
+  if (!kind || f.size > (kind === 'pdf' ? MAX_PDF : MAX_MEDIA)){ toast(t('notSide')); return null; }
   let buf; try { buf = await f.arrayBuffer(); } catch(e){ toast(t('notSide')); return null; }
   let r;
   if (kind === 'text'){
@@ -2124,10 +2124,13 @@ function makeFrame(r, key, st){
     d.appendChild(i);
   } else {
     const e = f.el = document.createElement('iframe'); e.className = 'mf ' + r.media; e.title = r.name || '';
-    e.setAttribute('sandbox', r.media === 'web' ? BOX + ' allow-same-origin' : BOX);
+    // a PDF goes to the browser's own viewer, which doesn't work inside a sandbox
+    if (r.media !== 'pdf') e.setAttribute('sandbox', r.media === 'web' ? BOX + ' allow-same-origin' : BOX);
     e.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write');
     // srcdoc, because a blob: address can't change its #part and links inside the page would do nothing
-    if (r.media === 'html') e.srcdoc = withKit(st.html, r); else e.src = (special(r.url) || { src: r.url }).src;
+    if (r.media === 'html') e.srcdoc = withKit(st.html, r);
+    else if (r.media === 'pdf') e.src = f.blob = URL.createObjectURL(st.blob);
+    else e.src = (special(r.url) || { src: r.url }).src;
   }
   $('#mdStage').appendChild(f.el);
   return f;
@@ -2152,7 +2155,7 @@ function renderMedia(r){
   }
   frames.forEach((x, id) => { if (x === f) return; x.el.classList.remove('on'); if (isVideo(state.refs.find(z => z.id === id))) dropFrame(id); });
   if (f) f.el.classList.add('on');
-  $('#mdStage').classList.toggle('tint', !!f && r.media === 'web' && skinOf(r) > 0);
+  $('#mdStage').classList.toggle('tint', !!f && /^(web|pdf)$/.test(r.media) && skinOf(r) > 0);
   while (frames.size > 6){ const [id] = [...frames].filter(([, x]) => x !== f).sort((a, b) => a[1].used - b[1].used)[0]; dropFrame(id); }
   $('#mdMsg').style.display = msg ? '' : 'none'; $('#mdMsgT').textContent = msg;
   $('#mdHint').style.display = on && r.media === 'web' && !special(r.url) ? '' : 'none';
@@ -2166,7 +2169,7 @@ function renderMediaBar(r){
   const bad = m && typeof files.get(r.id) === 'string' && files.get(r.id) !== 'loading';
   const bs = $('#mdSkin'); bs.style.display = m && !rd && !bad ? '' : 'none'; bs.dataset.l = sk;
   if (m) bs.title = t('tMdSkin', t(skinName(r)));
-  const br = $('#mdRead'); br.style.display = m && r.media !== 'img' && !isVideo(r) && !bad ? '' : 'none'; br.classList.toggle('open', !!rd); br.classList.toggle('busy', reading === r?.id && !!r);
+  const br = $('#mdRead'); br.style.display = m && !/^(img|pdf)$/.test(r.media) && !isVideo(r) && !bad ? '' : 'none'; br.classList.toggle('open', !!rd); br.classList.toggle('busy', reading === r?.id && !!r);
   br.title = !m ? '' : rd ? t('tMdPage') : r.media === 'web' ? t('tMdReadW') : t('tMdRead');
   $('#mdOut').style.display = m && r.url ? '' : 'none';
 }
@@ -2218,7 +2221,7 @@ async function readText(r){
   return mdText(j.replace(/^[\s\S]*?\nMarkdown Content:\n/, '')) || own;
 }
 async function toReader(){
-  const r = curRefObj(); if (!isMedia(r) || r.media === 'img') return;
+  const r = curRefObj(); if (!isMedia(r) || r.media === 'img' || r.media === 'pdf') return;
   if (r.reader){ r.reader = false; if (mapSide === 'side') closeMap(true); render(); persist(); return; }
   if (reading) return;
   const id = r.id; reading = id; render(); if (r.media === 'web') toast(t('reading'));
@@ -2257,7 +2260,7 @@ async function moreMissing(){ const m = await missingRefs(); if (!m.length && $(
 function srcMenu(btn, target){
   const pop = $('#srcPop'); srcFor = target || null;
   const b = btn.getBoundingClientRect();
-  pop.innerHTML = `<button class="item" data-k="file">${esc(t('openF'))} <small>.txt .md .html · ${esc(t('pics'))}</small></button><button class="item" data-k="link">${esc(t('openL'))} <small>${esc(t('openLs'))}</small></button>`;
+  pop.innerHTML = `<button class="item" data-k="file">${esc(t('openF'))} <small>.txt .md .html .pdf · ${esc(t('pics'))}</small></button><button class="item" data-k="link">${esc(t('openL'))} <small>${esc(t('openLs'))}</small></button>`;
   closeAll(); pop.style.display = 'block';
   const place = () => { pop.style.left = Math.max(8, Math.min(b.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
     pop.style.top = (b.bottom + 6 + pop.offsetHeight > window.innerHeight - 46 ? Math.max(52, b.top - pop.offsetHeight - 6) : b.bottom + 6) + 'px'; };
