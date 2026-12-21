@@ -23,6 +23,16 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font)}
 body{min-height:100vh;transition:background .2s,color .2s}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 ::selection{background:var(--sel)}
+/* scroll bars: thin, in the theme's colours. The notes panel's bar shows only with the mouse over the panel */
+*{scrollbar-width:thin}
+html{scrollbar-color:var(--faint) transparent}
+@media (hover:hover){
+  #sideScroll{scrollbar-color:transparent transparent}
+  #side:hover #sideScroll{scrollbar-color:var(--faint) transparent}
+  /* a dimmed panel fades its bar too, so start from a stronger colour */
+  body[data-sdim="1"] #side:hover #sideScroll{scrollbar-color:var(--dim) transparent}
+  body[data-sdim="2"] #side:hover #sideScroll{scrollbar-color:var(--fg) transparent}
+}
 
 /* top bar */
 #top{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;justify-content:space-between;
@@ -212,6 +222,12 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   body[data-sdim="1"] #sideScroll{opacity:.55}
   body[data-sdim="2"] #sideScroll{opacity:.2}
   body.noteon[data-sdim] #sideScroll{opacity:1}
+  /* dimming your text dims the interface too (bars, logo, notes header), except in high contrast. The mouse or Tab brings a bar back */
+  #top .grp,#bottom .grp,#side .shd,#side .ssr{transition:opacity .2s}
+  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr){opacity:.55}
+  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr){opacity:.25}
+  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover .grp,#side .shd:hover,#side .ssr:hover,
+    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) .grp,#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible)){opacity:1}
 }
 /* the dimming square: full, half, empty */
 #sideDim{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--dim)}
