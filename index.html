@@ -520,7 +520,7 @@ const T = {
  
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
   cNew:'Start a new document? If you want to keep this one, save it first (Ctrl + S).', downloaded:'Downloaded {0}',
-  cReplace:'Replace the current text with “{0}”?', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
+  cReplace:'Replace the current text with “{0}”? If you want to keep it, save it first (Ctrl + S).', cVersToo:'Its saved versions will be deleted too.', cRwToo:'The text from before the rewrite and the saved versions will be deleted too.', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
   sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish', newDocTop:'new', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
@@ -532,7 +532,7 @@ const T = {
   versTitle:'Versions', vOrig:'Original (before the last spellcheck)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
   noVers:'No saved versions yet. They are saved when you start a rewrite, finish one, restore a version or replace the original.',
   cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
-  rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced',
+  rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced', rTab:'written in another tab',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
   dlAll:'Everything, to continue later', dlText:'Only the text', dlLinks:'My links', fSession:'session',
@@ -585,7 +585,7 @@ const T = {
  
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
   cNew:'¿Empezar un documento nuevo? Si querés conservar este, guardalo primero (Ctrl + S).', downloaded:'Descargado: {0}',
-  cReplace:'¿Reemplazar el texto actual por «{0}»?', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
+  cReplace:'¿Reemplazar el texto actual por «{0}»? Si querés conservarlo, guardalo primero (Ctrl + S).', cVersToo:'También se van a borrar sus versiones guardadas.', cRwToo:'También se van a borrar el texto de antes de reescribir y las versiones guardadas.', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
   sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar', newDocTop:'nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
@@ -597,7 +597,7 @@ const T = {
   versTitle:'Versiones', vOrig:'Original (antes de la última revisión)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
   noVers:'Todavía no hay versiones guardadas. Se guardan al empezar o terminar una reescritura, al restaurar una versión o al reemplazar el original.',
   cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
-  rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado',
+  rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado', rTab:'escrito en otra pestaña',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
   dlAll:'Todo, para seguir después', dlText:'Solo el texto', dlLinks:'Mis links', fSession:'sesión',
@@ -673,8 +673,48 @@ let ready = false;       // nothing is saved until the saved work has been read
 let bulkIn = null;       // the bulky part as it is in IndexedDB now (null: not used)
 let bulkBusy = false, bulkStuck = false, bulkWarned = false;
 const putLS = o => { try { localStorage.setItem(LS, typeof o === 'string' ? o : JSON.stringify(o)); return true; } catch(e){ return false; } };
+/* two tabs share one saved copy. Each save leaves a mark; a tab that finds a mark that isn't its own takes the newer work */
+const REV = LS + ':rev';
+let rev = null, dirty = false, adoptT = 0;   // dirty: something typed isn't saved yet
+const lsRev = () => { try { return localStorage.getItem(REV); } catch(e){ return rev; } };
+function markRev(){ const n = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem(REV, n); rev = n; } catch(e){ rev = lsRev(); } }
+async function adopt(){
+  clearTimeout(adoptT);
+  if (!ready){ adoptT = setTimeout(adopt, 100); return; }
+  if (dirty) return;   // being typed in: persist() keeps both
+  const s = ta.selectionStart, e = ta.selectionEnd, was = ta.value, y = window.scrollY, on = state.sideOn;
+  ready = false; rev = lsRev(); bulkIn = null;
+  await restore(); ready = true;
+  if (narrow()) state.sideOn = on;
+  acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
+  staKey = tiKey = '';
+  applyTheme(); syncSettings(); render(); wakeReaders();
+  if (ta.value !== was && document.activeElement === ta) ta.setSelectionRange(Math.min(s, ta.value.length), Math.min(e, ta.value.length));
+  window.scrollTo(0, y); setStatus(t('saved'));
+}
+window.addEventListener('storage', e => { if (e.key === LS || e.key === REV){ clearTimeout(adoptT); adoptT = setTimeout(adopt, 60); } });
+const checkTabs = () => { if (ready && lsRev() !== rev) adopt(); };
+window.addEventListener('focus', checkTabs); window.addEventListener('pageshow', checkTabs);
+/* leaving the page: save the last keys typed */
+const flush = () => { if (dirty) persist(); };
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => document.hidden ? flush() : checkTabs());
+/* both tabs changed at once: the other tab's text becomes a version, and its notes and versions join these */
+function keepOther(){
+  try {
+    const d = JSON.parse(localStorage.getItem(LS) || 'null'); if (!d) return;
+    (Array.isArray(d.history) ? d.history : []).forEach(h => { if (h && typeof h.text === 'string' && !state.history.some(x => x.text === h.text)){ state.vn++; state.history.push({ ...h, id: state.vn, v: state.vn }); } });
+    (Array.isArray(d.refs) ? d.refs : []).forEach(x => { if (x && typeof x.text === 'string' && !state.refs.some(o => o.id === x.id)) state.refs.push(x); });
+    if (typeof d.text === 'string' && d.text !== ta.value) addVersion(d.text, 'rTab');
+  } catch(e){}
+}
 function persist(){
   if (!ready) return;
+  if (lsRev() !== rev) keepOther();
+  dirty = false;
+  save(); markRev();
+}
+function save(){
   const { refs, history, original, rewrite, ...rest } = state, core = { text: ta.value, ...rest, langV2: true };
   if (bulkStuck){ putLS({ ...core, big: true }); setStatus(t('refsUnsaved')); return; }   // the notes couldn't be read: leave their copy alone
   const bulk = JSON.stringify({ refs, history, original, rewrite });
@@ -1400,7 +1440,7 @@ let tmr = null;
 function afterEdit(now){
   clearTimeout(tmr);
   const go = () => { render(); persist(); };
-  if (now) go(); else { autosize(); tmr = setTimeout(go, 140); }
+  if (now) go(); else { dirty = true; autosize(); tmr = setTimeout(go, 140); }
 }
 ta.addEventListener('input', () => { if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
 function checkCaret(){
@@ -1994,7 +2034,7 @@ $('#sideIns').onclick = () => {
 let sideTmr = null;
 $('#sta').addEventListener('input', () => {
   const r = curRefObj(); if (!r || isLocked(r)) return;
-  r.text = $('#sta').value; sizeSta();
+  r.text = $('#sta').value; dirty = true; sizeSta();
   $('#sideOpenF').style.display = r.text ? 'none' : '';
   setStatus(t('unsaved'));
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 160);
@@ -2019,7 +2059,7 @@ $('#sta').addEventListener('click', () => {
 });
 $('#sideTitle').addEventListener('input', e => {
   const r = curRefObj(); if (!r || (isLocked(r) && !isMedia(r))) return;
-  r.name = e.target.value;
+  r.name = e.target.value; dirty = true;
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 300);
 });
 $('#sideTitle').addEventListener('keydown', e => {
@@ -2291,8 +2331,8 @@ function makeFrame(r, key, st){
     d.appendChild(i);
   } else {
     const e = f.el = document.createElement('iframe'); e.className = 'mf ' + r.media; e.title = r.name || '';
-    // a PDF goes to the browser's own viewer, which doesn't work inside a sandbox
-    if (r.media !== 'pdf') e.setAttribute('sandbox', r.media === 'web' ? BOX + ' allow-same-origin' : BOX);
+    // a PDF, from a file or a link, goes to the browser's own viewer, which doesn't work inside a sandbox
+    if (r.media !== 'pdf' && !(r.url && PDF_X.test(new URL(r.url).pathname))) e.setAttribute('sandbox', r.media === 'web' ? BOX + ' allow-same-origin' : BOX);
     e.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write');
     // srcdoc, because a blob: address can't change its #part and links inside the page would do nothing
     if (r.media === 'html') e.srcdoc = withKit(st.html, r);
@@ -2910,8 +2950,13 @@ $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); re
 [['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over']].forEach(([s,k]) =>
   $(s).onchange = e => { state.show[k] = e.target.checked; hideCard(); render(); persist(); });
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
+/* before the document is replaced: ask, and say what else goes with it */
+function okToReplace(q){
+  const more = state.rewrite ? 'cRwToo' : state.history.length || state.original !== null ? 'cVersToo' : '';
+  return (!ta.value.trim() && !more) || confirm(q + (more ? '\n\n' + t(more) : ''));
+}
 $('#newDoc').onclick = () => {
-  if (ta.value.trim() && !confirm(t('cNew'))) return;
+  if (!okToReplace(t('cNew'))) return;
   ta.value = ''; state.ai = []; acceptedAI = []; state.ignored = []; state.original = null; state.history = []; state.vn = 0; state.rewrite = null;
   if (state.side?.kind !== 'ref') state.side = null;
   closeMap(true); closeAll(); hideCard(); render(); persist();
@@ -3014,7 +3059,7 @@ function loadFile(f){
   const r = new FileReader();
   r.onload = () => {
     let text = decode(r.result).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
-    if (ta.value.trim() && !confirm(t('cReplace', f.name))) return;
+    if (!okToReplace(t('cReplace', f.name))) return;
     const sess = splitSession(text);
     state.ai = []; acceptedAI = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
     if (state.side?.kind !== 'ref') state.side = null;
@@ -3077,6 +3122,7 @@ function toast(s, act){
 }
 
 /* start */
+rev = lsRev();
 restore().then(() => {
   ready = true;
   if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
