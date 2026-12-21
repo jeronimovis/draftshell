@@ -221,7 +221,7 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   body[data-mdim="2"] .page{opacity:.2}
   body[data-sdim="1"] #sideScroll{opacity:.55}
   body[data-sdim="2"] #sideScroll{opacity:.2}
-  body.noteon[data-sdim] #sideScroll{opacity:1}
+  body.noteon[data-sdim] #sideScroll,body.mediaon[data-sdim] #sideScroll{opacity:1}
   /* dimming your text dims the interface too (bars, logo, notes header), except in high contrast. The mouse or Tab brings a bar back */
   #top .grp,#bottom .grp,#side .shd,#side .ssr{transition:opacity .2s}
   html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr){opacity:.55}
@@ -235,6 +235,39 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
 #sideDim i{width:10px;height:10px;box-shadow:inset 0 0 0 1.5px currentColor}
 #sideDim[data-l="0"] i{background:currentColor}
 #sideDim[data-l="1"] i{background:linear-gradient(to top,currentColor 50%,transparent 50%)}
+/* a page or picture instead of a text */
+#sideMedia{display:none}
+#side.media #sideScroll{display:flex;flex-direction:column;overflow:hidden;padding:4px 14px 0 0}
+#side.media #sed{display:none}
+#side.media #sideMedia{display:flex;flex-direction:column;flex:1;min-height:0}
+#mdStage{position:relative;flex:1;min-height:0}
+.mf{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;color-scheme:light}
+.mf.on{visibility:visible}
+.mf.web,.mf.html[data-skin="0"]{background:#fff}
+#mdStage:not(.lt) .mf.web[data-skin="1"],#mdStage.lt .mf.web[data-skin="2"]{filter:invert(1) hue-rotate(180deg)}
+#mdStage.tint{isolation:isolate}
+#mdMul,#mdScr{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+#mdMul{mix-blend-mode:multiply} #mdScr{mix-blend-mode:screen}
+.tint #mdMul,.tint #mdScr{display:block}
+.mf.pic{overflow:auto} .mf.pic img{display:block;max-width:100%;background:#fff;cursor:zoom-in}
+.mf.pic.full img{max-width:none;cursor:zoom-out}
+.mf.pic[data-skin="1"] img{filter:url(#fImg1)} .mf.pic[data-skin="2"] img{filter:url(#fImg2)}
+body.dragging .mf{pointer-events:none}
+#mdMsg{font-size:12.5px;line-height:1.7;color:var(--dim);padding-bottom:14px}
+#mdMsg div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#mdHint{padding:8px 0 4px;font-size:11px;line-height:1.6;color:var(--dim)}
+#mdHint button{text-decoration:underline;text-underline-offset:3px;white-space:nowrap} #mdHint button:hover{color:var(--fg)}
+#side .ssr #mdSrc{flex:1;min-width:0;text-align:left;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 0}
+#side .ssr #mdSrc:hover{color:var(--fg)}
+#side .mb{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--dim)}
+#side .mb:hover{color:var(--fg);background:var(--hover)} #side .mb.open{color:var(--fg)} #side .mb.busy{opacity:.4}
+#side .mb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+#mdSkin[data-l="1"] .a,#mdSkin[data-l="1"] .b,#mdSkin[data-l="2"] .b{fill:currentColor}
+#srcPop{bottom:auto;min-width:240px}
+#srcPop form{display:flex;gap:6px;padding:12px 12px 0}
+#srcPop input{flex:1;min-width:0;width:230px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:5px 8px;outline:none}
+#srcPop .btn{padding:5px 10px}
+#srcPop .lm{padding:8px 12px 12px;color:var(--dim);font-size:11px;line-height:1.55;max-width:320px}
 #sideText span{text-decoration-thickness:2px;text-underline-offset:5px}
 #sideText .hit{outline:1px solid var(--dim)}
 #sideText .hit.cur{outline:2px solid var(--fg)}
@@ -387,6 +420,7 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
 <div class="pop" id="freqPop"></div>
 <div class="pop" id="aiPop"></div>
 <div class="pop" id="dicPop"></div>
+<div class="pop" id="srcPop"></div>
 
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
@@ -396,10 +430,15 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
 
 <aside id="side">
   <div class="shd"><select id="sideSel"></select><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
-  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="sideDim" data-l="0"><i></i></button></div>
+  <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="mdSrc"></button><button class="mb" id="mdSkin"><svg viewBox="0 0 24 24"><path class="a" stroke="none" d="M12 3s-6.500 7-6.500 11.500a6.500 6.500 0 0 0 6.500 6.500z"/><path class="b" stroke="none" d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-6.500 6.500z"/><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg></button><button class="mb" id="mdRead"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></button><button class="mb" id="mdOut" data-tt="tMdOut"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button><button id="sideDim" data-l="0"><i></i></button></div>
   <div id="sideScroll">
     <div class="stitle" id="sideTitleRow"><input id="sideTitle" type="text" data-tp="titlePh" autocomplete="off"><button id="sideOpenF" data-t="openFile"></button></div>
     <div id="sed"><div id="sideText"></div><textarea id="sta" spellcheck="false" data-tp="notePh"></textarea></div>
+    <div id="sideMedia">
+      <div id="mdMsg" style="display:none"><span id="mdMsgT"></span><div><button class="btn" id="mdFind" data-t="findFile"></button><button class="btn" id="mdLink" data-t="pasteLink"></button></div></div>
+      <div id="mdStage"><i id="mdMul"></i><i id="mdScr"></i></div>
+      <div id="mdHint"><span data-t="mdHint"></span> <button id="mdHintOut" data-t="mdHintOut"></button> · <button id="mdHintRead" data-t="mdHintRead"></button></div>
+    </div>
   </div>
 </aside>
 
@@ -421,7 +460,8 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   <div class="ft"><button class="btn pri" data-close data-t="close"></button></div>
 </div></div>
 
-<input type="file" id="refFile" accept=".md,.txt,text/plain,text/markdown" hidden>
+<input type="file" id="refFile" accept=".md,.txt,.html,.htm,.png,.jpg,.jpeg,.gif,.webp,.svg,.avif,.bmp,text/plain,text/markdown,text/html,image/*" multiple hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fImg1" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix"/></filter><filter id="fImg2" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix"/></filter></defs></svg>
 
 <div class="modal" id="unplacedModal"><div class="box">
   <div class="hd"><span data-t="unplacedTitle"></span><button class="x btn" data-close>×</button></div>
@@ -487,8 +527,17 @@ const T = {
   cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
-  findPh:'Search in this text', noSide:'No notes yet. Press + to write one, or drag a .txt or .md file onto this panel.',
-  openFile:'open file…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
+  findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
+  openF:'Open file', openL:'Open link', openLs:'page, image, Google Docs', pics:'images', openB:'Open', opening:'Opening…',
+  linkHelp:'A web page, an image, a Google Doc shared with “anyone with the link”, or a YouTube video.', badLink:'That isn’t a web address. For something on your computer, use “Open file”.',
+  notSide:'The panel opens .txt, .md, .html and images (up to 25 MB; texts, 5 MB)', findFile:'Find the file', pasteLink:'Paste a link', findB:'Find',
+  mMissing:'This session uses “{0}”, a file from a computer. This browser has no copy of it. Find it again, or paste a web link to it.', mBroken:'This image didn’t load. Paste its link again or open it from your computer.',
+  miss1:'A local file from this session is missing', missN:'{0} local files from this session are missing', missMore:'Still missing: {0}',
+  mdHint:'Blank? Some sites refuse to show here.', mdHintOut:'open in a new tab', mdHintRead:'reader view',
+  tMdSrc:'{0} · click to change the file or link', tMdSkin:'Colours: {0} · click to change', skTheme:'theme colours', skInv:'theme colours, inverted', skOrig:'original colours',
+  tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab',
+  reading:'Reading the page…', noRead:'Couldn’t get the text of this page', relLink:'That link goes to another file on your computer',
+  openFile:'open…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
   refsUnsaved:'Saved — notes too big to keep in this browser',
   gNotes:'Notes', gText:'Your text', untitled:'Untitled note', titlePh:'Title', notePh:'Write here, paste a text, or drag a file onto this panel.',
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
@@ -538,8 +587,17 @@ const T = {
   cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
-  findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una, o arrastrá un .txt o .md a este panel.',
-  openFile:'abrir archivo…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
+  findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
+  openF:'Abrir archivo', openL:'Abrir link', openLs:'página, imagen, Google Docs', pics:'imágenes', openB:'Abrir', opening:'Abriendo…',
+  linkHelp:'Una página web, una imagen, un Google Doc compartido con «cualquier persona con el enlace» o un video de YouTube.', badLink:'Eso no es una dirección web. Para algo de tu computadora, usá «Abrir archivo».',
+  notSide:'El panel abre .txt, .md, .html e imágenes (hasta 25 MB; los textos, 5 MB)', findFile:'Buscar el archivo', pasteLink:'Pegar un link', findB:'Buscar',
+  mMissing:'Esta sesión usa «{0}», un archivo de una computadora. Este navegador no tiene una copia. Buscalo de nuevo o pegá un link web.', mBroken:'La imagen no cargó. Pegá el link de nuevo o abrila desde tu computadora.',
+  miss1:'Falta un archivo local de esta sesión', missN:'Faltan {0} archivos locales de esta sesión', missMore:'Todavía faltan: {0}',
+  mdHint:'¿No se ve? Algunos sitios no se dejan mostrar acá.', mdHintOut:'abrir en otra pestaña', mdHintRead:'vista de lectura',
+  tMdSrc:'{0} · clic para cambiar el archivo o el link', tMdSkin:'Colores: {0} · clic para cambiar', skTheme:'colores del tema', skInv:'colores del tema, invertidos', skOrig:'colores originales',
+  tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña',
+  reading:'Leyendo la página…', noRead:'No pude obtener el texto de esta página', relLink:'Ese link va a otro archivo de tu computadora',
+  openFile:'abrir…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
   refsUnsaved:'Guardado — las notas son demasiado grandes para este navegador',
   gNotes:'Notas', gText:'Tu texto', untitled:'Nota sin título', titlePh:'Título', notePh:'Escribí acá, pegá un texto o arrastrá un archivo a este panel.',
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
@@ -630,7 +688,9 @@ function cleanState(){
   S.rewrite = S.rewrite && typeof S.rewrite === 'object' && typeof S.rewrite.before === 'string'
     ? { before: S.rewrite.before, at: asStr(S.rewrite.at, new Date().toISOString()), ai: cleanAI(S.rewrite.ai) } : null;
   S.refs = (Array.isArray(S.refs) ? S.refs : []).filter(r => r && typeof r.text === 'string')
-    .map(r => ({ id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false }));
+    .map(r => { const o = { id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false };
+      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, [0, 1, 2].includes(r.skin) ? { skin: r.skin } : {});
+      return o; }).filter(r => !r.media || r.url || (r.file && r.media !== 'web'));
   if (!S.side || typeof S.side !== 'object') S.side = null;
   S.sideOn = !!S.sideOn;
   S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
@@ -1027,7 +1087,7 @@ const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 function sideOptions(){
   const o = [];
   if (state.rewrite) o.push({ kind: 'before', key: 'before', label: t('sBefore'), text: state.rewrite.before });
-  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, key: 'ref:' + r.id, label: r.name || t('untitled'), text: r.text }));
+  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, key: 'ref:' + r.id, label: r.name || t('untitled'), text: isMedia(r) ? (r.reader && readers.get(r.id)) || '' : r.text, blank: isMedia(r) && !r.reader }));
   if (state.original !== null) o.push({ kind: 'orig', key: 'orig', label: t('sOrig'), text: state.original });
   if (state.side?.kind === 'ver'){ const v = verOf(state.side.id); if (v) o.push({ kind: 'ver', id: v.id, key: 'ver:' + v.id, label: `v${v.v} · ${t(v.reason)}`, text: v.text }); }
   return o;
@@ -1051,7 +1111,7 @@ function ensureSide(){
     SA.srcKey = src.key; SA.cfg = cfgKey(); SA.label = src.label; SA.kind = src.kind;
     sideMemo = '';
   }
-  SA.label = src.label;
+  SA.label = src.label; SA.blank = !!src.blank;
   return src;
 }
 function findHits(text, q){
@@ -1079,7 +1139,7 @@ function renderSide(){
   const el = $('#side');
   el.classList.toggle('on', state.sideOn);
   document.body.classList.toggle('sideon', state.sideOn);
-  if (!state.sideOn){ document.body.classList.remove('sideedit'); return; }
+  if (!state.sideOn){ document.body.classList.remove('sideedit'); renderMedia(null); return; }
   const opts = sideOptions(), sel = $('#sideSel');
   const opt = o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`;
   const notes = opts.filter(o => o.kind === 'ref'), mine = opts.filter(o => o.kind !== 'ref');
@@ -1089,16 +1149,17 @@ function renderSide(){
   if (sel.dataset.h !== ohtml){ sel.innerHTML = ohtml; sel.dataset.h = ohtml; }
   sel.value = SA ? SA.srcKey : '';
   // a note: title line, padlock, and (when unlocked) an editable text
-  const ref = curRefObj(), editable = !!ref && !isLocked(ref);
+  const ref = curRefObj(), media = isMedia(ref), editable = !!ref && !media && !isLocked(ref);
   const lk = $('#sideLock');
-  lk.style.display = ref ? '' : 'none';
+  lk.style.display = ref && !media ? '' : 'none';
   if (ref){ lk.innerHTML = editable ? LOCK_O : LOCK_C; lk.title = editable ? t('tUnlocked') : t('tLocked'); lk.classList.toggle('open', editable); }
   $('#sideDel').style.display = ref ? '' : 'none';
-  $('#sideIns').style.display = SA ? '' : 'none';
+  $('#sideIns').style.display = SA && !SA.blank ? '' : 'none';
+  el.classList.toggle('media', media && !ref.reader); renderMediaBar(ref); renderMedia(ref);
   document.body.classList.toggle('sideedit', editable);
   const ti = $('#sideTitle');
   $('#sideTitleRow').style.display = ref ? '' : 'none';
-  if (ref){ ti.readOnly = !editable; if (tiKey !== SA.srcKey || document.activeElement !== ti){ ti.value = ref.name || ''; tiKey = SA.srcKey; } } else tiKey = '';
+  if (ref){ ti.readOnly = !editable && !media; if (tiKey !== SA.srcKey || document.activeElement !== ti){ ti.value = ref.name || ''; tiKey = SA.srcKey; } } else tiKey = '';
   $('#sideOpenF').style.display = editable && !ref.text ? '' : 'none';
   $('#sed').classList.toggle('editing', editable);
   const sta = $('#sta');
@@ -1124,7 +1185,7 @@ function scrollSideTo(el){
   if (r.top < cr.top + 20 || r.bottom > cr.bottom - 20) sc.scrollTop += r.top - cr.top - cr.height / 3;
 }
 /* a note left with no title and no text disappears when you move away from it */
-function pruneEmpty(keep){ state.refs = state.refs.filter(r => r.id === keep || (r.text || '').trim() || (r.name || '').trim()); }
+function pruneEmpty(keep){ state.refs = state.refs.filter(r => r.id === keep || isMedia(r) || (r.text || '').trim() || (r.name || '').trim()); }
 function openSide(src){
   pruneEmpty(src ? (src.kind === 'ref' ? src.id : null) : state.side?.id);
   if (src) state.side = src;
@@ -1399,7 +1460,7 @@ function updateMap(){
   const A = mapSide === 'side' ? SA : MA;
   const chip = `<span class="chip" style="background:rgb(${colorFor(mapKey).join(',')})"></span>`;
   const over = !mapKey.includes(' ') && A.FAM.get(mapKey)?.length >= A.overTh ? ' · <b>' + t('overused') + '</b>' : '';
-  if (SA){
+  if (SA && !SA.blank){
     // with a text on the side, compare both: the one you are in, in bold
     const part = (name, o, on) => { const x = `${esc(short(name, 26))} ×${o.length} (${t('closeN', o.filter(z => z.close).length)})`; return on ? `<b>${x}</b>` : x; };
     const mo = mapSide === 'main' ? occ : famOcc(mapKey, MA), so = mapSide === 'side' ? occ : famOcc(mapKey, SA);
@@ -1833,7 +1894,7 @@ $('#sideLock').onclick = () => {
 $('#sideDel').onclick = () => {
   const r = curRefObj(); if (!r) return;
   const i = state.refs.indexOf(r);
-  state.refs.splice(i, 1); state.side = null;
+  state.refs.splice(i, 1); state.side = null; dropFrame(r.id);
   if (mapSide === 'side') closeMap(true);
   render(); persist();
   if ((r.text || '').trim() || (r.name || '').trim())
@@ -1879,7 +1940,7 @@ $('#sta').addEventListener('click', () => {
   if (k) openMap(k, sta.selectionStart, 'side'); else if (mapSide === 'side') closeMap();
 });
 $('#sideTitle').addEventListener('input', e => {
-  const r = curRefObj(); if (!r || isLocked(r)) return;
+  const r = curRefObj(); if (!r || (isLocked(r) && !isMedia(r))) return;
   r.name = e.target.value;
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 300);
 });
@@ -1887,9 +1948,12 @@ $('#sideTitle').addEventListener('keydown', e => {
   if (e.key === 'Enter'){ e.preventDefault(); const sta = $('#sta'); if ($('#sed').classList.contains('editing')){ sta.focus(); sta.setSelectionRange(0, 0); } }
 });
 /* the editor you are not in fades a little */
-function updFocus(){ const a = document.activeElement; document.body.classList.toggle('noteon', a === $('#sta') || (a === $('#sideTitle') && !a.readOnly)); }
+function updFocus(){ const a = document.activeElement, inPage = !!a && a.classList.contains('mf');
+  document.body.classList.toggle('mediaon', inPage); if (inPage) $$('.pop').forEach(p => p.style.display = 'none');
+  document.body.classList.toggle('noteon', a === $('#sta') || (a === $('#sideTitle') && !a.readOnly)); }
 document.addEventListener('focusin', updFocus);
 document.addEventListener('focusout', () => setTimeout(updFocus, 0));
+['blur', 'focus'].forEach(n => window.addEventListener(n, () => setTimeout(updFocus, 0)));   // clicks inside a page in the panel
 $('#sideText').addEventListener('click', e => {
   if (!SA) return;
   const s = window.getSelection(); if (s && !s.isCollapsed) return;
@@ -1907,25 +1971,525 @@ $('#sideFind').addEventListener('keydown', e => {
   } else if (e.key === 'Escape' && findQ){ e.stopPropagation(); e.target.value = ''; findQ = ''; renderSide(); }
 });
 
-/* a file opened or dropped on the panel: fills an empty note, or becomes a new one; locked */
-function addFileNote(f){
-  if (!textFileOk(f)){ toast(t('notText')); return; }
-  const r = new FileReader();
-  r.onload = () => {
-    let tx = String(r.result).replace(/\r\n?/g, '\n'); const ss = splitSession(tx); if (ss) tx = ss.body;
-    const name = f.name.replace(/\.(md|txt)$/i, '');
-    const cur = curRefObj();
-    if (cur && !isLocked(cur) && !(cur.text || '').trim()){
-      cur.text = tx; if (!(cur.name || '').trim()) cur.name = name; cur.locked = true;
-      openSide({ kind: 'ref', id: cur.id });
-    } else newNote(tx, name, true);
-    toast(t('fileAdded', short(name, 40)));
-  };
-  r.readAsText(f, 'utf-8');
+/* ---------- links, images and web pages in the panel ----------
+   A reference can also be {media:'img'|'html'|'web'} with a url, or the name of a local file.
+   The session keeps the url or the file name; a copy of each local file stays in this browser (IndexedDB) */
+const IMG_X = /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i, HTML_X = /\.html?$/i, TEXT_X = /\.(md|txt|markdown|text)$/i;
+const MEDIA = ['img', 'html', 'web'], MAX_MEDIA = 25 * 1024 * 1024;
+const isMedia = r => !!r && MEDIA.includes(r.media);
+const files = new Map();     // id → {name, html | blob} · 'loading' · 'missing' · 'broken'
+const readers = new Map();   // id → text of the reader view
+const frames = new Map();    // id → {el, key, used}: pages stay alive while you look at another note, so a quiz keeps its answers
+let themeV = null, frameN = 0, srcFor = null, reading = null;
+
+/* the browser copy */
+let dbP = null;
+const db = () => dbP || (dbP = new Promise((ok, no) => { const q = indexedDB.open('draftshell', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('files'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }));
+const dbDo = (mode, fn) => db().then(d => new Promise((ok, no) => { const tx = d.transaction('files', mode), q = fn(tx.objectStore('files'));
+  tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }));
+const dbGet = k => dbDo('readonly', s => s.get(k)).catch(() => undefined);
+const dbPut = (k, v) => dbDo('readwrite', s => s.put({ ...v, at: Date.now() }, k)).catch(() => {});
+/* copies nobody has used for half a year go */
+function dbTidy(){
+  const keep = new Set(state.refs.flatMap(r => [r.id, 'r:' + r.id])), old = Date.now() - 183 * 864e5;
+  dbDo('readwrite', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (!keep.has(c.key) && !(c.value.at > old)) c.delete(); c.continue(); }; return null; }).catch(() => {});
 }
-$('#sideOpenF').addEventListener('mousedown', e => e.preventDefault());
-$('#sideOpenF').onclick = () => $('#refFile').click();
-$('#refFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) addFileNote(f); };
+async function loadFileOf(r){
+  const st = files.get(r.id);
+  if (st && st !== 'loading') return st;
+  files.set(r.id, 'loading');
+  const v = await dbGet(r.id), ok = v && v.name === r.file && (v.html !== undefined || v.blob);
+  if (files.get(r.id) !== 'loading') return files.get(r.id);   // a new file came in meanwhile
+  files.set(r.id, ok ? v : 'missing');
+  if (ok) dbPut(r.id, v);
+  return files.get(r.id);
+}
+
+/* links */
+function normUrl(x){
+  x = x.trim(); if (!x || /\s/.test(x) || /^(file:|[a-z]:[\\/]|\\\\|\/)/i.test(x)) return '';
+  if (!/^[a-z][a-z\d+.-]*:\/\//i.test(x)) x = 'https://' + x;
+  try { const u = new URL(x); if (!/^https?:$/.test(u.protocol) || !/\.|^localhost$/.test(u.hostname)) return '';
+    if (u.protocol === 'http:' && location.protocol === 'https:') u.protocol = 'https:';
+    return u.href; } catch(e){ return ''; }
+}
+/* pages that have a version made for showing inside another page */
+function special(url){
+  const u = new URL(url), h = u.hostname.replace(/^(www|m)\./, '');
+  let m;
+  if (h === 'docs.google.com'){
+    if (/\/pub(html)?$/.test(u.pathname)){ const s = new URL(url); s.searchParams.set(/pubhtml$/.test(u.pathname) ? 'widget' : 'embedded', 'true'); return { kind: 'doc', name: 'Google Docs', src: s.href }; }
+    if (/^\/forms\//.test(u.pathname)){ const s = new URL(url); s.pathname = s.pathname.replace(/\/edit$/, '/viewform'); s.searchParams.set('embedded', 'true'); return { kind: 'doc', name: 'Google Forms', src: s.href }; }
+    if ((m = u.pathname.match(/^\/(document|presentation|spreadsheets)\/(?:u\/\d+\/)?d\/([\w-]{20,})/))){
+      const base = `https://docs.google.com/${m[1]}/d/${m[2]}/`;
+      return { kind: 'doc', name: { document: 'Google Docs', presentation: 'Google Slides', spreadsheets: 'Google Sheets' }[m[1]], src: base + 'preview',
+        text: base + (m[1] === 'document' ? 'export?format=txt' : m[1] === 'presentation' ? 'export/txt' : 'export?format=csv') };
+    }
+  }
+  if (h === 'drive.google.com' && (m = u.pathname.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{20,})/))) return { kind: 'doc', name: 'Google Drive', src: `https://drive.google.com/file/d/${m[1]}/preview` };
+  m = h === 'youtu.be' ? u.pathname.match(/^\/([\w-]{11})/) : h === 'youtube.com' ? (u.pathname === '/watch' ? [0, u.searchParams.get('v')] : u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)) : null;
+  if (m && m[1]){ const s = parseInt(u.searchParams.get('t') || u.searchParams.get('start') || 0, 10); return { kind: 'video', name: 'YouTube', src: `https://www.youtube.com/embed/${m[1]}${s ? '?start=' + s : ''}` }; }
+  return null;
+}
+function nameOf(url){
+  const s = special(url); if (s) return s.name;
+  const u = new URL(url), host = u.hostname.replace(/^www\./, '');
+  let last = u.pathname.split('/').filter(Boolean).pop() || ''; try { last = decodeURIComponent(last); } catch(e){}
+  last = last.replace(/\.(html?|php|aspx?|png|jpe?g|gif|webp|svg|avif|bmp)$/i, '').replace(/[-_+]+/g, ' ').trim();
+  return last && !/^index$/i.test(last) ? short(last, 60) + ' · ' + host : host;
+}
+const probeImg = (url, ms) => new Promise(ok => { const i = new Image(), end = v => { clearTimeout(tm); ok(v); }; const tm = setTimeout(() => ok(false), ms);
+  i.onload = () => end(true); i.onerror = () => end(false); i.src = url; });
+const fetchT = (url, ms) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal, credentials: 'omit' }).finally(() => clearTimeout(tm)); };
+
+/* put a page, picture or text in the note being filled (an empty one, or one whose file is missing), or in a new one */
+function putRef(props, target){
+  const cur = curRefObj();
+  let r = target && state.refs.find(x => x.id === target);
+  if (!r && cur && !isMedia(cur) && !isLocked(cur) && !(cur.text || '').trim()) r = cur;
+  const { name, ...rest } = props;
+  if (r){ for (const k of ['media', 'url', 'file', 'skin', 'reader']) delete r[k]; readers.delete(r.id); dropFrame(r.id); }
+  else { r = { id: 'n' + Date.now().toString(36) + (uid++), name: '', text: '', locked: true }; state.refs.push(r); }
+  Object.assign(r, { text: '', locked: true }, rest); if (!(r.name || '').trim()) r.name = name;
+  tiKey = '';   // show the new title even if the cursor is on it
+  return r;
+}
+async function addLink(raw, target){
+  const url = normUrl(raw); if (!url) return false;
+  const path = new URL(url).pathname, sp = special(url);
+  let media = 'web', text = null;
+  if (!sp){
+    toast(t('opening'));
+    if (TEXT_X.test(path)) text = await fetchT(url, 8000).then(r => r.ok && !/html/i.test(r.headers.get('content-type') || '') ? r.text() : null).catch(() => null);
+    else if (await probeImg(url, IMG_X.test(path) ? 9000 : 3000)) media = 'img';
+  }
+  const r = putRef(text !== null ? { text: text.replace(/\r\n?/g, '\n'), name: nameOf(url) } : { media, url, name: nameOf(url) }, target);
+  if (sp && sp.kind === 'video') r.skin = 0;
+  files.delete(r.id);
+  findQ = ''; $('#sideFind').value = '';
+  openSide({ kind: 'ref', id: r.id });
+  if (sp && r.name === sp.name) focusTitle(true);   // the page can't tell its title: name it yourself
+  moreMissing();
+  return true;
+}
+/* old web pages in Spanish are often not UTF-8 */
+const decode = buf => { const x = new TextDecoder('utf-8').decode(buf); return x.includes('\ufffd') ? new TextDecoder('windows-1252').decode(buf) : x; };
+const MIME = { svg: 'image/svg+xml', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', bmp: 'image/bmp' };
+/* a file opened or dropped on the panel. Text goes into the session whole; pictures and pages, only by name */
+async function addFileNote(f, target){
+  const kind = IMG_X.test(f.name) ? 'img' : HTML_X.test(f.name) ? 'html' : textFileOk(f) ? 'text' : '';
+  if (!kind || f.size > MAX_MEDIA){ toast(t('notSide')); return null; }
+  let buf; try { buf = await f.arrayBuffer(); } catch(e){ toast(t('notSide')); return null; }
+  let r;
+  if (kind === 'text'){
+    let tx = decode(buf).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); const ss = splitSession(tx); if (ss) tx = ss.body;
+    r = putRef({ text: tx, name: f.name.replace(/\.(md|txt)$/i, '') }, target);
+    toast(t('fileAdded', short(r.name, 40)));
+  } else {
+    const v = { name: f.name }; let name = f.name.replace(/\.[^.]+$/, '');
+    if (kind === 'html'){ v.html = decode(buf); const d = new DOMParser().parseFromString(v.html, 'text/html'); name = short((d.title || '').trim(), 80) || name; }
+    else v.blob = new Blob([buf], { type: MIME[f.name.split('.').pop().toLowerCase()] });
+    r = putRef({ media: kind, file: f.name, name }, target);
+    v.n = ++frameN; files.set(r.id, v); dbPut(r.id, v);
+  }
+  findQ = ''; $('#sideFind').value = '';
+  openSide({ kind: 'ref', id: r.id });
+  return r;
+}
+
+/* the page or picture on screen */
+function dropFrame(id){ const f = frames.get(id); if (!f) return; f.el.remove(); if (f.blob) URL.revokeObjectURL(f.blob); frames.delete(id); }
+const skinOf = r => r.skin ?? 1;
+const lookFor = r => ({ ...themeV, on: skinOf(r) > 0, fonts: [['latin-400-normal', 'normal', 400], ['latin-600-normal', 'normal', 600], ['latin-400-italic', 'italic', 400]]
+  .map(([n, s, w]) => [new URL('assets/fonts/ibm-plex-mono-' + n + '.woff2', location.href).href, s, w]) });
+const sendLook = (r, f) => { try { f.el.contentWindow.postMessage({ ds: 'look', V: lookFor(r) }, '*'); } catch(e){} };
+const looksChanged = () => frames.forEach((f, id) => { const r = state.refs.find(x => x.id === id); if (r && r.media === 'html') sendLook(r, f); });
+/* a local page gets the kit right after <head>, before any script of its own */
+function withKit(html, r){
+  const kit = '<scr' + 'ipt>(' + frameKit + ')(' + JSON.stringify(lookFor(r)).replace(/</g, '\\u003c') + ')<\/scr' + 'ipt>';
+  const m = html.match(/<head(\s[^>]*)?>/i) || html.match(/<html(\s[^>]*)?>/i) || html.match(/<!doctype[^>]*>/i);
+  return m ? html.slice(0, m.index + m[0].length) + kit + html.slice(m.index + m[0].length) : kit + html;
+}
+/* sandboxed: a local page can run its scripts but can't reach your writing */
+const BOX = 'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock allow-presentation';
+function makeFrame(r, key, st){
+  const f = { key };
+  if (r.media === 'img'){
+    const d = f.el = document.createElement('div'), i = new Image(); d.className = 'mf pic'; i.alt = r.name || '';
+    i.onerror = () => { dropFrame(r.id); files.set(r.id, 'broken'); render(); };
+    i.src = r.url || (f.blob = URL.createObjectURL(st.blob));
+    i.onclick = e => { const b = i.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      d.classList.toggle('full'); d.scrollTo(i.offsetWidth * x - d.clientWidth / 2, i.offsetHeight * y - d.clientHeight / 2); };
+    d.appendChild(i);
+  } else {
+    const e = f.el = document.createElement('iframe'); e.className = 'mf ' + r.media; e.title = r.name || '';
+    e.setAttribute('sandbox', r.media === 'web' ? BOX + ' allow-same-origin' : BOX);
+    e.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write');
+    if (r.media === 'html') f.blob = URL.createObjectURL(new Blob([withKit(st.html, r)], { type: 'text/html;charset=utf-8' }));
+    e.src = f.blob || (special(r.url) || { src: r.url }).src;
+  }
+  $('#mdStage').appendChild(f.el);
+  return f;
+}
+const isVideo = r => !!(r && r.media === 'web' && r.url && special(r.url)?.kind === 'video');
+function renderMedia(r){
+  const on = isMedia(r) && !r.reader;
+  let f = null, msg = '';
+  if (on){
+    let st = files.get(r.id);
+    if (!r.url && !st){ loadFileOf(r).then(() => render()); st = 'loading'; }
+    if (st === 'missing') msg = t('mMissing', r.file);
+    else if (st === 'broken') msg = t('mBroken');
+    else if (r.url || st !== 'loading'){
+      const key = r.media + '|' + (r.url || st.n || 0);
+      f = frames.get(r.id);
+      if (!f || f.key !== key){ dropFrame(r.id); f = makeFrame(r, key, st); f.skin = skinOf(r); frames.set(r.id, f); }
+      f.used = Date.now();
+      if (r.media === 'html' && f.skin !== skinOf(r)){ f.skin = skinOf(r); sendLook(r, f); }
+      f.el.dataset.skin = skinOf(r);
+    }
+  }
+  frames.forEach((x, id) => { if (x === f) return; x.el.classList.remove('on'); if (isVideo(state.refs.find(z => z.id === id))) dropFrame(id); });
+  if (f) f.el.classList.add('on');
+  $('#mdStage').classList.toggle('tint', !!f && r.media === 'web' && skinOf(r) > 0);
+  while (frames.size > 6){ const [id] = [...frames].filter(([, x]) => x !== f).sort((a, b) => a[1].used - b[1].used)[0]; dropFrame(id); }
+  $('#mdMsg').style.display = msg ? '' : 'none'; $('#mdMsgT').textContent = msg;
+  $('#mdHint').style.display = on && r.media === 'web' && !special(r.url) ? '' : 'none';
+}
+/* the buttons next to the search box */
+function renderMediaBar(r){
+  const m = isMedia(r), rd = m && r.reader, sk = m ? skinOf(r) : 0;
+  $('#sideFind').style.display = m && !rd ? 'none' : ''; $('#sideFindN').style.display = m && !rd ? 'none' : '';
+  const src = $('#mdSrc'); src.style.display = m && !rd ? '' : 'none';
+  if (m){ src.textContent = r.url ? r.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : r.file; src.title = t('tMdSrc', r.url || r.file); }
+  const bad = m && typeof files.get(r.id) === 'string' && files.get(r.id) !== 'loading';
+  const bs = $('#mdSkin'); bs.style.display = m && !rd && !bad ? '' : 'none'; bs.dataset.l = sk;
+  if (m) bs.title = t('tMdSkin', t(skinName(r)));
+  const br = $('#mdRead'); br.style.display = m && r.media !== 'img' && !isVideo(r) && !bad ? '' : 'none'; br.classList.toggle('open', !!rd); br.classList.toggle('busy', reading === r?.id && !!r);
+  br.title = !m ? '' : rd ? t('tMdPage') : r.media === 'web' ? t('tMdReadW') : t('tMdRead');
+  $('#mdOut').style.display = m && r.url ? '' : 'none';
+}
+const skinName = r => { const s = skinOf(r); return s === 0 ? 'skOrig' : s === 2 ? 'skInv' : 'skTheme'; };
+$('#mdSkin').addEventListener('mousedown', e => e.preventDefault());
+$('#mdSkin').onclick = () => { const r = curRefObj(); if (!isMedia(r)) return;
+  r.skin = r.media === 'html' ? (skinOf(r) ? 0 : 1) : (skinOf(r) + 1) % 3; render(); persist(); toast(t(skinName(r))); };
+const openOut = () => { const r = curRefObj(); if (r && r.url) window.open(r.url, '_blank', 'noopener'); };
+$('#mdOut').onclick = openOut; $('#mdHintOut').onclick = openOut;
+
+/* reader view: only the text, with search, repetitions and the map */
+function htmlText(html, web){
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  d.querySelectorAll('script,style,noscript,template,svg,iframe,object,[hidden]' + (web ? ',nav,header,footer,aside,form,button' : '')).forEach(x => x.remove());
+  const arts = d.querySelectorAll('article'), root = web ? (arts.length === 1 ? arts[0] : d.querySelector('main') || d.body) : d.body;
+  const BLOCK = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DD|DIV|DL|DT|FIELDSET|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|HR|LEGEND|LI|MAIN|NAV|OL|P|PRE|SECTION|TABLE|TR|UL|LABEL|BUTTON|OPTION|SUMMARY)$/;
+  let out = '';
+  const go = (n, pre) => n.childNodes.forEach(c => {
+    if (c.nodeType === 3){ out += pre ? c.data : c.data.replace(/\s+/g, ' '); return; }
+    if (c.nodeType !== 1) return;
+    if (c.nodeName === 'BR'){ out += '\n'; return; }
+    const b = BLOCK.test(c.nodeName), gap = /^(P|H[1-6]|BLOCKQUOTE|UL|OL|TABLE|PRE|SECTION|ARTICLE)$/.test(c.nodeName) ? '\n\n' : '\n';
+    if (b) out += gap; if (c.nodeName === 'LI') out += '- ';
+    go(c, pre || c.nodeName === 'PRE'); if (/^T[DH]$/.test(c.nodeName)) out += '  ';
+    if (b) out += gap;
+  });
+  go(root, false);
+  return tidy(out);
+}
+const tidy = x => x.replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').replace(/\n- \n+/g, '\n- ').replace(/\n{3,}/g, '\n\n').trim();
+const MDL = /\[((?:[^\[\]]|\\.|\[[^\]]*\])*)\]\((?:[^()\s]|\([^()]*\))*(?:\s+"[^"]*")?\)/g;
+/* Markdown to plain text; lines that are only links (menus) go */
+function mdText(md){
+  return tidy(md.replace(/\r/g, '').replace(/\[\\?\[\w+\\?\]\]\([^)]*\)/g, '').replace(/!\[(?:[^\[\]]|\[[^\]]*\])*\]\((?:[^()\s]|\([^()]*\))*(?:\s+"[^"]*")?\)/g, '').split('\n').filter(l => {
+    if (/^\s*([-=*_]{3,}|```.*|\|?[\s:|-]+\|[\s:|-]*)\s*$/.test(l)) return false;
+    const k = l.match(MDL); if (!k) return true;
+    return /[\p{L}\p{N}]/u.test(l.replace(MDL, '').replace(/^\s*([-*+]|\d+\.)\s/, ''));
+  }).map(l => l.replace(MDL, '$1').replace(/^\s*#{1,6}\s+/, '').replace(/^\s*[*+]\s+/, '- ').replace(/^\s*>\s?/, '').replace(/^\||\|$/g, '').replace(/ \| /g, '  ')
+    .replace(/(\*\*|__)(?=\S)(.+?)\1/g, '$2').replace(/(^|[^\p{L}\p{N}\\])[*_](?=\S)([^*_]+?)[*_](?![\p{L}\p{N}])/gu, '$1$2').replace(/`([^`]+)`/g, '$1').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1')).join('\n'));
+}
+async function readText(r){
+  if (r.media === 'html'){ const st = await loadFileOf(r); return st.html !== undefined ? htmlText(st.html) : ''; }
+  const sp = special(r.url);
+  const own = await fetchT(sp?.text || r.url, 8000).then(async x => { if (!x.ok) return ''; const c = x.headers.get('content-type') || '', b = await x.text();
+    return /html/i.test(c) ? (sp ? '' : htmlText(b, true)) : /text\//i.test(c) ? b.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').trim() : ''; }).catch(() => '');
+  if (own && (sp || own.length > 400)) return own;
+  // most sites don't let another page read them: r.jina.ai reads the page and sends back its text
+  const j = await fetchT('https://r.jina.ai/' + (sp?.text || r.url), 40000).then(x => x.ok ? x.text() : '').catch(() => '');
+  return mdText(j.replace(/^[\s\S]*?\nMarkdown Content:\n/, '')) || own;
+}
+async function toReader(){
+  const r = curRefObj(); if (!isMedia(r) || r.media === 'img') return;
+  if (r.reader){ r.reader = false; if (mapSide === 'side') closeMap(true); render(); persist(); return; }
+  if (reading) return;
+  const id = r.id; reading = id; render(); if (r.media === 'web') toast(t('reading'));
+  const tx = await readText(r); reading = null;
+  const now = state.refs.find(x => x.id === id);
+  if (now !== r){ render(); return; }
+  if (!tx && !readers.get(id)){ render(); toast(t('noRead')); return; }
+  if (tx){ readers.set(id, tx); if (r.media === 'web') dbPut('r:' + id, { text: tx }); }
+  r.reader = true; render(); persist();
+  if (state.side?.id === id) $('#sideScroll').scrollTop = 0;
+}
+$('#mdRead').onclick = toReader; $('#mdHintRead').onclick = toReader;
+/* after a reload or a session: the text comes from the browser copy; without one, the page itself is shown */
+function wakeReaders(){
+  state.refs.filter(r => isMedia(r) && r.reader && !readers.has(r.id)).forEach(async r => {
+    const tx = r.media === 'html' ? await readText(r) : (await dbGet('r:' + r.id))?.text;
+    if (tx) readers.set(r.id, tx); else r.reader = false;
+    render();
+  });
+}
+
+/* local files a session names but this browser doesn't have: ask for them */
+async function missingRefs(){
+  const out = []; for (const r of state.refs) if (isMedia(r) && !r.url && await loadFileOf(r) === 'missing') out.push(r);
+  return out;
+}
+async function askMissing(){
+  const m = await missingRefs(); if (!m.length) return;
+  const go = () => openSide({ kind: 'ref', id: m[0].id });
+  if (!state.rewrite && !narrow()) go();
+  toast(m.length === 1 ? t('miss1') : t('missN', m.length), [t('findB'), go]);
+}
+async function moreMissing(){ const m = await missingRefs(); if (!m.length && $('#toast').classList.contains('act')) $('#toast').classList.remove('on', 'act'); if (m.length && m[0].id !== state.side?.id) toast(t('missMore', m.length), [t('findB'), () => openSide({ kind: 'ref', id: m[0].id })]); }
+
+/* the menu: open file / open link */
+function srcMenu(btn, target){
+  const pop = $('#srcPop'); srcFor = target || null;
+  const b = btn.getBoundingClientRect();
+  pop.innerHTML = `<button class="item" data-k="file">${esc(t('openF'))} <small>.txt .md .html · ${esc(t('pics'))}</small></button><button class="item" data-k="link">${esc(t('openL'))} <small>${esc(t('openLs'))}</small></button>`;
+  closeAll(); pop.style.display = 'block';
+  const place = () => { pop.style.left = Math.max(8, Math.min(b.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+    pop.style.top = (b.bottom + 6 + pop.offsetHeight > window.innerHeight - 46 ? Math.max(52, b.top - pop.offsetHeight - 6) : b.bottom + 6) + 'px'; };
+  place();
+  pop.querySelector('[data-k=file]').onclick = () => { closeAll(); pickFile(); };
+  pop.querySelector('[data-k=link]').onclick = () => { linkBox(); place(); };
+}
+const pickFile = () => $('#refFile').click();
+function linkBox(){
+  const pop = $('#srcPop');
+  pop.innerHTML = `<form><input type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"><button class="btn" type="submit">${esc(t('openB'))}</button></form><div class="lm">${esc(t('linkHelp'))}</div>`;
+  const inp = pop.querySelector('input'), id = srcFor, r = id && state.refs.find(x => x.id === id);
+  if (r && r.url){ inp.value = r.url; }
+  inp.focus(); inp.select();
+  pop.querySelector('form').onsubmit = e => { e.preventDefault();
+    if (!normUrl(inp.value)){ pop.querySelector('.lm').textContent = t('badLink'); return; }
+    closeAll(); addLink(inp.value, id); };
+}
+const srcBtn = (sel, target) => { $(sel).addEventListener('mousedown', e => e.preventDefault()); $(sel).onclick = e => { e.stopPropagation(); srcMenu(e.currentTarget, target()); }; };
+srcBtn('#sideOpenF', () => null);
+srcBtn('#mdSrc', () => curRefObj()?.id);
+$('#mdFind').onclick = () => { srcFor = curRefObj()?.id || null; pickFile(); };
+$('#mdLink').onclick = e => { e.stopPropagation(); srcMenu(e.currentTarget, curRefObj()?.id); $('#srcPop [data-k=link]').click(); };
+$('#srcPop').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); closeAll(); } });
+$('#refFile').onchange = async e => {
+  const fs = [...e.target.files], id = srcFor; e.target.value = ''; srcFor = null; if (!fs.length) return;
+  const cur = id && state.refs.find(r => r.id === id), waiting = cur && files.get(id) === 'missing' ? await missingRefs() : [];
+  // several missing files picked at once find their own notes by name
+  const plan = fs.map(f => { const w = waiting.find(r => r.file === f.name); if (w) waiting.splice(waiting.indexOf(w), 1); return [f, w?.id]; });
+  if (id && !plan.some(p => p[1] === id)){ const p = plan.find(p => !p[1]); if (p) p[1] = id; }
+  for (const [f, to] of plan) await addFileNote(f, to);
+  if (id) moreMissing();
+};
+/* messages from a local page in the panel: shortcuts pressed inside it */
+window.addEventListener('message', e => {
+  const d = e.data; if (!d || !d.ds || ![...frames.values()].some(f => f.el.contentWindow && f.el.contentWindow === e.source)) return;
+  if (d.ds === 'rel') toast(t('relLink'));
+  if (d.ds !== 'key') return;
+  if (d.k === 'theme') nextPalette(); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side');
+  else if (d.k === 'save') download('session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
+});
+/* what can't be recoloured from inside. Images: a filter from black and white to two theme colours, keeping a little hue.
+   Pages from other sites: browsers refuse that filter there, so the page is inverted when needed and two layers over it
+   (multiply, then screen) turn its white and black into the theme's colours */
+function setFilters(v, light){
+  const A01 = h => hx(h).map(x => x / 255), lo = light ? v.fg : v.bg, hi = light ? v.bg : v.fg, W = [.299, .587, .114], s = .12;
+  const m = (a, b) => { const A = A01(a), B = A01(b);
+    return A.map((x, i) => W.map((w, j) => ((B[i] - x - s) * w + (i === j ? s : 0)).toFixed(4)).join(' ') + ' 0 ' + x.toFixed(4)).join(' ') + ' 0 0 0 1 0'; };
+  const set = (id, x) => $(id + ' feColorMatrix').setAttribute('values', x);
+  set('#fImg1', m(lo, hi)); set('#fImg2', m(hi, lo));
+  const L0 = A01(lo), H = A01(hi);
+  $('#mdMul').style.background = `rgb(${H.map((h, i) => Math.round(255 * Math.max(0, Math.min(1, (h - L0[i]) / (1 - L0[i] || 1))))).join(',')})`;
+  $('#mdScr').style.background = lo;
+  $('#mdStage').classList.toggle('lt', light);
+}
+
+/* runs inside a local .html file shown in the panel: gives it stand-ins for the browser storage it can't reach there,
+   and recolours it with the theme. Colours become mixes of a few variables, so a theme change only changes the variables */
+function frameKit(V){
+  const W = window, D = document, me = D.currentScript; if (me) me.remove();
+  const mem = () => { const m = new Map(), api = { getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); },
+      removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null };
+    return new Proxy(api, { get: (o, k) => k === 'length' ? m.size : k in o ? o[k] : m.get(k), set: (o, k, v) => { m.set(String(k), String(v)); return true; },
+      deleteProperty: (o, k) => { m.delete(k); return true; }, has: (o, k) => m.has(k) || k in o, ownKeys: () => [...m.keys()],
+      getOwnPropertyDescriptor: (o, k) => m.has(k) ? { value: m.get(k), writable: true, enumerable: true, configurable: true } : undefined }); };
+  for (const n of ['localStorage', 'sessionStorage']) try { W[n].length; } catch(e){ try { Object.defineProperty(W, n, { value: mem(), configurable: true }); } catch(_){} }
+  try { D.cookie; } catch(e){ let c = ''; try { Object.defineProperty(D, 'cookie', { get: () => c, set: v => { c = (c ? c + '; ' : '') + String(v).split(';')[0]; }, configurable: true }); } catch(_){} }
+  for (const n of ['pushState', 'replaceState']){ const f = history[n]; history[n] = function(...a){ try { return f.apply(history, a); } catch(e){} }; }
+  const tell = m => W.parent.postMessage(m, '*');
+  D.addEventListener('click', e => {
+    const a = !e.defaultPrevented && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
+    const h = a.getAttribute('href').trim();
+    if (/^(https?:)?\/\//i.test(h)){ if (a.target !== '_blank'){ e.preventDefault(); W.open(h.replace(/^\/\//, 'https://'), '_blank', 'noopener'); } }
+    else if (h[0] === '#'){   // the browser won't jump inside this kind of page by itself
+      e.preventDefault(); let id = h.slice(1); try { id = decodeURIComponent(id); } catch(_){}
+      const to = id && (D.getElementById(id) || D.getElementsByName(id)[0]); if (to) to.scrollIntoView(); else if (!id || id === 'top') W.scrollTo(0, 0);
+    }
+    else if (h && !/^[a-z][a-z\d+.-]*:/i.test(h)){ e.preventDefault(); tell({ ds: 'rel' }); }
+  });
+  D.addEventListener('keydown', e => {
+    if (e.defaultPrevented) return;
+    const alt = e.altKey && !e.ctrlKey && !e.metaKey, mod = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey;
+    const k = alt && e.code === 'KeyT' ? 'theme' : alt && e.code === 'KeyG' ? 'dim' : mod && e.key.toLowerCase() === 's' ? 'save' : e.key === 'Escape' ? 'esc' : '';
+    if (!k) return;
+    if (k !== 'esc') e.preventDefault();
+    tell({ ds: 'key', k, shift: e.shiftKey });
+  });
+
+  /* ---- colours ---- */
+  const mk = tx => { const s = D.createElement('style'); s.dataset.ds = '1'; s.textContent = tx; (D.head || D.documentElement).appendChild(s); return s; };
+  const veil = V.on ? mk('html{visibility:hidden!important}') : null;
+  const sVars = mk(''), sBase = mk(''), sPage = mk('');
+  let on = !!V.on, dark = false, ready = false;
+  const cx = D.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const read = c => {   // any CSS colour to [r, g, b, alpha]
+    cx.fillStyle = '#010203'; cx.fillStyle = c; const f = String(cx.fillStyle);
+    if (f === '#010203') return null;
+    if (/^#[0-9a-f]{6}$/i.test(f)) return [1, 3, 5].map(i => parseInt(f.slice(i, i + 2), 16)).concat(1);
+    const m = f.match(/^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/); if (m) return m.slice(1).map(Number);
+    cx.clearRect(0, 0, 1, 1); cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255];
+  };
+  const lum = c => (.299 * c[0] + .587 * c[1] + .114 * c[2]) / 255;
+  const accent = (r, g, b) => { const M = Math.max(r, g, b), d = M - Math.min(r, g, b);
+    let h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+    return h < 18 || h >= 325 ? 'err' : h < 70 ? 'punct' : h < 172 ? 'ok' : 'style'; };
+  const memo = new Map();
+  function mapOne(tok, prop){
+    const sh = /shadow/i.test(prop), back = /background|^--/i.test(prop), key = tok + (sh ? '|s' : back ? '|b' : '');
+    if (memo.has(key)) return memo.get(key);
+    let out = tok; const c = /^(currentcolor|transparent)$/i.test(tok) || /var\(/i.test(tok) ? null : read(tok);
+    if (c && c[3] > 0){
+      const [r, g, b, a] = c, y = lum(c), ch = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
+      // soft shadows and the dark veil behind a window stay as they are
+      if (!(ch <= .07 && a < 1 && (sh || (back && y < .3 && a >= .35)))){
+        out = `color-mix(in srgb,var(--ds-lo) ${Math.round((1 - y) * 100)}%,var(--ds-hi))`;
+        if (ch > .07){
+          const s = Math.min(100, Math.round(ch * 130)), w = y > .6 ? 'var(--ds-wl)' : y < .35 ? 'var(--ds-wd)' : back ? 'var(--ds-wm)' : '';
+          out = `color-mix(in srgb,var(--ds-${accent(r, g, b)}) ${w ? `calc(${s}% * ${w})` : s + '%'},${out})`;
+        }
+        if (a < 1) out = `color-mix(in srgb,${out} ${Math.round(a * 100)}%,transparent)`;
+      }
+    }
+    memo.set(key, out); return out;
+  }
+  const TOKS = /url\((?:"[^"]*"|'[^']*'|[^)]*)\)|"[^"]*"|'[^']*'|#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\((?:[^()]|\([^()]*\))*\)|(?<![\w-])[a-z]{3,20}(?![\w(-])/gi;
+  const PROP = /color|background|border|outline|shadow|fill|stroke|^--|decoration|column-rule|filter|mask/i;
+  const mapVal = (v, p) => v.includes('--ds-') ? v : v.replace(TOKS, x => /^(url\(|["'])/i.test(x) ? x : mapOne(x, p));
+  const SHORT = ['background', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-color', 'outline', 'text-decoration', 'column-rule'];
+  function doStyle(st, store){
+    for (const [p, x] of store) if (st.getPropertyValue(p) !== x.set) store.delete(p);   // the page changed it since
+    const names = new Set(st); SHORT.forEach(p => { if (/var\(/.test(st.getPropertyValue(p))) names.add(p); });
+    for (const p of names){
+      if (!PROP.test(p)) continue;
+      const v = st.getPropertyValue(p); if (!v || v.includes('--ds-')) continue;
+      const n = mapVal(v, p); if (n === v) continue;
+      const pr = st.getPropertyPriority(p); st.setProperty(p, n, pr);
+      store.set(p, { was: v, pr, set: st.getPropertyValue(p) });
+    }
+  }
+  const undo = (st, store) => { for (const [p, x] of store) if (st.getPropertyValue(p) === x.set) st.setProperty(p, x.was, x.pr); store.clear(); };
+  const rules = new Map(), seen = new WeakSet(), els = new Map(), ATTR = ['fill', 'stroke', 'stop-color'];
+  function walk(list){ for (const r of list){
+    if (r.style){ if (!rules.has(r.style)) rules.set(r.style, new Map()); doStyle(r.style, rules.get(r.style)); }
+    if (r.styleSheet){ try { walk(r.styleSheet.cssRules); } catch(e){} }
+    if (r.cssRules) walk(r.cssRules); } }
+  function sheets(){ for (const s of D.styleSheets){
+    const o = s.ownerNode; if (seen.has(s) || (o && o.dataset && o.dataset.ds)) continue;
+    let l; try { l = s.cssRules; } catch(e){
+      // a stylesheet from another site can't be read: get a copy of it
+      seen.add(s);
+      if (s.href) fetch(s.href).then(r => r.ok ? r.text() : Promise.reject()).then(tx => {
+        const n = D.createElement('style'); n.textContent = tx.replace(/url\(\s*(['"]?)(?!data:|https?:|\/\/|#)([^'")]+)\1\s*\)/gi, (m, q, u) => `url("${new URL(u, s.href).href}")`);
+        o.after(n); s.disabled = true; if (on){ sheets(); measure(); }
+      }).catch(() => {});
+      continue;
+    }
+    seen.add(s); walk(l); } }
+  function doEl(el){
+    if (!el.style || (el.dataset && el.dataset.ds)) return;
+    const at = ATTR.filter(a => el.hasAttribute(a)), bgc = el.getAttribute('bgcolor');
+    if (!el.style.length && !at.length && !bgc) return;
+    if (!els.has(el)) els.set(el, { css: new Map(), at: new Map() });
+    const rec = els.get(el);
+    if (bgc && !el.style.backgroundColor) el.style.backgroundColor = bgc;
+    doStyle(el.style, rec.css);
+    at.forEach(a => { const v = el.getAttribute(a), n = mapVal(v, a); if (n !== v){ rec.at.set(a, { was: v, set: n }); el.setAttribute(a, n); } });
+  }
+  const FONT = '"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace';
+  function vars(probe){
+    const lo = probe ? '#000' : dark ? V.bg : V.fg, hi = probe ? '#fff' : dark ? V.fg : V.bg;
+    sVars.textContent = `html{--ds-lo:${lo};--ds-hi:${hi};--ds-bg:${V.bg};--ds-fg:${V.fg};--ds-err:${V.err};--ds-punct:${V.punct};--ds-style:${V.style};--ds-ok:${V.ok};` +
+      `--ds-wl:${dark ? 1 : .35};--ds-wd:${dark ? .35 : 1};--ds-wm:${dark ? .5 : 1};color-scheme:${V.light ? 'light' : 'dark'}!important;scrollbar-width:thin;scrollbar-color:${V.faint} transparent;accent-color:${V.style}}` +
+      (probe ? '*{transition:none!important}' : '');
+    sBase.textContent = V.fonts.map(f => `@font-face{font-family:"IBM Plex Mono";font-style:${f[1]};font-weight:${f[2]};font-display:swap;src:url("${f[0]}") format("woff2")}`).join('') +
+      `*:not([class*="icon" i]):not([class*="fa-"]){font-family:${FONT}!important}*,*::before,*::after{border-radius:0!important}` +
+      ':where(html){color:var(--ds-lo)}:where(a:link,a:visited){color:var(--ds-style)}' +
+      ':where(button,select,textarea,input:not([type=range],[type=checkbox],[type=radio])){color:var(--ds-fg);background:color-mix(in srgb,var(--ds-fg) 7%,var(--ds-bg));border:1px solid color-mix(in srgb,var(--ds-fg) 35%,var(--ds-bg))}' +
+      ':where(hr){border:0;border-top:1px solid color-mix(in srgb,var(--ds-fg) 18%,var(--ds-bg))}';
+  }
+  /* is the page light or dark right now? Asked again when it changes its own theme, so it always ends up like Draftshell's */
+  function measure(){
+    if (!on || !D.body) return;
+    sPage.textContent = ''; vars(true);
+    const b = getComputedStyle(D.body), h = getComputedStyle(D.documentElement);
+    const solid = x => { const c = read(x); return c && c[3] > .5 ? c : null; };
+    const bg = solid(b.backgroundColor) || solid(h.backgroundColor), tx = read(b.color) || [0, 0, 0, 1];
+    const pic = b.backgroundImage !== 'none' || h.backgroundImage !== 'none';
+    dark = bg ? lum(bg) < lum(tx) : lum(tx) > .5;
+    const plain = !pic && (!bg || Math.max(bg[0], bg[1], bg[2]) - Math.min(bg[0], bg[1], bg[2]) < 26);
+    if (plain) sPage.textContent = 'html,body{background:var(--ds-bg)!important}';
+    vars(true); D.body.offsetWidth; vars(false);
+  }
+  const pause = fn => { obs.disconnect(); try { fn(); } finally { obs.observe(D, OBS); } };
+  const OBS = { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'fill', 'stroke', 'class', 'data-theme', 'data-mode', 'data-bs-theme'] };
+  const obs = new MutationObserver(ms => {
+    if (!on || !ready) return;
+    let sh = false, me = false; const todo = new Set();
+    for (const m of ms){
+      if (m.type === 'attributes'){ if (m.target === D.documentElement || m.target === D.body) me = true; if (m.attributeName === 'style' || m.attributeName === 'fill' || m.attributeName === 'stroke') todo.add(m.target); continue; }
+      if (m.target.nodeName === 'STYLE') sh = true;
+      m.addedNodes.forEach(n => { if (n.nodeType !== 1) return;
+        if (/^(STYLE|LINK)$/.test(n.nodeName)){ sh = true; if (n.nodeName === 'LINK') n.addEventListener('load', () => { if (on) pause(sheets); }); }
+        else { todo.add(n); n.querySelectorAll('[style],[fill],[stroke],[stop-color],[bgcolor]').forEach(x => todo.add(x)); if (n.querySelector('style')) sh = true; } });
+    }
+    pause(() => { if (sh) sheets(); todo.forEach(doEl); if (me) measure(); });
+  });
+  function paint(){
+    pause(() => {
+      [sBase, sVars, sPage].forEach(s => { s.disabled = !on; });
+      if (on){
+        for (const [st, store] of rules) doStyle(st, store);
+        sheets(); D.querySelectorAll('[style],[fill],[stroke],[stop-color],[bgcolor]').forEach(doEl); measure();
+      } else {
+        for (const [st, store] of rules) undo(st, store);
+        for (const [el, rec] of els){ undo(el.style, rec.css); rec.at.forEach((x, a) => { if (el.getAttribute(a) === x.set) el.setAttribute(a, x.was); }); }
+        els.clear();
+        sVars.textContent = sBase.textContent = sPage.textContent = '';
+      }
+    });
+  }
+  const go = () => { if (!ready){ ready = true; try { paint(); } catch(e){} } if (veil) veil.remove(); };
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+  setTimeout(() => { if (veil) veil.remove(); }, 2500);
+  W.addEventListener('load', () => { if (on) pause(() => { sheets(); measure(); }); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => pause(measure));
+  W.addEventListener('message', e => {
+    if (e.source !== W.parent || !e.data || e.data.ds !== 'look') return;
+    const was = on; V = e.data.V; on = !!V.on;
+    if (!ready) return;
+    if (on !== was) paint(); else if (on) pause(() => vars(false));
+  });
+}
 
 /* ---------- dictionary menu: F2, Ctrl + right-click, or the "dict." button ---------- */
 const camW = w => encodeURIComponent(w.toLowerCase().replace(/\s+/g, '-'));
@@ -2142,6 +2706,8 @@ function applyTheme(){
   let el = document.getElementById('themeVars');
   if (!el){ el = document.createElement('style'); el.id = 'themeVars'; document.head.appendChild(el); }
   el.textContent = 'html{' + Object.entries(v).map(([k, x]) => `--${k}:${x}`).join(';') + '}';
+  themeV = { bg, fg, err, punct, style, ok: ['#3d7a45', '#9fdcae', '#7fc08f'][mi], faint: v.faint, light };
+  setFilters(themeV, light); looksChanged();
   const r = document.documentElement;
   r.dataset.theme = state.theme; r.dataset.palette = state.palette;
   if (hc) r.dataset.contrast = 'high'; else delete r.dataset.contrast;
@@ -2166,7 +2732,8 @@ function download(kind){
     const data = { app: 'Draftshell', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
       suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
-      refs: state.refs.map(({ id, name, text, locked }) => ({ id, name, text, locked: locked !== false })),
+      refs: state.refs.map(({ id, name, text, locked, media, url, file, skin, reader }) => media
+        ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined } : { id, name, text, locked: locked !== false }),
       rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
     content = ta.value + '\n\n<!-- draftshell\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
     name = baseName() + ' session.md';
@@ -2213,7 +2780,9 @@ function loadFile(f){
         if (d.textLang) state.textLang = d.textLang;
         // references from the session join the ones already here (same text = same reference)
         if (Array.isArray(d.refs)) d.refs.forEach(r => {
-          if (!r || typeof r.text !== 'string' || state.refs.some(x => x.text === r.text)) return;
+          if (!r || typeof r.text !== 'string') return;
+          if (isMedia(r)){ if (!state.refs.some(x => isMedia(x) && (x.id === r.id || (r.url && x.url === r.url)))) state.refs.push({ ...r, id: String(r.id || 'r' + Date.now().toString(36) + (uid++)) }); return; }
+          if (state.refs.some(x => !isMedia(x) && x.text === r.text)) return;
           let id = String(r.id || 'r' + Date.now().toString(36)); while (state.refs.some(x => x.id === id)) id += 'x';
           state.refs.push({ id, name: String(r.name || t('reference')), text: r.text, locked: r.locked !== false });
         });
@@ -2228,15 +2797,16 @@ function loadFile(f){
     }
     ta.value = text; closeMap(true); hideCard(); syncSettings(); render(); persist(); window.scrollTo(0, 0);
     toast(damaged ? t('damaged') : t('opened', f.name));
+    wakeReaders(); askMissing();
   };
   r.readAsText(f, 'utf-8');
 }
 let dragN = 0;
-window.addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')){ dragN++; $('#drop').style.display = 'block'; } });
-window.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; $('#drop').style.display = 'none'; } });
+window.addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')){ dragN++; $('#drop').style.display = 'block'; document.body.classList.add('dragging'); } });
+window.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; $('#drop').style.display = 'none'; document.body.classList.remove('dragging'); } });
 window.addEventListener('dragover', e => e.preventDefault());
 window.addEventListener('drop', e => {
-  dragN = 0; $('#drop').style.display = 'none';
+  dragN = 0; $('#drop').style.display = 'none'; document.body.classList.remove('dragging');
   const f = e.dataTransfer?.files?.[0]; if (!f) return;   // dragging text inside an editor still works
   e.preventDefault();
   if (state.sideOn && $('#side').contains(e.target)) addFileNote(f); else loadFile(f);
@@ -2254,6 +2824,7 @@ function toast(s, act){
 
 /* start */
 restore(); if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
+wakeReaders(); setTimeout(dbTidy, 4000);
 if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); sizeSta(); if (mapKey) drawMap(); });
 ta.focus();
 
