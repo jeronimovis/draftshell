@@ -29,14 +29,15 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 - **Repetitions and word families.** Words repeated close together share a colour. Words with the same root count as one: *cansado, cansaba, cansador*.
 - **Repetition map.** Click a repeated word to see a small drawing of the whole text with every use marked. During a rewrite it compares both texts: how often a word came up before, and how often it comes up now.
 - **Overused words**, a **most used words** list, and **long sentences** shaded, with the word count in the status line. In settings you can change the sentence length and the repetition range, and switch off each kind of mark.
+- **Formatting that travels with the text.** Type `#` for a heading, `*italics*`, `**bold**`, `~~strikethrough~~`, `>` for a quote or `---` for a bar, and see it in place as you write. Copy your text into Word or Google Docs, or download a Word file, and it arrives formatted, with headings that fill the document outline. Text pasted from Word or Google Docs keeps its headings, italics and bold. The symbols come from Markdown, and each line stays its own paragraph, so dialogue keeps its shape.
 - **Spellcheck with any AI.** A free alternative to Grammarly or LanguageTool. Copy the prompt, paste it into Claude, Gemini, ChatGPT or any other AI, and paste the answer back. Each suggestion appears as an underline on the exact word, comma or space that changes: red for errors, amber for punctuation, blue for style. Click it, read the explanation, then Accept or Ignore.
 - **Built-in rules.** Double spaces, `...` → `…`, spaces before punctuation, repeated words, dialogue hyphens → raya (—), and more. Instant, with no AI.
 - **Fiction toolbar.** Raya, « », “ ”, …, ¿ ?, ¡ !, plus one-click dialogue and quote conversion.
 - **Dictionaries.** Ctrl + right-click a word, or press F2, to look it up in the RAE's DLE, WordReference or Cambridge: definitions, synonyms and translation, in a new tab. Spanish dictionaries come first in a Spanish text, English ones in an English text.
-- **Files and versions.** Every download is a .txt file that opens anywhere: everything, to continue later (text, suggestions, notes, versions, a rewrite in progress), only the text, or the list of links in your notes panel. Every text you replace is kept in versions, with date and time.
+- **Files and versions.** Download everything, to continue later (text, suggestions, notes, versions, a rewrite in progress), only the text, or the list of links in your notes panel, as .txt files that open anywhere. For the final layout, download a Word file with your formatting. Every text you replace is kept in versions, with date and time.
 - **Spanish and English.** The interface and the rules follow your device's language, or the one you choose.
 - **Eight colour themes, three modes.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox and Typewriter, each in light, mid and dark. Alt + T changes the theme. Draftshell dark by default. High contrast, in settings, brightens the buttons and labels in all of them.
-- **Keyboard shortcuts.** Accept, ignore, move between suggestions, save and more. Press Ctrl + K to see them all.
+- **Keyboard shortcuts.** Italics, bold, accept, ignore, move between suggestions, save and more. Press Ctrl + K to see them all.
 - **Offline and on your phone.** After your first visit, Draftshell opens without internet, and you can install it as an app with its own icon. Web links, dictionaries and AI chats still need a connection. On a phone, the side panel covers the whole screen.
 
 ### How to use it
@@ -46,6 +47,7 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 3. Click **notes** to open the side panel and write notes. In a blank note, **open…** adds a file or a link as a reference.
 4. To spellcheck, click **spellcheck**, pick an AI from the menu and paste the prompt there. Copy the AI's whole answer, click **results**, paste it and click **Apply**. Then click the underlines to accept or ignore each suggestion.
 5. Press **Ctrl + S** to download a copy with everything in it. To continue later, open it with the folder icon.
+6. For the final layout, copy your text and paste it into Word or Google Docs, or click the floppy icon and choose **For Word or Google Docs**.
 
 The full guide is in the [reference](https://jeronimovis.github.io/draftshell/reference.html).
 
@@ -76,14 +78,15 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 - **Repeticiones y familias de palabras.** Las palabras repetidas cerca comparten un color. Las que tienen la misma raíz cuentan como una: *cansado, cansaba, cansador*.
 - **Mapa de repeticiones.** Hacé clic en una palabra repetida para ver un dibujo chico de todo el texto con cada aparición marcada. Durante una reescritura compara los dos textos: cuántas veces aparecía una palabra antes y cuántas aparece ahora.
 - **Palabras sobreusadas**, una lista de **palabras más usadas** y **oraciones largas** sombreadas, con la cantidad de palabras en la línea de estado. En ajustes podés cambiar el largo de oración y el rango de repetición, y desactivar cada tipo de marca.
+- **Formato que viaja con el texto.** Escribí `#` para un título, `*itálicas*`, `**negrita**`, `~~tachado~~`, `>` para una cita o `---` para una barra, y lo ves en su lugar mientras escribís. Copiá tu texto a Word o Google Docs, o descargá un archivo de Word, y llega con su formato, con títulos que arman el esquema del documento. Un texto pegado desde Word o Google Docs conserva sus títulos, itálicas y negritas. Los símbolos vienen de Markdown, y cada línea sigue siendo su propio párrafo, así los diálogos mantienen su forma.
 - **Revisión ortográfica con cualquier IA.** Una alternativa gratis a Grammarly o LanguageTool. Copiá el prompt, pegalo en Claude, Gemini, ChatGPT o cualquier otra IA, y pegá la respuesta. Cada sugerencia aparece subrayada justo en la palabra, la coma o el espacio que cambia: rojo para errores, ámbar para puntuación, azul para estilo. Hacé clic, leé la explicación y elegí Aceptar o Ignorar.
 - **Reglas incorporadas.** Espacios dobles, `...` → `…`, espacios antes de los signos, palabras repetidas, guiones de diálogo → raya (—), y más. Al instante, sin IA.
 - **Barra para ficción.** Raya, « », “ ”, …, ¿ ?, ¡ !, y conversión de diálogos y comillas con un clic.
 - **Diccionarios.** Ctrl + clic derecho sobre una palabra, o F2, para buscarla en el DLE de la RAE, WordReference o Cambridge: definiciones, sinónimos y traducción, en una pestaña nueva. En un texto en español van primero los diccionarios en español; en uno en inglés, los de inglés.
-- **Archivos y versiones.** Todas las descargas son archivos .txt que se abren en cualquier lado: todo, para seguir después (texto, sugerencias, notas, versiones, una reescritura en curso), solo el texto, o la lista de links de tu panel de notas. Cada texto que reemplazás queda en versiones, con fecha y hora.
+- **Archivos y versiones.** Descargá todo, para seguir después (texto, sugerencias, notas, versiones, una reescritura en curso), solo el texto, o la lista de links de tu panel de notas, en archivos .txt que se abren en cualquier lado. Para la versión final, descargá un archivo de Word con tu formato. Cada texto que reemplazás queda en versiones, con fecha y hora.
 - **Español e inglés.** La interfaz y las reglas siguen el idioma de tu dispositivo, o el que elijas.
 - **Ocho temas de colores, tres modos.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox y Typewriter, cada uno en claro, medio y oscuro. Alt + T cambia el tema. Draftshell oscuro por defecto. El alto contraste, en ajustes, hace más brillantes los botones y las etiquetas en todos.
-- **Atajos de teclado.** Aceptar, ignorar, pasar de una sugerencia a otra, guardar y más. Apretá Ctrl + K para verlos todos.
+- **Atajos de teclado.** Itálicas, negrita, aceptar, ignorar, pasar de una sugerencia a otra, guardar y más. Apretá Ctrl + K para verlos todos.
 - **Sin conexión y en el teléfono.** Después de tu primera visita, Draftshell se abre sin internet, y lo podés instalar como una aplicación con su ícono. Los links web, los diccionarios y los chats de IA sí necesitan conexión. En el teléfono, el panel lateral ocupa toda la pantalla.
 
 ### Cómo se usa
@@ -93,6 +96,7 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 3. Hacé clic en **notas** para abrir el panel lateral y escribir notas. En una nota en blanco, **abrir…** agrega un archivo o un link como referencia.
 4. Para revisar la ortografía, hacé clic en **ortografía**, elegí una IA del menú y pegá ahí el prompt. Copiá la respuesta completa de la IA, hacé clic en **resultados**, pegala y hacé clic en **Aplicar**. Después hacé clic en los subrayados para aceptar o ignorar cada sugerencia.
 5. Apretá **Ctrl + S** para descargar una copia con todo. Para seguir después, abrila con el ícono de carpeta.
+6. Para armar la versión final, copiá tu texto y pegalo en Word o Google Docs, o hacé clic en el ícono de disquete y elegí **Para Word o Google Docs**.
 
 La guía completa está en la [referencia](https://jeronimovis.github.io/draftshell/reference.html).
 

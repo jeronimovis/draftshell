@@ -163,6 +163,9 @@ li{margin-bottom:4px}
 .srch{border:1px solid var(--a-line);padding:2px 6px;font-size:9.5px;margin-bottom:7px;color:var(--a-dim);display:flex;justify-content:space-between}
 .tg{color:var(--punct)}
 .hit{outline:1px solid var(--a-dim)}.hit.c{outline:2px solid var(--a-fg)}
+.fm{color:var(--a-dim)}.fh{color:var(--punct);font-weight:600}
+.paper{flex:1;min-width:0;max-width:210px;background:#fff;color:#222;padding:14px 16px 20px;font:11.5px/1.6 Georgia,"Times New Roman",serif}
+.paper b{display:block;font-size:17px;line-height:1.3;margin-bottom:6px}
 .caret{display:inline-block;width:1px;height:12px;background:var(--a-fg);vertical-align:middle}
 .label{position:absolute;font-size:9px;color:var(--ring);text-transform:uppercase;letter-spacing:.08em}
 
@@ -201,6 +204,7 @@ footer a{color:var(--fg)}
     <li><a href="#rewrite"><en>Rewriting</en><es>Reescritura</es></a></li>
     <li><a href="#spell"><en>Spellcheck</en><es>Revisión ortográfica</es></a></li>
     <li><a href="#notes"><en>Notes and references</en><es>Notas y referencias</es></a></li>
+    <li><a href="#format"><en>Formatting</en><es>Formato</es></a></li>
     <li><a href="#tools"><en>Writing tools</en><es>Herramientas de escritura</es></a></li>
     <li><a href="#files"><en>Files and versions</en><es>Archivos y versiones</es></a></li>
     <li><a href="#settings"><en>Settings and themes</en><es>Ajustes y temas</es></a></li>
@@ -604,6 +608,67 @@ https://…</es></div></div>
   <div class="tip"><p><en>While you type in a note, your text fades a little, and the note fades when you go back to your text, so you always know where you're writing. <kbd>Esc</kbd> in a note takes you back to your text.</en><es>Mientras escribís en una nota, tu texto se atenúa un poco, y la nota se atenúa cuando volvés a tu texto, así siempre sabés dónde estás escribiendo. <kbd>Esc</kbd> en una nota te devuelve a tu texto.</es></p><p><en>On a computer you can also dim either side yourself: the small square next to the search box, or <kbd>Alt</kbd>+<kbd>G</kbd>, goes through normal, dim and ghost for the panel; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> does the same for your text. A note you're typing in always shows at full strength.</en><es>En la computadora también podés atenuar cualquiera de los dos lados: el cuadradito junto al buscador, o <kbd>Alt</kbd>+<kbd>G</kbd>, pasa el panel por normal, atenuado y fantasma; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> hace lo mismo con tu texto. Una nota en la que estás escribiendo siempre se ve entera.</es></p></div>
 </section>
 
+<!-- ============ FORMATTING ============ -->
+<section id="format">
+  <h2><en>Formatting</en><es>Formato</es> <small><en>headings, italics and bold that travel to Word and Google Docs</en><es>títulos, itálicas y negritas que viajan a Word y Google Docs</es></small></h2>
+  <p class="lead"><en>Mark a heading or a word in italics once, while you write, and it's already done when you lay out the final document. You type a few symbols, the same ones as in Markdown, and Draftshell shows the result in place.</en><es>Marcá un título o una palabra en itálicas una sola vez, mientras escribís, y ya está hecho cuando armás el documento final. Escribís unos pocos símbolos, los mismos de Markdown, y Draftshell muestra el resultado en su lugar.</es></p>
+  <div class="steps">
+    <div class="step wide">
+      <div class="art"><div class="col">
+        <p class="fh" style="margin:0 0 6px"><span class="fm">#</span> <en>The lighthouse</en><es>El faro</es></p>
+        <p style="margin:0"><en>It hadn’t worked for years. <span class="fm">*</span><i>Nobody goes up there</i><span class="fm">*</span>, I thought, and I <span class="fm">**</span><b>said nothing</b><span class="fm">**</span>.</en><es>No funcionaba hacía años. <span class="fm">*</span><i>Ahí no sube nadie</i><span class="fm">*</span>, pensé, y <span class="fm">**</span><b>no dije nada</b><span class="fm">**</span>.</es></p>
+        <div style="height:1px;background:var(--a-dim);margin:13px 0"></div>
+        <p style="margin:0;border-left:2px solid var(--a-faint);padding-left:10px;color:#a3a3a3"><span class="fm">&gt;</span> <en>Dear Nata: I’m writing from the kitchen, with the light on.</en><es>Querida Ñata: te escribo desde la cocina, con la luz prendida.</es></p>
+      </div></div>
+      <h3><span class="n">1</span><en>Type the symbols</en><es>Escribí los símbolos</es></h3>
+      <p><en><code>#</code> and a space at the start of a line make a heading, <code>*asterisks*</code> make italics, <code>---</code> alone on its line draws a bar between sections. The table below has them all. The symbols stay in your text, dimmed. They work in your notes too, and references and older versions show their formatting. Word counts and repetitions leave the symbols out.</en><es><code>#</code> y un espacio al principio de la línea hacen un título, los <code>*asteriscos*</code> hacen itálicas, <code>---</code> solo en su línea dibuja una barra entre secciones. La tabla de abajo los tiene todos. Los símbolos quedan en tu texto, atenuados. También funcionan en tus notas, y las referencias y las versiones anteriores muestran su formato. La cuenta de palabras y las repeticiones dejan los símbolos afuera.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="text-align:center;line-height:2.1">
+        <en>and I <span style="background:rgba(255,255,255,.14)">said nothing</span></en><es>y <span style="background:rgba(255,255,255,.14)">no dije nada</span></es><br>
+        <span class="btn" style="line-height:1.6">Ctrl</span> + <span class="btn ring" style="line-height:1.6">B</span><br>
+        <en>and I <span class="fm">**</span><b>said nothing</b><span class="fm">**</span></en><es>y <span class="fm">**</span><b>no dije nada</b><span class="fm">**</span></es>
+      </div></div>
+      <h3><span class="n">2</span><en>Or use the keyboard</en><es>O usá el teclado</es></h3>
+      <p><en>Select some words and press <kbd>Ctrl</kbd>+<kbd>I</kbd> for italics or <kbd>Ctrl</kbd>+<kbd>B</kbd> for bold; press it again to remove it. With nothing selected, press it, type, and press it again to go on in plain text.</en><es>Seleccioná unas palabras y apretá <kbd>Ctrl</kbd>+<kbd>I</kbd> para itálicas o <kbd>Ctrl</kbd>+<kbd>B</kbd> para negrita; apretalo de nuevo para sacarlo. Sin nada seleccionado, apretalo, escribí, y apretalo otra vez para seguir en texto común.</es></p>
+    </div>
+    <div class="step">
+      <div class="art">
+        <div><div class="file"><b>Docs</b></div><span class="cap"><en>copy</en><es>copiar</es></span></div>
+        <span class="arrow">→</span>
+        <div style="min-width:0"><span class="fh"><span class="fm">##</span> <en>Part two</en><es>Segunda parte</es></span><br><en>It was <span class="fm">*</span><i>his</i><span class="fm">*</span> idea.</en><es>Fue idea <span class="fm">*</span><i>suya</i><span class="fm">*</span>.</es></div>
+      </div>
+      <h3><span class="n">3</span><en>Bring a text in</en><es>Traé un texto</es></h3>
+      <p><en>Copy it in Word, Google Docs or a web page and paste it here: its headings, italics, bold and strikethrough turn into symbols. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pastes the words alone.</en><es>Copialo en Word, Google Docs o una página web y pegalo acá: sus títulos, itálicas, negritas y tachados se convierten en símbolos. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> pega solo las palabras.</es></p>
+    </div>
+    <div class="step wide">
+      <div class="art" style="gap:18px">
+        <div style="flex:1;min-width:0">
+          <span class="fh"><span class="fm">#</span> <en>The lighthouse</en><es>El faro</es></span><br>
+          <en><span class="fm">*</span><i>Nobody goes up there</i><span class="fm">*</span>, I thought.</en><es><span class="fm">*</span><i>Ahí no sube nadie</i><span class="fm">*</span>, pensé.</es>
+        </div>
+        <span class="arrow">→</span>
+        <div class="paper"><b><en>The lighthouse</en><es>El faro</es></b><en><i>Nobody goes up there</i>, I thought.</en><es><i>Ahí no sube nadie</i>, pensé.</es></div>
+      </div>
+      <h3><span class="n">4</span><en>Take it to Word or Google Docs</en><es>Llevalo a Word o Google Docs</es></h3>
+      <p><en>Select your text, copy it and paste it there: the symbols become formatting. Or click the floppy icon and choose <b>For Word or Google Docs</b> to download a Word file (.docx, A5 page); in Google Docs, upload it to Drive and open it. Headings arrive as Heading 1 to Heading 6, so they show up in the outline, can build a table of contents, and change all together when you edit the style. Programs that only take plain text, like Notepad, get the text with its symbols.</en><es>Seleccioná tu texto, copialo y pegalo ahí: los símbolos se convierten en formato. O hacé clic en el ícono de disquete y elegí <b>Para Word o Google Docs</b> para descargar un archivo de Word (.docx, página A5); en Google Docs, subilo a Drive y abrilo. Los títulos llegan como Título 1 a Título 6, así que aparecen en el esquema, pueden armar un índice y cambian todos juntos cuando editás el estilo. Los programas que solo aceptan texto plano, como el Bloc de notas, reciben el texto con sus símbolos.</es></p>
+    </div>
+  </div>
+
+  <h4><en>The symbols</en><es>Los símbolos</es></h4>
+  <table>
+    <tr><th><en>You type</en><es>Escribís</es></th><th><en>What it is</en><es>Qué es</es></th><th><en>In Word and Google Docs</en><es>En Word y Google Docs</es></th></tr>
+    <tr><td><code># <en>Heading</en><es>Título</es></code></td><td><en>A heading. One <code>#</code> for the biggest, up to six. All of them have the same size in Draftshell; the number of <code>#</code> and the colour tell them apart.</en><es>Un título. Un <code>#</code> para el más grande, hasta seis. En Draftshell todos tienen el mismo tamaño; se distinguen por la cantidad de <code>#</code> y el color.</es></td><td><en>Heading 1 to Heading 6</en><es>Título 1 a Título 6</es></td></tr>
+    <tr><td><code>*<en>word</en><es>palabra</es>*</code></td><td><en>Italics. <code>_word_</code> works too.</en><es>Itálicas. <code>_palabra_</code> también funciona.</es></td><td><i><en>italics</en><es>itálicas</es></i></td></tr>
+    <tr><td><code>**<en>word</en><es>palabra</es>**</code></td><td><en>Bold. With three asterisks, bold italics.</en><es>Negrita. Con tres asteriscos, negrita itálica.</es></td><td><b><en>bold</en><es>negrita</es></b></td></tr>
+    <tr><td><code>~~<en>word</en><es>palabra</es>~~</code></td><td><en>Strikethrough, for something you may cut.</en><es>Tachado, para algo que quizás saques.</es></td><td><s><en>strikethrough</en><es>tachado</es></s></td></tr>
+    <tr><td><code>&gt; <en>text</en><es>texto</es></code></td><td><en>A quote: a letter, an epigraph, a message. Put <code>&gt;</code> on each of its lines.</en><es>Una cita: una carta, un epígrafe, un mensaje. Poné <code>&gt;</code> en cada una de sus líneas.</es></td><td><en>An indented paragraph</en><es>Un párrafo con sangría</es></td></tr>
+    <tr><td><code>---</code></td><td><en>A bar between sections, alone on its line.</en><es>Una barra entre secciones, sola en su línea.</es></td><td><en>A horizontal line</en><es>Una línea horizontal</es></td></tr>
+    <tr><td><code>***</code></td><td><en>A scene break, alone on its line. It keeps its asterisks.</en><es>Un cambio de escena, solo en su línea. Conserva sus asteriscos.</es></td><td><en>Centred asterisks</en><es>Asteriscos centrados</es></td></tr>
+  </table>
+  <div class="tip"><p><en><b>Made for fiction.</b> Each line is its own paragraph, so a dialogue keeps its shape, and you can indent a paragraph with spaces. Hyphens, lists and links stay as you typed them. A loose symbol, like the asterisks in <code>5 * 3</code> or an underscore in a file name, is ordinary text.</en><es><b>Pensado para ficción.</b> Cada línea es su propio párrafo, así un diálogo mantiene su forma, y podés poner sangría con espacios. Los guiones, las listas y los links quedan como los escribiste. Un símbolo suelto, como los asteriscos de <code>5 * 3</code> o un guion bajo en el nombre de un archivo, es texto común.</es></p><p><en><b>With the spellcheck,</b> the prompt asks the AI to leave the symbols where they are. <b>To write without formatting,</b> switch it off in Settings.</en><es><b>Con la revisión ortográfica,</b> el prompt le pide a la IA que deje los símbolos donde están. <b>Para escribir sin formato,</b> desactivalo en Ajustes.</es></p></div>
+</section>
+
 <!-- ============ TOOLS ============ -->
 <section id="tools">
   <h2><en>Writing tools</en><es>Herramientas de escritura</es> <small><en>the fiction toolbar and the dictionaries</en><es>la barra para ficción y los diccionarios</es></small></h2>
@@ -699,11 +764,12 @@ https://…</es></div></div>
         <div class="pop">
           <div class="it ring cur"><span><en>Everything, to continue later</en><es>Todo, para seguir después</es></span><small>Ctrl + S</small></div>
           <div class="it"><span><en>Only the text</en><es>Solo el texto</es></span><small>Ctrl + Shift + S</small></div>
+          <div class="it"><span><en>For Word or Google Docs</en><es>Para Word o Google Docs</es></span><small>.docx</small></div>
           <div class="it"><span><en>My links</en><es>Mis links</es></span></div>
         </div>
       </div>
       <h3><span class="n">1</span><en>Download</en><es>Descargar</es></h3>
-      <p><en>The floppy icon. Every download is a .txt file. <b>Everything, to continue later</b> is the session: text, pending suggestions, ignored list, original, versions, a rewrite in progress, notes and settings. <b>Only the text</b> is ready for Word, Google Docs or Notepad. <b>My links</b> shows up when the notes panel has links.</en><es>El ícono de disquete. Todas las descargas son archivos .txt. <b>Todo, para seguir después</b> es la sesión: texto, sugerencias pendientes, ignoradas, original, versiones, una reescritura en curso, notas y ajustes. <b>Solo el texto</b> queda listo para Word, Google Docs o el Bloc de notas. <b>Mis links</b> aparece cuando el panel de notas tiene links.</es></p>
+      <p><en>The floppy icon. <b>Everything, to continue later</b> is the session: text, pending suggestions, ignored list, original, versions, a rewrite in progress, notes and settings. <b>Only the text</b> opens in Notepad or any other program, with your formatting symbols as you typed them. <b>For Word or Google Docs</b> is a Word file with the formatting done (see <a href="#format">Formatting</a>). <b>My links</b> shows up when the notes panel has links. All of them are .txt files except the Word one.</en><es>El ícono de disquete. <b>Todo, para seguir después</b> es la sesión: texto, sugerencias pendientes, ignoradas, original, versiones, una reescritura en curso, notas y ajustes. <b>Solo el texto</b> se abre en el Bloc de notas o en cualquier otro programa, con tus símbolos de formato como los escribiste. <b>Para Word o Google Docs</b> es un archivo de Word con el formato ya hecho (ver <a href="#format">Formato</a>). <b>Mis links</b> aparece cuando el panel de notas tiene links. Todos son archivos .txt menos el de Word.</es></p>
     </div>
     <div class="step">
       <div class="art">
@@ -771,6 +837,7 @@ ventanas fue…</es>
         <tr><td><en>Long sentence from</en><es>Oración larga desde</es></td><td><en>Words that make a sentence long. 30.</en><es>Palabras a partir de las cuales una oración es larga. 30.</es></td></tr>
         <tr><td><en>Repetition range</en><es>Rango de repetición</es></td><td><en>How far apart two uses still count as close. 50.</en><es>A qué distancia dos apariciones siguen contando como cercanas. 50.</es></td></tr>
         <tr><td><en>Show</en><es>Mostrar</es></td><td><en>AI suggestions, built-in rules, repetitions, long sentences, overused words: switch each kind of mark on or off.</en><es>Sugerencias de la IA, reglas, repeticiones, oraciones largas, sobreusadas: activá o desactivá cada tipo de marca.</es></td></tr>
+        <tr><td><en>Formatting</en><es>Formato</es></td><td><en>Shows headings, italics, bold and the rest. Switched off, the symbols are ordinary text, also in copies and in the Word file.</en><es>Muestra títulos, itálicas, negritas y lo demás. Desactivado, los símbolos son texto común, también en las copias y en el archivo de Word.</es></td></tr>
         <tr><td><en>Clear ignored list</en><es>Vaciar ignoradas</es></td><td><en>Forgets every suggestion you ignored.</en><es>Olvida todas las sugerencias que ignoraste.</es></td></tr>
       </table>
     </div>
@@ -806,6 +873,7 @@ ventanas fue…</es>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td><en>Accept the open suggestion</en><es>Aceptar la sugerencia abierta</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>Ignore the open suggestion</en><es>Ignorar la sugerencia abierta</es></td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>↓</kbd> <kbd>Alt</kbd>+<kbd>↑</kbd></td><td><en>Next / previous suggestion; with the map open, next / previous use</en><es>Sugerencia siguiente / anterior; con el mapa abierto, aparición siguiente / anterior</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd> <kbd>Ctrl</kbd>+<kbd>B</kbd></td><td><en>Italics / bold, in your text or in a note: the selected words, the word around the cursor, or what you type next</en><es>Itálicas / negrita, en tu texto o en una nota: las palabras seleccionadas, la palabra donde está el cursor, o lo que escribas a continuación</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td><en>Spellcheck: copy the prompt and open the AI menu</en><es>Ortografía: copiar el prompt y abrir el menú de IA</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td><en>Copy the selected text to a new note; with nothing selected, a new note</en><es>Copiar el texto seleccionado a una nota nueva; sin selección, una nota nueva</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></td><td><en>Move the selected text to a new note</en><es>Pasar el texto seleccionado a una nota nueva</es></td></tr>
@@ -853,8 +921,10 @@ ventanas fue…</es>
     <tr><td><en>I went back to the wrong text</en><es>Volví al texto equivocado</es></td><td><en>Click <b>Undo</b> in the message at the bottom. Later, open <b>versions</b>: the text you left is there, ready to restore.</en><es>Hacé clic en <b>Deshacer</b> en el mensaje de abajo. Más tarde, abrí <b>versiones</b>: el texto que dejaste está ahí, listo para restaurar.</es></td></tr>
     <tr><td><en>My notes are gone</en><es>Desaparecieron mis notas</es></td><td><en>They live in the browser where you wrote them, like your text. If the browser runs out of room for them, a message says so and offers to save everything to a file. Open your last session download: it has them.</en><es>Viven en el navegador donde las escribiste, como tu texto. Si el navegador se queda sin lugar para ellas, un mensaje lo avisa y te ofrece guardar todo en un archivo. Abrí tu última descarga de sesión: ahí están.</es></td></tr>
     <tr><td><en>I can't edit a note</en><es>No puedo editar una nota</es></td><td><en>It's locked. Click the padlock at the top of the panel.</en><es>Está bloqueada. Hacé clic en el candado de arriba del panel.</es></td></tr>
+    <tr><td><en>My asterisks turned into italics</en><es>Mis asteriscos se convirtieron en itálicas</es></td><td><en>Asterisks around a word are the symbol for italics. To keep them as asterisks, switch off <b>Formatting</b> in Settings.</en><es>Los asteriscos alrededor de una palabra son el símbolo de las itálicas. Para que queden como asteriscos, desactivá <b>Formato</b> en Ajustes.</es></td></tr>
+    <tr><td><en>The symbols show up in Word or Google Docs</en><es>Los símbolos aparecen en Word o Google Docs</es></td><td><en>The text was pasted without formatting. Copy it again in Draftshell and paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd>, or download it with <b>For Word or Google Docs</b>.</en><es>El texto se pegó sin formato. Copialo de nuevo en Draftshell y pegalo con <kbd>Ctrl</kbd>+<kbd>V</kbd>, o descargalo con <b>Para Word o Google Docs</b>.</es></td></tr>
     <tr><td><en>The dictionary doesn't find the word</en><es>El diccionario no encuentra la palabra</es></td><td><en>Change it in the menu's box to its basic form (infinitive, singular) before picking the dictionary.</en><es>Cambiala en el recuadro del menú por su forma básica (infinitivo, singular) antes de elegir el diccionario.</es></td></tr>
-    <tr><td><en>A file won't open</en><es>Un archivo no se abre</es></td><td><en>The editor takes .txt and .md files under 5 MB; the notes panel also takes .html, images (25 MB) and .pdf (100 MB). Save other documents as plain text first.</en><es>El editor acepta archivos .txt y .md de menos de 5 MB; el panel de notas también acepta .html, imágenes (25 MB) y .pdf (100 MB). Guardá otros documentos como texto plano primero.</es></td></tr>
+    <tr><td><en>A file won't open</en><es>Un archivo no se abre</es></td><td><en>The editor takes .txt and .md files under 5 MB; the notes panel also takes .html, images (25 MB) and .pdf (100 MB). For a Word or Google Docs document, copy its text and paste it into Draftshell: headings, italics and bold come along.</en><es>El editor acepta archivos .txt y .md de menos de 5 MB; el panel de notas también acepta .html, imágenes (25 MB) y .pdf (100 MB). De un documento de Word o Google Docs, copiá el texto y pegalo en Draftshell: los títulos, las itálicas y las negritas vienen con él.</es></td></tr>
     <tr><td><en>Too many colours</en><es>Demasiados colores</es></td><td><en>Lower the repetition range, or switch Repetitions off for a while.</en><es>Bajá el rango de repetición, o desactivá Repeticiones por un rato.</es></td></tr>
   </table>
 </section>

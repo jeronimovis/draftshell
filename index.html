@@ -53,15 +53,32 @@ html{scrollbar-color:var(--faint) transparent}
 .editor{position:relative}
 .surface{font-family:var(--font);font-size:16.5px;line-height:1.95;letter-spacing:0;padding:0;margin:0;border:0;width:100%;
   white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4}
-#ta{display:block;position:relative;z-index:1;background:transparent;color:var(--fg);caret-color:var(--caret);
+/* the text you see is the layer #bd, so it can show headings, bold and italics; the textarea over it takes the typing and shows the cursor.
+   Every weight of the font has the same width, so both stay in step */
+#ta{display:block;position:relative;z-index:1;background:transparent;color:transparent;caret-color:var(--caret);
   resize:none;outline:none;overflow:hidden;min-height:60vh}
 #ta::placeholder{color:var(--faint)}
-#bd{position:absolute;inset:0;z-index:0;color:transparent;pointer-events:none}
+#bd{position:absolute;inset:0;z-index:0;color:var(--fg);pointer-events:none}
 #bd span{text-decoration-thickness:2px;text-underline-offset:5px}
 .u-error{text-decoration:underline;text-decoration-color:var(--err)}
 .u-punct{text-decoration:underline;text-decoration-color:var(--punct)}
 .u-style{text-decoration:underline;text-decoration-color:var(--style)}
 .u-active{text-decoration-thickness:3px !important}
+/* formatting marks */
+.inset #bd,.inset #sed.editing #sideText{padding:0 3px}
+.f-m{color:var(--dim)}
+.f-b,.f-h{font-weight:600}
+.f-i{font-style:italic}
+.f-h1{color:var(--punct)}
+.f-h2{color:color-mix(in srgb,var(--punct) 70%,var(--fg))}
+.f-h3{color:color-mix(in srgb,var(--punct) 40%,var(--fg))}
+.f-h5,.f-h6{color:var(--brand)}
+.f-h6{font-weight:400}
+.f-x{text-decoration:line-through;color:var(--dim)}
+.f-x:is(.u-error,.u-punct,.u-style,.ov){text-decoration-line:underline line-through}
+.f-bar{color:transparent}
+.f-bar::after{content:"";position:absolute;left:0;right:0;height:1px;margin-top:.97em;background:var(--dim)}
+.f-q{color:var(--brand);box-shadow:-10px 0 0 var(--bg),-12px 0 0 var(--faint);padding:.36em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* bottom bar */
 #bottom{position:fixed;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;justify-content:space-between;
@@ -193,8 +210,8 @@ body.mapon{--mapW:250px}
 #side .ssr input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;font-size:12px;padding:5px 8px;outline:none}
 #side .ssr input::placeholder{color:var(--faint)}
 #side .ssr span{font-size:11px;color:var(--dim);white-space:nowrap}
-#sideScroll{flex:1;overflow-y:auto;padding:4px 18px 40px 0}
-#sideText{font-family:var(--font);font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;letter-spacing:0;color:var(--fg)}
+#sideScroll{flex:1;overflow-y:auto;padding:4px 18px 40px 14px;margin-left:-14px}
+#sideText{position:relative;font-family:var(--font);font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;letter-spacing:0;color:var(--fg)}
 /* notes: title line, editable text over the highlights */
 #side .sb svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
 #sideLock.open{color:var(--fg)}
@@ -206,11 +223,11 @@ body.mapon{--mapW:250px}
 #sideOpenF:hover{color:var(--fg)}
 #sed{position:relative}
 #sta{display:none}
-#sed.editing #sta{display:block;position:relative;z-index:1;width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--fg);
+#sed.editing #sta{display:block;position:relative;z-index:1;width:100%;margin:0;padding:0;border:0;background:transparent;color:transparent;
   caret-color:var(--caret);resize:none;outline:none;overflow:hidden;min-height:40vh;font-family:var(--font);font-size:15px;line-height:1.9;
   white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:4;letter-spacing:0}
 #sta::placeholder{color:var(--faint)}
-#sed.editing #sideText{position:absolute;inset:0;z-index:0;color:transparent;pointer-events:none}
+#sed.editing #sideText{position:absolute;inset:0;z-index:0;pointer-events:none}
 /* the editor you are not typing in fades a little */
 .page,#sideScroll{transition:opacity .2s}
 body.noteon:not([data-mdim]) .page{opacity:.5}
@@ -237,16 +254,25 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
 #sideDim[data-l="1"] i{background:linear-gradient(to top,currentColor 50%,transparent 50%)}
 /* a page or picture instead of a text */
 #sideMedia{display:none}
-#side.media #sideScroll{display:flex;flex-direction:column;overflow:hidden;padding:4px 14px 0 0}
+#side.media #sideScroll{display:flex;flex-direction:column;overflow:hidden;padding:4px 14px 0 14px}
 #side.media #sed{display:none}
 #side.media #sideMedia{display:flex;flex-direction:column;flex:1;min-height:0}
 #mdStage{position:relative;flex:1;min-height:0}
 .mf{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;color-scheme:light}
 .mf.on{visibility:visible}
 .mf.web,.mf.pdf,.mf.html[data-skin="0"]{background:#fff}
-#mdStage:not(.lt) :is(.mf.web,.mf.pdf)[data-skin="1"],#mdStage.lt :is(.mf.web,.mf.pdf)[data-skin="2"]{filter:invert(1) hue-rotate(180deg)}
+#mdStage:not(.lt,.auto) :is(.mf.web,.mf.pdf)[data-skin="1"],#mdStage.lt:not(.auto) :is(.mf.web,.mf.pdf)[data-skin="2"]{filter:invert(1) hue-rotate(180deg)}
 #mdStage.tint{isolation:isolate}
-#mdMul,#mdScr{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+#mdA,#mdB,#mdC,#mdMul,#mdScr{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+/* a website: is it light or dark? No page can read another site's colours, but the browser can work it out while it draws.
+   A: the whole page blurred into one tone and pushed to pure white or black, laid over it at half strength.
+   B and C: the difference with middle grey, doubled. That leaves the page as it was or turns it into its negative,
+   whichever matches the theme, and follows along if the page changes its own theme */
+#mdStage.auto :is(#mdA,#mdB,#mdC){display:block}
+#mdStage.auto .mf{filter:grayscale(.85) contrast(1.16)}
+#mdA{opacity:.5;-webkit-backdrop-filter:grayscale(1) blur(260px) contrast(1000);backdrop-filter:grayscale(1) blur(260px) contrast(1000)}
+#mdStage:is(.auto:not(.lt,.op),.lt.op) #mdA{-webkit-backdrop-filter:grayscale(1) blur(260px) contrast(1000) invert(1);backdrop-filter:grayscale(1) blur(260px) contrast(1000) invert(1)}
+#mdB{background:#808080;mix-blend-mode:difference} #mdC{background:#808080;mix-blend-mode:color-dodge}
 #mdMul{mix-blend-mode:multiply} #mdScr{mix-blend-mode:screen}
 .tint #mdMul,.tint #mdScr{display:block}
 .mf.pic{overflow:auto} .mf.pic img{display:block;max-width:100%;background:#fff;cursor:zoom-in}
@@ -390,6 +416,7 @@ body.dragging .mf{pointer-events:none}
 <div class="pop" id="savePop">
   <button class="item" data-dl="session"><span data-t="dlAll"></span><small data-k="S"></small></button>
   <button class="item" data-dl="txt"><span data-t="dlText"></span><small data-k="Shift + S"></small></button>
+  <button class="item" data-dl="docx"><span data-t="dlWord"></span><small>.docx</small></button>
   <button class="item" data-dl="links"><span data-t="dlLinks"></span></button>
 </div>
 
@@ -406,6 +433,7 @@ body.dragging .mf{pointer-events:none}
   <div class="row"><label data-t="sRep"></label><input type="checkbox" id="showRep"></div>
   <div class="row"><label data-t="sLong"></label><input type="checkbox" id="showLong"></div>
   <div class="row"><label data-t="sOver"></label><input type="checkbox" id="showOver"></div>
+  <div class="row"><label data-t="sFmt"></label><input type="checkbox" id="showFmt"></div>
   <hr>
   <button class="item" id="clearIgnored"><span data-t="clearIgn"></span> <small id="ignN"></small></button>
 </div>
@@ -437,7 +465,7 @@ body.dragging .mf{pointer-events:none}
     <div id="sed"><div id="sideText"></div><textarea id="sta" spellcheck="false" data-tp="notePh"></textarea></div>
     <div id="sideMedia">
       <div id="mdMsg" style="display:none"><span id="mdMsgT"></span><div><button class="btn" id="mdFind" data-t="findFile"></button><button class="btn" id="mdLink" data-t="pasteLink"></button></div></div>
-      <div id="mdStage"><i id="mdMul"></i><i id="mdScr"></i></div>
+      <div id="mdStage"><i id="mdA"></i><i id="mdB"></i><i id="mdC"></i><i id="mdMul"></i><i id="mdScr"></i></div>
       <div id="mdHint"><span data-t="mdHint"></span> <button id="mdHintOut" data-t="mdHintOut"></button> · <button id="mdHintRead" data-t="mdHintRead"></button></div>
     </div>
   </div>
@@ -506,7 +534,7 @@ const T = {
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
-  sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words',
+  sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words', sFmt:'Formatting (*italics*, # headings)',
   clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save everything, to continue later', kSaveT:'Save only the text', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
@@ -535,7 +563,7 @@ const T = {
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced', rTab:'written in another tab',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
-  dlAll:'Everything, to continue later', dlText:'Only the text', dlLinks:'My links', fSession:'session',
+  dlAll:'Everything, to continue later', dlText:'Only the text', dlWord:'For Word or Google Docs', dlLinks:'My links', fSession:'session',
   fWarn:'Draftshell needs everything below this line. Please don’t change it.', listTop:'one link per line; what comes before the link is its title',
   listTitle:'A list of links', listHas:'“{0}” has {1} links.', listHas1:'“{0}” has 1 link.', listDup:'{0} of them are already in the panel.', listDup1:'One of them is already in the panel.', listDupAll:'All of them are already in the panel.',
   listAsk:'Add each one as a separate reference, or open the file as a text?', listText:'Open as text', listAdd:'Add {0} links', listAdd1:'Add 1 link', listDoneN:'{0} links added', listDone1:'1 link added',
@@ -557,6 +585,7 @@ const T = {
   inserted:'Inserted into your text', toNote:'to note', tToNote:'Copy the selected text to a new note (Ctrl + Shift + . moves it). With nothing selected: new note',
   movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note',
   dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + G (Alt + Shift + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
+  kFmt:'Formatting', kItal:'Italics: *word*', kBold:'Bold: **word**', kStrike:'Strikethrough: ~~word~~', kHead:'Heading, at the start of a line and with a space after it', kQuote:'Quote, at the start of a line and with a space after it', kBar:'A bar between sections, alone on its line',
   kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / dim / ghost'
  },
  es: {
@@ -571,7 +600,7 @@ const T = {
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
-  sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas',
+  sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas', sFmt:'Formato (*itálicas*, # títulos)',
   clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar todo, para seguir después', kSaveT:'Guardar solo el texto', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
@@ -600,7 +629,7 @@ const T = {
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado', rTab:'escrito en otra pestaña',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
-  dlAll:'Todo, para seguir después', dlText:'Solo el texto', dlLinks:'Mis links', fSession:'sesión',
+  dlAll:'Todo, para seguir después', dlText:'Solo el texto', dlWord:'Para Word o Google Docs', dlLinks:'Mis links', fSession:'sesión',
   fWarn:'Draftshell necesita todo lo que sigue. Por favor, no lo cambies.', listTop:'un link por línea; lo que va antes del link es su título',
   listTitle:'Una lista de links', listHas:'«{0}» tiene {1} links.', listHas1:'«{0}» tiene 1 link.', listDup:'{0} ya están en el panel.', listDup1:'Uno ya está en el panel.', listDupAll:'Todos ya están en el panel.',
   listAsk:'¿Agregás cada uno como una referencia o abrís el archivo como texto?', listText:'Abrir como texto', listAdd:'Agregar {0} links', listAdd1:'Agregar 1 link', listDoneN:'{0} links agregados', listDone1:'1 link agregado',
@@ -622,6 +651,7 @@ const T = {
   inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Copiar el texto seleccionado a una nota nueva (Ctrl + Shift + . lo pasa). Sin nada seleccionado: nota nueva',
   movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva',
   dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + G (Alt + Shift + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
+  kFmt:'Formato', kItal:'Itálicas: *palabra*', kBold:'Negrita: **palabra**', kStrike:'Tachado: ~~palabra~~', kHead:'Título, al principio de la línea y con un espacio después', kQuote:'Cita, al principio de la línea y con un espacio después', kBar:'Barra entre secciones, sola en su línea',
   kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / atenuado / fantasma'
  }
 };
@@ -637,7 +667,7 @@ function applyI18n(){
 /* ---------- state ---------- */
 const state = {
   lang: 'auto', longN: 30, repN: 50, hc: false,
-  show: { ai: true, rules: true, rep: true, long: true, over: true },
+  show: { ai: true, rules: true, rep: true, long: true, over: true, fmt: true },
   ai: [],          // {id, find, replace, type, severity, note, before}
   ignored: [],     // keys
   original: null,
@@ -748,7 +778,7 @@ async function restore(){
     if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
-      ta.readOnly = true; applyTheme();
+      ta.readOnly = true; applyTheme(); showPlain(bd, ta.value);
       const get = () => dbDo('readonly', x => x.get(BULK));
       try {
         const v = await get().catch(() => new Promise(ok => setTimeout(ok, 400)).then(() => { dbP = null; return get(); }));
@@ -781,7 +811,7 @@ function cleanState(){
     ? { before: S.rewrite.before, at: asStr(S.rewrite.at, new Date().toISOString()), ai: cleanAI(S.rewrite.ai) } : null;
   S.refs = (Array.isArray(S.refs) ? S.refs : []).filter(r => r && typeof r.text === 'string')
     .map(r => { const o = { id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false };
-      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, r.fresh ? { fresh: true } : {}, r.bust > 0 ? { bust: +r.bust } : {}, [0, 1, 2].includes(r.skin) ? { skin: r.skin } : {});
+      if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, r.fresh ? { fresh: true } : {}, r.bust > 0 ? { bust: +r.bust } : {}, [0, 1, 2, 3].includes(r.skin) ? { skin: r.skin } : {});
       return o; }).filter(r => !r.media || r.url || (r.file && r.media !== 'web'));
   if (!S.side || typeof S.side !== 'object') S.side = null;
   S.sideOn = !!S.sideOn;
@@ -1099,15 +1129,310 @@ function placeAI(text){
   return res;
 }
 
+/* ---------- formatting marks ----------
+   A small part of Markdown, one line at a time: # to ###### headings, > quotes, --- a bar, *italics*, **bold**, ~~struck~~.
+   Three Markdown rules are left out on purpose: lines never join into one paragraph (dialogue), "---" never turns the line
+   above it into a heading, and indented lines are ordinary text. The marks stay in the text; the screen, the copies and
+   the Word file read them. "***" on its own line is a scene break: it keeps its asterisks */
+const F_HEAD = /^ {0,3}(#{1,6})[ \t]+(?=\S)/, F_QUOTE = /^ {0,3}>+(?:[ \t]+|$)/, F_BAR = /^[ \t]*([-_])(?:[ \t]*\1){2,}[ \t]*$/, F_STARS = /^[ \t]*\*[ \t]*\*[ \t]*\*[ \t]*$/;
+const F_MARK = { b: '**', i: '*', x: '~~' };
+/* the stretches between marks: {s, e, n: length of the mark, k: 'b' | 'i' | 'x'} */
+function emph(l){
+  const R = [], out = [], ws = c => !c || /\s/.test(c), al = c => !!c && /[\p{L}\p{M}\p{N}]/u.test(c);
+  for (const m of l.matchAll(/\*+|_+|~+/g)){
+    const c = m[0][0], n = m[0].length, at = m.index, a = l[at - 1], z = l[at + n], A = al(a), Z = al(z);
+    if ((c === '~' && n !== 2) || (/\d/.test(a) && /\d/.test(z))) continue;   // 5*3 is a sum
+    const lf = !ws(z) && (Z || !A), rf = !ws(a) && (A || !Z);
+    R.push({ c, n, len: n, at, open: c === '_' ? lf && (!rf || !A) : lf, close: c === '_' ? rf && (!lf || !Z) : rf, mid: A && Z });
+  }
+  if (R.length > 1500) return out;
+  for (let j = 1; j < R.length; j++){
+    const z = R[j];
+    while (z.close && z.n){
+      let i = j - 1;
+      for (; i >= 0; i--){ const o = R[i];
+        if (o.c !== z.c || !o.open || !o.n) continue;
+        if ((o.close || z.open) && (o.len + z.len) % 3 === 0 && (o.len % 3 || z.len % 3)) continue;
+        if ((o.mid || z.mid) && /\s/.test(l.slice(o.at + o.len, z.at))) continue;   // m***a … p***a
+        break; }
+      if (i < 0) break;
+      const o = R[i], n = z.c === '~' || (o.n > 1 && z.n > 1) ? 2 : 1;
+      o.n -= n; z.n -= n;
+      out.push({ s: o.at + o.n, e: z.at + z.len - z.n, n, k: z.c === '~' ? 'x' : n === 2 ? 'b' : 'i' });
+      for (let x = i + 1; x < j; x++) R[x].n = 0;
+    }
+  }
+  return out;
+}
+/* a line with formatting: {bar} · {stars} · {p: length of its prefix, h, q, em, segs: [{s, e, m: it's a mark, b, i, x}]}. A plain line: null */
+function fmtLine(l){
+  if (!/[#>*_~-]/.test(l)) return null;
+  if (F_BAR.test(l)) return { bar: true };
+  if (F_STARS.test(l)) return { stars: true };
+  const h = l.match(F_HEAD), q = h ? null : l.match(F_QUOTE), p = (h || q || [''])[0].length;
+  const em = /[*_~]/.test(l) ? emph(l.slice(p)).map(x => ({ ...x, s: x.s + p, e: x.e + p })) : [];
+  if (!p && !em.length) return null;
+  const ev = p ? [[0, 'm', 1], [p, 'm', -1]] : [], on = { m: 0, b: 0, i: 0, x: 0 }, segs = []; let at = 0;
+  em.forEach(({ s, e, n, k }) => ev.push([s, 'm', 1], [s + n, 'm', -1], [s + n, k, 1], [e - n, k, -1], [e - n, 'm', 1], [e, 'm', -1]));
+  const seg = to => { if (to > at) segs.push({ s: at, e: to, m: on.m > 0, b: on.b > 0, i: on.i > 0, x: on.x > 0 }); at = to; };
+  ev.sort((a, b) => a[0] - b[0]).forEach(([x, k, d]) => { seg(x); on[k] += d; });
+  seg(l.length);
+  return { p, h: h ? h[1].length : 0, q: !!q, em, segs };
+}
+const hasFmt = text => state.show.fmt && text.split('\n').some(l => { const f = fmtLine(l); return f && !f.stars; });
+/* for the highlight layer: what each stretch looks like, and which lines are quotes */
+function fmtRanges(text){
+  const segs = [], quotes = []; let off = 0;
+  if (state.show.fmt) for (const l of text.split('\n')){
+    const f = fmtLine(l);
+    if (f && f.bar) segs.push({ s: off, e: off + l.length, c: 'f-bar' });
+    else if (f && f.segs){
+      for (const g of f.segs){
+        const c = g.m ? 'f-m' : ((f.h ? 'f-h f-h' + f.h : '') + (g.b ? ' f-b' : '') + (g.i ? ' f-i' : '') + (g.x ? ' f-x' : '')).trim();
+        if (c) segs.push({ s: off + g.s, e: off + g.e, c });
+      }
+      if (f.q) quotes.push({ s: off, e: off + l.length });
+    }
+    off += l.length + 1;
+  }
+  return { segs, quotes };
+}
+/* the letters of a line without its marks, each with its formatting, and back to a line with marks */
+function charsOf(l){
+  const f = fmtLine(l), out = [];
+  (f && f.segs ? f.segs : [{ s: 0, e: l.length }]).forEach(g => { if (!g.m) for (let i = g.s; i < g.e; i++) out.push({ t: l[i], at: i, b: g.b, i: g.i, x: g.x }); });
+  return out;
+}
+function markUp(rs){
+  // spaces between two formatted pieces join them; the format that covers more goes outside
+  rs = rs.map(r => ({ ...r }));
+  rs.forEach((r, j) => { if (!r.t.trim()) for (const k in F_MARK) r[k] = !!(r[k] && j && rs[j - 1][k]) || !!(j && rs[j - 1][k] && rs.slice(j).find(y => y.t.trim())?.[k]); });
+  const size = k => rs.reduce((a, r) => a + (r[k] ? r.t.length : 0), 0);
+  const put = (l, ks) => {
+    if (!ks.length) return l.map(r => r.t).join('');
+    const [k, ...more] = ks; let out = '';
+    for (let a = 0, z; a < l.length; a = z){
+      for (z = a; z < l.length && !!l[z][k] === !!l[a][k];) z++;
+      const x = put(l.slice(a, z), more), m = F_MARK[k];
+      out += l[a][k] ? x.replace(/^(\s*)([\s\S]*?)(\s*)$/, (_, p, c, q) => c ? p + m + c + m + q : p + q) : x;
+    }
+    return out;
+  };
+  return put(rs, Object.keys(F_MARK).sort((a, b) => size(b) - size(a)));
+}
+
+/* Ctrl + B and Ctrl + I, in the text or in a note: the selected words, the word around the cursor, or what you type next.
+   Pressed again, the marks go; at the end of a formatted stretch, the cursor steps out of it */
+function toggleMark(el, k){
+  const v = el.value, m = F_MARK[k], n = m.length; let s = el.selectionStart, e = el.selectionEnd;
+  const done = () => { if (el === ta) afterEdit(true); };
+  const ls = v.lastIndexOf('\n', s - 1) + 1;
+  if (s === e){
+    const L = v.slice(0, s).match(/\**$/)[0].length, R = v.slice(s).match(/^\**/)[0].length;
+    if (L && L === R && L < 4){   // between two marks with nothing inside yet
+      const has = k === 'b' ? L > 1 : L % 2 === 1;
+      if (has) replaceRange(s - n, s + n, '', el); else { replaceRange(s, s, m + m, el); el.setSelectionRange(s + n, s + n); }
+      return done();
+    }
+    const nl = v.indexOf('\n', s), f = fmtLine(v.slice(ls, nl < 0 ? v.length : nl)), out = f && f.em && f.em.find(x => x.k === k && ls + x.e - x.n === s);
+    if (out){ el.setSelectionRange(ls + out.e, ls + out.e); return; }
+    const a = v.slice(ls, s).match(/[\p{L}\p{M}\p{N}'’\-]*$/u)[0].length, z = v.slice(s).match(/^[\p{L}\p{M}\p{N}'’\-]*/u)[0].length;
+    if (!a || !z){ replaceRange(s, s, m + m, el); el.setSelectionRange(s + n, s + n); return done(); }
+    s -= a; e += z;
+  }
+  while (s < e && /\s/.test(v[s])) s++;
+  while (e > s && /\s/.test(v[e - 1])) e--;
+  if (s === e) return;
+  const from = v.lastIndexOf('\n', s - 1) + 1, nl = v.indexOf('\n', e), to = nl < 0 ? v.length : nl;
+  let off = from;
+  const rows = v.slice(from, to).split('\n').map(l => { const a = off; off += l.length + 1; return { l, cs: charsOf(l).map(c => ({ ...c, on: a + c.at >= s && a + c.at < e })) }; });
+  const sel = rows.flatMap(r => r.cs.filter(c => c.on && c.t.trim())), set = !sel.every(c => c[k]);
+  let a = -1, z = -1; off = from;
+  const next = rows.map(({ l, cs }) => {
+    const f = fmtLine(l);
+    if (cs.some(c => c.on && c.t.trim()) && !(f && (f.bar || f.stars))){
+      cs.forEach(c => { if (c.on) c[k] = set; });
+      l = l.slice(0, f ? f.p : 0) + markUp(cs);
+      charsOf(l).forEach((c, i) => { if (cs[i] && cs[i].on){ if (a < 0) a = off + c.at; z = off + c.at + 1; } });
+    }
+    off += l.length + 1; return l;
+  }).join('\n');
+  const old = v.slice(from, to); let p = 0, q = 0; const mx = Math.min(old.length, next.length);
+  while (p < mx && old[p] === next[p]) p++;
+  while (q < mx - p && old[old.length - 1 - q] === next[next.length - 1 - q]) q++;
+  replaceRange(from + p, to - q, next.slice(p, next.length - q), el);
+  if (a >= 0) el.setSelectionRange(a, z);
+  done();
+}
+
+/* ---------- the text with its formatting, for Word and Google Docs ---------- */
+/* paragraphs: {bar} · {stars, runs} · {h, q, runs}. Headings and bars bring their own space, so the blank lines around them go */
+function blocksOf(text){
+  const all = text.split('\n').map(l => {
+    const f = state.show.fmt ? fmtLine(l) : null;
+    if (!f) return { runs: l.trim() ? [{ t: l }] : [], blank: !l.trim() };
+    if (f.bar) return { bar: true, own: true };
+    if (f.stars) return { stars: true, runs: [{ t: l.trim() }] };
+    return { h: f.h, q: f.q, own: !!f.h, runs: f.segs.filter(g => !g.m).map(g => ({ t: l.slice(g.s, g.e), b: g.b, i: g.i, x: g.x })) };
+  });
+  const near = (i, d) => { while (all[i] && all[i].blank) i += d; return all[i]; };
+  return all.filter((b, i) => { if (!b.blank) return true; const p = near(i, -1), n = near(i, 1); return p && n && !p.own && !n.own; });
+}
+function toHTML(text){
+  let out = '', q = false;
+  for (const b of blocksOf(text)){
+    if (q !== !!b.q){ out += b.q ? '<blockquote>' : '</blockquote>'; q = !!b.q; }
+    if (b.bar){ out += '<hr>'; continue; }
+    const x = b.runs.map(r => (r.b ? '<b>' : '') + (r.i ? '<i>' : '') + (r.x ? '<s>' : '') + esc(r.t) + (r.x ? '</s>' : '') + (r.i ? '</i>' : '') + (r.b ? '</b>' : '')).join('') || '<br>';
+    out += b.h ? `<h${b.h}>${x}</h${b.h}>` : `<p style="margin:0${b.stars ? ';text-align:center' : ''}">${x}</p>`;
+  }
+  return '<meta charset="utf-8"><meta name="generator" content="Draftshell">' + out + (q ? '</blockquote>' : '');
+}
+/* a copy holds two versions: Word and Google Docs take the formatted one, everything else the text with its marks */
+function copyOut(e, text){
+  if (!text || !hasFmt(text)) return false;
+  e.preventDefault(); e.clipboardData.setData('text/plain', text); e.clipboardData.setData('text/html', toHTML(text));
+  return true;
+}
+async function copyRich(text){
+  if (hasFmt(text)) try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([toHTML(text)], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
+    return true;
+  } catch(e){}
+  return copyText(text);
+}
+[ta, $('#sta')].forEach(el => {
+  const cut = () => el.value.slice(el.selectionStart, el.selectionEnd);
+  el.addEventListener('copy', e => copyOut(e, cut()));
+  el.addEventListener('cut', e => { if (copyOut(e, cut())){ replaceRange(el.selectionStart, el.selectionEnd, '', el); if (el === ta) afterEdit(true); } });
+  /* pasted from Word, Google Docs or a page: its formatting becomes marks. With nothing formatted, the browser pastes as always */
+  el.addEventListener('paste', e => {
+    const h = state.show.fmt && e.clipboardData ? e.clipboardData.getData('text/html') : '';
+    if (!h || /content="?Draftshell/i.test(h)) return;
+    const text = fromHTML(h, e.clipboardData.getData('text/plain')); if (!hasFmt(text)) return;
+    e.preventDefault(); replaceRange(el.selectionStart, el.selectionEnd, text, el);
+    if (el === ta) afterEdit(true);
+  });
+});
+$('#sideText').addEventListener('copy', e => {   // without the highlight colours
+  const g = window.getSelection(), s = g.rangeCount ? g.getRangeAt(0).toString().replace(/\n$/, '') : ''; if (!s || !e.clipboardData) return;
+  if (!copyOut(e, s)){ e.preventDefault(); e.clipboardData.setData('text/plain', s); }
+});
+function fromHTML(html, plain = ''){
+  const d = new DOMParser().parseFromString(html, 'text/html'), lines = []; let cur = null;
+  d.querySelectorAll('style,script,title,meta,link,template').forEach(x => x.remove());
+  // Word writes the bullet or number of a list as text
+  d.querySelectorAll('[style*="mso-list:Ignore" i]').forEach(x => { const n = x.textContent.replace(/\u00a0/g, ' ').trim(); x.replaceWith(/^\w{1,4}[.)]$/.test(n) ? n + ' ' : '- '); });
+  const BLOCK = /^(P|DIV|H[1-6]|UL|OL|LI|TABLE|THEAD|TBODY|TFOOT|TR|BLOCKQUOTE|PRE|SECTION|ARTICLE|ASIDE|MAIN|HEADER|FOOTER|NAV|DL|DT|DD|FIGURE|FIGCAPTION|ADDRESS|FORM)$/;
+  const end = () => { if (cur) lines.push(cur); cur = null; };
+  const add = (t, f) => { (cur = cur || { h: f.h, q: f.q, li: f.li, runs: [] }).runs.push({ t, b: f.b && !f.h, i: f.i, x: f.x }); };
+  const say = (t, f) => {
+    t = t.replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n');
+    if (f.pre){ t.split('\n').forEach((x, j) => { if (j){ if (!cur) add('', f); end(); } if (x) add(x, f); }); return; }
+    t = t.replace(/\s+/g, ' '); if (!cur || /\s$/.test(cur.runs[cur.runs.length - 1].t)) t = t.replace(/^ /, '');
+    if (t) add(t, f);
+  };
+  const go = (n, f) => n.childNodes.forEach(c => {
+    if (c.nodeType === 3) return say(c.data, f);
+    if (c.nodeType !== 1) return;
+    const N = c.nodeName, st = c.style || {}, w = st.fontWeight || '', o = { ...f };
+    if (st.display === 'none') return;
+    if (N === 'BR'){ if (!cur) add('', f); end(); return; }
+    if (N === 'HR'){ end(); lines.push({ bar: true }); return; }
+    if (/^(B|STRONG|TH)$/.test(N)) o.b = true; if (/^(I|EM)$/.test(N)) o.i = true; if (/^(S|DEL|STRIKE)$/.test(N)) o.x = true;
+    if (w) o.b = /^bold/.test(w) || +w >= 600; if (st.fontStyle) o.i = /italic|oblique/.test(st.fontStyle);
+    if (/line-through/.test(st.textDecoration + ' ' + st.textDecorationLine)) o.x = true;
+    if (st.whiteSpace) o.pre = /^(pre|break)/.test(st.whiteSpace); if (N === 'PRE') o.pre = true;
+    const block = BLOCK.test(N), was = lines.length;
+    if (block) end();
+    if (/^H[1-6]$/.test(N)) o.h = +N[1]; else if (/\bMsoTitle\b/.test(c.className)) o.h = 1;
+    if (N === 'BLOCKQUOTE' || /\bMsoQuote\b/.test(c.className)) o.q = true;
+    if (N === 'LI'){ o.li = true; const ol = c.parentNode && c.parentNode.nodeName === 'OL'; add(ol ? [...c.parentNode.children].indexOf(c) + 1 + '. ' : '- ', o); }
+    if (/^T[DH]$/.test(N) && c.previousElementSibling) add('\t', o);
+    // Google Docs puts a paragraph inside each list item
+    if (N === 'P' && f.li && c.parentNode.firstElementChild === c && lines.length && !cur && /^(- |\d+\. )$/.test(lines[lines.length - 1].runs?.[0]?.t) && lines[lines.length - 1].runs.length === 1) cur = lines.pop();
+    go(c, o);
+    if (block){ if (/^(P|H[1-6]|TR)$/.test(N) && !cur && lines.length === was) add('', o); end(); }
+  });
+  go(d.body, {}); end();
+  const out = lines.map(l => {
+    if (l.bar) return '---';
+    const text = l.runs.map(r => r.t).join('').trimEnd(), pre = !text.trim() ? '' : l.h ? '#'.repeat(l.h) + ' ' : l.q ? '> ' : '';
+    const x = pre + (pre ? markUp(l.runs).trim() : markUp(l.runs).trimEnd());
+    // marks that wouldn't be read back the same way are left out
+    return charsOf(x).map(c => c.t).join('').trim() === text.trim() ? x : pre + (pre ? text.trim() : text);
+  });
+  // web pages separate their paragraphs with space, which a plain paste gives as blank lines. Headings and bars always get one
+  const own = l => l && (l.h || l.bar), near = (i, d) => { while (lines[i] && !out[i]) i += d; return lines[i]; };
+  const gap = /\n[ \t]*\r?\n/.test(plain.trim()) && !/\S\n\n+\S/.test(out.join('\n'));
+  let res = '', last = null;
+  out.forEach((x, i) => {
+    const l = lines[i]; if (!x && (own(near(i, -1)) || own(near(i, 1)))) return;
+    res += (last ? own(l) || own(last) || (gap && !(l.li && last.li)) ? '\n\n' : '\n' : '') + x; last = l;
+  });
+  return res.replace(/^\n+|\s+$/g, '');
+}
+
+/* the Word file: a handful of small XML files in a zip without compression, so no library is needed */
+let crcT = null;
+function crc32(b){
+  if (!crcT) crcT = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  let c = -1; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8);
+  return ~c >>> 0;
+}
+function zip(list, type){
+  const enc = new TextEncoder(), body = [], dir = []; let off = 0;
+  const pack = fs => { const b = new DataView(new ArrayBuffer(fs.reduce((a, [, n]) => a + n, 0))); let p = 0; fs.forEach(([v, n]) => { n === 2 ? b.setUint16(p, v, true) : b.setUint32(p, v, true); p += n; }); return new Uint8Array(b.buffer); };
+  for (const [name, text] of list){
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d), h = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x5C21, 2], [crc, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    body.push(pack([[0x04034b50, 4], ...h]), n, d);
+    dir.push(pack([[0x02014b50, 4], [20, 2], ...h, [0, 2], [0, 2], [0, 2], [0, 4], [off, 4]]), n);
+    off += 30 + n.length + d.length;
+  }
+  const size = dir.reduce((a, x) => a + x.length, 0);
+  return new Blob([...body, ...dir, pack([[0x06054b50, 4], [0, 2], [0, 2], [list.length, 2], [list.length, 2], [size, 4], [off, 4], [0, 2]])], { type });
+}
+const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const DOCX_PAGE = [8391, 11906, 1134];   // A5 with 2 cm margins, in twentieths of a point (A4: 11906, 16838, 1440)
+function toDocx(text, lang){
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', P = 'http://schemas.openxmlformats.org/';
+  const x = s => esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, ''), [pw, ph, mar] = DOCX_PAGE;
+  const run = r => { const f = (r.b ? '<w:b/>' : '') + (r.i ? '<w:i/>' : '') + (r.x ? '<w:strike/>' : '');
+    return `<w:r>${f ? `<w:rPr>${f}</w:rPr>` : ''}${r.t.split('\t').map(s => s ? `<w:t xml:space="preserve">${x(s)}</w:t>` : '').join('<w:tab/>')}</w:r>`; };
+  const body = blocksOf(text).map(b => {
+    const p = b.bar ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="808080"/></w:pBdr><w:spacing w:before="0" w:after="280"/>'
+      : b.h ? `<w:pStyle w:val="Heading${b.h}"/>` : b.q ? '<w:pStyle w:val="Quote"/>' : b.stars ? '<w:jc w:val="center"/>' : '';
+    return `<w:p>${p ? `<w:pPr>${p}</w:pPr>` : ''}${(b.runs || []).map(run).join('')}</w:p>`;
+  }).join('');
+  const style = (id, name, ppr, rpr) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
+  const styles = `<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="${lang}"/></w:rPr></w:rPrDefault>` +
+    '<w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="312" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+    [36, 30, 26, 24, 22, 22].map((z, i) => style('Heading' + (i + 1), 'heading ' + (i + 1), `<w:keepNext/><w:keepLines/><w:spacing w:before="${i ? 320 : 400}" w:after="${i ? 120 : 200}" w:line="264" w:lineRule="auto"/><w:outlineLvl w:val="${i}"/>`, `<w:b/>${i === 5 ? '<w:i/>' : ''}<w:sz w:val="${z}"/><w:szCs w:val="${z}"/>`)).join('') +
+    style('Quote', 'Quote', '<w:ind w:left="567" w:right="567"/>', '') + '</w:styles>';
+  const rel = (id, to, at) => `<Relationship Id="${id}" Type="${P}officeDocument/2006/relationships/${to}" Target="${at}"/>`, rels = r => X + `<Relationships xmlns="${P}package/2006/relationships">${r}</Relationships>`;
+  const part = (n, k) => `<Override PartName="/word/${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${k}+xml"/>`;
+  return zip([
+    ['[Content_Types].xml', X + `<Types xmlns="${P}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${part('document', 'document.main')}${part('styles', 'styles')}${part('settings', 'settings')}</Types>`],
+    ['_rels/.rels', rels(rel('rId1', 'officeDocument', 'word/document.xml'))],
+    ['word/_rels/document.xml.rels', rels(rel('rId1', 'styles', 'styles.xml') + rel('rId2', 'settings', 'settings.xml'))],
+    ['word/settings.xml', X + `<w:settings ${W}><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`],
+    ['word/styles.xml', X + styles],
+    ['word/document.xml', X + `<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="${pw}" w:h="${ph}"/><w:pgMar w:top="${mar}" w:right="${mar}" w:bottom="${mar}" w:left="${mar}" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]
+  ], DOCX);
+}
+
 /* ---------- render ---------- */
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-/* the highlighted text, as HTML: one span per stretch that shares the same marks */
-function buildHTML(text, o){
+/* the highlighted text, as the HTML of each line: one span per stretch that shares the same marks */
+function buildRows(text, o){
   const pts = new Set([0, text.length]);
+  for (let i = -1; (i = text.indexOf('\n', i + 1)) !== -1;) pts.add(i).add(i + 1);
   const add = (l, sk, ek) => l.forEach(r => { pts.add(r[sk]); pts.add(r[ek]); });
+  const F = fmtRanges(text), qs = new Set(F.quotes.map(q => q.s)), qe = new Set(F.quotes.map(q => q.e));
+  add(F.segs, 's', 'e'); add(F.quotes, 's', 'e');
   add(o.sent, 'start', 'end'); add(o.rep, 'start', 'end'); add(o.placed, 'ms', 'me'); add(o.occ, 's', 'e'); add(o.ov, 's', 'e'); add(o.hits, 's', 'e');
   const cuts = [...pts].sort((a,b) => a-b);
-  let html = '';
+  let html = ''; const rows = [];
   // segments come in order, so each list is walked once with a pointer
   const walker = (list, sk, ek) => {
     const arr = list.map((r, i) => [r[sk], r[ek], i]).sort((x, y) => x[0] - y[0]); let j = 0;
@@ -1118,28 +1443,72 @@ function buildHTML(text, o){
     };
   };
   const atL = walker(o.sent, 'start', 'end'), atR = walker(o.rep, 'start', 'end'), atS = walker(o.placed, 'ms', 'me'),
-        atF = walker(o.occ, 's', 'e'), atO = walker(o.ov, 's', 'e'), atH = walker(o.hits, 's', 'e');
+        atF = walker(o.occ, 's', 'e'), atO = walker(o.ov, 's', 'e'), atH = walker(o.hits, 's', 'e'), atM = walker(F.segs, 's', 'e');
   const mc = o.key ? colorFor(o.key).join(',') : '';
   for (let k = 0; k < cuts.length - 1; k++){
     const a = cuts[k], b = cuts[k+1];
     if (a === b) continue;
-    const seg = text.slice(a, b);
+    if (qe.has(a)) html += '</span>';
+    if (qs.has(a)) html += '<span class="f-q">';
+    const seg = text.slice(a, b), M = F.segs[atM(a, b)];
+    if (seg === '\n'){ rows.push(html + '\n'); html = ''; continue; }
     const Lr = o.sent[atL(a, b)];
     const R = o.rep[atR(a, b)];
     const S = o.placed[atS(a, b)];
     const fi = atF(a, b), hi = atH(a, b);
     const oi = atO(a, b), O = !S && oi >= 0;
-    if (!Lr && !R && !S && fi < 0 && !O && hi < 0){ html += esc(seg); continue; }
+    if (!Lr && !R && !S && fi < 0 && !O && hi < 0 && !M){ html += esc(seg); continue; }
     const bgs = [];
     if (R) bgs.push(`linear-gradient(rgba(${R.color.join(',')},var(--repA)),rgba(${R.color.join(',')},var(--repA)))`);
     if (Lr) bgs.push(`linear-gradient(var(${Lr.very ? '--vlong' : '--long'}),var(${Lr.very ? '--vlong' : '--long'}))`);
     let cls = S ? `u-${SEVS.includes(S.severity) ? S.severity : 'style'}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
+    if (M) cls += ' ' + M.c;
     if (hi >= 0) cls += ' hit' + (hi === o.hitIdx ? ' cur' : '');
     let st = bgs.length ? `background:${bgs.join(',')};` : '';
     if (fi >= 0) st += `box-shadow:inset 0 0 0 ${fi === o.idx ? 2 : 1}px rgb(${mc});`;
     html += `<span class="${cls.trim()}"${S ? ` data-s="${S.id}"` : ''}${fi >= 0 ? ` data-f="${fi}"` : ''}${hi >= 0 ? ` data-h="${hi}"` : ''}${st ? ` style="${st}"` : ''}>${esc(seg)}</span>`;
   }
-  return html;
+  rows.push(html + (qe.has(text.length) ? '</span>' : '') + '\n');
+  return rows;
+}
+/* a layer holds one <div> per line. Only the lines that changed are drawn again, so a long text stays light to type in */
+const drawn = new WeakMap();   // layer → {text, rows: the HTML of each line, null if it changed since}
+function paint(layer, text, rows){
+  const was = drawn.get(layer), wrap = l => l.map(h => '<div>' + h + '</div>').join('');
+  drawn.set(layer, { text, rows });
+  if (!was || layer.childElementCount !== was.rows.length){ layer.innerHTML = wrap(rows); return; }
+  const old = was.rows, kids = [...layer.children], mx = Math.min(old.length, rows.length); let p = 0, q = 0;
+  while (p < mx && old[p] === rows[p]) p++;
+  while (q < mx - p && old[old.length - 1 - q] === rows[rows.length - 1 - q]) q++;
+  if (old.length === rows.length){ for (let i = p; i < old.length - q; i++) if (old[i] !== rows[i]) kids[i].innerHTML = rows[i]; return; }
+  const tpl = document.createElement('template'); tpl.innerHTML = wrap(rows.slice(p, rows.length - q));
+  layer.insertBefore(tpl.content, kids[p] || null);
+  for (let i = p; i < old.length - q; i++) kids[i].remove();
+}
+const showPlain = (layer, text) => paint(layer, text, text.split('\n').map(l => esc(l) + '\n'));
+/* the visible text follows each keystroke at once; the full redraw, with the highlights, comes a moment later */
+function patchLayer(layer, now){
+  const d = drawn.get(layer); if (!d) return showPlain(layer, now);
+  const was = d.text, mx = Math.min(was.length, now.length); let p = 0, q = 0;
+  if (was === now) return;
+  while (p < mx && was.charCodeAt(p) === now.charCodeAt(p)) p++;
+  while (q < mx - p && was.charCodeAt(was.length - 1 - q) === now.charCodeAt(now.length - 1 - q)) q++;
+  const tw = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT);
+  let n, acc = 0, into = null, at = 0, left = was.length - p - q;
+  while ((n = tw.nextNode())){
+    const len = n.data.length, a = p - acc;
+    // at the edge between two pieces, new letters continue the first one, unless it's a mark or the end of a line
+    if (!into && (a < len || (a === len && n.data[len - 1] !== '\n' && !/\bf-(m|bar)\b/.test(n.parentNode.className)))){ into = n; at = a; }
+    if (into && left){ const from = Math.max(0, a), k = Math.min(left, len - from); if (k > 0){ n.deleteData(from, k); left -= k; } }
+    acc += len;
+    if (into && !left) break;
+  }
+  if (!into) return showPlain(layer, now);
+  into.insertData(at, now.slice(p, now.length - q));
+  let row = into; while (row.parentNode !== layer) row = row.parentNode;
+  const i = [...layer.children].indexOf(row); d.rows[i] = null; d.text = now;
+  // a deleted line break joins the next line to this one
+  while (!row.textContent.endsWith('\n') && row.nextSibling){ row.append(...row.nextSibling.childNodes); row.nextSibling.remove(); d.rows.splice(i + 1, 1); }
 }
 const overOf = A => A.OVER.size ? A.TOK.filter(t => t.st && A.OVER.has(t.st)) : [];
 
@@ -1164,8 +1533,8 @@ function render(){
   if (mapKey && !mapOcc.length) closeMap(true);
   if (mapIdx >= mapOcc.length) mapIdx = Math.max(0, mapOcc.length - 1);
   const onMain = mapSide === 'main';
-  bd.innerHTML = buildHTML(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: [],
-    key: mapKey, idx: mapIdx }) + '\n ';
+  paint(bd, text, buildRows(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: [],
+    key: mapKey, idx: mapIdx }));
   renderSide();
   autosize();
   updateBars();
@@ -1209,7 +1578,7 @@ function sideSource(){
   if (!src){ src = opts[0]; state.side = { kind: src.kind, id: src.id }; }
   return src;
 }
-const cfgKey = () => [state.longN, state.repN, state.show.rep, state.show.long, state.show.over].join(',');
+const cfgKey = () => [state.longN, state.repN, state.show.rep, state.show.long, state.show.over, state.show.fmt].join(',');
 /* analyse the side text (only when it or the settings change) */
 function ensureSide(){
   if (!state.sideOn){ SA = null; return null; }
@@ -1275,7 +1644,7 @@ function renderSide(){
   if (editable){
     if (staKey !== SA.srcKey || (document.activeElement !== sta && sta.value !== ref.text)){ sta.value = ref.text; staKey = SA.srcKey; }
   } else staKey = '';
-  if (!SA){ $('#sideText').innerHTML = `<div id="sideEmpty">${esc(t('noSide'))}</div>`; $('#sideFindN').textContent = ''; sideMemo = ''; return; }
+  if (!SA){ drawn.delete($('#sideText')); $('#sideText').innerHTML = `<div id="sideEmpty">${esc(t('noSide'))}</div>`; $('#sideFindN').textContent = ''; sideMemo = ''; return; }
   sideHits = findHits(SA.text, findQ);
   if (findIdx >= sideHits.length) findIdx = 0;
   const onSide = mapSide === 'side' && mapKey;
@@ -1283,8 +1652,8 @@ function renderSide(){
   $('#sideFindN').textContent = findQ ? (sideHits.length ? `${findIdx + 1} / ${sideHits.length}` : '0') : '';
   if (memo !== sideMemo){
     sideMemo = memo;
-    $('#sideText').innerHTML = buildHTML(SA.text, { sent: SA.sentRanges, rep: SA.repRanges, placed: [], occ: onSide ? mapOcc : [], ov: overOf(SA),
-      hits: sideHits, hitIdx: findIdx, key: mapKey, idx: mapIdx }) + '\n';
+    paint($('#sideText'), SA.text, buildRows(SA.text, { sent: SA.sentRanges, rep: SA.repRanges, placed: [], occ: onSide ? mapOcc : [], ov: overOf(SA),
+      hits: sideHits, hitIdx: findIdx, key: mapKey, idx: mapIdx }));
   }
   sizeSta();
 }
@@ -1381,13 +1750,13 @@ function showCard(sug){
 function hideCard(){ if (activeId === null && card.style.display !== 'block') return; activeId = null; card.style.display = 'none'; render(); }
 function current(){ return placed.find(p => p.id === activeId); }
 
-function replaceRange(start, end, str){
-  const expected = ta.value.slice(0, start) + str + ta.value.slice(end);
-  ta.focus();
-  ta.setSelectionRange(start, end);
+function replaceRange(start, end, str, el = ta){
+  const expected = el.value.slice(0, start) + str + el.value.slice(end);
+  el.focus();
+  el.setSelectionRange(start, end);
   let ok = false;
   try { ok = str === '' ? document.execCommand('delete') : document.execCommand('insertText', false, str); } catch(e){}
-  if (!ok || ta.value !== expected){ ta.value = expected; ta.setSelectionRange(start + str.length, start + str.length); }
+  if (!ok || el.value !== expected){ el.value = expected; el.setSelectionRange(start + str.length, start + str.length); if (el !== ta) el.dispatchEvent(new Event('input')); }
 }
 function accept(){
   const s = current(); if (!s) return;
@@ -1442,7 +1811,7 @@ function afterEdit(now){
   const go = () => { render(); persist(); };
   if (now) go(); else { dirty = true; autosize(); tmr = setTimeout(go, 140); }
 }
-ta.addEventListener('input', () => { if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
+ta.addEventListener('input', () => { patchLayer(bd, ta.value); if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
 function checkCaret(){
   caretInfo();
   if (ta.selectionStart !== ta.selectionEnd){ if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; render(); } return; }
@@ -1474,6 +1843,10 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
   if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
+  if (mod && !e.shiftKey && !e.altKey && (k === 'b' || k === 'i') && state.show.fmt){
+    const a = document.activeElement;
+    if (a === ta || (a === $('#sta') && $('#sed').classList.contains('editing'))){ e.preventDefault(); toggleMark(a, k); return; }
+  }
   if (mod && !e.altKey && k === 's'){ e.preventDefault(); download(e.shiftKey ? 'txt' : 'session'); return; }
   if (mod && !e.shiftKey && !e.altKey && k === 'k'){ e.preventDefault(); toggleKeys(); return; }
   if (mod && e.shiftKey && k === 'l'){ e.preventDefault(); $('#copyPrompt').click(); return; }
@@ -1508,6 +1881,13 @@ function toggleKeys(){
     [kb(C, 'Shift', 'Enter'), t('kIgn')],
     [kb('Alt', '↓') + ' ' + kb('Alt', '↑'), t('kNav')],
     [kb('←') + kb('→') + kb('↑') + kb('↓'), t('kArrows')],
+    ['sec', t('kFmt')],
+    [kb(C, 'I'), t('kItal')],
+    [kb(C, 'B'), t('kBold')],
+    [kb('~~'), t('kStrike')],
+    [kb('#') + '… ' + kb('######'), t('kHead')],
+    [kb('&gt;'), t('kQuote')],
+    [kb('---'), t('kBar')],
     ['sec', t('kGen')],
     [kb(C, 'Shift', 'L'), t('kCopy')],
     [kb(C, '.'), t('kNote')],
@@ -1533,6 +1913,13 @@ function measureChar(){
   sp.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;width:auto;left:-9999px';
   sp.textContent = 'x'.repeat(200); document.body.appendChild(sp);
   charW = sp.getBoundingClientRect().width / 200; sp.remove();
+}
+/* iPhones and iPads keep 3 px inside each side of a textarea that no style removes: give the visible layer the same */
+function fitLayers(){
+  const x = document.createElement('textarea'); x.className = 'surface'; x.rows = 1; measureChar();
+  x.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;height:0;overflow:hidden;width:' + (charW * 20 + 4) + 'px';
+  document.body.appendChild(x); x.value = 'x'; const one = x.scrollHeight; x.value = 'x'.repeat(20);
+  document.documentElement.classList.toggle('inset', x.scrollHeight > one * 1.5); x.remove();
 }
 function layoutLines(text, width, cw){
   if (!charW) measureChar();
@@ -1694,7 +2081,7 @@ $('#fixDialogue').onclick = () => {
 $('#fixQuotes').onclick = () => transformScope(t => {
   const [o, c] = mainLang() === 'es' ? ['«','»'] : ['“','”'];
   // opening quote: at the start, or after a space or opening punctuation; otherwise closing
-  t = t.replace(/"/g, (q, i, all) => /^$|[\s(\[{—–«“¿¡]/.test(i ? all[i-1] : '') ? o : c);
+  t = t.replace(/"/g, (q, i, all) => { while (i && /[*_~]/.test(all[i-1])) i--; return /^$|[\s(\[{—–«“¿¡]/.test(i ? all[i-1] : '') ? o : c; });
   if (mainLang() === 'en') t = t.replace(/(\p{L})'(\p{L})/gu, '$1’$2');
   return t;
 });
@@ -1727,7 +2114,7 @@ Rules for "find":
 
 Severity: "error" = spelling, accents, grammar, agreement. "punct" = punctuation and typography. "style" = repetition, wording, clarity.
 If there is nothing to fix, return [].
-${ign.length ? `\nThe author has already rejected these. Do not suggest them again:\n${ign.join('\n')}\n` : ''}
+${hasFmt(ta.value) ? '\nThe text has formatting marks: *italics*, **bold**, ~~strikethrough~~, # for headings and > for quotes at the start of a line, --- for a divider. They are intentional: never flag, add or remove them, and copy them exactly in "find" and "replace".\n' : ''}${ign.length ? `\nThe author has already rejected these. Do not suggest them again:\n${ign.join('\n')}\n` : ''}
 TEXT:
 <<<
 ${ta.value}
@@ -1744,7 +2131,7 @@ async function copyText(t){
 /* hidden: the manuscript is finished. Copy it and open Simplenote (Alt + Enter) or a blank Google Doc (Alt + Shift + Enter) to paste it into */
 async function sendOut(url, msg){
   if (!ta.value.trim()){ toast(t('needText')); return; }
-  if (!await copyText(ta.value)){ toast(t('docsFail')); return; }
+  if (!await (msg === 'docsGo' ? copyRich : copyText)(ta.value)){ toast(t('docsFail')); return; }
   const go = () => { const w = window.open(url, '_blank'); if (w) w.opener = null; return w; };
   if (go()) toast(t(msg)); else toast(t('docsBlock'), [t('openB'), go]);
 }
@@ -2025,7 +2412,7 @@ $('#sideIns').onclick = () => {
   if (!SA) return;
   const sta = $('#sta'); let str = '';
   if ($('#sed').classList.contains('editing') && sta.selectionStart !== sta.selectionEnd) str = sta.value.slice(sta.selectionStart, sta.selectionEnd);
-  else { const s = window.getSelection(); if (s && !s.isCollapsed && $('#sideText').contains(s.anchorNode)) str = s.toString(); }
+  else { const s = window.getSelection(); if (s && !s.isCollapsed && $('#sideText').contains(s.anchorNode)) str = s.getRangeAt(0).toString().replace(/\n$/, ''); }
   if (!str) str = SA.text;
   if (!str.trim()) return;
   replaceRange(ta.selectionStart, ta.selectionEnd, str); afterEdit(true);
@@ -2035,7 +2422,7 @@ $('#sideIns').onclick = () => {
 let sideTmr = null;
 $('#sta').addEventListener('input', () => {
   const r = curRefObj(); if (!r || isLocked(r)) return;
-  r.text = $('#sta').value; dirty = true; sizeSta();
+  r.text = $('#sta').value; dirty = true; patchLayer($('#sideText'), r.text); sideMemo = ''; sizeSta();
   $('#sideOpenF').style.display = r.text ? 'none' : '';
   setStatus(t('unsaved'));
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 160);
@@ -2047,7 +2434,7 @@ $('#sta').addEventListener('paste', e => {
   if ((txt.match(WORD_RE) || []).length < 80) return;
   setTimeout(() => {
     r.locked = true;
-    if (!(r.name || '').trim()){ const l = txt.trim().split('\n')[0].trim(); r.name = l.length <= 60 ? l : firstWords(txt); }
+    if (!(r.name || '').trim()){ const l = txt.trim().split('\n')[0].trim().replace(F_HEAD, ''); r.name = l.length <= 60 ? l : firstWords(txt); }
     $('#sta').blur(); render(); persist();
     toast(t('lockedPaste'), [t('unlockB'), () => { r.locked = false; render(); persist(); $('#sta').focus(); }]);
   }, 0);
@@ -2308,7 +2695,12 @@ async function addFileNote(f, target, h){
 
 /* the page or picture on screen */
 function dropFrame(id){ const f = frames.get(id); if (!f) return; f.el.remove(); if (f.blob) URL.revokeObjectURL(f.blob); frames.delete(id); }
-const skinOf = r => r.skin ?? 1;
+/* the drop icon: 1 the theme's colours, 2 the same inverted, 0 the original ones. Websites find out by themselves whether they need
+   inverting (see #mdA), so what they keep is 0, or 3 for the opposite of what the theme asks for. Only Chrome, Edge and the browsers built
+   on them blend those layers well (Safari's engine leaves the panel blank); the others take every website for a light one */
+const AUTO = /Chrom(e|ium)\//.test(navigator.userAgent) && !!window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
+const isSite = r => r.media === 'web' && !!r.url && !special(r.url) && !PDF_X.test(new URL(r.url).pathname);
+const skinOf = r => isSite(r) ? (r.skin === 0 ? 0 : r.skin === 3 ? 2 : 1) : r.skin ?? 1;
 const lookFor = r => ({ ...themeV, on: skinOf(r) > 0, fonts: [['latin-400-normal', 'normal', 400], ['latin-600-normal', 'normal', 600], ['latin-400-italic', 'italic', 400]]
   .map(([n, s, w]) => [new URL('assets/fonts/ibm-plex-mono-' + n + '.woff2', location.href).href, s, w]) });
 const sendLook = (r, f) => { try { f.el.contentWindow.postMessage({ ds: 'look', V: lookFor(r) }, '*'); } catch(e){} };
@@ -2364,6 +2756,8 @@ function renderMedia(r){
   }
   frames.forEach((x, id) => { if (x === f) return; x.el.classList.remove('on'); if (isVideo(state.refs.find(z => z.id === id))) dropFrame(id); });
   if (f) f.el.classList.add('on');
+  const site = !!f && isSite(r) && AUTO;
+  $('#mdStage').classList.toggle('auto', site && skinOf(r) > 0); $('#mdStage').classList.toggle('op', site && skinOf(r) === 2);
   $('#mdStage').classList.toggle('tint', !!f && /^(web|pdf)$/.test(r.media) && skinOf(r) > 0);
   while (frames.size > 6){ const [id] = [...frames].filter(([, x]) => x !== f).sort((a, b) => a[1].used - b[1].used)[0]; dropFrame(id); }
   $('#mdMsg').style.display = msg ? '' : 'none'; $('#mdMsgT').textContent = msg;
@@ -2387,7 +2781,8 @@ function renderMediaBar(r){
 const skinName = r => { const s = skinOf(r); return s === 0 ? 'skOrig' : s === 2 ? 'skInv' : 'skTheme'; };
 $('#mdSkin').addEventListener('mousedown', e => e.preventDefault());
 $('#mdSkin').onclick = () => { const r = curRefObj(); if (!isMedia(r)) return;
-  r.skin = r.media === 'html' ? (skinOf(r) ? 0 : 1) : (skinOf(r) + 1) % 3; render(); persist(); toast(t(skinName(r))); };
+  const n = r.media === 'html' ? (skinOf(r) ? 0 : 1) : (skinOf(r) + 1) % 3;
+  r.skin = n === 2 && isSite(r) ? 3 : n; render(); persist(); toast(t(skinName(r))); };
 const openOut = () => { const r = curRefObj(); if (r && r.url) window.open(r.url, '_blank', 'noopener'); };
 $('#mdOut').onclick = openOut; $('#mdHintOut').onclick = openOut;
 
@@ -2922,7 +3317,7 @@ function syncSettings(){
   $$('#tlangSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.textLang));
   $('#longN').value = state.longN; $('#repN').value = state.repN;
   $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
-  $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#highC').checked = !!state.hc;
+  $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#showFmt').checked = state.show.fmt; $('#highC').checked = !!state.hc;
   applyI18n();
   if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
   applyDim();
@@ -2948,7 +3343,7 @@ $$('#langSeg button').forEach(b => b.onclick = () => { state.lang = b.dataset.l;
 $$('#tlangSeg button').forEach(b => b.onclick = () => { state.textLang = b.dataset.l; closeMap(true); syncSettings(); render(); persist(); });
 $('#longN').onchange = e => { state.longN = Math.max(5, +e.target.value || 30); render(); persist(); };
 $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); render(); persist(); };
-[['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over']].forEach(([s,k]) =>
+[['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over'],['#showFmt','fmt']].forEach(([s,k]) =>
   $(s).onchange = e => { state.show[k] = e.target.checked; hideCard(); render(); persist(); });
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
 /* before the document is replaced: ask, and say what else goes with it */
@@ -3022,8 +3417,11 @@ function baseName(){
   return n || 'Draftshell';
 }
 function download(kind){
-  let content, name;
-  if (kind === 'session'){
+  let content, name, blob;
+  if (kind === 'docx'){
+    if (!ta.value.trim()){ closeAll(); toast(t('needText')); return; }
+    blob = toDocx(ta.value, mainLang() === 'es' ? 'es-AR' : 'en-US'); name = baseName() + '.docx';
+  } else if (kind === 'session'){
     const data = { app: 'Draftshell', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
       show: state.show, original: state.original, ignored: state.ignored,
       suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
@@ -3035,7 +3433,7 @@ function download(kind){
   } else if (kind === 'links'){ content = listText(); name = baseName() + ' links.txt'; }
   else { content = ta.value; name = baseName() + '.txt'; }
   // the mark at the start (BOM) tells Word and Notepad how to read the accents
-  const blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+  if (!blob) blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   closeAll(); toast(t('downloaded', name));
@@ -3128,7 +3526,7 @@ restore().then(() => {
   ready = true;
   if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
   wakeReaders(); if (!bulkStuck) setTimeout(dbTidy, 4000);
-  if (document.fonts) document.fonts.ready.then(() => { charW = 0; autosize(); sizeSta(); if (mapKey) drawMap(); });
+  if (document.fonts) document.fonts.ready.then(() => { fitLayers(); autosize(); sizeSta(); if (mapKey) drawMap(); });
   ta.focus();
   if (bulkStuck) toast(t('bulkStuck'), ['↻', () => location.reload()]);
 });

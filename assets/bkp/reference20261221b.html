@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draftshell · Reference</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%23e3b964'/%3E%3Cpolyline points='13,39 28,20 43,39' fill='none' stroke='%23191919' stroke-width='9' stroke-linecap='square'/%3E%3C/svg%3E">
+<script>
+(function(){
+  var r = document.documentElement, th, lg;
+  try { th = localStorage.getItem('proofrender-ref-theme'); lg = localStorage.getItem('proofrender-ref-lang'); } catch(e){}
+  r.dataset.theme = th || 'light';
+  r.dataset.pick = lg || 'auto';
+  var dev = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+  var L = (lg && lg !== 'auto') ? lg : dev;
+  r.dataset.lang = L; r.lang = L;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--font:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --a-bg:#191919;--a-fg:#d2d2d2;--a-dim:#6a6a6a;--a-faint:#3a3a3a;--a-line:#2c2c2c;--a-panel:#202020;--a-hover:#292929;
+  --err:#e5737a;--punct:#e3b964;--style:#7f9ff0;--ring:#e5737a}
+[data-theme="light"]{--bg:#fbfbf9;--fg:#262626;--dim:#858585;--line:#e4e4e0;--soft:#f1f1ed;color-scheme:light}
+[data-theme="dark"]{--bg:#141414;--fg:#d2d2d2;--dim:#7a7a7a;--line:#2c2c2c;--soft:#1e1e1e;color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.7 var(--font)}
+[data-lang="en"] es,[data-lang="es"] en{display:none !important}
+a{color:inherit}
+code,kbd{font-family:var(--font);font-size:12.5px;background:var(--soft);border:1px solid var(--line);padding:0 5px;white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.brand img{width:30px;height:30px}
+.brand small{font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-left:10px;border-left:1px solid var(--line)}
+.sp{flex:1}
+.open{font-size:12px;text-decoration:none;background:var(--fg);color:var(--bg);padding:6px 12px;white-space:nowrap}
+.open:hover{opacity:.85}
+.seg{display:flex;border:1px solid var(--line);font-size:11.5px}
+.seg button{font:inherit;background:none;border:0;color:var(--dim);padding:5px 9px;cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.tb{font:11.5px var(--font);background:none;border:1px solid var(--line);color:var(--dim);padding:5px 10px;cursor:pointer}
+.tb:hover{color:var(--fg)}
+@media (max-width:640px){.brand small,.tb{display:none}}
+@media (max-width:480px){.brand span{display:none}}
+
+/* hero */
+main{max-width:1120px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:56px 0 18px}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+.dek{max-width:62ch;margin:0 0 22px;color:var(--dim)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.toc a{display:block;font-size:12px;text-decoration:none;border:1px solid var(--line);padding:5px 10px}
+.toc a:hover{background:var(--soft)}
+
+/* sections */
+section{padding-top:46px}
+h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px;padding-top:14px;border-top:1px solid var(--fg);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--dim);font-size:12.5px}
+.lead{color:var(--dim);max-width:72ch;margin:0 0 18px}
+h3{font-size:14px;font-weight:600;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+h4{font-size:13px;font-weight:600;margin:28px 0 8px;text-transform:uppercase;letter-spacing:.08em}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin-bottom:4px}
+
+/* step cards */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:920px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.steps,.steps.two{grid-template-columns:minmax(0,1fr)}}
+.step{border:1px solid var(--line);padding:12px 12px 14px;min-width:0;display:flex;flex-direction:column}
+.step h3{margin-top:12px}
+.step h3 .n{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:var(--fg);color:var(--bg)}
+.step > p{font-size:13px;margin:4px 0 0}
+.wide{grid-column:span 2}
+@media (max-width:620px){.wide{grid-column:auto}}
+
+/* the illustrations: always Draftshell's own dark look */
+.art{position:relative;background:var(--a-bg);color:var(--a-fg);min-height:190px;padding:18px 16px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:11.5px;line-height:1.75;overflow:hidden}
+.art .col{width:100%}
+.ui-btn{display:inline-block;color:var(--a-dim);padding:2px 6px;font-size:11px}
+.ui-btn.lit{color:var(--a-fg)}
+.ring{outline:1.5px dashed var(--ring);outline-offset:3px;position:relative}
+.cur:after{content:"";position:absolute;right:-14px;bottom:-17px;width:16px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22'%3E%3Cpath d='M2 2v15l4-4 3 7 3-1.3-3-6.7h6z' fill='%23fff' stroke='%23191919' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;z-index:2}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--a-dim)}
+.bar.bt{border-bottom:1px solid var(--a-line);padding-bottom:6px;margin-bottom:10px}
+.bar.bot{border-top:1px solid var(--a-line);padding-top:6px;margin-top:10px}
+.ln{height:5px;background:var(--a-faint);margin:7px 0}
+.ln.m{width:80%}.ln.s{width:55%}.ln.xs{width:30%}
+.u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ue{text-decoration-color:var(--err)}.up{text-decoration-color:var(--punct)}.us{text-decoration-color:var(--style)}
+.rp1{background:rgba(120,200,150,.24)}.rp2{background:rgba(127,159,240,.24)}.rp3{background:rgba(200,130,220,.24)}
+.fr{box-shadow:inset 0 0 0 1px rgb(120,200,150)}
+.fr2{box-shadow:inset 0 0 0 2px rgb(120,200,150)}
+.dot{text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--a-dim)}
+.lng{background:rgba(255,255,255,.06)}
+.cnt{display:inline-flex;align-items:center;gap:5px;padding:2px 6px}
+.cnt i{display:inline-block;width:7px;height:7px}
+.cardm{width:100%;max-width:250px;background:var(--a-panel);border:1px solid var(--a-line);box-shadow:0 10px 24px rgba(0,0,0,.4);font-size:11px}
+.cardm .hd{padding:8px 10px 0;color:var(--a-dim);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between}
+.cardm .hd b{display:flex;gap:6px;align-items:center;font-weight:600}
+.cardm .hd b i{width:7px;height:7px;display:inline-block}
+.cardm .nt{padding:6px 10px 2px;line-height:1.5}
+.cardm .df{padding:4px 10px 8px;line-height:1.6}
+.cardm .df span{color:var(--a-dim)}
+.cardm del{text-decoration:line-through;text-decoration-color:var(--err)}
+.cardm ins{text-decoration:none;background:var(--a-hover);padding:0 3px}
+.cardm .ac{display:flex;border-top:1px solid var(--a-line)}
+.cardm .ac span{flex:1;text-align:center;padding:6px 0;color:var(--a-dim)}
+.cardm .ac span:first-child{color:var(--a-fg);font-weight:600}
+.modal{width:100%;max-width:260px;background:var(--a-panel);border:1px solid var(--a-line);font-size:10.5px}
+.modal .hd{padding:7px 10px;border-bottom:1px solid var(--a-line);color:var(--a-dim);text-transform:uppercase;letter-spacing:.08em;font-size:9.5px}
+.modal .bd{padding:8px 10px}
+.modal .ft{display:flex;justify-content:flex-end;gap:6px;padding:7px 10px;border-top:1px solid var(--a-line)}
+.btn{display:inline-block;border:1px solid var(--a-line);padding:3px 9px}
+.btn.pri{background:var(--a-fg);color:var(--a-bg);border-color:var(--a-fg)}
+.code{font-size:10px;line-height:1.5;border:1px solid var(--a-line);padding:6px 8px;white-space:pre;color:var(--a-fg);overflow:hidden}
+.chat{width:100%;max-width:260px;background:#f4f4f2;color:#222;font-size:10.5px;padding:10px;font-family:system-ui,sans-serif;line-height:1.45}
+.chat .hd{font-weight:700;font-size:10px;color:#777;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.chat .me{background:#e3e3df;padding:6px 8px;margin-left:30px;margin-bottom:8px}
+.chat .box{display:flex;gap:6px;align-items:center;border:1px solid #ccc;background:#fff;padding:5px 7px}
+.chat .box span{flex:1;color:#999}
+.chat .box .send{flex:none;width:20px;height:20px;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.pop{background:var(--a-panel);border:1px solid var(--a-line);box-shadow:0 10px 24px rgba(0,0,0,.4);font-size:10.5px;min-width:180px}
+.pop .it{padding:5px 10px;display:flex;justify-content:space-between;gap:12px}
+.pop .it small{color:var(--a-dim)}
+.pop hr{border:0;border-top:1px solid var(--a-line);margin:3px 0}
+.pop .lab{color:var(--a-dim)}
+.ck{display:inline-block;width:9px;height:9px;background:var(--a-fg)}
+.seg2{display:inline-flex;border:1px solid var(--a-line)}
+.seg2 span{padding:0 6px;color:var(--a-dim)}
+.seg2 span.on{background:var(--a-fg);color:var(--a-bg)}
+.map{display:flex;gap:12px;width:100%;align-items:stretch}
+.map .txt{flex:1;min-width:0}
+.map .panel{width:118px;flex:none;border-left:1px solid var(--a-line);padding-left:10px;font-size:9.5px;line-height:1.5}
+.map .panel b{font-size:11.5px;color:var(--a-fg)}
+.mini{position:relative;margin-top:6px}
+.mini i{display:block;height:2px;background:var(--a-faint);margin:0 0 3px}
+.mini em{position:absolute;height:4px;width:9px;background:rgb(120,200,150)}
+.mini em.f{opacity:.45}
+.mini em.c{outline:1px solid var(--a-fg);outline-offset:1px}
+.file{position:relative;width:58px;height:74px;background:var(--a-panel);border:1px solid var(--a-line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;flex:none}
+.file b{font-size:9.5px;background:var(--a-fg);color:var(--a-bg);padding:1px 5px;font-weight:600}
+.file.s b{background:var(--err)}
+.cap{display:block;text-align:center;font-size:9.5px;color:var(--a-dim);margin-top:5px;max-width:110px;word-break:break-word}
+.arrow{color:var(--a-dim);font-size:18px}
+.drop{border:1.5px dashed var(--a-dim);padding:18px 14px;text-align:center;width:100%;max-width:230px}
+.status{font-size:10px;color:var(--a-dim)}
+.ba{width:100%;font-size:11px}
+.ba .row{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:baseline}
+.ba .row b{font-weight:400;font-size:9.5px;color:var(--a-dim);text-transform:uppercase;letter-spacing:.06em}
+.split{display:flex;gap:10px;width:100%;align-items:stretch}
+.split .sd{width:44%;flex:none;border-right:1px solid var(--a-line);padding-right:9px}
+.split .ed{flex:1;min-width:0}
+.sel{border:1px solid var(--a-line);padding:2px 6px;display:flex;justify-content:space-between;font-size:9.5px;margin-bottom:7px;color:var(--a-fg)}
+.srch{border:1px solid var(--a-line);padding:2px 6px;font-size:9.5px;margin-bottom:7px;color:var(--a-dim);display:flex;justify-content:space-between}
+.tg{color:var(--punct)}
+.hit{outline:1px solid var(--a-dim)}.hit.c{outline:2px solid var(--a-fg)}
+.caret{display:inline-block;width:1px;height:12px;background:var(--a-fg);vertical-align:middle}
+.label{position:absolute;font-size:9px;color:var(--ring);text-transform:uppercase;letter-spacing:.08em}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:13px}
+th{text-align:left;font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);border-bottom:1px solid var(--fg);padding:6px 14px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+td:first-child{white-space:nowrap;width:1%}
+@media (max-width:620px){td:first-child{white-space:normal}}
+.tip{background:var(--soft);border-left:3px solid var(--ring);padding:10px 14px;margin:14px 0 0;font-size:13px}
+.tip p:last-child{margin:0}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 50px;color:var(--dim);font-size:12px}
+footer a{color:var(--fg)}
+@media print{.top{position:static}.art{-webkit-print-color-adjust:exact;print-color-adjust:exact}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top-in">
+  <a class="brand" href="index.html"><img id="logo" alt=""><span>Draftshell</span><small><en>reference</en><es>referencia</es></small></a>
+  <span class="sp"></span>
+  <a class="open" href="index.html"><en>Open Draftshell</en><es>Abrir Draftshell</es></a>
+  <div class="seg" id="langSeg"><button data-l="auto">Auto</button><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  <button class="tb" id="themeBtn"><en>Light / dark</en><es>Claro / oscuro</es></button>
+</div></div>
+
+<main>
+
+<header class="hero">
+  <p class="kicker"><en>How to use it</en><es>Cómo se usa</es></p>
+  <h1><en>Everything Draftshell does</en><es>Todo lo que hace Draftshell</es></h1>
+  <p class="dek"><en>Draftshell is an editor for writing and rewriting. See repetitions, long sentences and overused words as you write, start a text again on a blank page with the old version beside you, and keep notes and references at hand. It also works as a free spellchecker, like Grammarly or LanguageTool, with any AI chat you already use: you accept or ignore each suggestion, and the AI never writes your text.</en><es>Draftshell es un editor para escribir y reescribir. Mirá las repeticiones, las oraciones largas y las palabras sobreusadas mientras escribís, empezá un texto de nuevo en una página en blanco con la versión anterior al lado, y tené a mano notas y referencias. También funciona como corrector ortográfico gratis, como Grammarly o LanguageTool, con cualquier chat de IA que ya uses: aceptás o ignorás cada sugerencia, y la IA nunca escribe tu texto.</es></p>
+  <ul class="toc">
+    <li><a href="#start"><en>Getting started</en><es>Para empezar</es></a></li>
+    <li><a href="#rep"><en>Marks as you write</en><es>Marcas mientras escribís</es></a></li>
+    <li><a href="#rewrite"><en>Rewriting</en><es>Reescritura</es></a></li>
+    <li><a href="#spell"><en>Spellcheck</en><es>Revisión ortográfica</es></a></li>
+    <li><a href="#notes"><en>Notes and references</en><es>Notas y referencias</es></a></li>
+    <li><a href="#tools"><en>Writing tools</en><es>Herramientas de escritura</es></a></li>
+    <li><a href="#files"><en>Files and versions</en><es>Archivos y versiones</es></a></li>
+    <li><a href="#settings"><en>Settings and themes</en><es>Ajustes y temas</es></a></li>
+    <li><a href="#keys"><en>Keyboard</en><es>Teclado</es></a></li>
+    <li><a href="#trouble"><en>Problems</en><es>Problemas</es></a></li>
+  </ul>
+</header>
+
+<!-- ============ START ============ -->
+<section id="start">
+  <h2><en>Getting started</en><es>Para empezar</es> <small><en>online, in your browser</en><es>en línea, en tu navegador</es></small></h2>
+  <p class="lead"><en>Draftshell is a web page: open <a href="index.html">Draftshell</a> in Chrome, Edge, Firefox or Safari and start writing. There is nothing to install and no account to create.</en><es>Draftshell es una página web: abrí <a href="index.html">Draftshell</a> en Chrome, Edge, Firefox o Safari y empezá a escribir. No hay nada que instalar ni cuenta que crear.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="bar bt"><span>— « » “ ” … <en>dialogue</en><es>diálogo</es></span><span><en>notes · spellcheck</en><es>notas · ortografía</es></span></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln xs"></div>
+        <div class="bar bot"><span>▭ ▭ ⚙ ◐ ■ ? &nbsp;<en>Saved in this browser</en><es>Guardado en este navegador</es></span><span>■ ■ ■ 318</span></div>
+      </div></div>
+      <h3><span class="n">1</span><en>Write or paste</en><es>Escribí o pegá</es></h3>
+      <p><en>Your text is saved in that browser as you type. Close the tab and it's still there next time.</en><es>Tu texto se guarda en ese navegador mientras escribís. Si cerrás la pestaña, la próxima vez sigue ahí.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="position:relative">
+        <div class="bar bt" style="flex-direction:column;align-items:flex-start;gap:8px"><span class="ring">— « » “ ” … ¿ ? ¡ !</span><span class="ring" style="outline-color:var(--style)"><en>new · notes · rewrite · spellcheck · results · versions</en><es>nuevo · notas · reescribir · ortografía · resultados · versiones</es></span></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+        <div class="bar bot"><span class="ring" style="outline-color:var(--punct)">▭ ▭ ⚙ ◐ ■ ?</span><span class="ring" style="outline-color:#78c896"><i style="color:var(--err)">■</i> <i style="color:var(--punct)">■</i> <i style="color:var(--style)">■</i> 318</span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>The screen</en><es>La pantalla</es></h3>
+      <p><en>Top: fiction toolbar (left); new, notes, rewrite, spellcheck, results and versions, each with its icon (right). Rewrite shows up once your text has 20 words. On a phone the order changes: new and notes first, then the fiction buttons, then rewrite, spellcheck, results and versions as icons; swipe the bar to see them all. Bottom: open, download, settings, mode, theme, help (left); counters and word count (right).</en><es>Arriba: barra para ficción (izquierda); nuevo, notas, reescribir, ortografía, resultados y versiones, cada uno con su ícono (derecha). Reescribir aparece cuando tu texto llega a 20 palabras. En el teléfono cambia el orden: nuevo y notas primero, después la barra para ficción, y al final reescribir, ortografía, resultados y versiones como íconos; deslizá la barra para verlos todos. Abajo: abrir, descargar, ajustes, modo, tema, ayuda (izquierda); contadores y palabras (derecha).</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="text-align:center">
+        <div class="status" style="margin-bottom:12px"><en>Saved in this browser</en><es>Guardado en este navegador</es></div>
+        <div style="display:flex;justify-content:center;gap:14px;align-items:center">
+          <div><div class="file s"><b>.txt</b></div><span class="cap"><en>session</en><es>sesión</es></span></div>
+        </div>
+      </div></div>
+      <h3><span class="n">3</span><en>Keep a copy</en><es>Guardá una copia</es></h3>
+      <p><en>The browser copy stays on that computer. To move a text or keep it safe, press <kbd>Ctrl</kbd>+<kbd>S</kbd>: it downloads a file with everything in it (see Files).</en><es>La copia del navegador queda en esa computadora. Para llevar un texto a otro lado o tenerlo seguro, apretá <kbd>Ctrl</kbd>+<kbd>S</kbd>: descarga un archivo con todo (ver Archivos).</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en><b>Private.</b> Your text stays in your browser: Draftshell doesn't send it anywhere. It only leaves when you take it somewhere yourself, for example when you paste it into an AI chat to check the spelling.</en><es><b>Privado.</b> Tu texto queda en tu navegador: Draftshell no lo manda a ningún lado. Solo sale cuando lo llevás vos, por ejemplo cuando lo pegás en un chat de IA para revisar la ortografía.</es></p><p><en><b>Works offline.</b> After your first visit, Draftshell also opens without internet. To have it as an app with its own icon, use your browser's option to install it or add it to the home screen. Web links, dictionaries and AI chats still need a connection.</en><es><b>Funciona sin conexión.</b> Después de tu primera visita, Draftshell también se abre sin internet. Para tenerlo como una aplicación con su ícono, usá la opción de tu navegador para instalarlo o agregarlo a la pantalla de inicio. Los links web, los diccionarios y los chats de IA sí necesitan conexión.</es></p></div>
+</section>
+
+<!-- ============ MARKS ============ -->
+<section id="rep">
+  <h2><en>Marks as you write</en><es>Marcas mientras escribís</es> <small><en>repetitions, long sentences and small fixes, without an AI</en><es>repeticiones, oraciones largas y correcciones chicas, sin IA</es></small></h2>
+  <p class="lead"><en>Paste a text and you see them at once: Draftshell finds them by itself, with nothing to set up. Each kind can be switched off in Settings.</en><es>Pegá un texto y las ves enseguida: Draftshell las encuentra por su cuenta, sin configurar nada. Cada tipo se puede desactivar en Ajustes.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col">
+        <p style="margin:0"><en>the <span class="rp2">headlights</span> came closer … we stopped <span class="rp3">whispering</span> … the <span class="rp2">headlights</span> went past … and the <span class="rp3">whisper</span> started again</en><es><span class="rp2">patrullero</span> … <span class="rp3">estábamos</span> llegando … el <span class="rp2">patrullero</span> nos pasó … eso que <span class="rp3">estábamos</span> haciendo</es></p>
+      </div></div>
+      <h3><span class="n">1</span><en>Close repetitions</en><es>Repeticiones cercanas</es></h3>
+      <p><en>A word that comes back within the repetition range (50 words) gets a coloured background; each word keeps its colour. Repeated phrases of 2–4 words share one colour. Short common words are left out.</en><es>Una palabra que vuelve dentro del rango de repetición (50 palabras) recibe un fondo de color; cada palabra conserva el suyo. Las frases repetidas de 2 a 4 palabras comparten un color. Las palabras cortas y comunes quedan afuera.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="line-height:2.2">
+        <en><span class="rp1">walk</span> · <span class="rp1">walked</span> · <span class="rp1">walking</span> · <span class="rp1">walker</span><br>
+        <span class="rp2">dark</span> · <span class="rp2">darkness</span></en><es><span class="rp1">cansado</span> · <span class="rp1">cansaba</span> · <span class="rp1">cansador</span> · <span class="rp1">cansó</span><br>
+        <span class="rp2">oscuridad</span> · <span class="rp2">oscuras</span></es>
+      </div></div>
+      <h3><span class="n">2</span><en>Word families</en><es>Familias de palabras</es></h3>
+      <p><en>Words with the same root count as one word. Now and then two unrelated words join (new / news); the map lists every form, so you'll notice.</en><es>Las palabras con la misma raíz cuentan como una. A veces se juntan dos que no tienen relación (casa / casar); el mapa muestra todas las formas, así que se nota.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="line-height:2.2">
+        <en><span class="dot">Quique</span> wanted… <span class="dot">Quique</span> tried… <br>… that was <span class="dot">Quique’s</span> idea. <span class="dot">Quique</span> got tired.</en><es><span class="dot">Quique</span> quería… <span class="dot">Quique</span> quiso… <br>… idea de <span class="dot">Quique</span>. <span class="dot">Quique</span> se cansó.</es>
+      </div></div>
+      <h3><span class="n">3</span><en>Overused words</en><es>Palabras sobreusadas</es></h3>
+      <p><en>Too many uses in the whole text, however far apart: a dotted underline. 4 in a short text, about 6 per 1,000 words.</en><es>Demasiadas apariciones en todo el texto, aunque estén lejos: subrayado punteado. 4 en un texto corto, unas 6 cada 1.000 palabras.</es></p>
+    </div>
+    <div class="step wide">
+      <div class="art"><div class="map">
+        <div class="txt">
+          <p style="margin:0"><en>We were <span class="rp1 fr2 cur" style="position:relative">walking</span>. It was a long <span class="rp1 fr">walk</span>. Quique <span class="rp1 fr">walked</span> behind, the slowest <span class="rp1 fr">walker</span> of all.</en><es>Estaba <span class="rp1 fr2 cur" style="position:relative">cansado</span>. Me <span class="rp1 fr">cansaba</span> caminar. Era <span class="rp1 fr">cansador</span>. Quique se <span class="rp1 fr">cansó</span> también.</es></p>
+          <div class="ln m"></div><div class="ln s"></div>
+        </div>
+        <div class="panel">
+          <b><en>walking</en><es>cansado</es></b> <span style="float:right">×</span><br>
+          <span style="color:var(--a-fg)"><i style="display:inline-block;width:7px;height:7px;background:rgb(120,200,150)"></i> 4 <en>in text · 3 close</en><es>en el texto · 3 cerca</es></span><br>
+          <span style="color:var(--a-dim)"><en>walking ×1 · walk ×1 · walked ×1 · walker ×1</en><es>cansado ×1 · cansaba ×1 · cansador ×1 · cansó ×1</es></span><br>
+          <span class="btn" style="padding:0 5px">↑</span> <span class="btn" style="padding:0 5px">↓</span> 1 / 4
+          <div class="mini">
+            <i style="width:90%"></i><i style="width:80%"></i><i style="width:95%"></i><i style="width:60%"></i><i style="width:0"></i><i style="width:88%"></i><i style="width:92%"></i><i style="width:85%"></i><i style="width:70%"></i><i style="width:0"></i><i style="width:90%"></i><i style="width:55%"></i>
+            <em class="f" style="top:4px;left:60%"></em><em class="c" style="top:24px;left:20%"></em><em style="top:24px;left:55%"></em><em style="top:29px;left:30%"></em>
+          </div>
+        </div>
+      </div></div>
+      <h3><span class="n">4</span><en>The map</en><es>El mapa</es></h3>
+      <p><en>Click a repeated or overused word. On the right: the count, the forms in the family, ↑ ↓ to step through every use, and a small drawing of the whole text with each use marked. Bright marks have another use close by; faint ones stand alone. Click a mark to jump there. All uses get a frame in the text. <kbd>Esc</kbd> closes it.</en><es>Hacé clic en una palabra repetida o sobreusada. A la derecha: la cuenta, las formas de la familia, ↑ ↓ para recorrer cada aparición y un dibujo chico de todo el texto con cada aparición marcada. Las marcas brillantes tienen otra cerca; las tenues están solas. Hacé clic en una marca para ir ahí. Todas las apariciones se enmarcan en el texto. <kbd>Esc</kbd> lo cierra.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="pop" style="min-width:190px">
+        <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>Most used · overused from 4</en><es>Más usadas · sobreusada desde 4</es></div>
+        <div class="it ring cur"><span><i style="display:inline-block;width:7px;height:7px;background:#c882dc"></i> quique</span><small>● ×6</small></div>
+        <div class="it"><span><i style="display:inline-block;width:7px;height:7px;background:rgb(120,200,150)"></i> <en>walking</en><es>cansado</es> <small>+3</small></span><small>● ×4</small></div>
+        <div class="it"><span><i style="display:inline-block;width:7px;height:7px;background:#7f9ff0"></i> <en>bag</en><es>bolso</es></span><small>×3</small></div>
+      </div>
+      <div class="bar" style="position:absolute;bottom:10px;right:14px"><span class="ring">318 <en>words</en><es>palabras</es></span></div></div>
+      <h3><span class="n">5</span><en>Most used words</en><es>Palabras más usadas</es></h3>
+      <p><en>Click the word count, bottom right: the 25 most used families, ● on the overused ones. Click one to open its map.</en><es>Hacé clic en la cantidad de palabras, abajo a la derecha: las 25 familias más usadas, con ● en las sobreusadas. Hacé clic en una para abrir su mapa.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <p style="margin:0"><span class="lng"><en>We tried to fit everything in the bag but it wouldn't close, so we walked slowly, one handle each, with the bag open and all the things we had taken in plain sight.</en><es>Quisimos meter todo en el bolso pero no entraba bien, así que al final caminamos muy despacio, una manija cada uno, con el bolso abierto y toda la mercadería a la vista.</es></span></p>
+        <div class="bar bot"><span><en>sentence: 33 words</en><es>oración: 32 palabras</es></span><span></span></div>
+      </div></div>
+      <h3><span class="n">6</span><en>Long sentences</en><es>Oraciones largas</es></h3>
+      <p><en>A faint shade from 30 words (setting). Darker when very long. The status line gives the count.</en><es>Un sombreado suave desde 30 palabras (ajustable). Más oscuro si es muy larga. La línea de estado da la cuenta.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="ln m"></div><div class="ln s"></div>
+        <div class="bar bot"><span class="ring" style="padding:0 4px"><en>“walking” family ×4 in text, 3 close</en><es>«cansado» (familia) ×4 en el texto, 3 cerca</es></span></div>
+      </div></div>
+      <h3><span class="n">7</span><en>Status line</en><es>Línea de estado</es></h3>
+      <p><en>With the cursor on a repeated word it shows its family and count; inside a long sentence, its length.</en><es>Con el cursor sobre una palabra repetida muestra su familia y cantidad; dentro de una oración larga, su largo.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="cardm">
+        <div class="hd"><b><i style="background:var(--err)"></i><en>Error · repetition · rule</en><es>Error · repetición · regla</es></b><span>×</span></div>
+        <div class="nt"><en>Repeated word.</en><es>Palabra repetida.</es></div>
+        <div class="df"><del><en>the the</en><es>de de</es></del> <ins><en>the</en><es>de</es></ins></div>
+        <div class="ac"><span class="ring cur"><en>Accept</en><es>Aceptar</es></span><span><en>Ignore</en><es>Ignorar</es></span></div>
+      </div></div>
+      <h3><span class="n">8</span><en>Small fixes</en><es>Correcciones chicas</es></h3>
+      <p><en>A repeated word, a double space or a hyphen in place of a raya gets an underline. Click it and a card offers the fix: <b>Accept</b> it, or <b>Ignore</b> it for good. All the rules are in the table below.</en><es>Una palabra repetida, un espacio doble o un guion en lugar de una raya quedan subrayados. Hacé clic y una tarjeta ofrece la corrección: <b>Aceptar</b> la hace, <b>Ignorar</b> la descarta para siempre. Todas las reglas están en la tabla de abajo.</es></p>
+    </div>
+  </div>
+
+  <h4><en>Built-in rules</en><es>Reglas incorporadas</es></h4>
+  <p class="lead"><en>The small fixes Draftshell underlines by itself. When two rules cover the same words, one shows at a time; the other appears once you fix it. Lists (several lines in a row starting with “- ”) are not flagged as dialogue, and a <code>---</code> line is never touched. If you also use the spellcheck and an AI suggestion covers the same words, the AI one wins. Which rules apply depends on the language of your text, detected on its own (see Settings).</en><es>Las correcciones chicas que Draftshell subraya por su cuenta. Cuando dos reglas marcan las mismas palabras, se muestra una por vez; la otra aparece cuando corregís la primera. Las listas (varias líneas seguidas que empiezan con «- ») no se marcan como diálogo, y una línea <code>---</code> nunca se toca. Si además usás la revisión ortográfica y una sugerencia de la IA cubre las mismas palabras, gana la de la IA. Qué reglas se aplican depende del idioma de tu texto, que se detecta solo (ver Ajustes).</es></p>
+  <table>
+    <tr><th><en>Rule</en><es>Regla</es></th><th><en>Example</en><es>Ejemplo</es></th><th><en>Language</en><es>Idioma</es></th></tr>
+    <tr><td><en>Double space</en><es>Espacio doble</es></td><td><en><code>and··then</code> → <code>and·then</code></en><es><code>y··volví</code> → <code>y·volví</code></es></td><td><en>both</en><es>ambos</es></td></tr>
+    <tr><td><en>Three dots</en><es>Tres puntos</es></td><td><code>...</code> → <code>…</code></td><td><en>both</en><es>ambos</es></td></tr>
+    <tr><td><en>Space before punctuation</en><es>Espacio antes del signo</es></td><td><en><code>house ,</code> → <code>house,</code></en><es><code>casa ,</code> → <code>casa,</code></es></td><td><en>both</en><es>ambos</es></td></tr>
+    <tr><td><en>Missing space after , ;</en><es>Falta espacio después de , ;</es></td><td><en><code>yes,sure</code> → <code>yes, sure</code></en><es><code>sí,claro</code> → <code>sí, claro</code></es></td><td><en>both</en><es>ambos</es></td></tr>
+    <tr><td><en>Repeated word</en><es>Palabra repetida</es></td><td><en><code>the the</code> → <code>the</code></en><es><code>de de</code> → <code>de</code></es></td><td><en>both</en><es>ambos</es></td></tr>
+    <tr><td><en>Dialogue hyphen</en><es>Guion de diálogo</es></td><td><code>- Ya sé</code> → <code>—Ya sé</code></td><td><en>Spanish</en><es>español</es></td></tr>
+    <tr><td><en>Space after opening raya</en><es>Espacio después de la raya</es></td><td><code>— Hola</code> → <code>—Hola</code></td><td><en>Spanish</en><es>español</es></td></tr>
+    <tr><td><en>Lowercase i</en><es>i minúscula</es></td><td><code>i think</code> → <code>I think</code></td><td><en>English</en><es>inglés</es></td></tr>
+  </table>
+</section>
+
+<!-- ============ REWRITE ============ -->
+<section id="rewrite">
+  <h2><en>Rewriting</en><es>Reescritura</es> <small><en>a blank page with the old text beside it</en><es>una página en blanco con el texto viejo al lado</es></small></h2>
+  <p class="lead"><en>When changing words and sentences is no longer enough, start again from scratch. Your text moves to a panel on the left, where you can read it while you write the new version, and the repetition map counts words in both texts.</en><es>Cuando cambiar palabras y oraciones ya no alcanza, empezá de cero. Tu texto pasa a un panel a la izquierda, donde lo podés leer mientras escribís la versión nueva, y el mapa de repeticiones cuenta las palabras en los dos textos.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="bar bt"><span>— « » …</span><span><span class="ui-btn"><en>notes</en><es>notas</es></span> <span class="ui-btn lit ring cur"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px"><rect x="3" y="4" width="8" height="16"/><path d="M5 8h4M5 11h4M5 14h3"/><rect x="13" y="4" width="8" height="16"/><path d="M15.5 7.5v4.5"/></svg> <en>rewrite</en><es>reescribir</es></span></span></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div>
+        <div class="bar bot"><span></span><span>20 <en>words</en><es>palabras</es></span></div>
+      </div></div>
+      <h3><span class="n">1</span><en>Start a rewrite</en><es>Empezá a reescribir</es></h3>
+      <p><en>Click <b>rewrite</b>, top right. It shows up once your text has 20 words and stays until the editor is empty. A window explains what happens; click <b>Start rewrite</b>. Your text is also saved in versions, so nothing is lost.</en><es>Hacé clic en <b>reescribir</b>, arriba a la derecha. Aparece cuando tu texto llega a 20 palabras y queda hasta que el editor está vacío. Una ventana explica qué pasa; hacé clic en <b>Empezar a reescribir</b>. Tu texto también se guarda en versiones, así que no se pierde nada.</es></p>
+    </div>
+    <div class="step">
+      <div class="art" style="padding-bottom:38px"><div class="split">
+        <div class="sd"><div class="sel"><span><en>Before rewrite</en><es>Antes de reescribir</es></span><span>▾</span></div><en>Opening the windows was my idea. To distract them. Quique wanted to keep going…</en><es>Lo de abrir las ventanas fue idea mía. Para distraer. Quique quería seguir…</es></div>
+        <div class="ed"><en>To distract them, we opened the windows</en><es>Para distraer, abrimos las ventanas</es><span class="caret"></span></div>
+      </div>
+      <div class="bar" style="position:absolute;bottom:10px;left:16px"><span class="tg ring"><en>● rewriting</en><es>● reescribiendo</es></span></div></div>
+      <h3><span class="n">2</span><en>Write on the blank page</en><es>Escribí en la página en blanco</es></h3>
+      <p><en>The old text stays on the left with its own scroll. The yellow <b>● rewriting</b> at the bottom reminds you the mode is on. Everything else works as usual: marks, spellcheck, the map.</en><es>El texto viejo queda a la izquierda, con su propio desplazamiento. El <b>● reescribiendo</b> amarillo de abajo te recuerda que el modo está activo. Todo lo demás funciona como siempre: marcas, revisión ortográfica, el mapa.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal" style="max-width:280px">
+        <div class="hd"><en>Finish rewrite</en><es>Terminar la reescritura</es></div>
+        <div class="bd"><en>Which text do you want to keep working on?</en><es>¿Con qué texto querés seguir trabajando?</es></div>
+        <div class="ft" style="flex-wrap:wrap"><span class="btn"><en>Keep rewriting</en><es>Seguir</es></span><span class="btn"><en>Old text</en><es>Texto anterior</es></span><span class="btn pri ring cur"><en>New text</en><es>Texto nuevo</es></span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>Finish</en><es>Terminá</es></h3>
+      <p><en>The same button now reads <b>finish</b>, in yellow; the yellow tag at the bottom does the same. If you've written something, a window asks which text to keep: the new one, the old one, or keep rewriting. The text you leave behind is saved in versions. If you haven't written anything yet, your old text simply comes back.</en><es>El mismo botón ahora dice <b>terminar</b>, en amarillo; la etiqueta amarilla de abajo hace lo mismo. Si escribiste algo, una ventana te pregunta con qué texto quedarte: el nuevo, el anterior o seguir reescribiendo. El texto que dejás queda guardado en versiones. Si todavía no escribiste nada, simplemente vuelve tu texto anterior.</es></p>
+    </div>
+    <div class="step wide" style="grid-column:1/-1">
+      <div class="art"><div class="map">
+        <div class="txt split">
+          <div class="sd"><en><span class="rp3 fr2 cur" style="position:relative">Quique</span> wanted to keep going… <span class="rp3 fr">Quique’s</span> idea. <span class="rp3 fr">Quique</span> tried to make jokes…</en><es><span class="rp3 fr2 cur" style="position:relative">Quique</span> quería seguir… idea de <span class="rp3 fr">Quique</span>. <span class="rp3 fr">Quique</span> quiso hacer chistes…</es></div>
+          <div class="ed"><en>To distract them, <span class="rp3">Quique</span> opened the windows…</en><es>Para distraer, <span class="rp3">Quique</span> abrió las ventanas…</es></div>
+        </div>
+        <div class="panel">
+          <b>quique</b> <span style="float:right">×</span><br>
+          <span style="color:var(--a-dim)"><en>Rewrite ×2 (0 close)</en><es>Reescritura ×2 (0 cerca)</es></span><br>
+          <span style="color:var(--a-fg)"><b style="font-size:9.5px"><en>Before rewrite ×6 (4 close)</en><es>Antes de reescribir ×6 (4 cerca)</es></b></span><br>
+          <span class="btn" style="padding:0 5px">↑</span> <span class="btn" style="padding:0 5px">↓</span> 1 / 6
+        </div>
+      </div></div>
+      <h3><span class="n">4</span><en>Repetitions in both texts</en><es>Repeticiones en los dos textos</es></h3>
+      <p><en>The old text gets the same repetition colours, overused words and long sentences as yours. With it beside you, the map counts both texts, so you can see how often a name came up before and how often it comes up now. The text you're in is in bold. Click a word in the old text and the map follows that text; click in yours and it comes back.</en><es>El texto viejo tiene los mismos colores de repetición, palabras sobreusadas y oraciones largas que el tuyo. Con él al lado, el mapa cuenta en los dos textos, así ves cuántas veces aparecía un nombre antes y cuántas aparece ahora. El texto en el que estás va en negrita. Hacé clic en una palabra del texto viejo y el mapa pasa a ese texto; hacé clic en el tuyo y vuelve.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en>Starting a rewrite, finishing it and restoring a version show a message at the bottom with <b>Undo</b> for a few seconds. Spellcheck suggestions you hadn't handled stay with the old text and come back if you return to it.</en><es>Empezar una reescritura, terminarla y restaurar una versión muestran abajo un mensaje con <b>Deshacer</b> durante unos segundos. Las sugerencias de la revisión que no habías resuelto se quedan con el texto viejo y vuelven si volvés a él.</es></p></div>
+</section>
+
+<!-- ============ SPELLCHECK ============ -->
+<section id="spell">
+  <h2><en>Spellcheck with any AI</en><es>Revisión ortográfica con IA</es> <small><en>a free alternative to Grammarly or LanguageTool</en><es>una alternativa gratis a Grammarly o LanguageTool</es></small></h2>
+  <p class="lead"><en>Claude, Gemini, ChatGPT, DeepSeek… Any AI chat can check your spelling, accents, grammar and punctuation. The AI only points out what to fix: each suggestion shows up as an underline in your text, and you accept or ignore it. Your voice, your dialogue and your regional words stay as you wrote them. These are all the steps.</en><es>Claude, Gemini, ChatGPT, DeepSeek… Cualquier chat de IA puede revisar tu ortografía, tildes, gramática y puntuación. La IA solo señala qué corregir: cada sugerencia aparece subrayada en tu texto, y vos la aceptás o la ignorás. Tu voz, tus diálogos y tus expresiones regionales quedan como los escribiste. Estos son todos los pasos.</es></p>
+  <h4><en>Get the suggestions</en><es>Conseguí las sugerencias</es></h4>
+  <div class="steps two">
+    <div class="step">
+      <div class="art" style="align-items:flex-start"><div class="col">
+        <div class="bar bt"><span>— « » …</span><span><span class="ui-btn lit ring cur"><en>spellcheck</en><es>ortografía</es></span> <span class="ui-btn"><en>results</en><es>resultados</es></span></span></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+        <div class="pop" style="position:absolute;right:16px;top:44px;min-width:150px">
+          <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.06em"><en>Prompt copied. Paste it into:</en><es>Prompt copiado. Pegalo en:</es></div>
+          <div class="it ring cur"><span>Claude</span><small>↗</small></div>
+          <div class="it"><span>Gemini</span><small>↗</small></div>
+          <div class="it"><span>ChatGPT</span><small>↗</small></div>
+          <div class="it lab"><span>…</span></div>
+        </div>
+      </div></div>
+      <h3><span class="n">1</span><en>Spellcheck, pick an AI</en><es>Ortografía, elegí una IA</es></h3>
+      <p><en><b>spellcheck</b>, top right, copies the instructions plus your whole text and opens a menu of AI chats: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Click one to open it in a new tab. Draftshell also keeps this version as the <b>original</b>; the previous original goes to <b>versions</b>.</en><es><b>ortografía</b>, arriba a la derecha, copia las instrucciones junto con todo tu texto y abre un menú de chats de IA: Claude, Gemini, ChatGPT, DeepSeek, Copilot, Grok. Hacé clic en uno para abrirlo en una pestaña nueva. Draftshell además guarda esta versión como <b>original</b>; el original anterior pasa a <b>versiones</b>.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="chat">
+        <div class="hd"><en>Any AI chat</en><es>Cualquier chat de IA</es></div>
+        <div class="me">You are a careful proofreader…<br>TEXT: &lt;&lt;&lt; …</div>
+        <div class="box"><span>Ctrl + V</span><span class="send ring cur">→</span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>Paste it into the AI</en><es>Pegalo en la IA</es></h3>
+      <p><en>Paste with Ctrl + V and send. You don't need to read the prompt.</en><es>Pegalo con Ctrl + V y envialo. No hace falta leer el prompt.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="chat">
+        <div class="hd"><en>The AI's answer</en><es>La respuesta de la IA</es></div>
+        <div style="position:relative"><div class="code" style="background:#fff;color:#222;border-color:#ccc"><en>[
+ {"find": "nothing, was",
+  "replace": "nothing was", …}
+]</en><es>[
+ {"find": "nada, fue",
+  "replace": "nada fue", …}
+]</es></div><span class="ring cur" style="position:absolute;right:6px;top:6px;background:#222;color:#fff;padding:0 6px;font-size:9.5px">Copy</span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>Copy the answer</en><es>Copiá la respuesta</es></h3>
+      <p><en>A list in square brackets (JSON). Copy all of it; extra text around it does no harm.</en><es>Una lista entre corchetes (JSON). Copiala entera; el texto de más alrededor no molesta.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal">
+        <div class="hd"><en>Paste the spellcheck results</en><es>Pegá los resultados de la revisión</es></div>
+        <div class="bd"><div style="color:var(--a-dim);margin-bottom:5px"><en>Click “spellcheck”, paste that prompt into an AI chat…</en><es>Hacé clic en «ortografía», pegá ese prompt en un chat de IA…</es></div><div class="code"><en>[{"find": "nothing, was", …</en><es>[{"find": "nada, fue", …</es></div></div>
+        <div class="ft"><span class="btn"><en>Cancel</en><es>Cancelar</es></span><span class="btn pri ring cur"><en>Apply</en><es>Aplicar</es></span></div>
+      </div></div>
+      <h3><span class="n">4</span><en>results, Apply</en><es>resultados, Aplicar</es></h3>
+      <p><en>Click <b>results</b>, top right, paste the answer and click <b>Apply</b>. The window reminds you of the steps before it. A message says how many suggestions loaded.</en><es>Hacé clic en <b>resultados</b>, arriba a la derecha, pegá la respuesta y hacé clic en <b>Aplicar</b>. La ventana te recuerda los pasos anteriores. Un mensaje dice cuántas sugerencias se cargaron.</es></p>
+    </div>
+  </div>
+
+  <h4><en>Go through them</en><es>Recorrelas</es></h4>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col" style="line-height:2.3">
+        <span class="u ue"><en>recieve</en><es>mercandería</es></span> &nbsp;<span style="color:var(--a-dim)"><en>error</en><es>error</es></span><br>
+        <span class="u up"><en>nothing,</en><es>nada,</es></span> &nbsp;<span style="color:var(--a-dim)"><en>punctuation</en><es>puntuación</es></span><br>
+        <span class="u us"><en>suddenly</en><es>luego</es></span> &nbsp;<span style="color:var(--a-dim)"><en>style</en><es>estilo</es></span>
+      </div></div>
+      <h3><span class="n">5</span><en>Three colours</en><es>Tres colores</es></h3>
+      <p><en>Red: spelling, accents, grammar, agreement. Amber: punctuation and typography. Blue: repetition, wording, clarity.</en><es>Rojo: ortografía, tildes, gramática, concordancia. Ámbar: puntuación y tipografía. Azul: repetición, redacción, claridad.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="line-height:2.3">
+        <en>change the phrase <span class="u up">but</span> the…</en><es>cambiar la frase <span class="u up">pero</span> el…</es><br>
+        <en>I knew <span class="u ue">their</span> was<br>
+        it went past and<span class="u up">&nbsp;</span> I ran</en><es>se <span class="u ue">de cuenta</span> que<br>
+        nos pasó y<span class="u up">&nbsp;</span> volví</es>
+      </div></div>
+      <h3><span class="n">6</span><en>Only what changes</en><es>Solo lo que cambia</es></h3>
+      <p><en>The underline covers the word, comma or space that changes. When something is missing, like a comma, the word next to the gap is underlined.</en><es>El subrayado marca la palabra, la coma o el espacio que cambia. Cuando falta algo, como una coma, se subraya la palabra junto al hueco.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <p style="margin:0"><en>Walking on as if it was nothing<span class="u up">,</span> was Quique’s idea. I knew <span class="u ue">their</span> was no going back…</en><es>Lo de seguir caminando como si nada<span class="u up">,</span> fue idea de Quique. Yo sabía que eso <span class="u ue">que</span> estábamos haciendo…</es></p>
+        <div class="bar bot"><span></span><span><span class="cnt ring cur"><i style="background:var(--err)"></i>1</span><span class="cnt"><i style="background:var(--punct)"></i>4</span><span class="cnt"><i style="background:var(--style)"></i>0</span></span></div>
+      </div></div>
+      <h3><span class="n">7</span><en>Go through them</en><es>Recorrelas</es></h3>
+      <p><en>Click any underline, or a coloured counter to jump to the next suggestion of that colour.</en><es>Hacé clic en cualquier subrayado, o en un contador de color para ir a la siguiente sugerencia de ese color.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="cardm">
+        <div class="hd"><b><i style="background:var(--err)"></i><en>Error · grammar</en><es>Error · gramática</es></b><span>×</span></div>
+        <div class="nt"><en>“Their” shows possession; here it’s “there”.</en><es>Tilde diacrítica en «dé» y «darse cuenta de que».</es></div>
+        <div class="df"><en><span>I knew </span><del>their</del> <ins>there</ins><span> was no going back.</span></en><es><span>se </span><del>de cuenta</del> <ins>dé cuenta de</ins><span> que le faltaba.</span></es></div>
+        <div class="ac"><span class="ring cur"><en>Accept</en><es>Aceptar</es></span><span><en>Ignore</en><es>Ignorar</es></span></div>
+      </div></div>
+      <h3><span class="n">8</span><en>Accept or ignore</en><es>Aceptá o ignorá</es></h3>
+      <p><en>The card shows the old part struck through and the new part highlighted. <b>Accept</b> makes the change and opens the next one (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>; <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it). <b>Ignore</b> drops it for good: use it for what you write that way on purpose.</en><es>La tarjeta muestra la parte vieja tachada y la nueva resaltada. <b>Aceptar</b> hace el cambio y abre la siguiente (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>; <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo deshace). <b>Ignorar</b> la descarta para siempre: usalo para lo que escribís así a propósito.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <p style="margin:0"><en>… as if it was nothing<span class="u up">,</span> was you’re idea.</en><es>… como si nada<span class="u up">,</span> fue idea mia.</es></p>
+        <div class="bar bot"><span></span><span><span class="ring" style="padding:0 4px">+1 <en>waiting</en><es>en espera</es></span> &nbsp;■ ■ ■</span></div>
+      </div></div>
+      <h3><span class="n">+</span><en>Waiting</en><es>En espera</es></h3>
+      <p><en>Two suggestions on the same words: only one is underlined at a time. The next opens as soon as you accept or ignore the first.</en><es>Dos sugerencias sobre las mismas palabras: solo una se subraya a la vez. La siguiente se abre apenas aceptás o ignorás la primera.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal">
+        <div class="hd"><en>Couldn't place these</en><es>No se pudieron ubicar</es></div>
+        <div class="bd" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><en><span style="text-decoration:line-through;color:var(--a-dim)">set it on fir</span> → set it on fire</en><es><span style="text-decoration:line-through;color:var(--a-dim)">les predimos fuego</span> → les prendimos fuego</es></span><span class="btn" style="padding:0 6px"><en>Discard</en><es>Descartar</es></span></div>
+        <div class="ft"><span class="btn"><en>Discard all</en><es>Descartar todas</es></span></div>
+      </div></div>
+      <h3><span class="n">?</span><en>Unplaced</en><es>Sin ubicar</es></h3>
+      <p><en>The AI quoted something that isn't in your text (it misquoted, or you changed that part). Click the counter to read and discard them.</en><es>La IA citó algo que no está en tu texto (lo copió mal, o cambiaste esa parte). Hacé clic en el contador para leerlas y descartarlas.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en>Pasting a new answer replaces the suggestions you haven't handled yet, so a second round from the AI starts clean. To add to them instead (for example, a long text checked in parts), tick <b>Keep current suggestions</b> in the paste window. Suggestions you ignored are left out of the next prompt and skipped if the AI sends them again. Draftshell also copes with the usual AI slips: text around the list, <code>```json</code> fences, unescaped quote marks, a comma too many.</en><es>Pegar una respuesta nueva reemplaza las sugerencias que todavía no resolviste, así una segunda vuelta de la IA arranca limpia. Para sumarlas (por ejemplo, un texto largo revisado por partes), marcá <b>Conservar las sugerencias actuales</b> en la ventana de pegar. Las que ignoraste quedan fuera del próximo prompt y se saltean si la IA las vuelve a mandar. Draftshell también tolera los descuidos habituales de las IA: texto alrededor de la lista, bloques <code>```json</code>, comillas sin escapar, una coma de más.</es></p></div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section id="notes">
+  <h2><en>Notes and references</en><es>Notas y referencias</es> <small><en>what you want at hand while you write</en><es>lo que querés tener a mano mientras escribís</es></small></h2>
+  <p class="lead"><en>The panel on the left also holds your notes: things you write down while you work (a character's background, a scene for later) and references: a text, a web page, a PDF, an image or a video you want at hand for information or for a style you want to follow. Notes never count in your text's word count, repetitions or spellcheck prompt.</en><es>El panel de la izquierda también tiene tus notas: lo que anotás mientras trabajás (la historia de un personaje, una escena para más adelante) y referencias: un texto, una página web, un PDF, una imagen o un video que quieras tener a mano por la información o por un estilo que querés seguir. Las notas nunca cuentan en las palabras, las repeticiones ni el prompt de revisión de tu texto.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col"><div class="pop" style="min-width:0">
+        <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>Notes</en><es>Notas</es></div>
+        <div class="it ring"><span>Quique</span><small>✓</small></div>
+        <div class="it"><span><en>wikipedia.org</en><es>es.wikipedia.org</es></span></div>
+        <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>Your text</en><es>Tu texto</es></div>
+        <div class="it"><span><en>Before rewrite</en><es>Antes de reescribir</es></span></div>
+        <div class="it"><span>Original</span></div>
+        <hr><div class="it lab"><span><en>+ New note</en><es>+ Nota nueva</es></span></div>
+      </div></div></div>
+      <h3><span class="n">1</span><en>The notes panel</en><es>El panel de notas</es></h3>
+      <p><en><b>notes</b>, top right, opens and closes the panel. The list at its top has two groups: <b>Notes</b> (everything you add) and <b>Your text</b> (the text before the rewrite, the original and any version you open from versions). Your text can only be read there. Notes get the same repetition colours as your text, and the map counts in both.</en><es><b>notas</b>, arriba a la derecha, abre y cierra el panel. La lista de arriba tiene dos grupos: <b>Notas</b> (todo lo que agregás) y <b>Tu texto</b> (el texto antes de reescribir, el original y cualquier versión que abras desde versiones). Tu texto ahí solo se lee. Las notas tienen los mismos colores de repetición que tu texto, y el mapa cuenta en los dos.</es></p>
+    </div>
+    <div class="step wide">
+      <div class="art"><div class="split">
+        <div class="sd" style="width:52%">
+          <div class="sel"><span><en>Lighthouses of Patagonia</en><es>Faros de la Patagonia</es></span><span>▾ &nbsp;+ − ×</span></div>
+          <div class="bar" style="margin-bottom:7px"><span><en>a web page</en><es>una página web</es></span><span class="ring"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-1px"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg> <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-1px"><path d="M4 6h16M4 11h16M4 16h10"/></svg></span></div>
+          <div style="display:flex;gap:9px"><svg viewBox="0 0 60 60" width="62" height="62" style="flex:none;background:var(--a-panel);border:1px solid var(--a-line)" aria-hidden="true"><path d="M0 48h60v12H0z" fill="var(--a-faint)"/><path d="M26 22h8l3 26H23z" fill="var(--a-fg)"/><path d="M25 31h10M24 40h12" stroke="var(--err)" stroke-width="4"/><path d="M27 14h6v7h-6z" fill="var(--punct)"/><path d="M33 15l20-5v13l-20-4z" fill="var(--punct)" opacity=".25"/></svg><div style="flex:1;min-width:0"><div class="ln" style="margin-top:3px"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div></div></div>
+          <div class="ln"></div><div class="ln m"></div>
+        </div>
+        <div class="ed"><en>The lighthouse hadn’t worked for years, but someone still climbed up every night</en><es>El faro no funcionaba hacía años, pero alguien seguía subiendo todas las noches</es><span class="caret"></span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>A page, a PDF, an image or a video beside your text</en><es>Una página, un PDF, una imagen o un video al lado de tu texto</es></h3>
+      <p><en>In a blank note, click <b>open…</b> and choose a file from your computer (.txt, .md, .html, .pdf or an image) or a web link: a page, an image, a PDF, a YouTube video, or a Google Doc shared with anyone who has the link. It takes the colours of your theme; the drop icon brings back the original ones. The lines icon shows only the text of a page, with search and repetitions; when a site doesn't let Draftshell read it, r.jina.ai does. Some sites refuse to show inside another page: open those in a new tab. Click the title to rename a reference.</en><es>En una nota en blanco, hacé clic en <b>abrir…</b> y elegí un archivo de tu computadora (.txt, .md, .html, .pdf o una imagen) o un link web: una página, una imagen, un PDF, un video de YouTube o un Google Doc compartido con cualquiera que tenga el enlace. Toma los colores de tu tema; el ícono de la gota le devuelve los originales. El ícono de líneas muestra solo el texto de una página, con buscador y repeticiones; cuando un sitio no deja que Draftshell lo lea, lo hace r.jina.ai. Algunos sitios no se dejan mostrar dentro de otra página: abrilos en otra pestaña. Hacé clic en el título para cambiarle el nombre.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="max-width:220px">
+        <div class="sel"><span>Quique</span><span>▾ &nbsp;<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg> → + − ×</span></div>
+        <div style="font-weight:600;margin-bottom:4px">Quique</div>
+        <div><en>Pablo's younger brother. Lies all the time</en><es>Hermano menor de Pablo. Miente siempre</es><span class="caret"></span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>Write a note</en><es>Escribí una nota</es></h3>
+      <p><en><b>+</b> opens a blank note with the cursor on the title. Type it, press <kbd>Enter</kbd> and write: a character's background, a relationship, a scene for later. Everything saves as you type. A note with no title and no text disappears when you move away from it. <b>−</b> deletes the note on screen, with <b>Undo</b> in the message at the bottom.</en><es><b>+</b> abre una nota en blanco con el cursor en el título. Escribilo, apretá <kbd>Enter</kbd> y escribí: la historia de un personaje, una relación, una escena para más adelante. Todo se guarda mientras escribís. Una nota sin título ni texto desaparece cuando te vas de ella. <b>−</b> borra la nota en pantalla, con <b>Deshacer</b> en el mensaje de abajo.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="text-align:center;line-height:2.2">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        &nbsp;&nbsp;
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg><br>
+        <span style="color:var(--a-dim)"><en>locked · editable</en><es>bloqueada · editable</es></span>
+      </div></div>
+      <h3><span class="n">4</span><en>The padlock</en><es>El candado</es></h3>
+      <p><en>Closed: the note can only be read. Open: you can edit it. New notes start open. A file you open or drag onto the panel comes in locked, and so does a long text (80 words or more) pasted into an empty note, which takes its first line as the title; the message at the bottom has <b>Unlock</b> in case you didn't want that.</en><es>Cerrado: la nota solo se lee. Abierto: la podés editar. Las notas nuevas empiezan abiertas. Un archivo que abrís o arrastrás al panel entra bloqueado, y también un texto largo (80 palabras o más) pegado en una nota vacía, que toma su primera línea como título; el mensaje de abajo tiene <b>Desbloquear</b> por si no querías eso.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="bar bt"><span>— « » … <span class="ui-btn lit ring cur"><en>to note</en><es>a nota</es></span></span><span></span></div>
+        <p style="margin:0"><span style="background:rgba(255,255,255,.14)"><en>We drove to the lake and Pablo told us about the fire.</en><es>Fuimos al lago y Pablo nos contó lo del incendio.</es></span> <en>The next day…</en><es>Al otro día…</es></p>
+      </div></div>
+      <h3><span class="n">5</span><en>Copy or move text to a note, and back</en><es>Copiá o pasá texto a una nota, y de vuelta</es></h3>
+      <p><en>Select part of your text and click <b>to note</b>, top left, or press <kbd>Ctrl</kbd>+<kbd>.</kbd>: it is copied to a new note, with its first words as the title. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> moves it instead: it leaves the story. Either way, the message at the bottom has <b>Undo</b>. With nothing selected, you get a blank note. The arrow in the panel does the opposite: it puts the note, or the part selected in it, into your text at the cursor.</en><es>Seleccioná una parte de tu texto y hacé clic en <b>a nota</b>, arriba a la izquierda, o apretá <kbd>Ctrl</kbd>+<kbd>.</kbd>: se copia a una nota nueva, con sus primeras palabras como título. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> en cambio la pasa: sale del cuento. En los dos casos, el mensaje de abajo tiene <b>Deshacer</b>. Sin nada seleccionado, abre una nota en blanco. La flecha del panel hace lo contrario: pone la nota, o la parte seleccionada, en tu texto donde está el cursor.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="srch"><span><en>headlights</en><es>patrullero</es></span><span>1 / 3</span></div>
+        <p style="margin:0"><en>… and then we saw the <span class="hit c">headlights</span>. We kept walking … but the <span class="hit">headlights</span> went past …</en><es>… las luces de un <span class="hit c">patrullero</span>. Lo de seguir caminando … pero el <span class="hit">patrullero</span> nos pasó …</es></p>
+      </div></div>
+      <h3><span class="n">6</span><en>Search</en><es>Buscar</es></h3>
+      <p><en>Type in the search box at the top of the panel. <kbd>Enter</kbd> goes to the next match, <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one. Select a word in your text before opening the panel and it is searched for you. In an editable note, highlights and search work as you type.</en><es>Escribí en el buscador de arriba del panel. <kbd>Enter</kbd> va a la siguiente coincidencia, <kbd>Shift</kbd>+<kbd>Enter</kbd> a la anterior. Si seleccionás una palabra en tu texto antes de abrir el panel, se busca sola. En una nota editable, las marcas y la búsqueda funcionan mientras escribís.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="code" style="white-space:pre-wrap;width:100%;max-width:240px"><en># Lighthouses
+Map: https://…
+Interview: https://…
+https://…</en><es># Faros
+Mapa: https://…
+Entrevista: https://…
+https://…</es></div></div>
+      <h3><span class="n">7</span><en>Many links at once</en><es>Muchos links juntos</es></h3>
+      <p><en>Open a text file with one link per line; what comes before a link becomes its title. Blank lines and lines starting with # are skipped. Draftshell asks if you want each link as a separate reference or the file as a text. <b>My links</b>, in the download menu, saves the links in your panel as one of these lists.</en><es>Abrí un archivo de texto con un link por línea; lo que va antes de un link pasa a ser su título. Las líneas vacías y las que empiezan con # se saltean. Draftshell te pregunta si querés cada link como una referencia o el archivo como texto. <b>Mis links</b>, en el menú de descargar, guarda los links de tu panel en una lista como esas.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="max-width:150px;border:1px solid var(--a-line);padding:8px">
+        <div class="sel"><span>Wikipedia</span><span>× </span></div>
+        <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln xs"></div>
+      </div></div>
+      <h3><span class="n">8</span><en>On a phone</en><es>En el teléfono</es></h3>
+      <p><en>The panel covers the whole screen. Open it with <b>notes</b> when you need it; × or <kbd>Esc</kbd> brings you back to your page. A rewrite starts on the blank page, with the old text waiting behind <b>notes</b>.</en><es>El panel ocupa toda la pantalla. Abrilo con <b>notas</b> cuando lo necesites; × o <kbd>Esc</kbd> te devuelven a tu página. Una reescritura empieza en la página en blanco, con el texto viejo esperando detrás de <b>notas</b>.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en>While you type in a note, your text fades a little, and the note fades when you go back to your text, so you always know where you're writing. <kbd>Esc</kbd> in a note takes you back to your text.</en><es>Mientras escribís en una nota, tu texto se atenúa un poco, y la nota se atenúa cuando volvés a tu texto, así siempre sabés dónde estás escribiendo. <kbd>Esc</kbd> en una nota te devuelve a tu texto.</es></p><p><en>On a computer you can also dim either side yourself: the small square next to the search box, or <kbd>Alt</kbd>+<kbd>G</kbd>, goes through normal, dim and ghost for the panel; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> does the same for your text. A note you're typing in always shows at full strength.</en><es>En la computadora también podés atenuar cualquiera de los dos lados: el cuadradito junto al buscador, o <kbd>Alt</kbd>+<kbd>G</kbd>, pasa el panel por normal, atenuado y fantasma; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> hace lo mismo con tu texto. Una nota en la que estás escribiendo siempre se ve entera.</es></p></div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools">
+  <h2><en>Writing tools</en><es>Herramientas de escritura</es> <small><en>the fiction toolbar and the dictionaries</en><es>la barra para ficción y los diccionarios</es></small></h2>
+  <h4 style="margin-top:14px"><en>Fiction toolbar</en><es>Barra para ficción</es></h4>
+  <p class="lead"><en>Top left, faint until you point at it (always bright on a phone or with high contrast).</en><es>Arriba a la izquierda, tenue hasta que la señalás (siempre brillante en el teléfono o con alto contraste).</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="bar bt"><span><span class="ui-btn lit ring cur">—</span> <span class="ui-btn lit">« »</span> <span class="ui-btn lit">“ ”</span> <span class="ui-btn lit">…</span> <span class="ui-btn lit">¿ ?</span> <span class="ui-btn lit">¡ !</span></span></div>
+        <p style="margin:0">—|</p>
+      </div></div>
+      <h3><span class="n">1</span><en>Characters</en><es>Caracteres</es></h3>
+      <p><en>— and … are typed at the cursor. « » “ ” ¿ ? ¡ ! wrap the selected text, or type the pair with the cursor in the middle.</en><es>— y … se escriben donde está el cursor. « » “ ” ¿ ? ¡ ! envuelven el texto seleccionado, o escriben el par con el cursor en el medio.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="ba">
+        <div class="row"><b><en>before</en><es>antes</es></b><span><en>- I know.<br>He looked away.<br>- Next time…</en><es>- Ya sé -respondió él.<br>– La próxima…</es></span></div>
+        <div style="margin:8px 0;text-align:center"><span class="ui-btn lit ring cur"><en>dialogue</en><es>diálogo</es></span></div>
+        <div class="row"><b><en>after</en><es>después</es></b><span><en>—I know.<br>He looked away.<br>—Next time…</en><es>—Ya sé -respondió él.<br>—La próxima…</es></span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>dialogue</en><es>diálogo</es></h3>
+      <p><en>Hyphens and dashes at the start of lines become rayas with no space after. Selected lines, or the whole text when nothing is selected. On the whole text, lists (several lines in a row starting with “- ”) and <code>---</code> lines are left alone; select the lines to convert them anyway. In Spanish, where dialogue looks the same as a list, lines with ¿ or ¡, or that mostly end like sentences, count as dialogue.</en><es>Los guiones al principio de línea pasan a ser rayas sin espacio después. En las líneas seleccionadas, o en todo el texto si no hay selección. En todo el texto, las listas (varias líneas seguidas que empiezan con «- ») y las líneas <code>---</code> no se tocan; seleccioná esas líneas para convertirlas igual. En español, donde un diálogo se ve igual que una lista, las líneas con ¿ o ¡, o que en su mayoría terminan como oraciones, cuentan como diálogo.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="ba">
+        <div class="row"><b><en>before</en><es>antes</es></b><span><en>"Letters from the Lighthouse"</en><es>"Del tocadiscos al kinesiólogo"</es></span></div>
+        <div style="margin:8px 0;text-align:center"><span class="ui-btn lit ring cur"><en>quotes</en><es>comillas</es></span></div>
+        <div class="row"><b><en>after</en><es>después</es></b><span><en>“Letters from the Lighthouse”</en><es>«Del tocadiscos al kinesiólogo»</es></span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>quotes</en><es>comillas</es></h3>
+      <p><en>Straight quotes become « » in Spanish or “ ” in English (and ’ for English apostrophes). Selection, or whole text.</en><es>Las comillas rectas pasan a « » en español o “ ” en inglés (y ’ para los apóstrofos en inglés). Selección o todo el texto.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en><b>to note</b> copies the selected text to a new note (see Notes and references). <b>dict.</b>, the last button, looks up the selected word in a dictionary (see below).</en><es><b>a nota</b> copia el texto seleccionado a una nota nueva (ver Notas y referencias). <b>dicc.</b>, el último botón, busca la palabra seleccionada en un diccionario (ver más abajo).</es></p></div>
+
+  <h4 id="dict"><en>Dictionaries</en><es>Diccionarios</es></h4>
+  <p class="lead"><en>Definitions, synonyms and translations from the RAE, WordReference and Cambridge, each one a click away. The page opens in a new tab with the word already searched.</en><es>Definiciones, sinónimos y traducciones de la RAE, WordReference y Cambridge, cada una a un clic. La página se abre en una pestaña nueva con la palabra ya buscada.</es></p>
+  <div class="steps">
+    <div class="step">
+      <div class="art"><div class="col">
+        <p style="margin:0"><en>My <span class="ring cur" style="position:relative">friend</span> runs in the park every day.</en><es>El perro de mi <span class="ring cur" style="position:relative">amigo</span> corre por el parque todos los días.</es></p>
+        <div class="bar bot"><span><en>Ctrl + right-click · F2 · dict.</en><es>Ctrl + clic derecho · F2 · dicc.</es></span><span></span></div>
+      </div></div>
+      <h3><span class="n">1</span><en>Open the menu</en><es>Abrí el menú</es></h3>
+      <p><en><kbd>Ctrl</kbd> + right-click on a word (on a Mac, <kbd>⌘</kbd> + right-click or <kbd>Ctrl</kbd> + click). <kbd>F2</kbd> does the same for the word at the cursor, and <b>dict.</b>, top left, for the selected word, handy on a phone. A plain right-click still opens the browser's menu. It works in your text and in the notes panel. With text selected, it looks up the selection (one line, up to 60 characters).</en><es><kbd>Ctrl</kbd> + clic derecho sobre una palabra (en Mac, <kbd>⌘</kbd> + clic derecho o <kbd>Ctrl</kbd> + clic). <kbd>F2</kbd> hace lo mismo con la palabra del cursor, y <b>dicc.</b>, arriba a la izquierda, con la palabra seleccionada, práctico en el teléfono. El clic derecho solo sigue abriendo el menú del navegador. Funciona en tu texto y en el panel de notas. Con texto seleccionado, busca la selección (una línea, hasta 60 caracteres).</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="pop" style="min-width:210px">
+        <en>
+        <div class="it"><span style="flex:1;border:1px solid var(--a-line);padding:0 6px">friend</span></div>
+        <div class="it ring cur"><span><span class="lab">1</span>&nbsp; Cambridge <small>definition</small></span></div>
+        <div class="it"><span><span class="lab">2</span>&nbsp; Cambridge <small>synonyms</small></span></div>
+        <div class="it"><span><span class="lab">3</span>&nbsp; DLE <small>definition &amp; synonyms</small></span></div>
+        <div class="it"><span><span class="lab">4</span>&nbsp; WordReference <small>synonyms</small></span></div>
+        <div class="it"><span><span class="lab">5</span>&nbsp; WordReference <small>EN → ES</small></span></div>
+        </en><es>
+        <div class="it"><span style="flex:1;border:1px solid var(--a-line);padding:0 6px">amigo</span></div>
+        <div class="it ring cur"><span><span class="lab">1</span>&nbsp; DLE <small>definición y sinónimos</small></span></div>
+        <div class="it"><span><span class="lab">2</span>&nbsp; WordReference <small>sinónimos</small></span></div>
+        <div class="it"><span><span class="lab">3</span>&nbsp; Cambridge <small>definición</small></span></div>
+        <div class="it"><span><span class="lab">4</span>&nbsp; Cambridge <small>sinónimos</small></span></div>
+        <div class="it"><span><span class="lab">5</span>&nbsp; WordReference <small>ES → EN</small></span></div>
+        </es>
+      </div></div>
+      <h3><span class="n">2</span><en>Pick a dictionary</en><es>Elegí un diccionario</es></h3>
+      <p><en>The word waits in the box at the top, selected: type over it to search another form, for example a verb in the infinitive. Press <kbd>1</kbd>–<kbd>5</kbd>, or <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, or click. <kbd>Enter</kbd> alone opens the first one. <kbd>Esc</kbd> closes the menu.</en><es>La palabra espera en el recuadro de arriba, seleccionada: escribí encima para buscar otra forma, por ejemplo un verbo en infinitivo. Apretá <kbd>1</kbd>–<kbd>5</kbd>, o <kbd>↑</kbd> <kbd>↓</kbd> y <kbd>Enter</kbd>, o hacé clic. <kbd>Enter</kbd> solo abre el primero. <kbd>Esc</kbd> cierra el menú.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="ba">
+        <div class="row"><b>ES</b><span>DLE · WordReference · Cambridge · Cambridge · ES → EN</span></div>
+        <div class="row" style="margin-top:10px"><b>EN</b><span>Cambridge · Cambridge · DLE · WordReference · EN → ES</span></div>
+      </div></div>
+      <h3><span class="n">3</span><en>The order follows the language</en><es>El orden sigue al idioma</es></h3>
+      <p><en>In a Spanish text the Spanish dictionaries come first and the translation goes ES → EN. In an English text Cambridge comes first and the translation goes EN → ES. A note uses its own language.</en><es>En un texto en español van primero los diccionarios en español y la traducción va de ES a EN. En un texto en inglés va primero Cambridge y la traducción va de EN a ES. Una nota usa su propio idioma.</es></p>
+    </div>
+  </div>
+  <table>
+    <tr><th><en>Dictionary</en><es>Diccionario</es></th><th><en>What you get</en><es>Qué encontrás</es></th></tr>
+    <tr><td>DLE</td><td><en>The RAE's dictionary: definitions, with synonyms and antonyms on the same page.</en><es>El diccionario de la RAE: definiciones, con sinónimos y antónimos en la misma página.</es></td></tr>
+    <tr><td><en>WordReference · synonyms</en><es>WordReference · sinónimos</es></td><td><en>Spanish synonyms, grouped by meaning.</en><es>Sinónimos en español, agrupados por significado.</es></td></tr>
+    <tr><td><en>Cambridge · definition</en><es>Cambridge · definición</es></td><td><en>English definitions with examples, level (A1–C2) and UK / US pronunciation.</en><es>Definiciones en inglés con ejemplos, nivel (A1–C2) y pronunciación británica y estadounidense.</es></td></tr>
+    <tr><td><en>Cambridge · synonyms</en><es>Cambridge · sinónimos</es></td><td><en>The Cambridge thesaurus: English synonyms and related words.</en><es>El tesauro de Cambridge: sinónimos y palabras relacionadas en inglés.</es></td></tr>
+    <tr><td>WordReference · ES ↔ EN</td><td><en>Translation, with the forum threads where native speakers discuss usage.</en><es>Traducción, con los hilos del foro donde hablantes nativos discuten el uso.</es></td></tr>
+  </table>
+</section>
+
+<!-- ============ FILES ============ -->
+<section id="files">
+  <h2><en>Files and versions</en><es>Archivos y versiones</es> <small><en>download, open, versions</en><es>descargar, abrir, versiones</es></small></h2>
+  <div class="steps two">
+    <div class="step">
+      <div class="art">
+        <div class="pop">
+          <div class="it ring cur"><span><en>Everything, to continue later</en><es>Todo, para seguir después</es></span><small>Ctrl + S</small></div>
+          <div class="it"><span><en>Only the text</en><es>Solo el texto</es></span><small>Ctrl + Shift + S</small></div>
+          <div class="it"><span><en>My links</en><es>Mis links</es></span></div>
+        </div>
+      </div>
+      <h3><span class="n">1</span><en>Download</en><es>Descargar</es></h3>
+      <p><en>The floppy icon. Every download is a .txt file. <b>Everything, to continue later</b> is the session: text, pending suggestions, ignored list, original, versions, a rewrite in progress, notes and settings. <b>Only the text</b> is ready for Word, Google Docs or Notepad. <b>My links</b> shows up when the notes panel has links.</en><es>El ícono de disquete. Todas las descargas son archivos .txt. <b>Todo, para seguir después</b> es la sesión: texto, sugerencias pendientes, ignoradas, original, versiones, una reescritura en curso, notas y ajustes. <b>Solo el texto</b> queda listo para Word, Google Docs o el Bloc de notas. <b>Mis links</b> aparece cuando el panel de notas tiene links.</es></p>
+    </div>
+    <div class="step">
+      <div class="art">
+        <div><div class="file s"><b>.txt</b></div><span class="cap"><en>Opening the windows was session.txt</en><es>Lo de abrir las sesión.txt</es></span></div>
+        <div class="code" style="font-size:9.5px;max-width:150px"><en>Opening the
+windows was…</en><es>Lo de abrir las
+ventanas fue…</es>
+
+&lt;!-- draftshell
+=== … ===
+{ "suggestions": …
+--&gt;</div>
+      </div>
+      <h3><span class="n">2</span><en>The session file</en><es>El archivo de sesión</es></h3>
+      <p><en>Named after the first words. It opens in any program: your text first, then a line asking you to leave the rest as it is, and the session data below it. For a page, image or PDF opened from your computer it keeps only the file name: on another computer, Draftshell asks you for the file or a link to it.</en><es>Lleva el nombre de las primeras palabras. Se abre en cualquier programa: primero tu texto, después una línea que te pide dejar el resto como está, y debajo los datos de la sesión. De una página, imagen o PDF de tu computadora guarda solo el nombre del archivo: en otra computadora, Draftshell te pide el archivo o un link.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="drop">
+        <div class="file s" style="margin:0 auto"><b>.txt</b></div>
+        <p style="margin:8px 0 0;color:var(--a-dim)"><en>Folder icon, or drag the file onto the page</en><es>Ícono de carpeta, o arrastrá el archivo a la página</es></p>
+      </div></div>
+      <h3><span class="n">3</span><en>Open</en><es>Abrir</es></h3>
+      <p><en>A session file brings back everything it saved; a rewrite in progress continues where you left it. Its notes join the ones you already have, padlocks included. A plain .txt or .md starts clean, and your notes stay. To open a file as a note instead, drag it onto the notes panel. The editor opens .txt and .md files under 5 MB, older .md sessions included.</en><es>Un archivo de sesión recupera todo lo que guardó; una reescritura en curso sigue donde la dejaste. Sus notas se suman a las que ya tenés, con su candado. Un .txt o .md común empieza de cero, y tus notas se quedan. Para abrir un archivo como nota, arrastralo al panel de notas. El editor abre archivos .txt y .md de menos de 5 MB, también las sesiones viejas en .md.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal" style="max-width:300px">
+        <div class="hd"><en>Versions</en><es>Versiones</es></div>
+        <div class="bd" style="line-height:1.55">
+          <div><en>Original (before the last spellcheck)</en><es>Original (antes de la última revisión)</es> <span style="float:right"><span class="btn" style="padding:0 5px"><en>View</en><es>Ver</es></span></span></div>
+          <div style="margin-top:6px">v2 · <en>discarded</en><es>descartado</es> <span style="float:right"><span class="btn" style="padding:0 5px"><en>View</en><es>Ver</es></span> <span class="btn ring cur" style="padding:0 5px"><en>Restore</en><es>Restaurar</es></span></span><br><span style="color:var(--a-dim)"><en>18 Dec, 17:50 · 312</en><es>18 dic, 17:50 · 312</es></span></div>
+          <div style="margin-top:6px">v1 · <en>before rewrite</en><es>antes de reescribir</es><br><span style="color:var(--a-dim)"><en>18 Dec, 16:24 · 640</en><es>18 dic, 16:24 · 640</es></span></div>
+        </div>
+      </div></div>
+      <h3><span class="n">4</span><en>Versions</en><es>Versiones</es></h3>
+      <p><en><b>versions</b>, top right: the original (the text as it was when you last clicked spellcheck) and every saved version, numbered, with date, time and the reason it was saved. <b>View</b> opens it in the notes panel; <b>Restore</b> puts it in the editor, and the text you had is saved too; <b>Delete</b> removes it for good. Versions are saved when you start or finish a rewrite, restore one, or replace the original. Identical texts are saved once.</en><es><b>versiones</b>, arriba a la derecha: el original (el texto como estaba la última vez que hiciste clic en ortografía) y cada versión guardada, numerada, con fecha, hora y el motivo por el que se guardó. <b>Ver</b> la abre en el panel de notas; <b>Restaurar</b> la pone en el editor, y el texto que tenías también se guarda; <b>Borrar</b> la elimina para siempre. Las versiones se guardan al empezar o terminar una reescritura, al restaurar una o al reemplazar el original. Un texto idéntico se guarda una sola vez.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en><b>Before you start or open another text,</b> press <kbd>Ctrl</kbd>+<kbd>S</kbd> if you want to keep this one. <b>new</b>, top right, and opening a file both replace the text in the editor and delete its versions and any rewrite in progress. Draftshell asks first. Your notes stay.</en><es><b>Antes de empezar o abrir otro texto,</b> apretá <kbd>Ctrl</kbd>+<kbd>S</kbd> si querés conservar este. <b>nuevo</b>, arriba a la derecha, y abrir un archivo reemplazan el texto del editor y borran sus versiones y la reescritura en curso. Draftshell te pregunta primero. Tus notas se quedan.</es></p><p><en><b>Two tabs.</b> If you open Draftshell in two tabs, both show the same work: what you write in one appears in the other.</en><es><b>Dos pestañas.</b> Si abrís Draftshell en dos pestañas, las dos muestran el mismo trabajo: lo que escribís en una aparece en la otra.</es></p></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="settings">
+  <h2><en>Settings and themes</en><es>Ajustes y temas</es> <small><en>the sliders icon, bottom left</en><es>el ícono de controles, abajo a la izquierda</es></small></h2>
+  <div class="steps two">
+    <div class="step">
+      <div class="art"><div class="pop" style="min-width:230px">
+        <div class="it"><span class="lab"><en>Interface language</en><es>Idioma de la interfaz</es></span><span class="seg2"><span class="on">Auto</span><span>ES</span><span>EN</span></span></div>
+        <div class="it"><span class="lab"><en>High contrast</en><es>Alto contraste</es></span><span class="ck"></span></div>
+        <div class="it"><span class="lab"><en>Text language</en><es>Idioma del texto</es></span><span class="seg2"><span class="on">Auto</span><span>ES</span><span>EN</span></span></div><hr>
+        <div class="it"><span class="lab"><en>Long sentence from</en><es>Oración larga desde</es></span><span>30</span></div>
+        <div class="it"><span class="lab"><en>Repetition range</en><es>Rango de repetición</es></span><span>50</span></div><hr>
+        <div class="it"><span class="lab"><en>AI suggestions</en><es>Sugerencias de la IA</es></span><span class="ck"></span></div>
+        <div class="it"><span class="lab"><en>Repetitions</en><es>Repeticiones</es></span><span class="ck"></span></div>
+        <div class="it"><span class="lab">…</span><span></span></div>
+      </div></div>
+      <h3><span class="n">⚙</span><en>The panel</en><es>El panel</es></h3>
+      <p><en>Every change applies at once and is remembered.</en><es>Cada cambio se aplica al instante y queda guardado.</es></p>
+    </div>
+    <div class="step" style="border:0;padding:0">
+      <table style="margin:0">
+        <tr><th><en>Setting</en><es>Ajuste</es></th><th><en>What it does</en><es>Qué hace</es></th></tr>
+        <tr><td><en>Interface language</en><es>Idioma de la interfaz</es></td><td><en>The language of buttons and messages. Auto follows the device; ES or EN fixes it.</en><es>El idioma de los botones y mensajes. Auto sigue al dispositivo; ES o EN lo fijan.</es></td></tr>
+        <tr><td><en>High contrast</en><es>Alto contraste</es></td><td><en>Makes buttons, labels and lines bright, and stops the top bar from fading. Works in every theme and mode.</en><es>Hace brillantes los botones, las etiquetas y las líneas, y la barra de arriba deja de atenuarse. Funciona en todos los temas y modos.</es></td></tr>
+        <tr><td><en>Text language</en><es>Idioma del texto</es></td><td><en>Spanish or English, for the rules, the word families and the quotes button. Auto detects it from your text; ES or EN fixes it. Each note detects its own.</en><es>Español o inglés, para las reglas, las familias de palabras y el botón de comillas. Auto lo detecta en tu texto; ES o EN lo fijan. Cada nota detecta el suyo.</es></td></tr>
+        <tr><td><en>Long sentence from</en><es>Oración larga desde</es></td><td><en>Words that make a sentence long. 30.</en><es>Palabras a partir de las cuales una oración es larga. 30.</es></td></tr>
+        <tr><td><en>Repetition range</en><es>Rango de repetición</es></td><td><en>How far apart two uses still count as close. 50.</en><es>A qué distancia dos apariciones siguen contando como cercanas. 50.</es></td></tr>
+        <tr><td><en>Show</en><es>Mostrar</es></td><td><en>AI suggestions, built-in rules, repetitions, long sentences, overused words: switch each kind of mark on or off.</en><es>Sugerencias de la IA, reglas, repeticiones, oraciones largas, sobreusadas: activá o desactivá cada tipo de marca.</es></td></tr>
+        <tr><td><en>Clear ignored list</en><es>Vaciar ignoradas</es></td><td><en>Forgets every suggestion you ignored.</en><es>Olvida todas las sugerencias que ignoraste.</es></td></tr>
+      </table>
+    </div>
+  </div>
+  <h4><en>Themes</en><es>Temas</es></h4>
+  <div class="steps two">
+    <div class="step">
+      <div class="art"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;width:100%;font-size:10.5px"><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#fbfbf9;color:#262626;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#3a3a39;color:#e8e8e4;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#191919;color:#d2d2d2;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Draftshell</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#eef5ec;color:#1f3a26;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#1f3a28;color:#b8f0c2;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#0b130d;color:#8be09a;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Phosphor</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#fbf3df;color:#4a3510;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#3d2b10;color:#ffd08a;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#140e06;color:#f2b54a;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Amber</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#f4f5fb;color:#14207a;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#2f44c4;color:#ffffff;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#12229a;color:#e6e6f0;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">WordPerfect</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#ebe8fb;color:#352879;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#6c5eb5;color:#f4f2ff;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#352879;color:#c2bbf7;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Commodore</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#fdf6e3;color:#586e75;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#3f5a62;color:#fdf6e3;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#002b36;color:#93a1a1;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Solarized</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#fbf1c7;color:#3c3836;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#504945;color:#fbf1c7;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#282828;color:#ebdbb2;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Gruvbox</span></div><div><div style="display:flex;border:1px solid var(--a-line)"><span style="background:#f5efe2;color:#2b2620;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#4a4238;color:#f0e6d2;flex:1;text-align:center;padding:6px 0">Aa</span><span style="background:#1d1914;color:#dccfb4;flex:1;text-align:center;padding:6px 0">Aa</span></div><span class="cap" style="max-width:none">Typewriter</span></div></div></div>
+      <h3><span class="n">◐</span><en>Eight themes, three modes</en><es>Ocho temas, tres modos</es></h3>
+      <p><en>Each theme comes in light, mid and dark: the half-filled circle, bottom left, goes from one to the next. The small square next to it, in the theme's text colour, changes the theme and keeps the mode; <kbd>Shift</kbd> + click goes back. <kbd>Alt</kbd>+<kbd>T</kbd> does the same as a click. A message at the bottom names the one you're in. Both are remembered in that browser.</en><es>Cada tema viene en claro, medio y oscuro: el círculo a medio llenar, abajo a la izquierda, pasa de uno al otro. El cuadradito de al lado, del color del texto del tema, cambia el tema y conserva el modo; <kbd>Shift</kbd> + clic vuelve al anterior. <kbd>Alt</kbd>+<kbd>T</kbd> hace lo mismo que un clic. Un mensaje abajo dice en cuál estás. Los dos quedan guardados en ese navegador.</es></p>
+    </div>
+    <div class="step" style="border:0;padding:0">
+      <table style="margin:0">
+        <tr><th><en>Theme</en><es>Tema</es></th><th><en>Inspired by</en><es>Inspirado en</es></th></tr>
+        <tr><td>Draftshell</td><td><en>The original look, grey and plain.</en><es>El aspecto original, gris y simple.</es></td></tr>
+        <tr><td>Phosphor</td><td><en>Green terminal screens; green-bar printer paper in light.</en><es>Las pantallas verdes de terminal; el papel de impresora rayado en verde, en claro.</es></td></tr>
+        <tr><td>Amber</td><td><en>Amber monitors; a manila legal pad in light.</en><es>Los monitores ámbar; un anotador amarillo, en claro.</es></td></tr>
+        <tr><td>WordPerfect</td><td><en>The blue screen of WordPerfect 5.1.</en><es>La pantalla azul de WordPerfect 5.1.</es></td></tr>
+        <tr><td>Commodore</td><td><en>The Commodore 64 start screen and its border.</en><es>La pantalla de inicio de la Commodore 64 y su borde.</es></td></tr>
+        <tr><td>Solarized</td><td><en>The Solarized colour scheme for code editors.</en><es>El esquema de colores Solarized para editores de código.</es></td></tr>
+        <tr><td>Gruvbox</td><td><en>The Gruvbox retro scheme for vim.</en><es>El esquema retro Gruvbox para vim.</es></td></tr>
+        <tr><td>Typewriter</td><td><en>A desk at night, a lamp, typing paper.</en><es>Un escritorio de noche, una lámpara, papel de máquina.</es></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="tip"><p><en>The editor starts in Draftshell dark. The question mark opens this page.</en><es>El editor arranca en Draftshell oscuro. El signo de pregunta abre esta página.</es></p></div>
+</section>
+
+<!-- ============ KEYS ============ -->
+<section id="keys">
+  <h2><en>Keyboard</en><es>Teclado</es></h2>
+  <table>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td><en>Accept the open suggestion</en><es>Aceptar la sugerencia abierta</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>Ignore the open suggestion</en><es>Ignorar la sugerencia abierta</es></td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>↓</kbd> <kbd>Alt</kbd>+<kbd>↑</kbd></td><td><en>Next / previous suggestion; with the map open, next / previous use</en><es>Sugerencia siguiente / anterior; con el mapa abierto, aparición siguiente / anterior</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td><en>Spellcheck: copy the prompt and open the AI menu</en><es>Ortografía: copiar el prompt y abrir el menú de IA</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td><en>Copy the selected text to a new note; with nothing selected, a new note</en><es>Copiar el texto seleccionado a una nota nueva; sin selección, una nota nueva</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></td><td><en>Move the selected text to a new note</en><es>Pasar el texto seleccionado a una nota nueva</es></td></tr>
+    <tr><td><kbd>F2</kbd></td><td><en>Look up the word at the cursor, or the selected text, in a dictionary</en><es>Buscar en un diccionario la palabra del cursor, o el texto seleccionado</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <en>right-click</en><es>clic derecho</es></td><td><en>Look up the word you click on in a dictionary</en><es>Buscar en un diccionario la palabra en la que hacés clic</es></td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>5</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></td><td><en>In the dictionary menu: open a dictionary (Enter alone opens the first)</en><es>En el menú de diccionarios: abrir un diccionario (Enter solo abre el primero)</es></td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>T</kbd></td><td><en>Next colour theme</en><es>Siguiente tema de colores</es></td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>G</kbd> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td><en>Dim the notes panel / your text: normal, dim, ghost</en><es>Atenuar el panel de notas / tu texto: normal, atenuado, fantasma</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td><en>Show or hide the list of shortcuts in the editor</en><es>Mostrar u ocultar la lista de atajos en el editor</es></td></tr>
+    <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window or the map; from a note, back to your text; on a phone, the notes panel</en><es>Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto; en el teléfono, el panel de notas</es></td></tr>
+    <tr><td><kbd>Enter</kbd> <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>In the notes panel search: next / previous match</en><es>En el buscador del panel de notas: coincidencia siguiente / anterior</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><en>Save everything, to continue later (the session)</en><es>Guardar todo, para seguir después (la sesión)</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td><en>Save only the text</en><es>Guardar solo el texto</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><en>Undo, accepted suggestions included</en><es>Deshacer, también las sugerencias aceptadas</es></td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td><en>Moving the cursor onto an underline opens its card</en><es>Al mover el cursor sobre un subrayado se abre su tarjeta</es></td></tr>
+  </table>
+  <p style="color:var(--dim)"><en>On a Mac, use ⌘ in place of Ctrl, and ⌥ in place of Alt.</en><es>En Mac, usá ⌘ en lugar de Ctrl, y ⌥ en lugar de Alt.</es></p>
+</section>
+
+<!-- ============ PROBLEMS ============ -->
+<section id="trouble">
+  <h2><en>Problems</en><es>Problemas</es></h2>
+  <div class="steps two">
+    <div class="step">
+      <div class="art"><div class="modal">
+        <div class="hd"><en>Paste the spellcheck results</en><es>Pegá los resultados de la revisión</es></div>
+        <div class="bd"><div class="code">Here are the corrections I found…</div><p style="margin:6px 0 0;color:var(--err)"><en>Could not read that answer: No JSON list found.</en><es>No pude leer esa respuesta: No encontré una lista JSON.</es></p></div>
+      </div></div>
+      <h3><span class="n">!</span><en>It can't read the answer</en><es>No puede leer la respuesta</es></h3>
+      <p><en>Copy the whole answer, from <code>[</code> to <code>]</code>. If the AI wrote an explanation instead, ask it in the same chat for “only the JSON list”.</en><es>Copiá la respuesta completa, de <code>[</code> a <code>]</code>. Si la IA escribió una explicación, pedile en el mismo chat «solo la lista JSON».</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col">
+        <div class="ln m"></div><div class="ln s"></div>
+        <div class="bar bot"><span></span><span><span class="ring" style="padding:0 4px">12 <en>unplaced</en><es>sin ubicar</es></span> ■ ■ ■</span></div>
+      </div></div>
+      <h3><span class="n">!</span><en>Many unplaced</en><es>Muchas sin ubicar</es></h3>
+      <p><en>You edited the text after copying the prompt. Click <b>spellcheck</b> again, then paste the new answer in <b>results</b>.</en><es>Editaste el texto después de copiar el prompt. Hacé clic en <b>ortografía</b> otra vez y pegá la respuesta nueva en <b>resultados</b>.</es></p>
+    </div>
+  </div>
+  <table>
+    <tr><th><en>Problem</en><es>Problema</es></th><th><en>What to do</en><es>Qué hacer</es></th></tr>
+    <tr><td><en>My text is gone</en><es>Desapareció mi texto</es></td><td><en>It lives in the browser where you wrote it. Another browser, a private window or clearing browsing data starts empty. Save a copy with <kbd>Ctrl</kbd>+<kbd>S</kbd> now and then.</en><es>Vive en el navegador donde lo escribiste. Otro navegador, una ventana privada o borrar los datos de navegación arrancan vacíos. Guardá una copia con <kbd>Ctrl</kbd>+<kbd>S</kbd> cada tanto.</es></td></tr>
+    <tr><td><en>Two unrelated words in one family</en><es>Dos palabras sin relación en una familia</es></td><td><en>The root rules joined them. Check the forms listed in the map.</en><es>Las reglas de raíz las juntaron. Mirá las formas que lista el mapa.</es></td></tr>
+    <tr><td><en>I went back to the wrong text</en><es>Volví al texto equivocado</es></td><td><en>Click <b>Undo</b> in the message at the bottom. Later, open <b>versions</b>: the text you left is there, ready to restore.</en><es>Hacé clic en <b>Deshacer</b> en el mensaje de abajo. Más tarde, abrí <b>versiones</b>: el texto que dejaste está ahí, listo para restaurar.</es></td></tr>
+    <tr><td><en>My notes are gone</en><es>Desaparecieron mis notas</es></td><td><en>They live in the browser where you wrote them, like your text. If the browser runs out of room for them, a message says so and offers to save everything to a file. Open your last session download: it has them.</en><es>Viven en el navegador donde las escribiste, como tu texto. Si el navegador se queda sin lugar para ellas, un mensaje lo avisa y te ofrece guardar todo en un archivo. Abrí tu última descarga de sesión: ahí están.</es></td></tr>
+    <tr><td><en>I can't edit a note</en><es>No puedo editar una nota</es></td><td><en>It's locked. Click the padlock at the top of the panel.</en><es>Está bloqueada. Hacé clic en el candado de arriba del panel.</es></td></tr>
+    <tr><td><en>The dictionary doesn't find the word</en><es>El diccionario no encuentra la palabra</es></td><td><en>Change it in the menu's box to its basic form (infinitive, singular) before picking the dictionary.</en><es>Cambiala en el recuadro del menú por su forma básica (infinitivo, singular) antes de elegir el diccionario.</es></td></tr>
+    <tr><td><en>A file won't open</en><es>Un archivo no se abre</es></td><td><en>The editor takes .txt and .md files under 5 MB; the notes panel also takes .html, images (25 MB) and .pdf (100 MB). Save other documents as plain text first.</en><es>El editor acepta archivos .txt y .md de menos de 5 MB; el panel de notas también acepta .html, imágenes (25 MB) y .pdf (100 MB). Guardá otros documentos como texto plano primero.</es></td></tr>
+    <tr><td><en>Too many colours</en><es>Demasiados colores</es></td><td><en>Lower the repetition range, or switch Repetitions off for a while.</en><es>Bajá el rango de repetición, o desactivá Repeticiones por un rato.</es></td></tr>
+  </table>
+</section>
+
+</main>
+<footer>Draftshell · <en>by</en><es>por</es> Jerónimo Visñovezky · <a href="index.html"><en>Open Draftshell</en><es>Abrir Draftshell</es></a></footer>
+
+<script>
+(function(){
+  var r = document.documentElement;
+  document.getElementById('logo').src = document.querySelector('link[rel=icon]').href;
+  function dev(){ return ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'; }
+  function setLang(pick){
+    r.dataset.pick = pick;
+    var L = pick === 'auto' ? dev() : pick;
+    r.dataset.lang = L; r.lang = L;
+    document.querySelectorAll('#langSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === pick); });
+    try { localStorage.setItem('proofrender-ref-lang', pick); } catch(e){}
+  }
+  document.querySelectorAll('#langSeg button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.l); }; });
+  setLang(r.dataset.pick || 'auto');
+  document.getElementById('themeBtn').onclick = function(){
+    var t = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = t;
+    try { localStorage.setItem('proofrender-ref-theme', t); } catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
