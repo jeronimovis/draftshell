@@ -1422,7 +1422,7 @@ function toDocx(text, lang){
 }
 
 /* ---------- render ---------- */
-const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 /* the highlighted text, as the HTML of each line: one span per stretch that shares the same marks */
 function buildRows(text, o){
   const pts = new Set([0, text.length]);
@@ -1544,8 +1544,9 @@ function render(){
 /* accepted AI suggestions come back when Ctrl + Z brings their words back, and leave again on redo */
 function syncAccepted(text){
   const at = (p, x) => text.slice(p, p + x.length) === x;
-  const hasFind = s => at(s.accAt, s.accFind) && (!at(s.accAt, s.replace) || s.accFind.length >= s.replace.length);
-  // an empty replacement matches anywhere: look at the words around it too
+  // an empty replacement matches anywhere, and a repeated word leaves its twin in the same place: look at the words around it too
+  const hasFind = s => at(s.accAt, s.accFind) && (!at(s.accAt, s.replace) || s.accFind.length >= s.replace.length)
+    && (s.replace !== '' || text.slice(s.accAt + s.accFind.length, s.accAt + s.accFind.length + 20) === s.accPost);
   const isDone = s => at(s.accAt, s.replace) && (s.replace !== '' || (text.slice(Math.max(0, s.accAt - 20), s.accAt) === s.accPre && text.slice(s.accAt, s.accAt + 20) === s.accPost));
   const back = acceptedAI.filter(hasFind);
   if (back.length){ acceptedAI = acceptedAI.filter(s => !back.includes(s)); state.ai.push(...back); }
@@ -2357,7 +2358,7 @@ $('#sideAdd').onclick = () => { newNote(); focusTitle(); };
 $('#sideSel').onchange = e => {
   const v = e.target.value;
   if (v === '__add'){ e.target.value = SA ? SA.srcKey : ''; newNote(); focusTitle(); return; }
-  const [kind, id] = v.split(':');
+  const c = v.indexOf(':'), kind = c < 0 ? v : v.slice(0, c), id = c < 0 ? undefined : v.slice(c + 1);   // an id may have a colon too
   openSide({ kind, id: kind === 'ver' ? +id : id });
 };
 /* a new note: empty and editable, unless it comes from a file */
@@ -2403,7 +2404,7 @@ $('#sideDel').onclick = () => {
   state.refs.splice(i, 1); state.side = null; dropFrame(r.id);
   if (mapSide === 'side') closeMap(true);
   render(); persist();
-  if ((r.text || '').trim() || (r.name || '').trim())
+  if (isMedia(r) || (r.text || '').trim() || (r.name || '').trim())
     toast(t('noteDeleted', short(r.name || t('untitled'), 30)), [t('undo'), () => { state.refs.splice(Math.min(i, state.refs.length), 0, r); openSide({ kind: 'ref', id: r.id }); }]);
 };
 /* insert the note (or the part selected in it) at the cursor of the story */
@@ -2696,11 +2697,11 @@ async function addFileNote(f, target, h){
 /* the page or picture on screen */
 function dropFrame(id){ const f = frames.get(id); if (!f) return; f.el.remove(); if (f.blob) URL.revokeObjectURL(f.blob); frames.delete(id); }
 /* the drop icon: 1 the theme's colours, 2 the same inverted, 0 the original ones. Websites find out by themselves whether they need
-   inverting (see #mdA), so what they keep is 0, or 3 for the opposite of what the theme asks for. Only Chrome, Edge and the browsers built
+   inverting (see #mdA), so what they keep is 0, 1, or 3 for the opposite of what the theme asks for, which is how they start. Only Chrome, Edge and the browsers built
    on them blend those layers well (Safari's engine leaves the panel blank); the others take every website for a light one */
 const AUTO = /Chrom(e|ium)\//.test(navigator.userAgent) && !!window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
 const isSite = r => r.media === 'web' && !!r.url && !special(r.url) && !PDF_X.test(new URL(r.url).pathname);
-const skinOf = r => isSite(r) ? (r.skin === 0 ? 0 : r.skin === 3 ? 2 : 1) : r.skin ?? 1;
+const skinOf = r => isSite(r) ? (r.skin === 0 ? 0 : r.skin === 1 || r.skin === 2 ? 1 : 2) : r.skin ?? 1;
 const lookFor = r => ({ ...themeV, on: skinOf(r) > 0, fonts: [['latin-400-normal', 'normal', 400], ['latin-600-normal', 'normal', 600], ['latin-400-italic', 'italic', 400]]
   .map(([n, s, w]) => [new URL('assets/fonts/ibm-plex-mono-' + n + '.woff2', location.href).href, s, w]) });
 const sendLook = (r, f) => { try { f.el.contentWindow.postMessage({ ds: 'look', V: lookFor(r) }, '*'); } catch(e){} };
@@ -3428,7 +3429,7 @@ function download(kind){
       refs: state.refs.map(({ id, name, text, locked, media, url, file, skin, reader, fresh }) => media
         ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined, fresh: fresh || undefined } : { id, name, text, locked: locked !== false }),
       rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
-    content = ta.value + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/>/g, '\\u003e') + '\n-->\n';
+    content = ta.value + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n';
     name = baseName() + ' ' + t('fSession') + '.txt';
   } else if (kind === 'links'){ content = listText(); name = baseName() + ' links.txt'; }
   else { content = ta.value; name = baseName() + '.txt'; }
@@ -3453,8 +3454,9 @@ function splitSession(text){
 }
 const MAX_FILE = 5 * 1024 * 1024;
 const textFileOk = f => f.size <= MAX_FILE && (/\.(md|txt|markdown|text)$/i.test(f.name) || /^text\//.test(f.type || ''));
+/* the editor takes only .txt and .md; the panel also takes other text files */
 function loadFile(f){
-  if (!textFileOk(f)){ toast(t('notText')); return; }
+  if (!textFileOk(f) || !(TEXT_X.test(f.name) || /^text\/(plain|markdown)$/.test(f.type || ''))){ toast(t('notText')); return; }
   const r = new FileReader();
   r.onload = () => {
     let text = decode(r.result).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
