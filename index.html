@@ -28,8 +28,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 *{scrollbar-width:thin}
 html{scrollbar-color:var(--faint) transparent}
 @media (hover:hover){
-  #sideScroll{scrollbar-color:transparent transparent}
-  #side:hover #sideScroll{scrollbar-color:var(--faint) transparent}
+  #sideScroll,#sideTexts{scrollbar-color:transparent transparent}
+  #side:hover :is(#sideScroll,#sideTexts){scrollbar-color:var(--faint) transparent}
   /* a dimmed panel fades its bar too, so start from a stronger colour */
   body[data-sdim="1"] #side:hover #sideScroll{scrollbar-color:var(--dim) transparent}
   body[data-sdim="2"] #side:hover #sideScroll{scrollbar-color:var(--fg) transparent}
@@ -204,6 +204,38 @@ body.mapon{--mapW:250px}
 #side{position:fixed;left:18px;top:60px;bottom:calc(var(--barH) + 14px);width:var(--sideW);display:none;flex-direction:column;z-index:15;
   background:var(--bg);border-right:1px solid var(--line)}
 #side.on{display:flex}
+/* the switch at the top: notes / my texts */
+#side .swr{display:flex;align-items:center;gap:16px;padding:0 14px 8px 0;font-size:12px}
+#side .swr .tab{padding:5px 0;color:var(--dim);border-bottom:1px solid transparent}
+#side .swr .tab:hover{color:var(--fg)}
+#side .swr .tab.on{color:var(--fg);border-bottom-color:var(--fg)}
+#side .swr .sb{margin-left:auto}
+#sideTexts{display:none;flex:1;min-height:0;overflow-y:auto;padding:0 14px 30px 0;font-size:12.5px}
+#side.texts :is(.shd,.ssr,#sideScroll){display:none}
+#side.texts #sideTexts{display:block}
+#sideTexts .tx{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+#sideTexts .tx.on{border-left-color:var(--punct)}
+#sideTexts .tx:hover,#sideTexts .tx:focus-within{background:var(--hover)}
+#sideTexts .go{flex:1;min-width:0;text-align:left;padding:10px 6px 10px 11px;line-height:1.5}
+#sideTexts .go b{display:block;font-weight:400;font-size:13.5px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sideTexts .on .go b{font-weight:600}
+#sideTexts .go small,#sideTexts .hint{font-size:11px;color:var(--dim)}
+#sideTexts .go small i{font-style:normal;color:var(--punct)}
+#sideTexts .go.add{padding-left:0;color:var(--dim)}
+#sideTexts .go.add:hover{color:var(--fg)}
+#sideTexts .tx.add{border-left:0}
+#sideTexts .tx.add:hover{background:none}
+#sideTexts input{flex:1;min-width:0;margin:9px 6px 9px 8px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;font-size:13.5px;padding:6px 8px;outline:none}
+#sideTexts .fold{display:block;padding:14px 0 8px;color:var(--dim)}
+#sideTexts .fold:hover{color:var(--fg)}
+#sideTexts .gone{padding:9px 6px 10px 0;border-bottom:1px solid var(--line);line-height:1.5}
+#sideTexts .gone b{display:block;font-weight:400;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sideTexts .gone small{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--dim)}
+#sideTexts .gone button{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:720px){#sideTexts .gone span{flex:1 0 100%} #sideTexts .gone button{padding:7px 0;margin-right:10px}}
+#sideTexts .hint{padding:12px 0 0;line-height:1.6}
+#side #sideTexts .mb{width:28px;height:28px;font-size:15px}
+@media (hover:hover){#sideTexts .tx:not(:hover,:focus-within) .mb{opacity:0}}
 #side .shd{display:flex;align-items:center;gap:4px;padding:0 14px 8px 0;font-size:12px}
 #side select{flex:1;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;padding:5px 6px;outline:none}
 #side .sb{width:28px;height:28px;color:var(--dim);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
@@ -217,6 +249,7 @@ body.mapon{--mapW:250px}
 /* notes: title line, editable text over the highlights */
 #side .sb svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
 #sideLock.open{color:var(--fg)}
+#sidePin.open{color:var(--punct)} #side #sidePin.open svg{fill:currentColor}
 .stitle{display:flex;align-items:baseline;gap:10px;padding-bottom:10px}
 #sideTitle{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--fg);font:inherit;font-size:15px;font-weight:600;padding:0;margin:0}
 #sideTitle::placeholder{color:var(--faint)}
@@ -240,13 +273,15 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   body[data-mdim="2"] .page{opacity:.2}
   body[data-sdim="1"] #sideScroll{opacity:.55}
   body[data-sdim="2"] #sideScroll{opacity:.2}
+  body[data-sdim="1"] #sideTexts:not(:hover,:focus-within){opacity:.55}
+  body[data-sdim="2"] #sideTexts:not(:hover,:focus-within){opacity:.2}
   body.noteon[data-sdim] #sideScroll,body.mediaon[data-sdim] #sideScroll{opacity:1}
   /* dimming your text dims the interface too (bars, logo, notes header), except in high contrast. The mouse or Tab brings a bar back */
-  #top .grp,#bottom > *,#side .shd,#side .ssr,#map > *{transition:opacity .2s}
-  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom > *,#side .shd,#side .ssr,#map > *){opacity:.55}
-  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom > *,#side .shd,#side .ssr,#map > *){opacity:.25}
-  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover > *,#side .shd:hover,#side .ssr:hover,#map:hover > *,
-    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) > *,#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible),#map:has(:focus-visible) > *){opacity:1}
+  #top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#sideTexts,#map > *{transition:opacity .2s}
+  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#map > *){opacity:.55}
+  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#map > *){opacity:.25}
+  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover > *,#side .swr:hover,#side .shd:hover,#side .ssr:hover,#map:hover > *,
+    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) > *,#side .swr:has(:focus-visible),#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible),#map:has(:focus-visible) > *){opacity:1}
 }
 /* the dimming square: full, half, empty */
 #sideDim{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--dim)}
@@ -426,10 +461,11 @@ body.dragging .mf{pointer-events:none}
 </div>
 
 <div class="pop" id="savePop">
-  <button class="item" data-dl="session"><span data-t="dlAll"></span><small data-k="S"></small></button>
   <button class="item" data-dl="txt"><span data-t="dlText"></span><small data-k="Shift + S"></small></button>
-  <button class="item" data-dl="docx"><span data-t="dlWord"></span><small>.docx</small></button>
+  <button class="item" data-dl="docx"><span data-t="dlWord"></span></button>
   <button class="item" data-dl="links"><span data-t="dlLinks"></span></button>
+  <hr>
+  <button class="item" data-dl="session"><span data-t="dlAll"></span><small data-k="S"></small></button>
 </div>
 
 <div class="pop" id="setPop" style="min-width:min(280px,calc(100vw - 16px))">
@@ -447,6 +483,7 @@ body.dragging .mf{pointer-events:none}
   <div class="row"><label data-t="sOver"></label><input type="checkbox" id="showOver"></div>
   <div class="row"><label data-t="sFmt"></label><input type="checkbox" id="showFmt"></div>
   <hr>
+  <div class="row"><label data-t="sAskDel"></label><input type="checkbox" id="askDel"></div>
   <button class="item" id="clearIgnored"><span data-t="clearIgn"></span> <small id="ignN"></small></button>
 </div>
 
@@ -470,8 +507,10 @@ body.dragging .mf{pointer-events:none}
 </div></div>
 
 <aside id="side">
-  <div class="shd"><select id="sideSel"></select><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button><button class="sb" id="sideClose" data-tt="close">×</button></div>
+  <div class="swr"><button class="tab" id="tabNotes" data-t="side"></button><button class="tab" id="tabTexts" data-t="myTexts"></button><button class="sb" id="sideClose" data-tt="close">×</button></div>
+  <div class="shd"><select id="sideSel"></select><button class="sb" id="sidePin"><svg viewBox="0 0 24 24"><path d="M9 4h6v7l3 3H6l3-3z"/><path d="M12 14v7"/></svg></button><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button></div>
   <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="mdSrc"></button><button class="mb" id="mdSkin"><svg viewBox="0 0 24 24"><path class="a" stroke="none" d="M12 3s-6.500 7-6.500 11.500a6.500 6.500 0 0 0 6.500 6.500z"/><path class="b" stroke="none" d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-6.500 6.500z"/><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg></button><button class="mb" id="mdRead"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></button><button class="mb" id="mdLoad"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.300L20 9.400"/><path d="M20 4v5.400h-5.400"/></svg></button><button class="mb" id="mdOut" data-tt="tMdOut"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button><button id="sideDim" data-l="0"><i></i></button></div>
+  <div id="sideTexts"></div>
   <div id="sideScroll">
     <div class="stitle" id="sideTitleRow"><input id="sideTitle" type="text" data-tp="titlePh" autocomplete="off"><button id="sideOpenF" data-t="openFile"></button></div>
     <div id="sed"><div id="sideText"></div><textarea id="sta" spellcheck="false" data-tp="notePh"></textarea></div>
@@ -501,6 +540,12 @@ body.dragging .mf{pointer-events:none}
   <div class="ft"><button class="btn" id="listText" data-t="listText"></button><button class="btn pri" id="listAdd"></button></div>
 </div></div>
 
+<div class="modal" id="delModal"><div class="box" style="width:min(460px,100%)">
+  <div class="hd"><span id="delTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="bd"><p id="delQ" style="overflow-wrap:anywhere"></p><p id="delNote" style="margin:0;color:var(--dim)"></p></div>
+  <div class="ft"><label class="keep" id="delKeep"><input type="checkbox" id="delNoAsk"> <span data-t="noAsk"></span></label><button class="btn" id="delNo" data-close data-t="cancel"></button><button class="btn pri" id="delYes"></button></div>
+</div></div>
+
 <div class="modal" id="verModal"><div class="box">
   <div class="hd"><span data-t="versTitle"></span><button class="x btn" data-close>×</button></div>
   <div class="bd"><div class="ulist" id="verList"></div></div>
@@ -521,7 +566,7 @@ body.dragging .mf{pointer-events:none}
   <div class="bd"><table class="keys" id="keysTable"></table></div>
 </div></div>
 
-<input type="file" id="fileIn" accept=".md,.txt,text/plain,text/markdown" hidden>
+<input type="file" id="fileIn" accept=".md,.txt,text/plain,text/markdown" multiple hidden>
 <div id="toast"></div>
 <div id="drop"></div>
 
@@ -541,13 +586,13 @@ const T = {
   copyPrompt:'spellcheck', tCopy:'Copy a spellcheck prompt with your text, to paste into any AI chat',
   pasteResult:'results', pasteTitle:'Paste the spellcheck results', pasteHelp:'Click “spellcheck”, paste that prompt into an AI chat, then paste its whole answer here.',
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
-  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / mid / dark (Alt + T changes the theme)', m_light:'light', m_mid:'mid', m_dark:'dark', kTheme:'Next colour theme (with Shift: the previous one)', tPal:'Theme: {0} · Alt + T (with Shift: previous)', tHelp:'Help (reference)',
+  tOpen:'Open .txt / .md / session', tDownload:'Save or export', tSettings:'Settings', tTheme:'Light / mid / dark (Alt + T changes the theme)', m_light:'light', m_mid:'mid', m_dark:'dark', kTheme:'Next colour theme (with Shift: the previous one)', tPal:'Theme: {0} · Alt + T (with Shift: previous)', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words', sFmt:'Formatting (*italics*, # headings)',
-  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save everything, to continue later', kSaveT:'Save only the text', kUndo:'Undo, accepted suggestions included', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save the session: all your texts, to continue later', kSaveT:'Export the current text as .txt', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -559,9 +604,16 @@ const T = {
   loaded:'{0} suggestions loaded', loaded1:'1 suggestion loaded', wtN:' · {0} waiting', unN:' · {0} unplaced', skN:' · {0} skipped',
  
   cClearIgn:'Forget all ignored suggestions?', ignCleared:'Ignored list cleared',
-  cNew:'Start a new document? If you want to keep this one, save it first (Ctrl + S).', downloaded:'Downloaded {0}',
-  cReplace:'Replace the current text with “{0}”? If you want to keep it, save it first (Ctrl + S).', cVersToo:'Its saved versions will be deleted too.', cRwToo:'The text from before the rewrite and the saved versions will be deleted too.', damaged:'Session data was damaged — loaded the text only', opened:'Opened {0}',
-  sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish', newDocTop:'new', tNewDoc:'Empty the editor and start a new document', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
+  cNew:'This browser can’t keep several texts, so a new one replaces the text you have. If you want to keep it, save it first (Ctrl + S).', downloaded:'Downloaded {0}',
+  cReplace:'This browser can’t keep several texts, so “{0}” replaces the text you have. If you want to keep it, save it first (Ctrl + S).', cVersToo:'Its saved versions will be deleted too.', cRwToo:'The text from before the rewrite and the saved versions will be deleted too.', damaged:'Session data was damaged — opened what could be read, as a text', opened:'Opened {0}',
+  sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish', newDocTop:'new', tNewDoc:'Start a new text. This one stays in my texts',
+  myTexts:'my texts', addText:'+ new text', noTitle:'Untitled text', rename:'Rename', delText:'Delete this text', delTitle:'Delete text', delQ:'Delete “{0}”?', delNote:'You can restore it from my texts for 30 days.', noAsk:'Don’t ask again', sAskDel:'Ask before deleting a text',
+  goneT:'deleted', goneAt:'deleted {0}', goneIn:'{0} days left', goneIn1:'last day', restoreT:'restore', forGood:'delete for good', forGoodT:'Delete for good', forGoodQ:'Delete “{0}” for good?', forGoodNote:'Its notes and versions go with it. Nothing can bring it back.', textBack:'Back in my texts: {0}', textForGood:'Deleted for good: {0}', kUndo:'Undo, accepted suggestions included. Right after deleting a text, it brings it back',
+  renameHelp:'Leave it empty to use the heading or the first words', newDone:'New text. The other one is saved', textsHint:'Your texts are kept in this browser. To have a copy, save the session{0}.',
+  textDeleted:'Text deleted: {0}', textGone:'That text is no longer in this browser', noRoom:'This browser couldn’t save it. Nothing has changed: save the session to a file.', openedText:'Opened: {0}', already:'It was already in my texts: {0}',
+  sNew:'Added: {0}', sUpd:'Updated: {0}', sOld:'Older copies, now in versions: {0}', sSame:'Nothing new in that file: you already had it all', partSave:'Couldn’t read your other texts. The file only has the current one',
+  tPin:'Pin: show this note in every text', tUnpin:'Pinned: it shows in every text. Click to keep it only in this one', pinned:'This note now shows in every text', unpinned:'This note is now only in this text', gPins:'In every text', toNoteB:'To note',
+  rFile:'the other copy, when a session was opened', rNote:'note: {0}', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
@@ -575,7 +627,7 @@ const T = {
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced', rTab:'written in another tab',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
-  dlAll:'Everything, to continue later', dlText:'Only the text', dlWord:'For Word or Google Docs', dlLinks:'My links', fSession:'session',
+  dlAll:'Save session', dlText:'Export as .txt', dlWord:'Export as .docx', dlLinks:'Export links',
   fWarn:'Draftshell needs everything below this line. Please don’t change it.', listTop:'one link per line; what comes before the link is its title',
   listTitle:'A list of links', listHas:'“{0}” has {1} links.', listHas1:'“{0}” has 1 link.', listDup:'{0} of them are already in the panel.', listDup1:'One of them is already in the panel.', listDupAll:'All of them are already in the panel.',
   listAsk:'Add each one as a separate reference, or open the file as a text?', listText:'Open as text', listAdd:'Add {0} links', listAdd1:'Add 1 link', listDoneN:'{0} links added', listDone1:'1 link added',
@@ -590,7 +642,7 @@ const T = {
   reading:'Reading the page…', noRead:'Couldn’t get the text of this page', relLink:'That link goes to another file on your computer',
   openFile:'open…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
   refsUnsaved:'Text saved — notes and versions not saved',
-  bulkFail:'This browser has no room for your notes and versions. Save everything to a file.', bulkStuck:'Your notes and versions couldn’t be loaded. Reload the page.', kSaveB:'Save',
+  bulkFail:'This browser has no room for your notes and versions. Save the session to a file.', bulkStuck:'Your notes and versions couldn’t be loaded. Reload the page.', kSaveB:'Save',
   gNotes:'Notes', gText:'Your text', untitled:'Untitled note', titlePh:'Title', notePh:'Write here, paste a text, or drag a file onto this panel.',
   tLocked:'Locked — click to edit', tUnlocked:'Editable — click to lock', lockedPaste:'Locked so it doesn’t change by accident', unlockB:'Unlock',
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
@@ -607,13 +659,13 @@ const T = {
   copyPrompt:'ortografía', tCopy:'Copiar un prompt de revisión con tu texto, para pegarlo en cualquier chat de IA',
   pasteResult:'resultados', pasteTitle:'Pegá los resultados de la revisión', pasteHelp:'Hacé clic en «ortografía», pegá ese prompt en un chat de IA y después pegá acá su respuesta completa.',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
-  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / medio / oscuro (Alt + T cambia el tema)', m_light:'claro', m_mid:'medio', m_dark:'oscuro', kTheme:'Siguiente tema de colores (con Shift: el anterior)', tPal:'Tema: {0} · Alt + T (con Shift: anterior)', tHelp:'Ayuda (referencia)',
+  tOpen:'Abrir .txt / .md / sesión', tDownload:'Guardar o exportar', tSettings:'Ajustes', tTheme:'Claro / medio / oscuro (Alt + T cambia el tema)', m_light:'claro', m_mid:'medio', m_dark:'oscuro', kTheme:'Siguiente tema de colores (con Shift: el anterior)', tPal:'Tema: {0} · Alt + T (con Shift: anterior)', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas', sFmt:'Formato (*itálicas*, # títulos)',
-  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar todo, para seguir después', kSaveT:'Guardar solo el texto', kUndo:'Deshacer, también las sugerencias aceptadas', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar la sesión: todos tus textos, para seguir después', kSaveT:'Exportar el texto actual como .txt', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -625,9 +677,16 @@ const T = {
   loaded:'{0} sugerencias cargadas', loaded1:'1 sugerencia cargada', wtN:' · {0} en espera', unN:' · {0} sin ubicar', skN:' · {0} salteadas',
  
   cClearIgn:'¿Olvidar todas las sugerencias ignoradas?', ignCleared:'Lista de ignoradas vaciada',
-  cNew:'¿Empezar un documento nuevo? Si querés conservar este, guardalo primero (Ctrl + S).', downloaded:'Descargado: {0}',
-  cReplace:'¿Reemplazar el texto actual por «{0}»? Si querés conservarlo, guardalo primero (Ctrl + S).', cVersToo:'También se van a borrar sus versiones guardadas.', cRwToo:'También se van a borrar el texto de antes de reescribir y las versiones guardadas.', damaged:'Los datos de la sesión estaban dañados — cargué solo el texto', opened:'Abierto: {0}',
-  sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar', newDocTop:'nuevo', tNewDoc:'Vaciar el editor y empezar un documento nuevo', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
+  cNew:'Este navegador no puede guardar varios textos: uno nuevo reemplaza al que tenés. Si querés conservarlo, guardalo primero (Ctrl + S).', downloaded:'Descargado: {0}',
+  cReplace:'Este navegador no puede guardar varios textos: «{0}» reemplaza al que tenés. Si querés conservarlo, guardalo primero (Ctrl + S).', cVersToo:'También se van a borrar sus versiones guardadas.', cRwToo:'También se van a borrar el texto de antes de reescribir y las versiones guardadas.', damaged:'Los datos de la sesión estaban dañados — abrí lo que se podía leer, como un texto', opened:'Abierto: {0}',
+  sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar', newDocTop:'nuevo', tNewDoc:'Empezar un texto nuevo. Este queda en mis textos',
+  myTexts:'mis textos', addText:'+ texto nuevo', noTitle:'Texto sin título', rename:'Cambiar el título', delText:'Borrar este texto', delTitle:'Borrar texto', delQ:'¿Borrar «{0}»?', delNote:'Podés recuperarlo desde mis textos durante 30 días.', noAsk:'No volver a preguntar', sAskDel:'Preguntar antes de borrar un texto',
+  goneT:'borrados', goneAt:'borrado el {0}', goneIn:'quedan {0} días', goneIn1:'último día', restoreT:'recuperar', forGood:'borrar para siempre', forGoodT:'Borrar para siempre', forGoodQ:'¿Borrar «{0}» para siempre?', forGoodNote:'Sus notas y versiones se borran también. No hay forma de recuperarlo.', textBack:'De vuelta en mis textos: {0}', textForGood:'Borrado para siempre: {0}', kUndo:'Deshacer, también las sugerencias aceptadas. Justo después de borrar un texto, lo recupera',
+  renameHelp:'Dejalo vacío para usar el encabezado o las primeras palabras', newDone:'Texto nuevo. El otro quedó guardado', textsHint:'Tus textos se guardan en este navegador. Para tener una copia, guardá la sesión{0}.',
+  textDeleted:'Texto borrado: {0}', textGone:'Ese texto ya no está en este navegador', noRoom:'Este navegador no pudo guardarlo. No cambió nada: guardá la sesión en un archivo.', openedText:'Abierto: {0}', already:'Ya estaba en mis textos: {0}',
+  sNew:'Agregados: {0}', sUpd:'Actualizados: {0}', sOld:'Copias más viejas, ahora en versiones: {0}', sSame:'No hay nada nuevo en ese archivo: ya tenías todo', partSave:'No pude leer tus otros textos. El archivo solo tiene el actual',
+  tPin:'Fijar: mostrar esta nota en todos los textos', tUnpin:'Fijada: se ve en todos los textos. Clic para dejarla solo en este', pinned:'Esta nota ahora se ve en todos los textos', unpinned:'Esta nota ahora está solo en este texto', gPins:'En todos los textos', toNoteB:'A nota',
+  rFile:'la otra copia, al abrir una sesión', rNote:'nota: {0}', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
@@ -641,7 +700,7 @@ const T = {
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado', rTab:'escrito en otra pestaña',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
-  dlAll:'Todo, para seguir después', dlText:'Solo el texto', dlWord:'Para Word o Google Docs', dlLinks:'Mis links', fSession:'sesión',
+  dlAll:'Guardar sesión', dlText:'Exportar como .txt', dlWord:'Exportar como .docx', dlLinks:'Exportar links',
   fWarn:'Draftshell necesita todo lo que sigue. Por favor, no lo cambies.', listTop:'un link por línea; lo que va antes del link es su título',
   listTitle:'Una lista de links', listHas:'«{0}» tiene {1} links.', listHas1:'«{0}» tiene 1 link.', listDup:'{0} ya están en el panel.', listDup1:'Uno ya está en el panel.', listDupAll:'Todos ya están en el panel.',
   listAsk:'¿Agregás cada uno como una referencia o abrís el archivo como texto?', listText:'Abrir como texto', listAdd:'Agregar {0} links', listAdd1:'Agregar 1 link', listDoneN:'{0} links agregados', listDone1:'1 link agregado',
@@ -656,7 +715,7 @@ const T = {
   reading:'Leyendo la página…', noRead:'No pude obtener el texto de esta página', relLink:'Ese link va a otro archivo de tu computadora',
   openFile:'abrir…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
   refsUnsaved:'Texto guardado — notas y versiones sin guardar',
-  bulkFail:'No hay lugar en este navegador para tus notas y versiones. Guardá todo en un archivo.', bulkStuck:'No pude cargar tus notas y versiones. Recargá la página.', kSaveB:'Guardar',
+  bulkFail:'No hay lugar en este navegador para tus notas y versiones. Guardá la sesión en un archivo.', bulkStuck:'No pude cargar tus notas y versiones. Recargá la página.', kSaveB:'Guardar',
   gNotes:'Notas', gText:'Tu texto', untitled:'Nota sin título', titlePh:'Título', notePh:'Escribí acá, pegá un texto o arrastrá un archivo a este panel.',
   tLocked:'Bloqueada — clic para editar', tUnlocked:'Editable — clic para bloquear', lockedPaste:'La bloqueé para que no cambie sin querer', unlockB:'Desbloquear',
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
@@ -692,7 +751,12 @@ const state = {
   refs: [],          // references {id, name, text}
   side: null,        // what the side panel shows {kind:'before'|'ref'|'orig'|'ver', id}
   sideOn: false,
-  sideDim: 0, mainDim: 0   // 0 normal, 1 dim, 2 ghost
+  panel: 'notes',    // what the panel is on: notes / texts
+  sideDim: 0, mainDim: 0,  // 0 normal, 1 dim, 2 ghost
+  id: '', name: '', at: '',  // the open text: its id, the title you gave it ('' = automatic), when it last changed
+  texts: [],         // the list: {id, name, title, at, n: words, rw: rewriting, gone: when it was deleted}
+  askDel: true,      // ask before deleting a text
+  asked: false       // the browser was asked to keep the texts
 };
 let placed = [];     // current suggestions with start/end
 let acceptedAI = []; // accepted AI suggestions, so Ctrl + Z can bring them back
@@ -708,11 +772,14 @@ let rwShown = false;   // the rewrite button, once shown, stays until the editor
 /* ---------- storage ---------- */
 const LS = 'proofrender:v1';
 /* localStorage holds about 5 million characters, shared by every page of the site. When everything doesn't fit there,
-   the bulky part (notes, versions, original, text before a rewrite) goes to IndexedDB, with the panel's files.
-   The text you are writing always stays in localStorage */
-const BULK = '!bulk';
+   the bulky part (notes, versions, original, text before a rewrite) stays only in IndexedDB.
+   The text you are writing always stays in localStorage.
+   Every text has its record in IndexedDB, 't:' + its id, with all that belongs to it. The open one is copied there a moment after each
+   save, and the others live only there. The pinned notes belong to no text and have a record of their own */
+const BULK = '!bulk', PINS = '!pins', TX = 't:';   // BULK: from before there were several texts, only read
 let ready = false;       // nothing is saved until the saved work has been read
-let bulkIn = null;       // the bulky part as it is in IndexedDB now (null: not used)
+let bulkIn = null;       // {id, s}: the text whose bulky part IndexedDB has, and that part as it is there
+let idbT = 0, lastDoc = '', moving = false;   // moving: changing from one text to another
 let bulkBusy = false, bulkStuck = false, bulkWarned = false;
 const putLS = o => { try { localStorage.setItem(LS, typeof o === 'string' ? o : JSON.stringify(o)); return true; } catch(e){ return false; } };
 /* two tabs share one saved copy. Each save leaves a mark; a tab that finds a mark that isn't its own takes the newer work */
@@ -722,10 +789,10 @@ const lsRev = () => { try { return localStorage.getItem(REV); } catch(e){ return
 function markRev(){ const n = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem(REV, n); rev = n; } catch(e){ rev = lsRev(); } }
 async function adopt(){
   clearTimeout(adoptT);
-  if (!ready){ adoptT = setTimeout(adopt, 100); return; }
+  if (!ready || moving){ adoptT = setTimeout(adopt, 100); return; }
   if (dirty) return;   // being typed in: persist() keeps both
   const s = ta.selectionStart, e = ta.selectionEnd, was = ta.value, y = window.scrollY, on = state.sideOn;
-  ready = false; rev = lsRev(); bulkIn = null;
+  ready = false; rev = lsRev(); bulkIn = null; clearTimeout(idbT);
   await restore(); ready = true;
   if (narrow()) state.sideOn = on;
   acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
@@ -738,41 +805,216 @@ window.addEventListener('storage', e => { if (e.key === LS || e.key === REV){ cl
 const checkTabs = () => { if (ready && lsRev() !== rev) adopt(); };
 window.addEventListener('focus', checkTabs); window.addEventListener('pageshow', checkTabs);
 /* leaving the page: save the last keys typed */
-const flush = () => { if (dirty) persist(); };
+const flush = () => { if (dirty) persist(); if (ready && !moving && idbT) putDoc().catch(() => {}); };
 window.addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', () => document.hidden ? flush() : checkTabs());
 /* both tabs changed at once: the other tab's text becomes a version, and its notes and versions join these */
 function keepOther(){
   try {
     const d = JSON.parse(localStorage.getItem(LS) || 'null'); if (!d) return;
+    (Array.isArray(d.texts) ? d.texts : []).forEach(x => { if (!x) return; const o = state.texts.find(o => o.id === x.id); if (!o) state.texts.push(x); else if (x.gone && x.id !== state.id) o.gone = x.gone; });
+    // the other tab went on to another text: put what it has there in its record, and join only the pinned notes
+    if (d.id && d.id !== state.id){
+      (Array.isArray(d.refs) ? d.refs : []).forEach(x => { if (x && x.pin && !state.refs.some(o => o.id === x.id)) state.refs.push(x); });
+      stash(d); return;
+    }
     (Array.isArray(d.history) ? d.history : []).forEach(h => { if (h && typeof h.text === 'string' && !state.history.some(x => x.text === h.text)){ state.vn++; state.history.push({ ...h, id: state.vn, v: state.vn }); } });
     (Array.isArray(d.refs) ? d.refs : []).forEach(x => { if (x && typeof x.text === 'string' && !state.refs.some(o => o.id === x.id)) state.refs.push(x); });
     if (typeof d.text === 'string' && d.text !== ta.value) addVersion(d.text, 'rTab');
   } catch(e){}
 }
+async function stash(d){
+  try {
+    let was = {}; if (d.big) was = JSON.parse((await dbDo('readonly', s => s.get(TX + d.id))).json);
+    await putRec({ ...was, ...pick(d), ...(d.big ? {} : { refs: (d.refs || []).filter(r => !r.pin), history: d.history, original: d.original, rewrite: d.rewrite }) });
+  } catch(e){}
+}
+const pick = ({ id, name, at, text, textLang, ai, ignored, vn, side }) => ({ id, name, at, text, textLang, ai, ignored, vn, side });
 function persist(){
   if (!ready) return;
   if (lsRev() !== rev) keepOther();
   dirty = false;
-  save(); markRev();
+  touch(); save(); markRev();
+}
+
+/* ---------- the texts ---------- */
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pins = () => state.refs.filter(r => r.pin), ownRefs = () => state.refs.filter(r => !r.pin);
+/* the open text with all that belongs to it */
+const docNow = () => ({ ...pick({ ...state, text: ta.value }), ai: stripAI(state.ai), original: state.original, history: state.history, refs: ownRefs(),
+  rewrite: state.rewrite && { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } });
+const docKey = () => { const { at, side, name, ...d } = docNow(); return JSON.stringify(d); };
+const isBlank = d => !d.text.trim() && !d.name && d.original === null && !d.history.length && !d.rewrite && !d.refs.some(r => isMedia(r) || r.text.trim() || (r.name || '').trim());
+const putRec = (...l) => dbDo('readwrite', s => { let q; l.forEach(d => { q = s.put({ json: JSON.stringify(d), at: Date.now() }, TX + d.id); }); return q; });
+const getRec = id => dbDo('readonly', s => s.get(TX + id)).then(v => v ? JSON.parse(v.json) : null);
+function putDoc(){
+  clearTimeout(idbT); idbT = 0;
+  if (bulkStuck) return Promise.reject(new Error('stuck'));
+  const d = docNow(), p = JSON.stringify(pins()), at = Date.now();
+  return dbDo('readwrite', s => { s.put({ json: p, at }, PINS); return isBlank(d) ? s.delete(TX + d.id) : s.put({ json: JSON.stringify(d), at }, TX + d.id); });
+}
+/* a text's title: yours, or its first heading, or its first words. During a rewrite, those of the old text */
+function autoTitle(d){
+  const x = d.rewrite ? d.rewrite.before : d.text || '', h = state.show.fmt && x.match(/^ {0,3}#{1,6}[ \t]+.*[\p{L}\p{N}].*$/mu), l = h || x.match(/^.*[\p{L}\p{N}].*$/mu);
+  if (!l) return '';
+  const s = (state.show.fmt ? charsOf(l[0].slice(0, 400)).map(c => c.t).join('') : l[0]).replace(/\s+/g, ' ').trim();
+  if (h) return short(s, 80);
+  const w = s.split(' '), k = short(w.slice(0, 6).join(' '), 60);
+  return w.length > 6 && !k.endsWith('…') ? k.replace(/[\s,.;:—–-]+$/, '') + '…' : k;
+}
+const entryOf = d => ({ id: d.id, name: d.name || '', title: autoTitle(d), at: d.at, n: ((d.text || '').match(WORD_RE) || []).length, rw: !!d.rewrite, ...(d.gone ? { gone: d.gone } : {}) });
+const curEntry = () => entryOf({ ...state, text: ta.value });
+const labelT = x => x.name || x.title || t('noTitle');
+const setEntry = (...l) => { state.texts = [...l, ...state.texts.filter(x => !l.some(o => o.id === x.id))]; };
+/* before each save: when did this text last change, and how does it look in the list */
+function touch(){
+  const k = docKey(); if (k !== lastDoc || !state.at){ lastDoc = k; state.at = new Date().toISOString(); }
+  setEntry(curEntry());
+}
+/* one change of text at a time, with both editors still while it lasts */
+async function move(fn){
+  if (moving || !ready) return;
+  if (bulkStuck){ toast(t('bulkStuck'), ['↻', () => location.reload()]); return; }
+  moving = true; ta.readOnly = $('#sta').readOnly = true;
+  try { return await fn(); } catch(e){ toast(t('noRoom')); }
+  finally { moving = false; ta.readOnly = $('#sta').readOnly = false; }
+}
+/* the open text goes to its record before another one takes its place. false: it couldn't be kept, stay here */
+async function park(q){
+  clearTimeout(tmr); clearTimeout(sideTmr); pruneEmpty(null);
+  if (dirty || lsRev() !== rev) persist();
+  const blank = isBlank(docNow());
+  try { await putDoc(); } catch(e){
+    if (!q){ toast(t('noRoom')); return false; }
+    if (!okToReplace(q)) return false;
+    state.texts = state.texts.filter(x => x.id !== state.id); return true;
+  }
+  if (blank) state.texts = state.texts.filter(x => x.id !== state.id); else setEntry(curEntry());
+  return true;
+}
+/* pinned notes and the text's own, without two notes sharing an id */
+const joinRefs = (P, own) => [...P, ...own.flatMap(r => { const p = P.find(x => x.id === r.id); return !p ? [r] : isMedia(r) || !r.text.trim() || r.text === p.text ? [] : [{ ...r, id: r.id + '-' + newId() }]; })];
+const places = new Map();   // where you were in each text
+function setDoc(d){
+  places.set(state.id, { y: window.scrollY, s: ta.selectionStart, e: ta.selectionEnd });
+  clearTimeout(tmr); clearTimeout(sideTmr); clearTimeout(idbT); idbT = 0; clearTimeout(tt); $('#toast').classList.remove('on', 'act');
+  acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll(); staKey = tiKey = ''; findQ = ''; $('#sideFind').value = ''; rwShown = false;
+  const P = pins(), shown = state.side && state.side.kind === 'ref' && P.some(r => r.id === state.side.id) ? state.side : null;
+  bulkIn = d.id ? { id: d.id, s: '' } : null;
+  Object.assign(state, { id: d.id || newId(), name: d.name || '', at: d.at || '', textLang: d.textLang || 'auto', ai: d.ai, ignored: d.ignored, original: d.original ?? null, history: d.history, vn: d.vn,
+    rewrite: d.rewrite || null, refs: joinRefs(P, Array.isArray(d.refs) ? d.refs : []), side: d.side || shown });
+  ta.value = d.text || ''; cleanState(); lastDoc = docKey(); forgetGone();
+  syncSettings(); render(); persist(); wakeReaders();
+  const w = places.get(state.id); window.scrollTo(0, w ? w.y : 0);
+  if (!narrow()) ta.focus({ preventScroll: true });
+  const n = ta.value.length; ta.setSelectionRange(w ? Math.min(w.s, n) : 0, w ? Math.min(w.e, n) : 0);
+}
+/* the browser may clear a site's data when the disk fills up, unless the site asks. Firefox shows the question, so it waits for the second text */
+function keepStorage(){
+  if (state.asked || !navigator.storage || !navigator.storage.persist) return;
+  state.asked = true; navigator.storage.persist().catch(() => {});
+}
+function newText(){
+  if (isBlank(docNow())){ if (narrow() && state.sideOn) closeSide(); ta.focus(); return; }
+  keepStorage();
+  return move(async () => {
+    if (!await park(t('cNew'))) return;
+    if (narrow()) state.sideOn = false;
+    setDoc({}); ta.focus();
+    if (listed().length > 1 && !(state.sideOn && state.panel === 'texts')) toast(t('newDone'), [t('myTexts'), showTexts]);
+  });
+}
+const openText = id => id === state.id ? (narrow() && closeSide()) : move(async () => {
+  const d = await getRec(id);
+  if (!d){ state.texts = state.texts.filter(x => x.id !== id); render(); toast(t('textGone')); return; }
+  delete d.gone;
+  if (!await park()) return;
+  if (narrow()) state.sideOn = false;
+  setDoc(d);
+});
+/* a deleted text keeps its record for 30 days, with the date it was deleted, and waits in its own group under the list */
+const KEEP_GONE = 30 * 864e5;
+let undoDel = [];   // what Ctrl + Z brings back, until you type something: {id, open: it was the open text}
+const deleteText = id => move(async () => {
+  const cur = id === state.id;
+  if (cur && dirty) persist();
+  const rec = cur ? docNow() : await getRec(id), next = cur && listed().find(x => x.id !== id), d = next ? await getRec(next.id) : null;
+  if (!rec || isBlank(rec)){ await dbDo('readwrite', s => s.delete(TX + id)); state.texts = state.texts.filter(x => x.id !== id); if (cur) setDoc(d || {}); else { render(); persist(); } return; }
+  rec.gone = new Date().toISOString(); await putRec(rec); setEntry(entryOf(rec));
+  if (cur) setDoc(d || {}); else { render(); persist(); }
+  undoDel.push({ id, open: cur });
+  toast(t('textDeleted', short(labelT(entryOf(rec)), 30)), [t('undo'), () => bringBack(id, cur)]);
+});
+const bringBack = (id, open) => move(async () => {
+  undoDel = undoDel.filter(x => x.id !== id);
+  const d = await getRec(id); if (!d){ state.texts = state.texts.filter(x => x.id !== id || id === state.id); render(); toast(t('textGone')); return; }
+  delete d.gone; await putRec(d); setEntry(entryOf(d));
+  if (!open){ render(); persist(); } else if (await park()) setDoc(d);
+  toast(t('textBack', short(labelT(entryOf(d)), 30)));
+});
+const deleteForGood = id => move(async () => {
+  const x = state.texts.find(o => o.id === id);
+  await dbDo('readwrite', s => s.delete(TX + id)); undoDel = undoDel.filter(o => o.id !== id);
+  state.texts = state.texts.filter(o => o.id !== id); render(); persist();
+  if (x) toast(t('textForGood', short(labelT(x), 30)));
+});
+/* the ones deleted more than 30 days ago go */
+async function dropGone(){
+  const old = x => x && x.gone && Date.now() - Date.parse(x.gone) > KEEP_GONE, l = [];
+  for (const x of state.texts.filter(old)) if (x.id !== state.id && old(await getRec(x.id))){ await dbDo('readwrite', s => s.delete(TX + x.id)); l.push(x.id); }
+  if (l.length && !moving){ state.texts = state.texts.filter(x => !l.includes(x.id)); render(); persist(); }
+}
+/* the question before deleting. Deleting for good always asks */
+let delGo = null;
+function askDelete(x, good){
+  if (!good && (!state.askDel || (x.id === state.id && isBlank(docNow())))) return deleteText(x.id);
+  openModal('#delModal'); const name = short(labelT(x), 60);
+  $('#delTitle').textContent = t(good ? 'forGoodT' : 'delTitle'); $('#delQ').textContent = t(good ? 'forGoodQ' : 'delQ', name); $('#delNote').textContent = t(good ? 'forGoodNote' : 'delNote');
+  $('#delYes').textContent = t(good ? 'forGoodT' : 'del'); $('#delKeep').style.display = good ? 'none' : ''; $('#delNoAsk').checked = false;
+  delGo = () => { if (!good && $('#delNoAsk').checked){ state.askDel = false; syncSettings(); persist(); } closeAll(); (good ? deleteForGood : deleteText)(x.id); };
+  $('#delNo').focus();
+}
+async function renameText(id, name){
+  name = name.replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (id === state.id) state.name = name;
+  else await move(async () => { const d = await getRec(id); if (!d) return; d.name = name; await putRec(d); setEntry(entryOf(d)); });
+  render(); persist();
+}
+/* the list and the records should agree. They may not after a crash, or with two tabs open */
+async function checkList(){
+  try {
+    const ks = (await dbDo('readonly', s => s.getAllKeys())).filter(k => typeof k === 'string' && k.startsWith(TX)).map(k => k.slice(TX.length)), found = [];
+    for (const id of ks) if (id !== state.id && !state.texts.some(x => x.id === id)){ const d = await getRec(id); if (d) found.push(entryOf(d)); }
+    if (moving || !ready) return;
+    const l = state.texts.filter(x => x.id === state.id || ks.includes(x.id));
+    if (!found.length && l.length === state.texts.length) return;
+    state.texts = l; setEntry(...found); render(); persist();
+  } catch(e){}
+}
+/* every text but the open one, as it is in the browser. all: the deleted ones too, last */
+async function otherDocs(all){
+  const ks = (await dbDo('readonly', s => s.getAllKeys())).filter(k => typeof k === 'string' && k.startsWith(TX) && k !== TX + state.id), out = [];
+  for (const k of ks){ const d = await getRec(k.slice(TX.length)); if (d && (all || !d.gone)) out.push(d); }
+  return out.sort((a, b) => !!a.gone - !!b.gone);
 }
 function save(){
   const { refs, history, original, rewrite, ...rest } = state, core = { text: ta.value, ...rest, langV2: true };
   if (bulkStuck){ putLS({ ...core, big: true }); setStatus(t('refsUnsaved')); return; }   // the notes couldn't be read: leave their copy alone
   const bulk = JSON.stringify({ refs, history, original, rewrite });
   if (putLS(JSON.stringify(core).slice(0, -1) + ',' + bulk.slice(1))){
-    if (bulkIn !== null && !bulkBusy){ bulkIn = null; dbDo('readwrite', x => x.delete(BULK)).catch(() => {}); }
+    clearTimeout(idbT); idbT = setTimeout(() => putDoc().catch(() => {}), 1200);
     setStatus(t('saved')); return;
   }
   // too much for localStorage. The notes are written first; only then does localStorage let go of them
-  const okCore = bulkIn !== null && putLS({ ...core, big: true });
-  if (bulk === bulkIn){ setStatus(t(okCore ? 'saved' : 'unsaved')); return; }
+  const has = !!bulkIn && bulkIn.id === state.id, okCore = has && putLS({ ...core, big: true });
+  if (has && bulk === bulkIn.s){ clearTimeout(idbT); idbT = setTimeout(() => putDoc().catch(() => {}), 1200); setStatus(t(okCore ? 'saved' : 'unsaved')); return; }
   if (bulkBusy) return;   // what changed meanwhile is saved when the write under way ends
   bulkBusy = true;
-  dbDo('readwrite', x => x.put({ json: bulk, at: Date.now() }, BULK)).then(() => { bulkBusy = false; bulkIn = bulk; persist(); }, () => {
+  const id = state.id;
+  putDoc().then(() => { bulkBusy = false; bulkIn = { id, s: bulk }; persist(); }, () => {
     bulkBusy = false;
     // no IndexedDB: keep as much as fits, short notes and links first
-    if (bulkIn === null){
+    if (!has){
       const few = refs.filter(r => isMedia(r) || r.text.length < 20000);
       [{ refs: few, history, original }, { refs: few, original }, { refs: few }, { refs: [] }].some(x => putLS({ ...core, rewrite, ...x })) || putLS(core);
     }
@@ -783,52 +1025,68 @@ function save(){
 async function restore(){
   try {
     const d = JSON.parse(localStorage.getItem(LS) || 'null');
-    if (!d) return;
+    if (!d){ cleanState(); lastDoc = docKey(); return; }
     const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
-    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim']);
+    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel']);
     if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
       ta.readOnly = true; applyTheme(); showPlain(bd, ta.value);
-      const get = () => dbDo('readonly', x => x.get(BULK));
+      const get = async () => {
+        const v = d.id ? await dbDo('readonly', x => x.get(TX + d.id)) : undefined;
+        if (!v) return dbDo('readonly', x => x.get(BULK)).then(b => b && JSON.parse(b.json));
+        const p = await dbDo('readonly', x => x.get(PINS)), { refs, history, original, rewrite } = JSON.parse(v.json);
+        return { refs: joinRefs(p ? JSON.parse(p.json) : [], refs || []), history, original, rewrite };
+      };
       try {
         const v = await get().catch(() => new Promise(ok => setTimeout(ok, 400)).then(() => { dbP = null; return get(); }));
-        if (v){ Object.assign(d, JSON.parse(v.json)); bulkIn = v.json; }
+        if (v){ Object.assign(d, v); if (d.id) bulkIn = { id: d.id, s: '' }; }
       } catch(e){ bulkStuck = true; }
       ta.readOnly = false;
     }
     take(['original','history','rewrite','refs']);
+    oneText = !d.id;
   } catch(e){}
-  cleanState();
+  cleanState(); lastDoc = docKey();
 }
+let oneText = false;   // what was saved comes from before there were several texts
 /* whatever comes from the browser or a session file is checked before it is used */
 const SEVS = ['error','punct','style'];
 const asStr = (x, d = '') => typeof x === 'string' ? x : d;
 const cleanAI = l => (Array.isArray(l) ? l : []).filter(s => s && typeof s.find === 'string' && typeof s.replace === 'string' && s.find && s.find !== s.replace)
   .map(s => ({ find: s.find, replace: s.replace, type: asStr(s.type), severity: SEVS.includes(s.severity) ? s.severity : 'style', note: asStr(s.note), before: asStr(s.before), id: uid++ }));
+const num = (x, d) => Number.isFinite(+x) && +x > 0 ? +x : d;
 function cleanState(){
-  const S = state, num = (x, d) => Number.isFinite(+x) && +x > 0 ? +x : d;
+  const S = state;
   if (!['auto','es','en'].includes(S.lang)) S.lang = 'auto';
-  if (!['auto','es','en'].includes(S.textLang)) S.textLang = 'auto';
   S.longN = num(S.longN, 30); S.repN = num(S.repN, 50); S.hc = !!S.hc;
   for (const k of Object.keys(S.show)) S.show[k] = S.show[k] !== false;
+  S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
+  if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false;
+  cleanDoc(S);
+  S.sideOn = !!S.sideOn;
+  S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
+  S.mainDim = [0, 1, 2].includes(+S.mainDim) ? +S.mainDim : 0;
+}
+/* what belongs to one text */
+function cleanDoc(S){
+  S.id = asStr(S.id) || newId(); S.name = asStr(S.name); S.at = asStr(S.at);
+  if (!['auto','es','en'].includes(S.textLang)) S.textLang = 'auto';
   S.ai = cleanAI(S.ai);
   S.ignored = Array.isArray(S.ignored) ? S.ignored.filter(k => typeof k === 'string') : [];
   S.original = typeof S.original === 'string' ? S.original : null;
   S.history = (Array.isArray(S.history) ? S.history : []).filter(h => h && typeof h.text === 'string')
-    .map((h, i) => ({ id: num(h.id, i + 1), v: num(h.v, i + 1), at: asStr(h.at, new Date().toISOString()), reason: asStr(h.reason, 'rReplaced'), text: h.text }));
+    .map((h, i) => ({ id: num(h.id, i + 1), v: num(h.v, i + 1), at: asStr(h.at, new Date().toISOString()), reason: asStr(h.reason, 'rReplaced'), text: h.text, ...(h.reason === 'rNote' ? { name: asStr(h.name) } : {}) }));
   S.vn = Math.max(num(S.vn, 0), 0, ...S.history.map(h => h.v));
   S.rewrite = S.rewrite && typeof S.rewrite === 'object' && typeof S.rewrite.before === 'string'
     ? { before: S.rewrite.before, at: asStr(S.rewrite.at, new Date().toISOString()), ai: cleanAI(S.rewrite.ai) } : null;
   S.refs = (Array.isArray(S.refs) ? S.refs : []).filter(r => r && typeof r.text === 'string')
-    .map(r => { const o = { id: asStr(r.id) || 'n' + (uid++), name: asStr(r.name), text: r.text, locked: r.locked !== false };
+    .map(r => { const o = { id: asStr(r.id).replace(/^(t:|r:|!)/, 'n') || 'n' + newId(), name: asStr(r.name), text: r.text, locked: r.locked !== false, ...(r.pin ? { pin: true } : {}), ...(asStr(r.at) ? { at: r.at } : {}) };
       if (isMedia(r)) Object.assign(o, { text: '', locked: true, media: r.media, url: normUrl(asStr(r.url)), file: asStr(r.file), reader: !!r.reader }, r.fresh ? { fresh: true } : {}, r.bust > 0 ? { bust: +r.bust } : {}, [0, 1, 2, 3].includes(r.skin) ? { skin: r.skin } : {});
       return o; }).filter(r => !r.media || r.url || (r.file && r.media !== 'web'));
   if (!S.side || typeof S.side !== 'object') S.side = null;
-  S.sideOn = !!S.sideOn;
-  S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
-  S.mainDim = [0, 1, 2].includes(+S.mainDim) ? +S.mainDim : 0;
+  return S;
 }
 
 /* ---------- stopwords ---------- */
@@ -1574,14 +1832,15 @@ let sideMemo = '', sideHits = [], findQ = '', findIdx = 0;
 const narrow = () => window.innerWidth <= 1000;
 const barH = () => $('#bottom').offsetHeight;
 const fmtDate = iso => new Date(iso).toLocaleString(L() === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const verName = h => t(h.reason, h.name || t('untitled'));
 const verOf = id => state.history.find(h => h.id === id);
 const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 function sideOptions(){
   const o = [];
   if (state.rewrite) o.push({ kind: 'before', key: 'before', label: t('sBefore'), text: state.rewrite.before });
-  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, key: 'ref:' + r.id, label: r.name || t('untitled'), text: isMedia(r) ? (r.reader && readers.get(r.id)) || '' : r.text, blank: isMedia(r) && !r.reader }));
+  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, pin: !!r.pin, key: 'ref:' + r.id, label: r.name || t('untitled'), text: isMedia(r) ? (r.reader && readers.get(r.id)) || '' : r.text, blank: isMedia(r) && !r.reader }));
   if (state.original !== null) o.push({ kind: 'orig', key: 'orig', label: t('sOrig'), text: state.original });
-  if (state.side?.kind === 'ver'){ const v = verOf(state.side.id); if (v) o.push({ kind: 'ver', id: v.id, key: 'ver:' + v.id, label: `v${v.v} · ${t(v.reason)}`, text: v.text }); }
+  if (state.side?.kind === 'ver'){ const v = verOf(state.side.id); if (v) o.push({ kind: 'ver', id: v.id, key: 'ver:' + v.id, label: `v${v.v} · ${verName(v)}`, text: v.text }); }
   return o;
 }
 const keyOfSide = s => !s ? '' : s.kind === 'ref' || s.kind === 'ver' ? s.kind + ':' + s.id : s.kind;
@@ -1595,7 +1854,7 @@ function sideSource(){
 const cfgKey = () => [state.longN, state.repN, state.show.rep, state.show.long, state.show.over, state.show.fmt].join(',');
 /* analyse the side text (only when it or the settings change) */
 function ensureSide(){
-  if (!state.sideOn){ SA = null; return null; }
+  if (!state.sideOn || state.panel === 'texts'){ SA = null; return null; }
   const src = sideSource();
   if (!src){ SA = null; return null; }
   if (!SA || SA.srcKey !== src.key || SA.text !== src.text || SA.cfg !== cfgKey()){
@@ -1631,11 +1890,13 @@ function renderSide(){
   const el = $('#side');
   el.classList.toggle('on', state.sideOn);
   document.body.classList.toggle('sideon', state.sideOn);
-  if (!state.sideOn){ document.body.classList.remove('sideedit'); renderMedia(null); return; }
+  const list = state.panel === 'texts';
+  el.classList.toggle('texts', list); $('#tabNotes').classList.toggle('on', !list); $('#tabTexts').classList.toggle('on', list);
+  if (!state.sideOn || list){ document.body.classList.remove('sideedit'); el.classList.remove('media'); $('#sed').classList.remove('editing'); staKey = tiKey = ''; renderMedia(null); if (state.sideOn) renderTexts(); return; }
   const opts = sideOptions(), sel = $('#sideSel');
   const opt = o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`;
-  const notes = opts.filter(o => o.kind === 'ref'), mine = opts.filter(o => o.kind !== 'ref');
-  const ohtml = (SA ? '' : '<option value="" disabled>—</option>') + (notes.length ? `<optgroup label="${esc(t('gNotes'))}">${notes.map(opt).join('')}</optgroup>` : '') +
+  const notes = opts.filter(o => o.kind === 'ref' && !o.pin), pinned = opts.filter(o => o.pin), mine = opts.filter(o => o.kind !== 'ref');
+  const ohtml = (SA ? '' : '<option value="" disabled>—</option>') + (pinned.length ? `<optgroup label="${esc(t('gPins'))}">${pinned.map(opt).join('')}</optgroup>` : '') + (notes.length ? `<optgroup label="${esc(t('gNotes'))}">${notes.map(opt).join('')}</optgroup>` : '') +
     (mine.length ? `<optgroup label="${esc(t('gText'))}">${mine.map(opt).join('')}</optgroup>` : '') +
     `<option value="__add">${esc(t('addRefOpt'))}</option>`;
   if (sel.dataset.h !== ohtml){ sel.innerHTML = ohtml; sel.dataset.h = ohtml; }
@@ -1645,6 +1906,8 @@ function renderSide(){
   const lk = $('#sideLock');
   lk.style.display = ref && !media ? '' : 'none';
   if (ref){ lk.innerHTML = editable ? LOCK_O : LOCK_C; lk.title = editable ? t('tUnlocked') : t('tLocked'); lk.classList.toggle('open', editable); }
+  const pn = $('#sidePin'); pn.style.display = ref ? '' : 'none';
+  if (ref){ pn.classList.toggle('open', !!ref.pin); pn.title = t(ref.pin ? 'tUnpin' : 'tPin'); pn.setAttribute('aria-pressed', !!ref.pin); }
   $('#sideDel').style.display = ref ? '' : 'none';
   $('#sideIns').style.display = SA && !SA.blank ? '' : 'none';
   el.classList.toggle('media', media && !ref.reader); renderMediaBar(ref); renderMedia(ref);
@@ -1681,7 +1944,7 @@ function pruneEmpty(keep){ state.refs = state.refs.filter(r => r.id === keep || 
 function openSide(src){
   pruneEmpty(src ? (src.kind === 'ref' ? src.id : null) : state.side?.id);
   if (src) state.side = src;
-  state.sideOn = true;
+  state.sideOn = true; state.panel = 'notes';
   if (mapSide === 'side') closeMap(true);
   render(); persist();
   $('#sideScroll').scrollTop = 0;
@@ -1692,6 +1955,47 @@ function closeSide(){
   if (mapSide === 'side') closeMap(true);
   render(); persist();
 }
+/* my texts: the last one you changed comes first */
+function showTexts(){
+  pruneEmpty(null); state.sideOn = true; state.panel = 'texts'; $('#toast').classList.remove('on', 'act');
+  if (mapSide === 'side') closeMap(true);
+  render(); persist(); checkList();
+}
+const listed = () => [curEntry(), ...state.texts.filter(x => x.id !== state.id && !x.gone)].sort((a, b) => (b.at || '9').localeCompare(a.at || '9'));
+let textsMemo = '', renaming = false, goneOpen = false;
+function goneRows(){
+  const l = state.texts.filter(x => x.gone && x.id !== state.id).sort((a, b) => b.gone.localeCompare(a.gone)); if (!l.length) return '';
+  const left = x => { const n = Math.ceil((Date.parse(x.gone) + KEEP_GONE - Date.now()) / 864e5); return n > 1 ? t('goneIn', n) : t('goneIn1'); };
+  return `<button class="fold" data-a="fold" aria-expanded="${goneOpen}">${goneOpen ? '▾' : '▸'} ${esc(t('goneT'))} (${l.length})</button>` + (goneOpen ? l.map(x => `<div class="gone" data-id="${esc(x.id)}"><b title="${esc(labelT(x))}">${esc(labelT(x))}</b><small><span>${esc(t('goneAt', new Date(x.gone).toLocaleDateString(L() === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'short' })))} · ${esc(left(x))}</span><button data-a="back">${esc(t('restoreT'))}</button><button data-a="good">${esc(t('forGood'))}</button></small></div>`).join('') : '');
+}
+function renderTexts(){
+  if (renaming) return;
+  const l = listed(), only = l.length === 1 && isBlank(docNow());
+  const h = `<div class="tx add"><button class="go add" data-a="new">${esc(t('addText'))}</button></div>` + l.map(x => `<div class="tx${x.id === state.id ? ' on' : ''}" data-id="${esc(x.id)}"><button class="go" data-a="open"${x.id === state.id ? ' aria-current="true"' : ''} title="${esc(labelT(x))}"><b>${esc(labelT(x))}</b><small>${esc((x.at && x.n ? fmtDate(x.at) + ' · ' : '') + x.n + ' ' + t(x.n === 1 ? 'word' : 'words'))}${x.rw ? ` · <i>${esc(t('rewriting'))}</i>` : ''}</small></button>` +
+    (only ? '' : `<button class="mb" data-a="name" title="${esc(t('rename'))}"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button class="mb" data-a="del" title="${esc(t('delText'))}">−</button>`) + '</div>').join('') +
+    goneRows() + `<div class="hint">${esc(t('textsHint', matchMedia('(hover:none)').matches ? '' : ` (${/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} + S)`))}</div>`;
+  if (h !== textsMemo){ textsMemo = h; const el = $('#sideTexts'), y = el.scrollTop; el.innerHTML = h; el.scrollTop = y; }
+}
+function renameBox(row){
+  const id = row.dataset.id, x = listed().find(o => o.id === id); if (!x) return;
+  const i = document.createElement('input'); i.type = 'text'; i.value = labelT(x); i.placeholder = t('renameHelp'); i.title = t('renameHelp'); i.maxLength = 120;
+  let over = false; const was = i.value;
+  const end = ok => { if (over) return; over = true; renaming = false; textsMemo = ''; if (ok && i.value !== was) renameText(id, i.value); else renderTexts(); };
+  renaming = true; row.replaceChildren(i); i.focus(); i.select();
+  i.onblur = () => end(true);
+  i.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); end(true); } else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); end(false); } };
+}
+$('#sideTexts').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, row = b.closest('[data-id]'), x = row && state.texts.concat(listed()).find(o => o.id === row.dataset.id);
+  if (a === 'fold'){ goneOpen = !goneOpen; renderTexts(); $('#sideTexts .fold')?.focus(); }
+  else if (a === 'back') bringBack(row.dataset.id); else if (a === 'good') askDelete(x, true);
+  else if (a === 'new') newText(); else if (a === 'open') openText(row.dataset.id); else if (a === 'name') renameBox(row); else askDelete(x);
+});
+$('#delYes').onclick = () => { const f = delGo; delGo = null; if (f) f(); };
+document.addEventListener('input', e => { if (e.target.matches('textarea,input[type=text]')) undoDel = []; }, true);
+$('#tabTexts').onclick = showTexts;
+$('#tabNotes').onclick = () => { if (state.panel === 'texts') openSide(); };
 /* where in the side text a click landed */
 function offsetAt(x, y, root){
   let node, off;
@@ -1857,6 +2161,7 @@ document.addEventListener('keydown', e => {
     if (!$('#keysModal').classList.contains('on')) return;
     closeAll();
   }
+  if (mod && !e.shiftKey && !e.altKey && k === 'z' && undoDel.length && !renaming && !$$('.modal.on').length){ e.preventDefault(); if (!moving){ const x = undoDel[undoDel.length - 1]; bringBack(x.id, x.open); } return; }
   if (e.key === 'F2'){ e.preventDefault(); dicHere(); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(e.shiftKey ? -1 : 1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
@@ -2310,9 +2615,9 @@ function openVersions(){
     [[t('view'), () => { closeAll(); openSide({ kind: 'orig' }); }], [t('restoreB'), () => restoreText(state.original, t('sOrig'))]]);
   const hs = [...state.history].reverse();
   if (!hs.length){ const m = document.createElement('div'); m.className = 'msg'; m.textContent = t('noVers'); list.appendChild(m); }
-  hs.forEach(h => row(`v${h.v} · ${t(h.reason)}`, fmtDate(h.at) + ' · ' + wc(h.text), [
+  hs.forEach(h => row(`v${h.v} · ${verName(h)}`, fmtDate(h.at) + ' · ' + wc(h.text), [
     [t('view'), () => { closeAll(); openSide({ kind: 'ver', id: h.id }); }],
-    [t('restoreB'), () => restoreText(h.text, 'v' + h.v)],
+    h.reason === 'rNote' ? [t('toNoteB'), () => { closeAll(); newNote(h.text, h.name || '', true); }] : [t('restoreB'), () => restoreText(h.text, 'v' + h.v)],
     [t('del'), () => {
       if (!confirm(t('cDelVer', 'v' + h.v))) return;
       state.history = state.history.filter(x => x.id !== h.id);
@@ -2337,7 +2642,7 @@ $('#rwStartGo').onclick = () => {
   state.rewrite = { before: ta.value, at: new Date().toISOString(), ai: state.ai };
   state.ai = []; acceptedAI = []; activeId = null; card.style.display = 'none';
   ta.value = '';
-  state.side = { kind: 'before' }; state.sideOn = !narrow();   // on a phone the old text waits behind "side text"
+  state.side = { kind: 'before' }; state.sideOn = !narrow(); state.panel = 'notes';   // on a phone the old text waits behind "side text"
   closeMap(true); render(); persist(); window.scrollTo(0, 0); $('#sideScroll').scrollTop = 0; ta.focus();
   toast(t('rwStarted'), [t('undo'), () => unsnap(sv, '')]);
 };
@@ -2372,6 +2677,7 @@ $('#sideBtn').onclick = () => {
   // a word selected in the editor is searched in the side text
   const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
   if (sel && sel.length < 40 && !sel.includes('\n')){ findQ = sel; findIdx = 0; $('#sideFind').value = sel; }
+  else if (state.panel === 'texts'){ showTexts(); return; }
   if (!sideOptions().length){ newNote(); focusTitle(); return; }
   openSide();
   if (findQ) scrollSideTo($('#sideText .hit.cur'));
@@ -2421,6 +2727,12 @@ $('#sideLock').onclick = () => {
   render(); persist();
   if (!r.locked) $('#sta').focus();
 };
+$('#sidePin').addEventListener('mousedown', e => e.preventDefault());
+$('#sidePin').onclick = () => {
+  const r = curRefObj(); if (!r) return;
+  if (r.pin) delete r.pin; else r.pin = true;
+  render(); persist(); toast(t(r.pin ? 'pinned' : 'unpinned'));
+};
 $('#sideDel').onclick = () => {
   const r = curRefObj(); if (!r) return;
   const i = state.refs.indexOf(r);
@@ -2446,7 +2758,7 @@ $('#sideIns').onclick = () => {
 let sideTmr = null;
 $('#sta').addEventListener('input', () => {
   const r = curRefObj(); if (!r || isLocked(r)) return;
-  r.text = $('#sta').value; dirty = true; patchLayer($('#sideText'), r.text); sideMemo = ''; sizeSta();
+  r.text = $('#sta').value; r.at = new Date().toISOString(); dirty = true; patchLayer($('#sideText'), r.text); sideMemo = ''; sizeSta();
   $('#sideOpenF').style.display = r.text ? 'none' : '';
   setStatus(t('unsaved'));
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 160);
@@ -2471,7 +2783,7 @@ $('#sta').addEventListener('click', () => {
 });
 $('#sideTitle').addEventListener('input', e => {
   const r = curRefObj(); if (!r || (isLocked(r) && !isMedia(r))) return;
-  r.name = e.target.value; dirty = true;
+  r.name = e.target.value; r.at = new Date().toISOString(); dirty = true;
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 300);
 });
 $('#sideTitle').addEventListener('keydown', e => {
@@ -2521,9 +2833,17 @@ const dbDo = (mode, fn) => db().then(d => new Promise((ok, no) => { const tx = d
 const dbGet = k => dbDo('readonly', s => s.get(k)).catch(() => undefined);
 const dbPut = (k, v) => dbDo('readwrite', s => s.put({ ...v, at: Date.now() }, k)).catch(() => { if (v.h){ const { h, ...rest } = v; return dbPut(k, rest); } });
 /* copies nobody has used for half a year go */
-function dbTidy(){
-  const keep = new Set([BULK].concat(state.refs.flatMap(r => [r.id, 'r:' + r.id]))), old = Date.now() - 183 * 864e5;
-  dbDo('readwrite', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (!keep.has(c.key) && !(c.value.at > old)) c.delete(); c.continue(); }; return null; }).catch(() => {});
+async function dbTidy(){
+  try {
+    await dropGone();
+    const old = Date.now() - 183 * 864e5, cand = [];
+    await dbDo('readonly', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (!String(c.key).startsWith(TX) && c.key !== PINS && !(c.value.at > old)) cand.push(c.key); c.continue(); }; return null; });
+    if (!cand.length) return;
+    // the files of every text are in use, not only those of the open one. The old single copy goes once the text has its own record
+    const keep = new Set([...state.refs, ...(await otherDocs(true)).flatMap(d => d.refs || [])].flatMap(r => [r.id, 'r:' + r.id]));
+    if (!await getRec(state.id)) keep.add(BULK);
+    await dbDo('readwrite', s => { cand.forEach(k => { if (!keep.has(k)) s.delete(k); }); return null; });
+  } catch(e){}
 }
 async function loadFileOf(r){
   const st = files.get(r.id);
@@ -2538,7 +2858,7 @@ async function loadFileOf(r){
 
 /* after another tab saved: let go of deleted notes, and take the files and reader texts it changed */
 function forgetGone(){
-  const live = new Set(state.refs.map(r => r.id));
+  const live = new Set(state.refs.map(r => r.id));   // the notes of this text and the pinned ones
   [...frames.keys()].forEach(id => { if (!live.has(id)) dropFrame(id); });
   readers.forEach((v, id) => { if (!live.has(id)) readers.delete(id); });
   files.forEach((v, id) => { if (!live.has(id) || v === 'missing' || v === 'broken') files.delete(id); });
@@ -3365,7 +3685,7 @@ function syncSettings(){
   $$('#tlangSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.textLang));
   $('#longN').value = state.longN; $('#repN').value = state.repN;
   $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
-  $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#showFmt').checked = state.show.fmt; $('#highC').checked = !!state.hc;
+  $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#showFmt').checked = state.show.fmt; $('#highC').checked = !!state.hc; $('#askDel').checked = state.askDel;
   applyI18n();
   if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
   applyDim();
@@ -3393,18 +3713,14 @@ $('#longN').onchange = e => { state.longN = Math.max(5, +e.target.value || 30); 
 $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); render(); persist(); };
 [['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over'],['#showFmt','fmt']].forEach(([s,k]) =>
   $(s).onchange = e => { state.show[k] = e.target.checked; hideCard(); render(); persist(); });
+$('#askDel').onchange = e => { state.askDel = e.target.checked; persist(); };
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
-/* before the document is replaced: ask, and say what else goes with it */
+/* only when the browser can't keep several texts: ask before the open one is replaced, and say what else goes with it */
 function okToReplace(q){
   const more = state.rewrite ? 'cRwToo' : state.history.length || state.original !== null ? 'cVersToo' : '';
   return (!ta.value.trim() && !more) || confirm(q + (more ? '\n\n' + t(more) : ''));
 }
-$('#newDoc').onclick = () => {
-  if (!okToReplace(t('cNew'))) return;
-  ta.value = ''; state.ai = []; acceptedAI = []; state.ignored = []; state.original = null; state.history = []; state.vn = 0; state.rewrite = null;
-  if (state.side?.kind !== 'ref') state.side = null;
-  closeMap(true); closeAll(); hideCard(); render(); persist();
-};
+$('#newDoc').onclick = () => { newText(); };
 
 /* theme: 8 colour themes x 3 modes. Each mode: background, text, dim, error, punctuation, style.
    Everything else (lines, hover, panels...) is mixed from those. */
@@ -3458,37 +3774,46 @@ $('#palBtn').onclick = e => nextPalette(e.shiftKey ? -1 : 1);
 $('#highC').onchange = e => { state.hc = e.target.checked; applyTheme(); persist(); if (mapKey) drawMap(); };
 $('#themeBtn').onclick = () => { state.theme = MODES[(MODES.indexOf(state.theme) + 1) % MODES.length]; themeChanged(); };
 
-/* download / open */
+/* save / export / open. The date and time in each name make every save a version you can find later */
+const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}.${p(d.getMinutes())}`; };
 function baseName(){
-  const first = (ta.value.match(WORD_RE) || []).slice(0, 4).join(' ');
-  const n = first.normalize('NFC').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().replace(/\s+/g, ' ');
-  return n || 'Draftshell';
+  const n = labelT(curEntry()).normalize('NFC').replace(/[^\p{L}\p{M}\p{N} _.,()'’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 60).replace(/^[.\s]+|[.,\s]+$/g, '');
+  return n || t('noTitle');
 }
-function download(kind){
-  let content, name, blob;
-  if (kind === 'docx'){
-    if (!ta.value.trim()){ closeAll(); toast(t('needText')); return; }
-    blob = toDocx(ta.value, mainLang() === 'es' ? 'es-AR' : 'en-US'); name = baseName() + '.docx';
-  } else if (kind === 'session'){
-    const data = { app: 'Draftshell', version: 1, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN,
-      show: state.show, original: state.original, ignored: state.ignored,
-      suggestions: stripAI(state.ai), textLang: state.textLang, history: state.history, vn: state.vn,
-      refs: state.refs.map(({ id, name, text, locked, media, url, file, skin, reader, fresh }) => media
-        ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined, fresh: fresh || undefined } : { id, name, text, locked: locked !== false }),
-      rewrite: state.rewrite ? { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } : null };
-    content = ta.value + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n';
-    name = baseName() + ' ' + t('fSession') + '.txt';
-  } else if (kind === 'links'){ content = listText(); name = baseName() + ' links.txt'; }
-  else { content = ta.value; name = baseName() + '.txt'; }
+function giveFile(content, name){
   // the mark at the start (BOM) tells Word and Notepad how to read the accents
-  if (!blob) blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+  const blob = content instanceof Blob ? content : new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  $('#savePop').style.display = 'none'; toast(t('downloaded', name));
+  toast(t('downloaded', name));
+}
+function download(kind){
+  $('#savePop').style.display = 'none';
+  if (kind === 'session'){ saveSession(); return; }
+  if (kind === 'links') return giveFile(listText(), `${baseName()} links ${stamp()}.txt`);
+  if (!ta.value.trim()){ closeAll(); toast(t('needText')); return; }
+  giveFile(kind === 'docx' ? toDocx(ta.value, mainLang() === 'es' ? 'es-AR' : 'en-US') : ta.value, `${baseName()} ${stamp()}.${kind}`);
+}
+const fileRef = ({ id, name, text, locked, media, url, file, skin, reader, fresh, at }) => media
+  ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined, fresh: fresh || undefined, at } : { id, name, text, locked: locked !== false, at };
+/* the session: first the texts, for people, then everything as data. With several texts, each one has a line over it with its title */
+async function saveSession(){
+  if (dirty) persist();
+  const cur = docNow(), order = listed().map(x => x.id); let docs = [], part = false;
+  try { docs = await otherDocs(); } catch(e){ part = true; }
+  if (!isBlank(cur)) docs.push(cur);
+  if (!docs.length && !pins().length){ toast(t('needText')); return; }
+  docs.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const many = docs.length > 1, texts = docs.map((d, i) => ({ id: d.id, name: d.name, at: d.at, head: many ? `===== ${i + 1} · ${labelT(entryOf(d))} =====` : undefined, text: d.text, suggestions: stripAI(d.ai), ignored: d.ignored,
+    original: d.original, textLang: d.textLang, history: d.history, vn: d.vn, refs: (d.refs || []).map(fileRef), rewrite: d.rewrite ? { before: d.rewrite.before, at: d.rewrite.at, ai: stripAI(d.rewrite.ai) } : null }));
+  const data = { app: 'Draftshell', version: 2, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pins: pins().map(fileRef), texts };
+  giveFile(texts.map(d => (many ? d.head + '\n\n' : '') + d.text).join('\n\n\n\n') + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n', `Draftshell ${stamp()}.txt`);
+  if (part) toast(t('partSave'));
 }
 $$('[data-dl]').forEach(b => b.onclick = () => download(b.dataset.dl));
 $('#openBtn').onclick = () => $('#fileIn').click();
-$('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) loadFile(f); e.target.value = ''; };
+$('#fileIn').onchange = e => { const l = [...e.target.files]; e.target.value = ''; loadFiles(l); };
+async function loadFiles(l){ for (const f of l) await loadFile(f); }
 /* the session data at the end of a .md: only the last marker counts, so the text itself may mention it */
 function splitSession(text){
   const re = /<!--\s*(?:proofrender|draftshell)\b/g; let m, last = null;
@@ -3499,52 +3824,114 @@ function splitSession(text){
   let s = last.index; while (s > 0 && text[s - 1] === '\n') s--;
   return { body: text.slice(0, s), json: mm[1].slice(Math.max(0, mm[1].indexOf('{'))) };   // a line for people comes before the data
 }
-const MAX_FILE = 5 * 1024 * 1024;
+const MAX_FILE = 5 * 1024 * 1024, MAX_SESSION = 200 * 1024 * 1024;   // a session can hold many texts
 const textFileOk = f => f.size <= MAX_FILE && (/\.(md|txt|markdown|text)$/i.test(f.name) || /^text\//.test(f.type || ''));
-/* the editor takes only .txt and .md; the panel also takes other text files */
-function loadFile(f){
-  if (!textFileOk(f) || !(TEXT_X.test(f.name) || /^text\/(plain|markdown)$/.test(f.type || ''))){ toast(t('notText')); return; }
-  const r = new FileReader();
-  r.onload = async () => {
-    let text = decode(r.result).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
-    const sess = splitSession(text);
-    if (!sess && await tryList(text, f.name)) return;   // a list of links goes to the panel
-    if (!okToReplace(t('cReplace', f.name))) return;
-    state.ai = []; acceptedAI = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
-    if (state.side?.kind !== 'ref') state.side = null;
-    let damaged = false;
-    if (sess){
-      text = sess.body;   // the session block never goes into the editor, even when it can't be read
-      try {
-        const d = JSON.parse(sess.json);
-        if (!d || typeof d !== 'object') throw new Error('not an object');
-        if (d.lang) state.lang = d.lang; if (d.longN) state.longN = d.longN; if (d.repN) state.repN = d.repN;
-        if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
-        state.original = d.original ?? null; state.ignored = d.ignored || [];
-        state.ai = d.suggestions || [];
-        if (d.textLang) state.textLang = d.textLang;
-        // references from the session join the ones already here (same text = same reference)
-        if (Array.isArray(d.refs)) d.refs.forEach(r => {
-          if (!r || typeof r.text !== 'string') return;
-          if (isMedia(r)){ if (!state.refs.some(x => isMedia(x) && (x.id === r.id || (r.url && x.url === r.url)))) state.refs.push({ ...r, id: String(r.id || 'r' + Date.now().toString(36) + (uid++)) }); return; }
-          if (state.refs.some(x => !isMedia(x) && x.text === r.text)) return;
-          let id = String(r.id || 'r' + Date.now().toString(36)); while (state.refs.some(x => x.id === id)) id += 'x';
-          state.refs.push({ id, name: String(r.name || t('reference')), text: r.text, locked: r.locked !== false });
-        });
-        state.history = d.history || [];
-        state.vn = d.vn || 0;
-        if (d.rewrite && typeof d.rewrite.before === 'string'){
-          state.rewrite = { before: d.rewrite.before, at: d.rewrite.at, ai: d.rewrite.ai };
-          state.side = { kind: 'before' }; state.sideOn = !narrow();
-        }
-      } catch(err){ damaged = true; }
-      cleanState();
+/* the editor takes only .txt and .md; the panel also takes other text files. A file opened here joins my texts */
+async function loadFile(f){
+  if (!(TEXT_X.test(f.name) || /^text\/(plain|markdown)$/.test(f.type || '')) || f.size > MAX_SESSION){ toast(t('notText')); return; }
+  let text; try { text = decode(await f.arrayBuffer()).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); } catch(e){ toast(t('notText')); return; }
+  const sess = splitSession(text);
+  if (!sess && f.size > MAX_FILE){ toast(t('notText')); return; }
+  if (!sess && await tryList(text, f.name)) return;   // a list of links goes to the panel
+  let d = null;
+  if (sess){
+    text = sess.body;   // the session data never goes into the editor, even when it can't be read
+    try { d = JSON.parse(sess.json); if (!d || typeof d !== 'object' || Array.isArray(d)) d = null; } catch(e){}
+  }
+  if (!isBlank(docNow())) keepStorage();
+  return move(() => d ? openSession(d, text, f) : openPlain(text, f, !!sess));
+}
+async function openPlain(text, f, damaged){
+  const say = k => toast(damaged ? t('damaged') : t(k, short(labelT(curEntry()), 40)));
+  if (text.trim()){
+    if (text === ta.value){ say('already'); return; }
+    const had = (await otherDocs(true).catch(() => [])).find(d => d.text === text), was = had && had.gone;
+    if (had){ if (await park()){ delete had.gone; setDoc(had); say(was ? 'openedText' : 'already'); } return; }
+  }
+  if (!await park(t('cReplace', f.name))) return;
+  setDoc({ text, at: new Date().toISOString() }); say('openedText');
+}
+/* what was changed by hand in the readable part of the file wins over the copy in the data */
+function bodiesOf(texts, body){
+  const out = []; let at = 0; const bare = x => x.replace(/^\n+|\s+$/g, '');
+  for (let i = 0; i < texts.length; i++){
+    let a = 0, z = body.length;
+    if (texts.length > 1){
+      const h = texts[i].head, n = texts[i + 1] && texts[i + 1].head; if (!h) return null;
+      a = body.startsWith(h + '\n', at) ? at : body.indexOf('\n' + h + '\n', at) + 1; if (!a && !body.startsWith(h + '\n')) return null;
+      a += h.length + 1; if (n){ z = body.indexOf('\n' + n, a - 1); if (z < 0) return null; z++; }
+      at = z;
     }
-    ta.value = text; closeMap(true); hideCard(); syncSettings(); render(); persist(); window.scrollTo(0, 0);
-    toast(damaged ? t('damaged') : t('opened', f.name));
-    wakeReaders(); askMissing();
-  };
-  r.readAsArrayBuffer(f);
+    out.push(bare(body.slice(a, z)) === bare(texts[i].text) ? null : bare(body.slice(a, z)));
+  }
+  return out;
+}
+/* the notes of two copies of a text: the newer copy of each note stays, and what the other one said goes to versions */
+function joinNotes(A, B, keep){
+  B.forEach(b => {
+    const a = A.find(x => x.id === b.id);
+    if (!a){ if (!A.some(x => isMedia(b) ? isMedia(x) && b.url && x.url === b.url : !isMedia(x) && x.text === b.text)) A.push(b); return; }
+    if (isMedia(a) || isMedia(b) || a.text === b.text) return;
+    const [w, l] = (b.at || '') > (a.at || '') ? [b, a] : [a, b]; keep(l.text, 'rNote', l.at, l.name);
+    if (w === b) Object.assign(a, { text: b.text, name: b.name, at: b.at });
+  });
+}
+/* w keeps its place; everything only l has goes to its versions. Returns how many versions that made */
+function joinDocs(w, l){
+  let n = 0;
+  const keep = (text, reason, at, name) => { if (!text || !text.trim() || text === w.text || w.history.some(h => h.text === text)) return; n++; w.vn++; w.history.push({ id: w.vn, v: w.vn, at: at || new Date().toISOString(), reason, text, ...(reason === 'rNote' ? { name: name || '' } : {}) }); };
+  l.history.forEach(h => keep(h.text, h.reason, h.at, h.name));
+  if (l.original !== null && l.original !== w.original) keep(l.original, 'rOrig', l.at);
+  if (l.rewrite && (!w.rewrite || l.rewrite.before !== w.rewrite.before)) keep(l.rewrite.before, 'rBefore', l.rewrite.at);
+  keep(l.text, 'rFile', l.at); joinNotes(w.refs, l.refs, keep);
+  return n;
+}
+/* the texts of a session join the ones here. For a text that is in both places, the newer copy stays open and the other goes to its versions */
+async function openSession(d, body, f){
+  const v1 = !Array.isArray(d.texts);
+  const inc = (v1 ? [{ ...d, id: '', name: '', at: d.saved, text: body }] : d.texts.filter(x => x && typeof x.text === 'string')).map(x => ({ ...x, ai: x.suggestions }));
+  const hand = v1 ? null : bodiesOf(inc, body);
+  if (hand) hand.forEach((x, i) => { if (x !== null){ inc[i].text = x; inc[i].at = new Date(f.lastModified || Date.now()).toISOString(); } });
+  inc.forEach(x => { for (const k of ['gone', 'suggestions', 'head', 'app', 'version', 'saved', 'lang', 'longN', 'repN', 'show', 'pins', 'open']) delete x[k]; x.original = x.original ?? null; const had = !!x.id; cleanDoc(x); x.side = x.rewrite ? { kind: 'before' } : null; x.own = had; });
+  const P = cleanDoc({ refs: Array.isArray(d.pins) ? d.pins.map(r => ({ ...r, pin: true })) : [] }).refs;
+  if (dirty || lsRev() !== rev) persist();
+  let docs; try { docs = await otherDocs(true); } catch(e){
+    // no room for several: the old way, one text in place of the other
+    if (inc.length !== 1 || !await park(t('cReplace', f.name))) { if (inc.length !== 1) toast(t('noRoom')); return; }
+    settingsOf(d); state.refs.push(...P); setDoc(inc[0]); toast(t('opened', f.name)); return;
+  }
+  const cur = docNow(), here = isBlank(cur) ? docs : [cur, ...docs], done = new Set(); let add = 0, upd = 0, old = 0, open = null;
+  here.forEach(x => cleanDoc(x));
+  for (const x of inc){
+    const own = x.own; delete x.own; if (isBlank(x)) continue;
+    let h = here.find(o => own && o.id === x.id) || here.find(o => o.text === x.text && x.text.trim()), to = x; const wanted = own && x.id === d.open;
+    if (!h){ add++; here.push(x); }
+    else {
+      const newer = x.text !== h.text && x.at > h.at, was = h.gone; delete h.gone; if (was) add++;   // a deleted text comes back
+      if (newer){ x.id = h.id; x.name = x.name || h.name; here[here.indexOf(h)] = x; if (!was) upd++; joinDocs(x, h); } else { to = h; if (x.text !== h.text) old++; joinDocs(h, x); }
+    }
+    done.add(to); if (!open || wanted) open = to;
+  }
+  const mine = pins(), had = mine.length, lost = []; joinNotes(mine, P, (text, reason, at, name) => lost.push({ text, reason, at, name }));
+  if (!open) open = here.find(x => x === cur) || { };
+  lost.forEach(x => { if (open.history && !open.history.some(h => h.text === x.text)){ open.vn++; open.history.push({ id: open.vn, v: open.vn, at: x.at || new Date().toISOString(), reason: 'rNote', text: x.text, name: x.name || '' }); done.add(open); } });
+  // everything is written at once, the text you were on included, before anything changes on screen
+  const all = [...done]; if (here.includes(cur) && !done.has(cur)) all.push(cur);
+  const shut = l => l.map(x => ({ ...x, ai: stripAI(x.ai), rewrite: x.rewrite && { ...x.rewrite, ai: stripAI(x.rewrite.ai) } }));
+  if (all.length) await putRec(...shut(all));
+  setEntry(...all.map(entryOf)); if (!all.some(x => x.id === state.id)) state.texts = state.texts.filter(x => x.id !== state.id);
+  state.refs = [...mine.map(r => ({ ...r, pin: true })), ...ownRefs()]; settingsOf(d);
+  if (inc.length > 1){ state.panel = 'texts'; state.sideOn = !narrow(); } else if (open.rewrite){ state.panel = 'notes'; state.sideOn = !narrow(); }
+  setDoc(open);
+  const bits = [add && inc.length > 1 && t('sNew', add), upd && t('sUpd', upd), old && t('sOld', old)].filter(Boolean);
+  const same = !add && !upd && !old && mine.length === had && !lost.length;
+  if (upd || old) toast(bits.join(' · '), [t('versions'), openVersions]);
+  else toast(same ? t('sSame') : bits.join(' · ') || t('openedText', short(labelT(curEntry()), 40)));
+  if (!upd && !old) askMissing();
+}
+function settingsOf(d){
+  if (d.lang) state.lang = d.lang; if (d.longN) state.longN = d.longN; if (d.repN) state.repN = d.repN;
+  if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
 }
 let dragN = 0;
 window.addEventListener('dragenter', e => { if (e.dataTransfer?.types?.includes('Files')){ dragN++; $('#drop').style.display = 'block'; document.body.classList.add('dragging'); } });
@@ -3554,12 +3941,12 @@ window.addEventListener('drop', e => {
   dragN = 0; $('#drop').style.display = 'none'; document.body.classList.remove('dragging');
   const fs = [...(e.dataTransfer?.files || [])]; if (!fs.length) return;   // dragging text inside an editor still works
   e.preventDefault();
-  if (state.sideOn && $('#side').contains(e.target)){
+  if (state.sideOn && state.panel !== 'texts' && $('#side').contains(e.target)){
     // the links to the files have to be asked for right now, all at once
     const its = canLink ? [...e.dataTransfer.items].filter(x => x.kind === 'file') : [];
     const l = fs.map((f, i) => [f, its[i] && its[i].getAsFileSystemHandle ? its[i].getAsFileSystemHandle().then(h => h && h.kind === 'file' ? h : null, () => null) : null]);
     (async () => { for (const [f, h] of l) await dropFile(f, h); })();
-  } else loadFile(fs[0]);
+  } else loadFiles(fs);
 });
 
 /* toast */
@@ -3577,7 +3964,8 @@ rev = lsRev();
 restore().then(() => {
   ready = true;
   if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
-  wakeReaders(); if (!bulkStuck) setTimeout(dbTidy, 4000);
+  if (oneText && !bulkStuck) persist();   // the text from before gets its place in the list
+  checkList(); wakeReaders(); if (!bulkStuck) setTimeout(dbTidy, 4000);
   if (document.fonts) document.fonts.ready.then(() => { fitLayers(); autosize(); sizeSta(); if (mapKey) drawMap(); });
   ta.focus();
   if (bulkStuck) toast(t('bulkStuck'), ['↻', () => location.reload()]);
