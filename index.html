@@ -15,6 +15,7 @@
 @font-face{font-family:"IBM Plex Mono";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-italic.woff2) format("woff2")}
 :root{
   --font:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --barH:38px;   /* height of the bottom bar */
 }
 /* colours: Draftshell dark until the script sets the chosen theme (see THEMES) */
 html{--bg:#191919;--fg:#d2d2d2;--dim:#6a6a6a;--faint:#3a3a3a;--line:#2a2a2a;--panel:#1f1f1f;--hover:#262626;--caret:#e8e8e8;--sel:rgba(255,255,255,.14);--err:#e5737a;--punct:#e3b964;--style:#7f9ff0;--long:rgba(255,255,255,.045);--vlong:rgba(255,255,255,.085);--repA:.24;--brand:#a3a3a3}
@@ -81,9 +82,9 @@ html{scrollbar-color:var(--faint) transparent}
 .f-q{color:var(--brand);box-shadow:-10px 0 0 var(--bg),-12px 0 0 var(--faint);padding:.36em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* bottom bar */
-#bottom{position:fixed;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;justify-content:space-between;
+#bottom{position:fixed;left:0;right:0;bottom:0;height:var(--barH);display:flex;align-items:center;justify-content:space-between;
   padding:0 14px;font-size:11.5px;color:var(--dim);background:var(--bg);z-index:20}
-#bottom .grp{display:flex;align-items:center;gap:4px}
+#bottom .grp{display:flex;align-items:center;gap:4px;flex:none}
 .ic{width:30px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--dim)}
 .ic:hover{color:var(--fg);background:var(--hover)}
 .ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
@@ -93,7 +94,7 @@ html{scrollbar-color:var(--faint) transparent}
 #brand{display:inline-flex;align-items:center;gap:7px;padding:0 10px 0 4px;margin-right:4px;user-select:none}
 #brand svg{width:16px;height:16px;display:block}
 #brand b{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;font-size:15px;letter-spacing:.5px;line-height:1;color:var(--brand)}
-#status{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#status{flex:1 1 0;min-width:0;margin:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .count{display:inline-flex;align-items:center;gap:6px;padding:5px 8px}
 .count:hover{background:var(--hover);color:var(--fg)}
 .count i{display:inline-block;width:8px;height:8px}
@@ -120,7 +121,7 @@ html{scrollbar-color:var(--faint) transparent}
 #card .x:hover{color:var(--fg)}
 
 /* popovers & modals */
-.pop{position:fixed;bottom:44px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);
+.pop{position:fixed;bottom:calc(var(--barH) + 6px);background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);
   font-size:12px;z-index:40;display:none;min-width:220px;max-width:calc(100vw - 16px)}
 .pop button.item{display:block;width:100%;text-align:left;padding:9px 14px;color:var(--fg)}
 .pop button.item:hover{background:var(--hover)}
@@ -129,6 +130,7 @@ html{scrollbar-color:var(--faint) transparent}
 .pop .row label{color:var(--dim)}
 .pop input[type=number]{width:62px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:3px 6px}
 .pop input[type=checkbox]{accent-color:var(--fg)}
+#setPop{max-height:calc(100vh - var(--barH) - 14px);max-height:calc(100dvh - var(--barH) - 14px);overflow-y:auto}
 .seg{display:flex;border:1px solid var(--line)}
 .seg button{padding:3px 10px;color:var(--dim)}
 .seg button.on{background:var(--fg);color:var(--bg)}
@@ -161,7 +163,7 @@ html{scrollbar-color:var(--faint) transparent}
 .keep input{accent-color:var(--fg)}
 
 /* repetition map */
-#map{position:fixed;right:18px;top:60px;bottom:52px;width:210px;display:none;flex-direction:column;background:var(--bg);
+#map{position:fixed;right:18px;top:60px;bottom:calc(var(--barH) + 14px);width:210px;display:none;flex-direction:column;background:var(--bg);
   border-left:1px solid var(--line);padding:4px 0 0 16px;font-size:11.5px;color:var(--dim);z-index:15}
 #map.on{display:flex}
 #map .mhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -199,7 +201,7 @@ html{scrollbar-color:var(--faint) transparent}
 /* side panel: before rewrite, references, versions */
 :root{--sideW:clamp(320px,34vw,600px);--mapW:0px}
 body.mapon{--mapW:250px}
-#side{position:fixed;left:18px;top:60px;bottom:52px;width:var(--sideW);display:none;flex-direction:column;z-index:15;
+#side{position:fixed;left:18px;top:60px;bottom:calc(var(--barH) + 14px);width:var(--sideW);display:none;flex-direction:column;z-index:15;
   background:var(--bg);border-right:1px solid var(--line)}
 #side.on{display:flex}
 #side .shd{display:flex;align-items:center;gap:4px;padding:0 14px 8px 0;font-size:12px}
@@ -240,11 +242,11 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   body[data-sdim="2"] #sideScroll{opacity:.2}
   body.noteon[data-sdim] #sideScroll,body.mediaon[data-sdim] #sideScroll{opacity:1}
   /* dimming your text dims the interface too (bars, logo, notes header), except in high contrast. The mouse or Tab brings a bar back */
-  #top .grp,#bottom .grp,#side .shd,#side .ssr,#map > *{transition:opacity .2s}
-  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr,#map > *){opacity:.55}
-  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom .grp,#side .shd,#side .ssr,#map > *){opacity:.25}
-  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover .grp,#side .shd:hover,#side .ssr:hover,#map:hover > *,
-    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) .grp,#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible),#map:has(:focus-visible) > *){opacity:1}
+  #top .grp,#bottom > *,#side .shd,#side .ssr,#map > *{transition:opacity .2s}
+  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom > *,#side .shd,#side .ssr,#map > *){opacity:.55}
+  html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom > *,#side .shd,#side .ssr,#map > *){opacity:.25}
+  html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover > *,#side .shd:hover,#side .ssr:hover,#map:hover > *,
+    #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) > *,#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible),#map:has(:focus-visible) > *){opacity:1}
 }
 /* the dimming square: full, half, empty */
 #sideDim{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--dim)}
@@ -291,7 +293,7 @@ body.dragging .mf{pointer-events:none}
 #mdSkin[data-l="1"] .a,#mdSkin[data-l="1"] .b,#mdSkin[data-l="2"] .b{fill:currentColor}
 #srcPop{bottom:auto;min-width:240px}
 #savePop .item{display:flex;justify-content:space-between;gap:22px;white-space:nowrap}
-@media (hover:none){#savePop small{display:none}}
+@media (hover:none){#savePop small[data-k]{display:none}}
 #srcPop form{display:flex;gap:6px;padding:12px 12px 0}
 #srcPop input{flex:1;min-width:0;width:230px;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:5px 8px;outline:none}
 #srcPop .btn{padding:5px 10px}
@@ -304,7 +306,7 @@ body.dragging .mf{pointer-events:none}
   body.sideon .page{margin-left:calc(var(--sideW) + 18px + max(16px, (100vw - var(--sideW) - 18px - var(--mapW) - 740px) / 2));margin-right:var(--mapW)}
 }
 @media (max-width:1000px){
-  #side{left:0;right:0;top:44px;bottom:38px;width:auto;padding:12px 0 0 16px;z-index:25;border-right:0;border-top:1px solid var(--line);
+  #side{left:0;right:0;top:44px;bottom:var(--barH);width:auto;padding:12px 0 0 16px;z-index:25;border-right:0;border-top:1px solid var(--line);
     box-shadow:0 10px 30px rgba(0,0,0,.28)}
   body.sideon #map{z-index:26}
   #sideDim{display:none}
@@ -321,7 +323,7 @@ body.dragging .mf{pointer-events:none}
 .box p{margin:0 0 12px;line-height:1.65}
 .box input.txt{width:100%;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:8px 10px;outline:none;margin-bottom:10px}
 
-#toast{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12px;
+#toast{position:fixed;left:50%;bottom:calc(var(--barH) + 14px);transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12px;
   padding:8px 14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 #toast.act{pointer-events:auto}
@@ -341,7 +343,17 @@ body.dragging .mf{pointer-events:none}
   #top .tic{padding:8px 10px} #top .tic svg{width:17px;height:17px}
   #sideBtn{margin-right:6px}
 }
-@media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}#status{max-width:30vw}}
+@media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}
+  /* the bottom bar in two rows: status, counters and words over the icons, so all of them fit */
+  :root{--barH:66px}
+  #bottom{display:grid;grid-template:30px 36px / minmax(0,1fr) auto;padding:0 10px}
+  #bottom .grp:first-child{grid-area:2 / 1 / 3 / 3}
+  #bottom .grp:last-child{grid-area:1 / 2;white-space:nowrap}
+  #status{grid-area:1 / 1;margin:0 4px}
+  #bottom .grp{gap:2px}
+  #bottom .grp:last-child > *{padding:5px !important;margin:0 !important}
+  #waiting{max-width:52px;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -401,8 +413,8 @@ body.dragging .mf{pointer-events:none}
     <a class="ic" id="helpBtn" href="reference.html" target="_blank" rel="noopener" data-tt="tHelp">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"/></svg></a>
     <button id="rwTag" data-tt="tRwTag" data-t="rewriting"></button>
-    <span id="status"></span>
   </div>
+  <span id="status"></span>
   <div class="grp">
     <span id="waiting" data-tt="tWaiting" style="display:none;padding:5px 8px;opacity:.7"></span>
     <button id="unplacedBtn" data-tt="tUnplaced"></button>
@@ -529,7 +541,7 @@ const T = {
   copyPrompt:'spellcheck', tCopy:'Copy a spellcheck prompt with your text, to paste into any AI chat',
   pasteResult:'results', pasteTitle:'Paste the spellcheck results', pasteHelp:'Click “spellcheck”, paste that prompt into an AI chat, then paste its whole answer here.',
   placeholder:'Write or paste your text here.', close:'Close', closeEsc:'Close (Esc)', accept:'Accept', ignore:'Ignore',
-  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / mid / dark (Alt + T changes the theme)', m_light:'light', m_mid:'mid', m_dark:'dark', kTheme:'Next colour theme', tPal:'Theme: {0} · Alt + T (Shift + click: previous)', tHelp:'Help (reference)',
+  tOpen:'Open .txt / .md / session', tDownload:'Download', tSettings:'Settings', tTheme:'Light / mid / dark (Alt + T changes the theme)', m_light:'light', m_mid:'mid', m_dark:'dark', kTheme:'Next colour theme (with Shift: the previous one)', tPal:'Theme: {0} · Alt + T (with Shift: previous)', tHelp:'Help (reference)',
   tWaiting:'Suggestions on the same words as another one. They appear once you accept or ignore that one.',
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
@@ -595,7 +607,7 @@ const T = {
   copyPrompt:'ortografía', tCopy:'Copiar un prompt de revisión con tu texto, para pegarlo en cualquier chat de IA',
   pasteResult:'resultados', pasteTitle:'Pegá los resultados de la revisión', pasteHelp:'Hacé clic en «ortografía», pegá ese prompt en un chat de IA y después pegá acá su respuesta completa.',
   placeholder:'Escribí o pegá tu texto acá.', close:'Cerrar', closeEsc:'Cerrar (Esc)', accept:'Aceptar', ignore:'Ignorar',
-  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / medio / oscuro (Alt + T cambia el tema)', m_light:'claro', m_mid:'medio', m_dark:'oscuro', kTheme:'Siguiente tema de colores', tPal:'Tema: {0} · Alt + T (Shift + clic: anterior)', tHelp:'Ayuda (referencia)',
+  tOpen:'Abrir .txt / .md / sesión', tDownload:'Descargar', tSettings:'Ajustes', tTheme:'Claro / medio / oscuro (Alt + T cambia el tema)', m_light:'claro', m_mid:'medio', m_dark:'oscuro', kTheme:'Siguiente tema de colores (con Shift: el anterior)', tPal:'Tema: {0} · Alt + T (con Shift: anterior)', tHelp:'Ayuda (referencia)',
   tWaiting:'Sugerencias sobre las mismas palabras que otra. Aparecen cuando aceptás o ignorás esa.',
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
@@ -717,8 +729,8 @@ async function adopt(){
   await restore(); ready = true;
   if (narrow()) state.sideOn = on;
   acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
-  staKey = tiKey = '';
-  applyTheme(); syncSettings(); render(); wakeReaders();
+  staKey = tiKey = ''; forgetGone();
+  applyTheme(); syncSettings(); render(); wakeReaders(); freshFiles();
   if (ta.value !== was && document.activeElement === ta) ta.setSelectionRange(Math.min(s, ta.value.length), Math.min(e, ta.value.length));
   window.scrollTo(0, y); setStatus(t('saved'));
 }
@@ -1560,6 +1572,7 @@ function syncAccepted(text){
 /* ---------- side panel ---------- */
 let sideMemo = '', sideHits = [], findQ = '', findIdx = 0;
 const narrow = () => window.innerWidth <= 1000;
+const barH = () => $('#bottom').offsetHeight;
 const fmtDate = iso => new Date(iso).toLocaleString(L() === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const verOf = id => state.history.find(h => h.id === id);
 const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
@@ -1837,10 +1850,15 @@ document.addEventListener('keydown', e => {
     if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
     hideCard(); closeAll();
   }
-  if (e.key === 'F2'){ e.preventDefault(); dicHere(); return; }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
-  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(); return; }
+  // with a window open, the shortcuts that act on the text wait. The list of shortcuts closes and lets them work
+  if ($$('.modal.on').length && (e.key === 'F2' || (e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key)) || (mod && e.shiftKey && k === 'l') || (mod && !e.altKey && (e.code === 'Period' || e.key === '.')))){
+    if (!$('#keysModal').classList.contains('on')) return;
+    closeAll();
+  }
+  if (e.key === 'F2'){ e.preventDefault(); dicHere(); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(e.shiftKey ? -1 : 1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
   if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
@@ -1989,7 +2007,7 @@ function drawMap(){
     const t0 = sc.scrollTop / sc.scrollHeight, t1 = (sc.scrollTop + sc.clientHeight) / sc.scrollHeight;
     g.fillStyle = v('--hover'); g.fillRect(0, t0 * H, W, Math.max(3, (t1 - t0) * H));
   } else if (er.height > 0){
-    const t0 = Math.max(0, 44 - er.top) / er.height, t1 = Math.min(er.height, window.innerHeight - 38 - er.top) / er.height;
+    const t0 = Math.max(0, 44 - er.top) / er.height, t1 = Math.min(er.height, window.innerHeight - barH() - er.top) / er.height;
     g.fillStyle = v('--hover'); g.fillRect(0, t0 * H, W, Math.max(3, (t1 - t0) * H));
   }
   g.fillStyle = v('--faint');
@@ -2247,22 +2265,25 @@ $('#applyPaste').onclick = () => {
 };
 
 /* ---------- versions ---------- */
-function addVersion(text, reason){
+function addVersion(text, reason, at = new Date().toISOString()){
   if (!text || !text.trim()) return;
   if (state.history.some(h => h.text === text)) return;   // already saved
   state.vn++;
-  state.history.push({ id: state.vn, v: state.vn, at: new Date().toISOString(), reason, text });
+  state.history.push({ id: state.vn, v: state.vn, at, reason, text });
 }
 const stripAI = l => (l || []).map(({ find, replace, type, severity, note, before }) => ({ find, replace, type, severity, note, before }));
 /* a picture of what an action changes, so the toast can undo it */
 function snap(){ return JSON.stringify({ text: ta.value, rewrite: state.rewrite, ai: stripAI(state.ai), side: state.side, sideOn: state.sideOn }); }
-function unsnap(sv){
-  const d = JSON.parse(sv);
+/* was: the text the action left. Anything written since then stays in versions */
+function unsnap(sv, was){
+  const d = JSON.parse(sv), extra = ta.value !== was && ta.value !== d.text && !!ta.value.trim();
+  if (extra) addVersion(ta.value, 'rDiscard');
   acceptedAI = []; ta.value = d.text; state.rewrite = d.rewrite; state.side = d.side; state.sideOn = d.sideOn;
   state.ai = d.ai.map(x => ({ ...x, id: uid++ }));
   if (state.rewrite) state.rewrite.ai = (state.rewrite.ai || []).map(x => ({ ...x, id: uid++ }));
   activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
   render(); persist(); window.scrollTo(0, 0);
+  if (extra) toast(t('rwBack'));
 }
 const wc = x => { const n = (x.match(WORD_RE) || []).length; return n + ' ' + (n === 1 ? t('word') : t('words')); };
 function restoreText(text, label){
@@ -2271,7 +2292,7 @@ function restoreText(text, label){
   ta.value = text; state.ai = []; acceptedAI = [];
   activeId = null; card.style.display = 'none'; closeMap(true); closeAll();
   render(); persist(); window.scrollTo(0, 0);
-  toast(t('restored', label), [t('undo'), () => unsnap(sv)]);
+  toast(t('restored', label), [t('undo'), () => unsnap(sv, text)]);
 }
 function openVersions(){
   const list = $('#verList'); list.innerHTML = '';
@@ -2318,7 +2339,7 @@ $('#rwStartGo').onclick = () => {
   ta.value = '';
   state.side = { kind: 'before' }; state.sideOn = !narrow();   // on a phone the old text waits behind "side text"
   closeMap(true); render(); persist(); window.scrollTo(0, 0); $('#sideScroll').scrollTop = 0; ta.focus();
-  toast(t('rwStarted'), [t('undo'), () => unsnap(sv)]);
+  toast(t('rwStarted'), [t('undo'), () => unsnap(sv, '')]);
 };
 function endRewrite(){
   if (!state.rewrite) return;
@@ -2329,16 +2350,18 @@ function endRewrite(){
 function finishRewrite(keep){
   closeAll();
   const sv = snap(), empty = !ta.value.trim();
-  if (!keep){
+  if (keep) addVersion(state.rewrite.before, 'rBefore', state.rewrite.at);   // in case it was deleted from versions meanwhile
+  else {
     if (!empty) addVersion(ta.value, 'rDiscard');
     ta.value = state.rewrite.before;
     state.ai = state.rewrite.ai || [];
   }
   state.rewrite = null; acceptedAI = [];
+  const left = ta.value;
   if (state.side?.kind === 'before'){ state.side = null; if (!state.refs.length) state.sideOn = false; }
   activeId = null; card.style.display = 'none'; closeMap(true);
   render(); persist(); window.scrollTo(0, 0);
-  toast(keep ? t('rwKept') : empty ? t('rwEmptyBack') : t('rwBack'), [t('undo'), () => unsnap(sv)]);
+  toast(keep ? t('rwKept') : empty ? t('rwEmptyBack') : t('rwBack'), [t('undo'), () => unsnap(sv, left)]);
 }
 $('#rwKeep').onclick = () => finishRewrite(true);
 $('#rwBack').onclick = () => finishRewrite(false);
@@ -2428,7 +2451,7 @@ $('#sta').addEventListener('input', () => {
   setStatus(t('unsaved'));
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 160);
 });
-/* a long text pasted into an empty note is a reference: lock it */
+/* a long text pasted into an empty note is a reference: lock it. It listens first (capture), while the note is still empty */
 $('#sta').addEventListener('paste', e => {
   const r = curRefObj(); if (!r || (r.text || '').trim()) return;
   const txt = e.clipboardData?.getData('text') || '';
@@ -2439,7 +2462,7 @@ $('#sta').addEventListener('paste', e => {
     $('#sta').blur(); render(); persist();
     toast(t('lockedPaste'), [t('unlockB'), () => { r.locked = false; render(); persist(); $('#sta').focus(); }]);
   }, 0);
-});
+}, true);
 $('#sta').addEventListener('click', () => {
   const sta = $('#sta'); if (!SA || sta.selectionStart !== sta.selectionEnd) return;
   if (card.style.display === 'block') hideCard();
@@ -2452,7 +2475,7 @@ $('#sideTitle').addEventListener('input', e => {
   clearTimeout(sideTmr); sideTmr = setTimeout(() => { render(); persist(); }, 300);
 });
 $('#sideTitle').addEventListener('keydown', e => {
-  if (e.key === 'Enter'){ e.preventDefault(); const sta = $('#sta'); if ($('#sed').classList.contains('editing')){ sta.focus(); sta.setSelectionRange(0, 0); } }
+  if (e.key === 'Enter'){ e.preventDefault(); const sta = $('#sta'); if ($('#sed').classList.contains('editing')){ sta.focus(); sta.setSelectionRange(0, 0); } else e.target.blur(); }
 });
 /* the editor you are not in fades a little */
 function updFocus(){ const a = document.activeElement, inPage = !!a && a.classList.contains('mf');
@@ -2511,6 +2534,30 @@ async function loadFileOf(r){
   files.set(r.id, ok ? v : 'missing');
   if (ok) dbPut(r.id, v);
   return files.get(r.id);
+}
+
+/* after another tab saved: let go of deleted notes, and take the files and reader texts it changed */
+function forgetGone(){
+  const live = new Set(state.refs.map(r => r.id));
+  [...frames.keys()].forEach(id => { if (!live.has(id)) dropFrame(id); });
+  readers.forEach((v, id) => { if (!live.has(id)) readers.delete(id); });
+  files.forEach((v, id) => { if (!live.has(id) || v === 'missing' || v === 'broken') files.delete(id); });
+}
+async function freshFiles(){
+  let any = false;
+  for (const r of state.refs.filter(isMedia)){
+    const st = files.get(r.id), had = readers.has(r.id);
+    if (st && typeof st === 'object'){
+      const v = await dbGet(r.id); if (!state.refs.includes(r)) return;
+      if (!v || v.name !== r.file || v.n === st.n) continue;
+      files.set(r.id, v); any = true;
+      if (had && r.media === 'html') readers.set(r.id, htmlText(v.html));
+    } else if (had && r.media === 'web'){
+      const x = await dbGet('r:' + r.id); if (!state.refs.includes(r)) return;
+      if (x && x.text && x.text !== readers.get(r.id)){ readers.set(r.id, x.text); any = true; }
+    }
+  }
+  if (any) render();
 }
 
 /* links */
@@ -2686,7 +2733,7 @@ async function addFileNote(f, target, h){
     // the same file again: only its content changes; title, colours and reader view stay
     r = target && state.refs.find(x => x.id === target && x.media === kind && !x.url && x.file === f.name);
     if (r) dropFrame(r.id); else r = putRef({ media: kind, file: f.name, name }, target);
-    v.n = ++frameN; files.set(r.id, v); dbPut(r.id, v);
+    v.n = Date.now().toString(36) + '-' + (++frameN); files.set(r.id, v); dbPut(r.id, v);
     if (r.reader){ const tx = await readText(r); if (tx) readers.set(r.id, tx); else r.reader = false; }
   }
   findQ = ''; $('#sideFind').value = '';
@@ -2914,7 +2961,7 @@ function srcMenu(btn, target){
   pop.innerHTML = `<button class="item" data-k="file">${esc(t('openF'))} <small>.txt .md .html .pdf · ${esc(t('pics'))}</small></button><button class="item" data-k="link">${esc(t('openL'))} <small>${esc(t('openLs'))}</small></button>`;
   closeAll(); pop.style.display = 'block';
   const place = () => { pop.style.left = Math.max(8, Math.min(b.left, window.innerWidth - pop.offsetWidth - 8)) + 'px';
-    pop.style.top = (b.bottom + 6 + pop.offsetHeight > window.innerHeight - 46 ? Math.max(52, b.top - pop.offsetHeight - 6) : b.bottom + 6) + 'px'; };
+    pop.style.top = (b.bottom + 6 + pop.offsetHeight > window.innerHeight - barH() - 8 ? Math.max(52, b.top - pop.offsetHeight - 6) : b.bottom + 6) + 'px'; };
   place();
   pop.querySelector('[data-k=file]').onclick = () => { closeAll(); pickFile(); };
   pop.querySelector('[data-k=link]').onclick = () => { linkBox(); place(); };
@@ -2972,7 +3019,7 @@ window.addEventListener('message', e => {
   const d = e.data; if (!d || !d.ds || ![...frames.values()].some(f => f.el.contentWindow && f.el.contentWindow === e.source)) return;
   if (d.ds === 'rel') toast(t('relLink'));
   if (d.ds !== 'key') return;
-  if (d.k === 'theme') nextPalette(); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side');
+  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side');
   else if (d.k === 'save') download(d.shift ? 'txt' : 'session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
 });
 /* what can't be recoloured from inside. Images: a filter from black and white to two theme colours, keeping a little hue.
@@ -3214,7 +3261,7 @@ function openDic(word, lang, x, y, from){
   const inp = $('#dicWord'); inp.value = word;
   closeAll(); pop.style.display = 'block';
   const w = pop.offsetWidth, h = pop.offsetHeight;
-  let top = y + 8; if (top + h > window.innerHeight - 46) top = Math.max(52, y - h - 28);
+  let top = y + 8; if (top + h > window.innerHeight - barH() - 8) top = Math.max(52, y - h - 28);
   pop.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + 'px'; pop.style.top = top + 'px';
   // on a phone, don't pop up the keyboard: the word is usually right
   if (matchMedia('(pointer: coarse)').matches) pop.querySelector('.item').focus(); else { inp.focus(); inp.select(); }
@@ -3437,7 +3484,7 @@ function download(kind){
   if (!blob) blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  closeAll(); toast(t('downloaded', name));
+  $('#savePop').style.display = 'none'; toast(t('downloaded', name));
 }
 $$('[data-dl]').forEach(b => b.onclick = () => download(b.dataset.dl));
 $('#openBtn').onclick = () => $('#fileIn').click();
@@ -3458,10 +3505,11 @@ const textFileOk = f => f.size <= MAX_FILE && (/\.(md|txt|markdown|text)$/i.test
 function loadFile(f){
   if (!textFileOk(f) || !(TEXT_X.test(f.name) || /^text\/(plain|markdown)$/.test(f.type || ''))){ toast(t('notText')); return; }
   const r = new FileReader();
-  r.onload = () => {
+  r.onload = async () => {
     let text = decode(r.result).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
-    if (!okToReplace(t('cReplace', f.name))) return;
     const sess = splitSession(text);
+    if (!sess && await tryList(text, f.name)) return;   // a list of links goes to the panel
+    if (!okToReplace(t('cReplace', f.name))) return;
     state.ai = []; acceptedAI = []; state.original = null; state.ignored = []; state.history = []; state.vn = 0; state.rewrite = null;
     if (state.side?.kind !== 'ref') state.side = null;
     let damaged = false;
@@ -3504,12 +3552,14 @@ window.addEventListener('dragleave', () => { if (--dragN <= 0){ dragN = 0; $('#d
 window.addEventListener('dragover', e => e.preventDefault());
 window.addEventListener('drop', e => {
   dragN = 0; $('#drop').style.display = 'none'; document.body.classList.remove('dragging');
-  const f = e.dataTransfer?.files?.[0]; if (!f) return;   // dragging text inside an editor still works
+  const fs = [...(e.dataTransfer?.files || [])]; if (!fs.length) return;   // dragging text inside an editor still works
   e.preventDefault();
   if (state.sideOn && $('#side').contains(e.target)){
-    const it = canLink && [...e.dataTransfer.items].find(x => x.kind === 'file');
-    dropFile(f, it && it.getAsFileSystemHandle ? it.getAsFileSystemHandle().then(h => h && h.kind === 'file' ? h : null, () => null) : null);
-  } else loadFile(f);
+    // the links to the files have to be asked for right now, all at once
+    const its = canLink ? [...e.dataTransfer.items].filter(x => x.kind === 'file') : [];
+    const l = fs.map((f, i) => [f, its[i] && its[i].getAsFileSystemHandle ? its[i].getAsFileSystemHandle().then(h => h && h.kind === 'file' ? h : null, () => null) : null]);
+    (async () => { for (const [f, h] of l) await dropFile(f, h); })();
+  } else loadFile(fs[0]);
 });
 
 /* toast */
