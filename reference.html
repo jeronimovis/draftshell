@@ -193,6 +193,10 @@ li{margin-bottom:4px}
 .sq{display:inline-block;width:8px;height:8px;margin-right:2px;background:var(--a-fg)}
 .sq.half{background:linear-gradient(to top,var(--a-fg) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--a-fg)}
 .sq.none{background:none;box-shadow:inset 0 0 0 1.5px var(--a-fg)}
+.grip{display:inline-block;width:6px;height:10px;margin-right:9px;background:radial-gradient(circle,var(--a-dim) 1px,transparent 1.2px) 0 0/3px 3.4px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:10.5px;color:var(--a-dim);border-bottom:1px solid var(--a-line);padding-bottom:9px;margin-bottom:12px}
+.fbar .srch{margin:0;width:92px;color:var(--a-fg);font-size:10.5px}
+.para p{margin:0 0 9px}.para p:last-child{margin:0}
 
 /* tables */
 table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:13px}
@@ -333,7 +337,7 @@ footer a{color:var(--fg)}
       </div>
       <div class="bar" style="position:absolute;bottom:10px;right:14px"><span class="ring">318 <en>words</en><es>palabras</es></span></div></div>
       <h3><span class="n">5</span><en>Most used words</en><es>Palabras más usadas</es></h3>
-      <p><en>Click the word count, bottom right: the 25 most used families, ● on the overused ones. Click one to open its map.</en><es>Hacé clic en la cantidad de palabras, abajo a la derecha: las 25 familias más usadas, con ● en las sobreusadas. Hacé clic en una para abrir su mapa.</es></p>
+      <p><en>Click the word count, bottom right: the 25 most used families, ● on the overused ones. Click one to open its map. <a href="#find">Find and replace</a> is there too.</en><es>Hacé clic en la cantidad de palabras, abajo a la derecha: las 25 familias más usadas, con ● en las sobreusadas. Hacé clic en una para abrir su mapa. Ahí también está <a href="#find">Buscar y reemplazar</a>.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col">
@@ -553,17 +557,17 @@ footer a{color:var(--fg)}
     <div class="step">
       <div class="art"><div class="col"><div class="tabs"><b><en>notes</en><es>notas</es></b><span><en>my texts</en><es>mis textos</es></span><i>×</i></div><div class="pop" style="min-width:0">
         <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>In every text</en><es>En todos los textos</es></div>
-        <div class="it"><span><en>My links</en><es>Mis links</es></span></div>
+        <div class="it"><span><i class="grip" style="visibility:hidden"></i><en>My links</en><es>Mis links</es></span></div>
         <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>Notes</en><es>Notas</es></div>
-        <div class="it ring"><span>Quique</span><small>✓</small></div>
-        <div class="it"><span><en>wikipedia.org</en><es>es.wikipedia.org</es></span></div>
+        <div class="it" style="border-left:2px solid var(--punct);padding-left:8px"><span><i class="grip"></i><b>Quique</b></span></div>
+        <div class="it"><span><i class="grip ring cur"></i><en>wikipedia.org</en><es>es.wikipedia.org</es></span></div>
         <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>Your text</en><es>Tu texto</es></div>
-        <div class="it"><span><en>Before rewrite</en><es>Antes de reescribir</es></span></div>
-        <div class="it"><span>Original</span></div>
+        <div class="it"><span><i class="grip" style="visibility:hidden"></i><en>Before rewrite</en><es>Antes de reescribir</es></span></div>
+        <div class="it"><span><i class="grip" style="visibility:hidden"></i>Original</span></div>
         <hr><div class="it lab"><span><en>+ New note</en><es>+ Nota nueva</es></span></div>
       </div></div></div>
       <h3><span class="n">1</span><en>The notes panel</en><es>El panel de notas</es></h3>
-      <p><en><b>notes</b>, top right, opens and closes the panel. The switch at its top goes from your notes to <a href="#texts">my texts</a>. The list below it has your <b>Notes</b> (the ones you pinned come first, under <b>In every text</b>) and <b>Your text</b> (the text before the rewrite, the original and any version you open from versions). Your text can only be read there. Notes get the same repetition colours as your text, and the map counts in both.</en><es><b>notas</b>, arriba a la derecha, abre y cierra el panel. Arriba de todo pasás de tus notas a <a href="#texts">mis textos</a>. La lista de abajo tiene tus <b>Notas</b> (las que fijaste van primero, en <b>En todos los textos</b>) y <b>Tu texto</b> (el texto antes de reescribir, el original y cualquier versión que abras desde versiones). Tu texto ahí solo se lee. Las notas tienen los mismos colores de repetición que tu texto, y el mapa cuenta en los dos.</es></p>
+      <p><en><b>notes</b>, top right, opens and closes the panel. The switch at its top goes from your notes to <a href="#texts">my texts</a>. The list below it has your <b>Notes</b> (the ones you pinned come first, under <b>In every text</b>) and <b>Your text</b> (the text before the rewrite, the original and any version you open from versions). Your text can only be read there. Drag a note by the dots on its left to move it within its group; the first one is what you see when you open a session. Notes get the same repetition colours as your text, and the map counts in both.</en><es><b>notas</b>, arriba a la derecha, abre y cierra el panel. Arriba de todo pasás de tus notas a <a href="#texts">mis textos</a>. La lista de abajo tiene tus <b>Notas</b> (las que fijaste van primero, en <b>En todos los textos</b>) y <b>Tu texto</b> (el texto antes de reescribir, el original y cualquier versión que abras desde versiones). Tu texto ahí solo se lee. Arrastrá una nota desde los puntitos de la izquierda para moverla dentro de su grupo; la primera es la que ves al abrir una sesión. Las notas tienen los mismos colores de repetición que tu texto, y el mapa cuenta en los dos.</es></p>
     </div>
     <div class="step wide">
       <div class="art"><div class="split">
@@ -598,7 +602,7 @@ footer a{color:var(--fg)}
         <div><svg viewBox="0 0 80 50" style="opacity:0.2" aria-hidden="true"><path d="M0 0h80v50H0z" fill="#26343d"/><path d="M0 24h80v26H0z" fill="#3d5a6c"/><path d="M0 31q10-5 20 0t20 0 20 0 20 0M0 40q10-5 20 0t20 0 20 0 20 0" fill="none" stroke="#8fb0c2" stroke-width="1.5"/><path d="M34 15l14 9-14 9z" fill="var(--a-fg)"/></svg><span class="cap"><i class="sq none"></i> <en>ghost</en><es>fantasma</es></span></div>
       </div></div>
       <h3><span class="n">4</span><en>Dim it</en><es>Atenualo</es></h3>
-      <p><en>On a computer, the small square at the top of the panel dims it: normal, dim, ghost. Try ghost with a video playing. <kbd>Alt</kbd>+<kbd>G</kbd> does the same, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> dims your text.</en><es>En la computadora, el cuadradito de arriba del panel lo atenúa: normal, atenuado, fantasma. Probá fantasma con un video andando. <kbd>Alt</kbd>+<kbd>G</kbd> hace lo mismo, y <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> atenúa tu texto.</es></p>
+      <p><en>On a computer, the small square at the top of the panel dims it: normal, dim, ghost. Try ghost with a video playing. <kbd>Alt</kbd>+<kbd>G</kbd> does the same, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> dims your text, or all of it except <a href="#para">the paragraph you're in</a>.</en><es>En la computadora, el cuadradito de arriba del panel lo atenúa: normal, atenuado, fantasma. Probá fantasma con un video andando. <kbd>Alt</kbd>+<kbd>G</kbd> hace lo mismo, y <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> atenúa tu texto, o todo menos <a href="#para">el párrafo en el que estás</a>.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col" style="max-width:220px">
@@ -633,7 +637,7 @@ footer a{color:var(--fg)}
         <p style="margin:0"><en>… and then we saw the <span class="hit c">headlights</span>. We kept walking … but the <span class="hit">headlights</span> went past …</en><es>… las luces de un <span class="hit c">patrullero</span>. Lo de seguir caminando … pero el <span class="hit">patrullero</span> nos pasó …</es></p>
       </div></div>
       <h3><span class="n">8</span><en>Search</en><es>Buscar</es></h3>
-      <p><en>Type in the search box at the top of the panel. <kbd>Enter</kbd> goes to the next match, <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one. Select a word in your text before opening the panel and it is searched for you. In an editable note, highlights and search work as you type.</en><es>Escribí en el buscador de arriba del panel. <kbd>Enter</kbd> va a la siguiente coincidencia, <kbd>Shift</kbd>+<kbd>Enter</kbd> a la anterior. Si seleccionás una palabra en tu texto antes de abrir el panel, se busca sola. En una nota editable, las marcas y la búsqueda funcionan mientras escribís.</es></p>
+      <p><en>Type in the search box at the top of the panel. <kbd>Enter</kbd> goes to the next match, <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one. Select a word in your text before opening the panel and it is searched for you. In an editable note, highlights and search work as you type. <kbd>Ctrl</kbd>+<kbd>F</kbd> in a note brings you to this box.</en><es>Escribí en el buscador de arriba del panel. <kbd>Enter</kbd> va a la siguiente coincidencia, <kbd>Shift</kbd>+<kbd>Enter</kbd> a la anterior. Si seleccionás una palabra en tu texto antes de abrir el panel, se busca sola. En una nota editable, las marcas y la búsqueda funcionan mientras escribís. <kbd>Ctrl</kbd>+<kbd>F</kbd> en una nota te trae a este buscador.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="code" style="white-space:pre-wrap;width:100%;max-width:240px"><en># Lighthouses
@@ -644,7 +648,7 @@ Mapa: https://…
 Entrevista: https://…
 https://…</es></div></div>
       <h3><span class="n">9</span><en>Many links at once</en><es>Muchos links juntos</es></h3>
-      <p><en>Open a text file with one link per line; what comes before a link becomes its title. Blank lines and lines starting with # are skipped. Draftshell asks if you want each link as a separate reference or the file as a text. <b>Export links</b>, in the save menu, turns the links in your panel into one of these lists.</en><es>Abrí un archivo de texto con un link por línea; lo que va antes de un link pasa a ser su título. Las líneas vacías y las que empiezan con # se saltean. Draftshell te pregunta si querés cada link como una referencia o el archivo como texto. <b>Exportar links</b>, en el menú de guardar, arma una lista como esas con los links de tu panel.</es></p>
+      <p><en>Open a text file with one link per line; what comes before a link becomes its title. Blank lines and lines starting with # are skipped. Draftshell asks if you want each link as a separate reference or the file as a text. <b>Export links</b>, in the save menu, turns the links in your panel into one of these lists, in the same order.</en><es>Abrí un archivo de texto con un link por línea; lo que va antes de un link pasa a ser su título. Las líneas vacías y las que empiezan con # se saltean. Draftshell te pregunta si querés cada link como una referencia o el archivo como texto. <b>Exportar links</b>, en el menú de guardar, arma una lista como esas con los links de tu panel, en el mismo orden.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col" style="max-width:150px;border:1px solid var(--a-line);padding:8px">
@@ -780,8 +784,44 @@ https://…</es></div></div>
 
 <!-- ============ TOOLS ============ -->
 <section id="tools">
-  <h2><en>Writing tools</en><es>Herramientas de escritura</es> <small><en>the fiction toolbar and the dictionaries</en><es>la barra para ficción y los diccionarios</es></small></h2>
-  <h4 style="margin-top:14px"><en>Fiction toolbar</en><es>Barra para ficción</es></h4>
+  <h2><en>Writing tools</en><es>Herramientas de escritura</es> <small><en>find and replace, one paragraph at a time, the fiction toolbar and the dictionaries</en><es>buscar y reemplazar, un párrafo a la vez, la barra para ficción y los diccionarios</es></small></h2>
+  <h4 style="margin-top:14px" id="find"><en>Find and replace</en><es>Buscar y reemplazar</es></h4>
+  <div class="steps">
+    <div class="step wide">
+      <div class="art"><div class="col">
+        <div class="fbar"><span class="srch"><en>Ian</en><es>Ana</es></span><span>1 / 2</span><span>↑ ↓</span><span class="srch"><en>Max</en><es>Luz</es></span><span class="ui-btn"><en>replace</en><es>reemplazar</es></span><span class="ui-btn lit ring cur"><en>replace all</en><es>reemplazar todo</es></span><span><i class="ck"></i> <en>whole words</en><es>palabras enteras</es></span></div>
+        <p style="margin:0"><en><span class="hit c">Ian</span> sat down at the piano. It was three in the morning and nobody had asked <span class="hit">Ian</span> to play.</en><es><span class="hit c">Ana</span> abrió la ventana. Eran las tres de la mañana y alguien, en la calle, llamaba a <span class="hit">Ana</span>.</es></p>
+      </div></div>
+      <h3><span class="n">1</span><en>Find</en><es>Buscá</es></h3>
+      <p><en>Press <kbd>Ctrl</kbd>+<kbd>F</kbd>. If you had a word selected, it's already in the box. <kbd>Enter</kbd> goes to the next match, <kbd>Shift</kbd>+<kbd>Enter</kbd> to the previous one, and <kbd>Esc</kbd> closes the bar with the match selected in your text. <b>whole words</b> is ticked, so you can rename Ian and the piano stays a piano. Untick it to find parts of words too. On a phone, tap the word count, at the bottom, and choose <b>Find and replace</b>.</en><es>Apretá <kbd>Ctrl</kbd>+<kbd>F</kbd>. Si tenías una palabra seleccionada, ya está en el recuadro. <kbd>Enter</kbd> va a la siguiente coincidencia, <kbd>Shift</kbd>+<kbd>Enter</kbd> a la anterior, y <kbd>Esc</kbd> cierra la barra con la coincidencia seleccionada en tu texto. <b>palabras enteras</b> viene marcado, así le cambiás el nombre a Ana y la ventana sigue siendo una ventana. Desmarcalo para encontrar también partes de palabras. En el teléfono, tocá la cantidad de palabras, abajo, y elegí <b>Buscar y reemplazar</b>.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="ba">
+        <div class="row"><b><en>before</en><es>antes</es></b><span><en><span class="hit">Car</span> doors slammed. The <span class="hit">car</span> left.</en><es><span class="hit">Autos</span> parados. Más <span class="hit">autos</span> atrás.</es></span></div>
+        <div style="margin:8px 0;text-align:center"><span class="ui-btn lit"><en>car → van</en><es>autos → coches</es></span></div>
+        <div class="row"><b><en>after</en><es>después</es></b><span><en>Van doors slammed. The van left.</en><es>Coches parados. Más coches atrás.</es></span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>Replace</en><es>Reemplazá</es></h3>
+      <p><en><b>replace</b> changes the match you're on and goes to the next. <b>replace all</b> changes every one at once, and a single <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. Searching <i>car</i> finds <i>Car</i> too, and the new word keeps the capital. Accents do count: <i>si</i> leaves <i>sí</i> alone.</en><es><b>reemplazar</b> cambia la coincidencia en la que estás y va a la siguiente. <b>reemplazar todo</b> las cambia todas juntas, y un solo <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo deshace. Si buscás <i>autos</i>, también encuentra <i>Autos</i>, y la palabra nueva conserva la mayúscula. Las tildes sí cuentan: <i>si</i> deja tranquilo a <i>sí</i>.</es></p>
+    </div>
+  </div>
+
+  <h4 id="para"><en>One paragraph at a time</en><es>Un párrafo a la vez</es></h4>
+  <div class="steps">
+    <div class="step" style="grid-column:1/-1">
+      <div class="art"><div class="para" style="max-width:480px;width:100%">
+        <p style="opacity:.24"><en>The lighthouse hadn’t worked for years.</en><es>El faro no funcionaba hacía años.</es></p>
+        <p style="opacity:.5"><en>“Who’s up there?” Quique asked.</en><es>—¿Quién anda ahí arriba? —preguntó Quique.</es></p>
+        <p><en>“Nobody,” I said, and the light came on.</en><es>—Nadie —dije, y se prendió la luz.</es><span class="caret"></span></p>
+        <p style="opacity:.5"><en>“You said nobody.”</en><es>—Dijiste nadie.</es></p>
+        <p style="opacity:.24"><en>We walked back to the car without a word.</en><es>Volvimos al auto sin decir una palabra.</es></p>
+      </div></div>
+      <h3><span class="n">¶</span><en>The paragraph you're in</en><es>El párrafo en el que estás</es></h3>
+      <p><en>Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> once, or tick <b>Dim all but the current paragraph</b> in Settings (on a phone, that's the way). The paragraph with the cursor stays bright, its neighbours go to half strength and the rest fades. It follows you as you move, and if you select several paragraphs they all light up. Keep pressing the shortcut and your whole text goes to dim, to ghost and back to normal.</en><es>Apretá <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> una vez, o marcá <b>Atenuar todo menos el párrafo actual</b> en Ajustes (en el teléfono, se hace así). El párrafo del cursor queda brillante, los vecinos a media intensidad y el resto se atenúa. Te sigue cuando te movés, y si seleccionás varios párrafos se prenden todos. Si seguís apretando el atajo, tu texto entero pasa a atenuado, a fantasma y vuelve a normal.</es></p>
+    </div>
+  </div>
+
+  <h4><en>Fiction toolbar</en><es>Barra para ficción</es></h4>
   <p class="lead"><en>Top left, faint until you point at it (always bright on a phone or with high contrast).</en><es>Arriba a la izquierda, tenue hasta que la señalás (siempre brillante en el teléfono o con alto contraste).</es></p>
   <div class="steps">
     <div class="step">
@@ -947,6 +987,7 @@ https://…</es></div></div>
         <tr><td><en>Repetition range</en><es>Rango de repetición</es></td><td><en>How far apart two uses still count as close. 50.</en><es>A qué distancia dos apariciones siguen contando como cercanas. 50.</es></td></tr>
         <tr><td><en>Show</en><es>Mostrar</es></td><td><en>AI suggestions, built-in rules, repetitions, long sentences, overused words: switch each kind of mark on or off.</en><es>Sugerencias de la IA, reglas, repeticiones, oraciones largas, sobreusadas: activá o desactivá cada tipo de marca.</es></td></tr>
         <tr><td><en>Formatting</en><es>Formato</es></td><td><en>Shows headings, italics, bold and the rest. Switched off, the symbols are ordinary text, also in copies and in the Word file.</en><es>Muestra títulos, itálicas, negritas y lo demás. Desactivado, los símbolos son texto común, también en las copias y en el archivo de Word.</es></td></tr>
+        <tr><td><en>Current paragraph</en><es>Párrafo actual</es></td><td><en>Dims your text except <a href="#para">the paragraph you're in</a>.</en><es>Atenúa tu texto menos <a href="#para">el párrafo en el que estás</a>.</es></td></tr>
         <tr><td><en>Ask before deleting</en><es>Preguntar al borrar</es></td><td><en>The question before you delete a text. It comes back on here if you ticked <b>Don't ask again</b>.</en><es>La pregunta antes de borrar un texto. Si marcaste <b>No volver a preguntar</b>, la activás de nuevo acá.</es></td></tr>
         <tr><td><en>Clear ignored list</en><es>Vaciar ignoradas</es></td><td><en>Forgets every suggestion you ignored in this text.</en><es>Olvida todas las sugerencias que ignoraste en este texto.</es></td></tr>
       </table>
@@ -984,6 +1025,7 @@ https://…</es></div></div>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>Ignore the open suggestion</en><es>Ignorar la sugerencia abierta</es></td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>↓</kbd> <kbd>Alt</kbd>+<kbd>↑</kbd></td><td><en>Next / previous suggestion; with the map open, next / previous use</en><es>Sugerencia siguiente / anterior; con el mapa abierto, aparición siguiente / anterior</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd> <kbd>Ctrl</kbd>+<kbd>B</kbd></td><td><en>Italics / bold, in your text or in a note: the selected words, the word around the cursor, or what you type next</en><es>Itálicas / negrita, en tu texto o en una nota: las palabras seleccionadas, la palabra donde está el cursor, o lo que escribas a continuación</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td><en>Find and replace in your text; from a note, search in it</en><es>Buscar y reemplazar en tu texto; desde una nota, buscar en ella</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td><en>Spellcheck: copy the prompt and open the AI menu</en><es>Ortografía: copiar el prompt y abrir el menú de IA</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td><en>Copy the selected text to a new note; with nothing selected, a new note</en><es>Copiar el texto seleccionado a una nota nueva; sin selección, una nota nueva</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd></td><td><en>Move the selected text to a new note</en><es>Pasar el texto seleccionado a una nota nueva</es></td></tr>
@@ -991,10 +1033,11 @@ https://…</es></div></div>
     <tr><td><kbd>Ctrl</kbd> + <en>right-click</en><es>clic derecho</es></td><td><en>Look up the word you click on in a dictionary</en><es>Buscar en un diccionario la palabra en la que hacés clic</es></td></tr>
     <tr><td><kbd>1</kbd>–<kbd>5</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></td><td><en>In the dictionary menu: open a dictionary (Enter alone opens the first)</en><es>En el menú de diccionarios: abrir un diccionario (Enter solo abre el primero)</es></td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>T</kbd> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td><en>Next / previous colour theme</en><es>Tema de colores siguiente / anterior</es></td></tr>
-    <tr><td><kbd>Alt</kbd>+<kbd>G</kbd> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td><en>Dim the notes panel / your text: normal, dim, ghost</en><es>Atenuar el panel de notas / tu texto: normal, atenuado, fantasma</es></td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>G</kbd> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td><td><en>Dim the notes panel (normal, dim, ghost) / your text (normal, current paragraph, dim, ghost)</en><es>Atenuar el panel de notas (normal, atenuado, fantasma) / tu texto (normal, párrafo actual, atenuado, fantasma)</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td><en>Show or hide the list of shortcuts in the editor</en><es>Mostrar u ocultar la lista de atajos en el editor</es></td></tr>
-    <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window or the map; from a note, back to your text; on a phone, the notes panel</en><es>Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto; en el teléfono, el panel de notas</es></td></tr>
-    <tr><td><kbd>Enter</kbd> <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>In the notes panel search: next / previous match</en><es>En el buscador del panel de notas: coincidencia siguiente / anterior</es></td></tr>
+    <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window, the find bar or the map; from a note, back to your text; on a phone, the notes panel</en><es>Cerrar la tarjeta, una ventana, la barra de buscar o el mapa; desde una nota, volver a tu texto; en el teléfono, el panel de notas</es></td></tr>
+    <tr><td><kbd>Enter</kbd> <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>In a search box: next / previous match</en><es>En un buscador: coincidencia siguiente / anterior</es></td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td><td><en>In the list of notes: go through it / move the note up or down</en><es>En la lista de notas: recorrerla / mover la nota hacia arriba o abajo</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><en>Save the session: all your texts, to continue later</en><es>Guardar la sesión: todos tus textos, para seguir después</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td><en>Export the text you're in as .txt</en><es>Exportar el texto que tenés abierto como .txt</es></td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><en>Undo, accepted suggestions included. Right after deleting a text, it brings it back</en><es>Deshacer, también las sugerencias aceptadas. Justo después de borrar un texto, lo recupera</es></td></tr>
