@@ -399,6 +399,8 @@ body.dragging .mf{pointer-events:none}
 #top #rwTop.going,#top #rwTop.going:hover{color:var(--punct)}
 #rwTag{display:none;padding:5px 8px;color:var(--punct);white-space:nowrap}
 #rwTag:hover{background:var(--hover)}
+.box .hd .vt{display:flex;min-width:0;margin-right:12px} #verT{color:var(--fg);font-weight:400;text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#verT:not(:empty)::before{content:'·';margin:0 8px;color:var(--dim)}
 .ulist .vbtns{display:flex;gap:6px;flex-shrink:0}
 .ulist .vbtns .btn{padding:5px 9px}
 .box p{margin:0 0 12px;line-height:1.65}
@@ -410,20 +412,27 @@ body.dragging .mf{pointer-events:none}
 #toast.act{pointer-events:auto}
 #toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
+/* a window too narrow for every word: icons, and the words of texts and of a rewrite to finish */
+@media (min-width:721px) and (max-width:1280px){
+  #top .grp{flex:none} #top button{white-space:nowrap}
+  #top .tic span{display:none} #top #textsBtn span,#top #rwTop.going span{display:inline}
+}
+@media (min-width:721px) and (max-width:880px){#top{overflow-x:auto} #top button{padding:6px 5px} #top .sep{margin:0 3px}}
 @media (max-width:720px){
-  /* phone: nuevo, notas (with its word), the fiction buttons, then reescribir, ortografía, resultados, versiones; bigger icons, no fading */
+  /* phone: nuevo, textos (with its word), notas, the fiction buttons, then reescribir, ortografía, resultados, versiones; bigger icons, no fading */
   #top{opacity:1;justify-content:flex-start}
   #top .grp{display:contents}
   #top .grp > *{order:3;flex:none}
-  #newDoc{order:1 !important} #sideBtn{order:2 !important}
+  #newDoc{order:1 !important} #textsBtn,#sideBtn{order:2 !important}
   #rwTop{order:4 !important} #copyPrompt{order:5 !important} #pasteResult{order:6 !important} #showVers{order:7 !important}
   #top #rwTop.later{display:none}
   #top .grp:last-child .sep{display:none}
   #top button{white-space:nowrap}
-  #top .tic span{display:none} #top #sideBtn span{display:inline}
+  #top .tic span{display:none} #top #textsBtn span{display:inline}
   #top .tic{padding:8px 10px} #top .tic svg{width:17px;height:17px}
   #sideBtn{margin-right:6px}
 }
+@media (max-width:720px){#verList .it{flex-direction:column;gap:8px}}
 @media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}
   /* the bottom bar in two rows: status, counters and words over the icons, so all of them fit */
   :root{--barH:66px}
@@ -458,6 +467,7 @@ body.dragging .mf{pointer-events:none}
   </div>
   <div class="grp">
     <button id="newDoc" class="tic" data-tt="tNewDoc"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span data-t="newDocTop"></span></button>
+    <button id="textsBtn" class="tic" data-tt="tTexts"><svg viewBox="0 0 24 24"><path d="M4 4h4v16H4zM8 4h4v16H8z"/><path d="M13.5 5.5l3.900-1 3.600 14.500-3.900 1z"/></svg><span data-t="textsTop"></span></button>
     <button id="sideBtn" class="tic" data-tt="tSide"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-t="side"></span></button>
     <button id="rwTop" class="tic later"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><path d="M5 8h4M5 11h4M5 14h3"/><rect x="13" y="4" width="8" height="16"/><path d="M15.5 7.5v4.5"/></svg><span id="rwTopL"></span></button>
     <span class="sep"></span>
@@ -616,7 +626,7 @@ body.dragging .mf{pointer-events:none}
 </div></div>
 
 <div class="modal" id="verModal"><div class="box">
-  <div class="hd"><span data-t="versTitle"></span><button class="x btn" data-close>×</button></div>
+  <div class="hd"><span class="vt"><span data-t="versTitle"></span><b id="verT"></b></span><button class="x btn" data-close>×</button></div>
   <div class="bd"><div class="ulist" id="verList"></div></div>
   <div class="ft"><button class="btn pri" data-close data-t="close"></button></div>
 </div></div>
@@ -683,14 +693,14 @@ const T = {
   sNew:'Added: {0}', sUpd:'Updated: {0}', sOld:'Older copies, now in versions: {0}', sSame:'Nothing new in that file: you already had it all', partSave:'Couldn’t read your other texts. The file only has the current one',
   tPin:'Pin: show this note in every text', tUnpin:'Pinned: it shows in every text. Click to keep it only in this one', pinned:'This note now shows in every text', unpinned:'This note is now only in this text', gPins:'In every text', toNoteB:'To note',
   rFile:'the other copy, when a session was opened', rSync:'the other copy, when syncing', rNote:'note: {0}', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
-  rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
+  rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', textsTop:'texts', tTexts:'Show my texts: the list of everything you are writing', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
   rwExplain2:'Nothing is deleted: the current text is also saved in versions. When you finish, you choose which text to keep.',
   start:'Start rewrite', rwEndTitle:'Finish rewrite', rwEndQ:'Which text do you want to keep working on? The other one is saved in versions.',
   keepNew:'Keep the new text', goBack:'Go back to the old text', stay:'Keep rewriting', undo:'Undo',
   rwStarted:'Rewrite mode on', rwKept:'Kept the new text', rwBack:'Back to the old text — the new one is in versions', rwEmptyBack:'Rewrite closed — back to your text',
-  versTitle:'Versions', vOrig:'Original (before the last spellcheck)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
+  versTitle:'Versions', vSame:'same as the current text', vOrig:'Original (before the last spellcheck)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
   noVers:'No saved versions yet. They are saved when you start a rewrite, finish one, restore a version or replace the original.',
   cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced', rTab:'written in another tab',
@@ -760,14 +770,14 @@ const T = {
   sNew:'Agregados: {0}', sUpd:'Actualizados: {0}', sOld:'Copias más viejas, ahora en versiones: {0}', sSame:'No hay nada nuevo en ese archivo: ya tenías todo', partSave:'No pude leer tus otros textos. El archivo solo tiene el actual',
   tPin:'Fijar: mostrar esta nota en todos los textos', tUnpin:'Fijada: se ve en todos los textos. Clic para dejarla solo en este', pinned:'Esta nota ahora se ve en todos los textos', unpinned:'Esta nota ahora está solo en este texto', gPins:'En todos los textos', toNoteB:'A nota',
   rFile:'la otra copia, al abrir una sesión', rSync:'la otra copia, al sincronizar', rNote:'nota: {0}', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
-  rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
+  rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', textsTop:'textos', tTexts:'Mostrar mis textos: la lista de todo lo que estás escribiendo', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
   rwExplain2:'No se borra nada: el texto actual también se guarda en versiones. Cuando terminás, elegís con qué texto quedarte.',
   start:'Empezar a reescribir', rwEndTitle:'Terminar la reescritura', rwEndQ:'¿Con qué texto querés seguir trabajando? El otro queda guardado en versiones.',
   keepNew:'Quedarme con el texto nuevo', goBack:'Volver al texto anterior', stay:'Seguir reescribiendo', undo:'Deshacer',
   rwStarted:'Modo reescritura activado', rwKept:'Te quedaste con el texto nuevo', rwBack:'Volviste al texto anterior — el nuevo está en versiones', rwEmptyBack:'Reescritura cerrada — volviste a tu texto',
-  versTitle:'Versiones', vOrig:'Original (antes de la última revisión)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
+  versTitle:'Versiones', vSame:'igual al texto actual', vOrig:'Original (antes de la última revisión)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
   noVers:'Todavía no hay versiones guardadas. Se guardan al empezar o terminar una reescritura, al restaurar una versión o al reemplazar el original.',
   cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado', rTab:'escrito en otra pestaña',
@@ -2164,7 +2174,7 @@ function updateBars(){
   $('#rwTopL').textContent = going ? t('finishRw') : t('rewrite');
   rb.title = going ? t('tFinishRw') : t('tRewrite');
   $('#rwTag').style.display = state.rewrite ? 'inline-block' : 'none';
-  $('#sideBtn').classList.toggle('on', state.sideOn);
+  $('#sideBtn').classList.toggle('on', state.sideOn && state.panel !== 'texts'); $('#textsBtn').classList.toggle('on', state.sideOn && state.panel === 'texts');
   caretInfo();
 }
 
@@ -3017,7 +3027,9 @@ function restoreText(text, label){
   toast(t('restored', label), [t('undo'), () => unsnap(sv, text)]);
 }
 function openVersions(){
-  const list = $('#verList'); list.innerHTML = '';
+  const list = $('#verList'), now = curEntry(); list.innerHTML = '';
+  $('#verT').textContent = $('#verT').title = now.name || now.title || '';
+  const size = x => wc(x) + (x === ta.value ? ' · ' + t('vSame') : '');
   const row = (title, sub, btns) => {
     const d = document.createElement('div'); d.className = 'it';
     d.innerHTML = `<div>${esc(title)}<br><small>${esc(sub)}</small></div>`;
@@ -3028,11 +3040,11 @@ function openVersions(){
   row(state.rewrite ? t('mRw') : t('vCurrent'), wc(ta.value), []);
   if (state.rewrite) row(t('sBefore'), fmtDate(state.rewrite.at) + ' · ' + wc(state.rewrite.before),
     [[t('view'), () => { closeAll(); openSide({ kind: 'before' }); }]]);
-  if (state.original !== null) row(t('vOrig'), wc(state.original),
+  if (state.original !== null) row(t('vOrig'), size(state.original),
     [[t('view'), () => { closeAll(); openSide({ kind: 'orig' }); }], [t('restoreB'), () => restoreText(state.original, t('sOrig'))]]);
   const hs = [...state.history].reverse();
   if (!hs.length){ const m = document.createElement('div'); m.className = 'msg'; m.textContent = t('noVers'); list.appendChild(m); }
-  hs.forEach(h => row(`v${h.v} · ${verName(h)}`, fmtDate(h.at) + ' · ' + wc(h.text), [
+  hs.forEach(h => row(`v${h.v} · ${verName(h)}`, fmtDate(h.at) + ' · ' + size(h.text), [
     [t('view'), () => { closeAll(); openSide({ kind: 'ver', id: h.id }); }],
     h.reason === 'rNote' ? [t('toNoteB'), () => { closeAll(); newNote(h.text, h.name || '', true); }] : [t('restoreB'), () => restoreText(h.text, 'v' + h.v)],
     [t('del'), () => {
@@ -3090,15 +3102,15 @@ $('#rwBack').onclick = () => finishRewrite(false);
 
 /* ---------- side panel: buttons, notes, search ---------- */
 $('#sideBtn').onclick = () => {
-  if (state.sideOn){ closeSide(); return; }
+  if (state.sideOn && state.panel !== 'texts'){ closeSide(); return; }
   // a word selected in the editor is searched in the side text
   const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
   if (sel && sel.length < 40 && !sel.includes('\n')){ findQ = sel; findIdx = 0; $('#sideFind').value = sel; }
-  else if (state.panel === 'texts'){ showTexts(); return; }
   if (!sideOptions().length){ newNote(); focusTitle(); return; }
   openSide();
   if (findQ) scrollSideTo($('#sideText .hit.cur'));
 };
+$('#textsBtn').onclick = () => state.sideOn && state.panel === 'texts' ? closeSide() : showTexts();
 $('#sideClose').onclick = closeSide;
 $('#sideAdd').onclick = () => { newNote(); focusTitle(); };
 /* the list of notes. A note moves within its own group; the text before a rewrite, the original and the versions stay put */
