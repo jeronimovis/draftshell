@@ -185,6 +185,11 @@ body[data-mdim="3"] #bd > .lit{opacity:1}
 .ulist .it div{line-height:1.55}
 .ulist .it small{color:var(--dim)}
 .msg{color:var(--dim);margin-top:10px;min-height:1em}
+.kq{padding:12px 18px 0}
+.kq input{width:100%;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:8px 10px;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+.kq input:focus{border-color:var(--dim)} .kq input::placeholder{color:var(--dim);opacity:1} .kq input::-webkit-search-cancel-button{display:none}
+#keysModal .bd{height:min(60vh,560px)}
+@media (hover:none){.kq input{font-size:16px}}
 .keys{width:100%;border-collapse:collapse}
 .keys td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .keys td:first-child{white-space:nowrap;width:1%;padding-right:22px}
@@ -636,7 +641,8 @@ body.dragging .mf{pointer-events:none}
 
 <div class="modal" id="keysModal"><div class="box" style="width:min(520px,100%)">
   <div class="hd"><span data-t="keysTitle"></span><button class="x btn" data-close>×</button></div>
-  <div class="bd"><table class="keys" id="keysTable"></table></div>
+  <div class="kq"><input type="search" id="keysQ" data-tp="keysFind" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <div class="bd"><table class="keys" id="keysTable"></table><div class="msg" id="keysNone" aria-live="polite"></div></div>
 </div></div>
 
 <input type="file" id="fileIn" accept=".md,.txt,text/plain,text/markdown" multiple hidden>
@@ -665,7 +671,7 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sHC:'High contrast', sMarks:'Show marks', marksOff:'marks hidden', marksGone:'Marks hidden', marksOn:'Marks shown', marksNone:'No marks are ticked in Settings', tMarks:'Show the marks (Alt + M)', kMarks:'Hide the marks / show the ones ticked in Settings', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words', sFmt:'Formatting (*italics*, # headings)',
-  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use; while reading aloud: next / previous sentence)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save the session: all your texts, to continue later', kSaveT:'Export the current text as .txt', kEsc:'Close the card, a window, a bar or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', keysFind:'Search: panel, dim, Ctrl…', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use; while reading aloud: next / previous sentence)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save the session: all your texts, to continue later', kSaveT:'Export the current text as .txt', kEsc:'Close the card, a window, a bar or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -723,7 +729,7 @@ const T = {
   movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note',
   dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + Shift + G (Alt + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
   kFmt:'Formatting', kItal:'Italics: *word*', kBold:'Bold: **word**', kStrike:'Strikethrough: ~~word~~', kHead:'Heading, at the start of a line and with a space after it', kQuote:'Quote, at the start of a line and with a space after it', kBar:'A bar between sections, alone on its line',
-  kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / current paragraph / dim / ghost', tMoveN:'Drag to move it. From the keyboard, Alt + ↑ ↓', kMoveN:'In the list of notes, move a note up or down', dimP:'current paragraph', sPara:'Dim all but the current paragraph',
+  kPanel:'Show or hide the side panel', kPanel2:'Side panel: notes / my texts', kDimS:'Dim the notes panel: normal / dim / ghost', kDimM:'Dim your text: normal / current paragraph / dim / ghost', tMoveN:'Drag to move it. From the keyboard, Alt + ↑ ↓', kMoveN:'In the list of notes, move a note up or down', dimP:'current paragraph', sPara:'Dim all but the current paragraph',
   saT:'Read aloud', saPlay:'Read (Alt + R)', saPause:'Pause (Alt + R)', saPrev:'Previous sentence (Alt + ↑)', saNext:'Next sentence (Alt + ↓)', saSlow:'Slower', saFast:'Faster', saVoice:'Voice', saHere:'On this device', saOnline:'Online: they send your text out', saPick:'Choose a voice',
   saNone:'This browser has no {0} voice', saOnly:'The {0} voices here are online: they send your text out. Choose one if that’s fine', saFail:'The voice stopped. Try another one', l_es:'Spanish', l_en:'English', kSay:'Read aloud from the cursor, or the selected part. Again: pause, and go on',
   fdT:'Find and replace', fdQ:'Find', fdR:'Replace with', fdDo:'replace', fdAll:'replace all', fdW:'whole words', fdIn:'0 · {0} inside other words', fdNone:'nothing found', fdDone:'{0} replaced', kFind:'Find and replace. From a note, search in it'
@@ -741,7 +747,7 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sHC:'Alto contraste', sMarks:'Mostrar marcas', marksOff:'marcas ocultas', marksGone:'Marcas ocultas', marksOn:'Marcas a la vista', marksNone:'No hay marcas activadas en Ajustes', tMarks:'Mostrar las marcas (Alt + M)', kMarks:'Ocultar las marcas / mostrar las activadas en Ajustes', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas', sFmt:'Formato (*itálicas*, # títulos)',
-  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior; al leer en voz alta: oración siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar la sesión: todos tus textos, para seguir después', kSaveT:'Exportar el texto actual como .txt', kEsc:'Cerrar la tarjeta, una ventana, una barra o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', keysFind:'Buscar: panel, atenuar, Ctrl…', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior; al leer en voz alta: oración siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar la sesión: todos tus textos, para seguir después', kSaveT:'Exportar el texto actual como .txt', kEsc:'Cerrar la tarjeta, una ventana, una barra o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -799,7 +805,7 @@ const T = {
   movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva',
   dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + Shift + G (Alt + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
   kFmt:'Formato', kItal:'Itálicas: *palabra*', kBold:'Negrita: **palabra**', kStrike:'Tachado: ~~palabra~~', kHead:'Título, al principio de la línea y con un espacio después', kQuote:'Cita, al principio de la línea y con un espacio después', kBar:'Barra entre secciones, sola en su línea',
-  kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / párrafo actual / atenuado / fantasma', tMoveN:'Arrastrá para moverla. Con el teclado, Alt + ↑ ↓', kMoveN:'En la lista de notas, mover una nota hacia arriba o abajo', dimP:'párrafo actual', sPara:'Atenuar todo menos el párrafo actual',
+  kPanel:'Mostrar u ocultar el panel lateral', kPanel2:'Panel lateral: notas / mis textos', kDimS:'Atenuar el panel de notas: normal / atenuado / fantasma', kDimM:'Atenuar tu texto: normal / párrafo actual / atenuado / fantasma', tMoveN:'Arrastrá para moverla. Con el teclado, Alt + ↑ ↓', kMoveN:'En la lista de notas, mover una nota hacia arriba o abajo', dimP:'párrafo actual', sPara:'Atenuar todo menos el párrafo actual',
   saT:'Leer en voz alta', saPlay:'Leer (Alt + R)', saPause:'Pausar (Alt + R)', saPrev:'Oración anterior (Alt + ↑)', saNext:'Oración siguiente (Alt + ↓)', saSlow:'Más lento', saFast:'Más rápido', saVoice:'Voz', saHere:'En este dispositivo', saOnline:'Online: mandan tu texto a internet', saPick:'Elegí una voz',
   saNone:'Este navegador no tiene una voz en {0}', saOnly:'Las voces en {0} de acá son online: mandan tu texto a internet. Elegí una si te parece bien', saFail:'La voz se cortó. Probá con otra', l_es:'español', l_en:'inglés', kSay:'Leer en voz alta desde el cursor, o lo seleccionado. Otra vez: pausar, y seguir',
   fdT:'Buscar y reemplazar', fdQ:'Buscar', fdR:'Reemplazar por', fdDo:'reemplazar', fdAll:'reemplazar todo', fdW:'palabras enteras', fdIn:'0 · {0} dentro de otras palabras', fdNone:'sin resultados', fdDone:'Reemplazos: {0}', kFind:'Buscar y reemplazar. Desde una nota, buscar en ella'
@@ -2083,23 +2089,28 @@ function scrollSideTo(el){
 }
 /* a note left with no title and no text disappears when you move away from it */
 function pruneEmpty(keep){ state.refs = state.refs.filter(r => r.id === keep || isMedia(r) || (r.text || '').trim() || (r.name || '').trim()); }
+/* where you were in a note, to find it there when the panel comes back */
+let sideAt = null;
+const sideKey = () => state.id + ' ' + keyOfSide(state.side);
+const keepSide = () => { if (state.sideOn && state.panel !== 'texts') sideAt = { k: sideKey(), y: $('#sideScroll').scrollTop }; };
 function openSide(src){
+  if (!src) keepSide();
   pruneEmpty(src ? (src.kind === 'ref' ? src.id : null) : state.side?.id);
   if (src) state.side = src;
   state.sideOn = true; state.panel = 'notes';
   if (mapSide === 'side') closeMap(true);
   render(); persist();
-  $('#sideScroll').scrollTop = 0;
+  $('#sideScroll').scrollTop = !src && sideAt && sideAt.k === sideKey() ? sideAt.y : 0;
 }
 function closeSide(){
-  pruneEmpty(null);
+  keepSide(); pruneEmpty(null);
   state.sideOn = false;
   if (mapSide === 'side') closeMap(true);
   render(); persist();
 }
 /* my texts: the last one you changed comes first */
 function showTexts(){
-  pruneEmpty(null); state.sideOn = true; state.panel = 'texts'; $('#toast').classList.remove('on', 'act');
+  keepSide(); pruneEmpty(null); state.sideOn = true; state.panel = 'texts'; $('#toast').classList.remove('on', 'act');
   if (mapSide === 'side') closeMap(true);
   render(); persist(); checkList();
 }
@@ -2611,6 +2622,11 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyR'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) sayToggle(); return; }
   if (saying && e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key) && !$$('.modal.on').length){ e.preventDefault(); sayStep(e.key === 'ArrowDown' ? 1 : -1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'side' : 'main'); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyP'){
+    e.preventDefault(); if (e.repeat) return;
+    if ($$('.modal.on').length){ if (!$('#keysModal').classList.contains('on')) return; closeAll(); }
+    panelKey(e.shiftKey); return;
+  }
   if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyM'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) toggleMarks(); return; }
   if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
@@ -2672,14 +2688,29 @@ function toggleKeys(){
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'T'), t('kTheme')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'P'), t('kPanel')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'Shift', 'P'), t('kPanel2')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'G'), t('kDimM')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'Shift', 'G'), t('kDimS')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'M'), t('kMarks')],
     [kb(C, 'K'), t('kKeys')]
   ];
   $('#keysTable').innerHTML = rows.map(([a, b]) => a === 'sec' ? `<tr class="sec"><td colspan="2">${b}</td></tr>` : `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
-  openModal('#keysModal');
+  const q = $('#keysQ'); q.value = ''; findKeys(); keysBack = document.activeElement;
+  openModal('#keysModal'); if (!matchMedia('(hover:none)').matches) q.focus();
 }
+/* its search: every word typed has to be in the keys or in what they do. A heading shows when something under it does */
+let keysBack = null;   // where the cursor was, to go back when the list closes
+function findKeys(){
+  const w = deacc($('#keysQ').value.toLowerCase()).split(/\s+/).filter(Boolean); let sec = null, n = 0;
+  $$('#keysTable tr').forEach(r => {
+    if (r.className){ sec = r; r.hidden = true; return; }
+    const x = deacc(r.textContent.toLowerCase()); r.hidden = !w.every(k => x.includes(k));
+    if (!r.hidden){ n++; if (sec) sec.hidden = false; }
+  });
+  $('#keysNone').textContent = n ? '' : t('fdNone');
+}
+$('#keysQ').oninput = findKeys;
 
 /* ---------- repetition map ---------- */
 let charW = 0, mapGeom = null, rafMap = 0;
@@ -3099,16 +3130,30 @@ $('#rwKeep').onclick = () => finishRewrite(true);
 $('#rwBack').onclick = () => finishRewrite(false);
 
 /* ---------- side panel: buttons, notes, search ---------- */
+/* the notes come back where you left them. A word selected in the editor is searched in them */
+function showNotes(){
+  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim(), look = sel && sel.length < 40 && !sel.includes('\n');
+  if (look){ findQ = sel; findIdx = 0; $('#sideFind').value = sel; }
+  openSide(); if (look) scrollSideTo($('#sideText .hit.cur'));
+}
+/* the panel can make the lines of the text narrower: the first one on the screen stays where it is */
+function stay(fn){
+  const R = bd.children, top = topH(), i = window.scrollY ? [...R].findIndex(x => x.getBoundingClientRect().bottom > top) : -1, y = i < 0 ? 0 : R[i].getBoundingClientRect().top;
+  fn(); if (i >= 0 && R[i]) window.scrollBy(0, R[i].getBoundingClientRect().top - y);
+}
 $('#sideBtn').onclick = () => {
-  if (state.sideOn && state.panel !== 'texts'){ closeSide(); return; }
-  // a word selected in the editor is searched in the side text
-  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
-  if (sel && sel.length < 40 && !sel.includes('\n')){ findQ = sel; findIdx = 0; $('#sideFind').value = sel; }
-  if (!sideOptions().length){ newNote(); focusTitle(); return; }
-  openSide();
-  if (findQ) scrollSideTo($('#sideText .hit.cur'));
+  if (state.sideOn && state.panel !== 'texts') stay(closeSide);
+  else if (!sideOptions().length){ newNote(); focusTitle(); }
+  else stay(showNotes);
 };
-$('#textsBtn').onclick = () => state.sideOn && state.panel === 'texts' ? closeSide() : showTexts();
+$('#textsBtn').onclick = () => stay(state.sideOn && state.panel === 'texts' ? closeSide : showTexts);
+/* Alt + P: the panel goes away and comes back as it was. With Shift: from notes to my texts and back */
+function panelKey(other){
+  const inside = $('#side').contains(document.activeElement), texts = (state.panel === 'texts') !== !!other;
+  closeAll(); stay(!other && state.sideOn ? closeSide : texts || (!other && !sideOptions().length) ? showTexts : showNotes);
+  if (inside) ta.focus({ preventScroll: true });
+  const s = current(); if (s) showCard(s);
+}
 $('#sideClose').onclick = closeSide;
 $('#sideAdd').onclick = () => { newNote(); focusTitle(); };
 /* the list of notes. A note moves within its own group; the text before a rewrite, the original and the versions stay put */
@@ -3829,7 +3874,7 @@ window.addEventListener('message', e => {
   const d = e.data; if (!d || !d.ds || ![...frames.values()].some(f => f.el.contentWindow && f.el.contentWindow === e.source)) return;
   if (d.ds === 'rel') toast(t('relLink'));
   if (d.ds !== 'key') return;
-  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'side' : 'main'); else if (d.k === 'marks') toggleMarks();
+  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'side' : 'main'); else if (d.k === 'marks') toggleMarks(); else if (d.k === 'panel') panelKey(d.shift);
   else if (d.k === 'save') download(d.shift ? 'txt' : 'session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
 });
 /* what can't be recoloured from inside. Images: a filter from black and white to two theme colours, keeping a little hue.
@@ -3875,7 +3920,7 @@ function frameKit(V){
   D.addEventListener('keydown', e => {
     if (e.defaultPrevented) return;
     const alt = e.altKey && !e.ctrlKey && !e.metaKey, mod = (e.ctrlKey || e.metaKey) && !e.altKey;
-    const k = alt && e.code === 'KeyT' ? 'theme' : alt && e.code === 'KeyG' ? 'dim' : alt && !e.shiftKey && !e.repeat && e.code === 'KeyM' ? 'marks' : mod && e.key.toLowerCase() === 's' ? 'save' : e.key === 'Escape' ? 'esc' : '';
+    const k = alt && e.code === 'KeyT' ? 'theme' : alt && e.code === 'KeyG' ? 'dim' : alt && !e.shiftKey && !e.repeat && e.code === 'KeyM' ? 'marks' : alt && !e.repeat && e.code === 'KeyP' ? 'panel' : mod && e.key.toLowerCase() === 's' ? 'save' : e.key === 'Escape' ? 'esc' : '';
     if (!k) return;
     if (k !== 'esc') e.preventDefault();
     tell({ ds: 'key', k, shift: e.shiftKey });
@@ -4154,7 +4199,8 @@ $('#dropUnplaced').onclick = () => { state.ai = state.ai.filter(s => !s.unplaced
 
 /* modals / popovers */
 function openModal(sel){ hideCard(); closeAll(); $(sel).classList.add('on'); }
-function closeAll(){ if (noteDrag) noteDrag.end(false); $('#sideSel').setAttribute('aria-expanded', 'false'); if (listDone){ const f = listDone; listDone = null; f(null); } $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
+function closeAll(){ if (keysBack && $('#keysModal').classList.contains('on')){ const b = keysBack; keysBack = null; if (b.isConnected) b.focus({ preventScroll: true }); }
+  if (noteDrag) noteDrag.end(false); $('#sideSel').setAttribute('aria-expanded', 'false'); if (listDone){ const f = listDone; listDone = null; f(null); } $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
 $$('[data-close]').forEach(b => b.onclick = closeAll);
 $$('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) closeAll(); }));
 function togglePop(id, btn){
