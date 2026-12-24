@@ -8,7 +8,7 @@
 <script>
 (function(){
   var r = document.documentElement, th, lg;
-  try { th = localStorage.getItem('proofrender-ref-theme'); lg = localStorage.getItem('proofrender-ref-lang'); } catch(e){}
+  try { th = localStorage.getItem('draftshell-ref-theme'); lg = localStorage.getItem('draftshell-ref-lang'); } catch(e){}
   r.dataset.theme = th || 'light';
   r.dataset.pick = lg || 'auto';
   var dev = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
@@ -274,10 +274,10 @@ footer a{color:var(--fg)}
         </div>
       </div></div>
       <h3><span class="n">3</span><en>Keep a copy</en><es>Guardá una copia</es></h3>
-      <p><en>The browser copy stays on that computer. To move your texts or keep them safe, press <kbd>Ctrl</kbd>+<kbd>S</kbd>: it downloads one file with all of them (see <a href="#files">Files</a>).</en><es>La copia del navegador queda en esa computadora. Para llevar tus textos a otro lado o tenerlos seguros, apretá <kbd>Ctrl</kbd>+<kbd>S</kbd>: descarga un solo archivo con todos (ver <a href="#files">Archivos</a>).</es></p>
+      <p><en>The browser copy stays on that computer. To move your texts or keep them safe, press <kbd>Ctrl</kbd>+<kbd>S</kbd>: it downloads one file with all of them (see <a href="#files">Files</a>). Or connect your Dropbox, and they travel by themselves (see <a href="#sync">Dropbox</a>).</en><es>La copia del navegador queda en esa computadora. Para llevar tus textos a otro lado o tenerlos seguros, apretá <kbd>Ctrl</kbd>+<kbd>S</kbd>: descarga un solo archivo con todos (ver <a href="#files">Archivos</a>). O conectá tu Dropbox, y viajan solos (ver <a href="#sync">Dropbox</a>).</es></p>
     </div>
   </div>
-  <div class="tip"><p><en><b>Private.</b> Your text stays in your browser: Draftshell doesn't send it anywhere. It only leaves when you take it somewhere yourself, for example when you paste it into an AI chat to check the spelling, or pick an online voice to read it aloud.</en><es><b>Privado.</b> Tu texto queda en tu navegador: Draftshell no lo manda a ningún lado. Solo sale cuando lo llevás vos, por ejemplo cuando lo pegás en un chat de IA para revisar la ortografía, o elegís una voz online para que lo lea.</es></p><p><en><b>Works offline.</b> After your first visit, Draftshell also opens without internet. To have it as an app with its own icon, use your browser's option to install it or add it to the home screen. Web links, dictionaries, online voices and AI chats still need a connection.</en><es><b>Funciona sin conexión.</b> Después de tu primera visita, Draftshell también se abre sin internet. Para tenerlo como una aplicación con su ícono, usá la opción de tu navegador para instalarlo o agregarlo a la pantalla de inicio. Los links web, los diccionarios, las voces online y los chats de IA sí necesitan conexión.</es></p></div>
+  <div class="tip"><p><en><b>Private.</b> Your text stays in your browser: Draftshell doesn't send it anywhere on its own. It only leaves when you choose so, for example when you paste it into an AI chat to check the spelling, pick an online voice to read it aloud, or connect your own Dropbox.</en><es><b>Privado.</b> Tu texto queda en tu navegador: Draftshell no lo manda a ningún lado por su cuenta. Solo sale cuando vos lo decidís, por ejemplo cuando lo pegás en un chat de IA para revisar la ortografía, elegís una voz online para que lo lea o conectás tu propio Dropbox.</es></p><p><en><b>Works offline.</b> After your first visit, Draftshell also opens without internet. To have it as an app with its own icon, use your browser's option to install it or add it to the home screen. Web links, dictionaries, online voices and AI chats still need a connection.</en><es><b>Funciona sin conexión.</b> Después de tu primera visita, Draftshell también se abre sin internet. Para tenerlo como una aplicación con su ícono, usá la opción de tu navegador para instalarlo o agregarlo a la pantalla de inicio. Los links web, los diccionarios, las voces online y los chats de IA sí necesitan conexión.</es></p></div>
 </section>
 
 <!-- ============ MARKS ============ -->
@@ -718,7 +718,7 @@ https://…</es></div></div>
       <p><en>Deleted texts wait for 30 days under the list, in <b>deleted</b>, with their notes and versions. <b>restore</b> puts one back. <b>delete for good</b> removes it now, and nothing can bring it back.</en><es>Los textos borrados esperan 30 días debajo de la lista, en <b>borrados</b>, con sus notas y versiones. <b>recuperar</b> devuelve uno a la lista. <b>borrar para siempre</b> lo elimina en el momento, y ya no hay forma de recuperarlo.</es></p>
     </div>
   </div>
-  <div class="tip"><p><en><b>They live in this browser.</b> When you start your second text, Firefox may ask if Draftshell can store data: say yes, so the browser doesn't clear your texts when the disk fills up. Clearing your browsing data deletes them all the same, so save the session now and then.</en><es><b>Viven en este navegador.</b> Cuando empezás tu segundo texto, Firefox puede preguntarte si Draftshell puede guardar datos: decile que sí, así el navegador no borra tus textos cuando se llena el disco. Borrar los datos de navegación los borra igual, así que guardá la sesión cada tanto.</es></p></div>
+  <div class="tip"><p><en><b>They live in this browser.</b> When you start your second text, Firefox may ask if Draftshell can store data: say yes, so the browser doesn't clear your texts when the disk fills up. Clearing your browsing data deletes them all the same, so save the session now and then, or <a href="#sync">connect your Dropbox</a>.</en><es><b>Viven en este navegador.</b> Cuando empezás tu segundo texto, Firefox puede preguntarte si Draftshell puede guardar datos: decile que sí, así el navegador no borra tus textos cuando se llena el disco. Borrar los datos de navegación los borra igual, así que guardá la sesión cada tanto, o <a href="#sync">conectá tu Dropbox</a>.</es></p></div>
 </section>
 
 <!-- ============ FORMATTING ============ -->
@@ -928,7 +928,7 @@ https://…</es></div></div>
 
 <!-- ============ FILES ============ -->
 <section id="files">
-  <h2><en>Files and versions</en><es>Archivos y versiones</es> <small><en>export, save, open, versions</en><es>exportar, guardar, abrir, versiones</es></small></h2>
+  <h2><en>Files and versions</en><es>Archivos y versiones</es> <small><en>export, save, open, versions, Dropbox</en><es>exportar, guardar, abrir, versiones, Dropbox</es></small></h2>
   <div class="steps two">
     <div class="step">
       <div class="art">
@@ -938,6 +938,8 @@ https://…</es></div></div>
           <div class="it"><span><en>Export links</en><es>Exportar links</es></span></div>
           <hr>
           <div class="it ring cur"><span><en>Save session</en><es>Guardar sesión</es></span><small>Ctrl + S</small></div>
+          <hr>
+          <div class="it"><span><en>Connect Dropbox</en><es>Conectar Dropbox</es></span></div>
         </div>
       </div>
       <h3><span class="n">1</span><en>Export or save</en><es>Exportá o guardá</es></h3>
@@ -963,7 +965,7 @@ https://…</es></div></div>
         <p style="margin:8px 0 0;color:var(--a-dim)"><en>Folder icon, or drag the file onto the page</en><es>Ícono de carpeta, o arrastrá el archivo a la página</es></p>
       </div></div>
       <h3><span class="n">3</span><en>Open</en><es>Abrir</es></h3>
-      <p><en>Whatever you open joins <a href="#texts">my texts</a>, and the ones you had stay. A plain .txt or .md becomes a new text. A session brings back all of its texts; if you already have one of them and the two are different, the newer one stays open and the older goes to its versions. To open a file as a note, drag it onto the notes panel. Plain files can be up to 5 MB, and your old sessions still open.</en><es>Todo lo que abrís se suma a <a href="#texts">mis textos</a>, y los que tenías se quedan. Un .txt o .md común pasa a ser un texto nuevo. Una sesión trae todos sus textos; si ya tenés alguno y son distintos, queda abierto el más nuevo y el más viejo va a sus versiones. Para abrir un archivo como nota, arrastralo al panel de notas. Los archivos comunes pueden tener hasta 5 MB, y tus sesiones viejas se siguen abriendo.</es></p>
+      <p><en>Whatever you open joins <a href="#texts">my texts</a>, and the ones you had stay. A plain .txt or .md becomes a new text. A session brings back all of its texts; if you already have one of them and the two are different, the newer one stays open and the older goes to its versions. To open a file as a note, drag it onto the notes panel. Plain files can be up to 5 MB.</en><es>Todo lo que abrís se suma a <a href="#texts">mis textos</a>, y los que tenías se quedan. Un .txt o .md común pasa a ser un texto nuevo. Una sesión trae todos sus textos; si ya tenés alguno y son distintos, queda abierto el más nuevo y el más viejo va a sus versiones. Para abrir un archivo como nota, arrastralo al panel de notas. Los archivos comunes pueden tener hasta 5 MB.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="modal" style="max-width:300px">
@@ -975,10 +977,27 @@ https://…</es></div></div>
         </div>
       </div></div>
       <h3><span class="n">4</span><en>Versions</en><es>Versiones</es></h3>
-      <p><en><b>versions</b>, top right: the original (the text as it was when you last clicked spellcheck) and every saved version of the text you're in, numbered, with date, time and the reason it was saved. <b>View</b> opens it in the notes panel; <b>Restore</b> puts it in the editor, and the text you had is saved too; <b>Delete</b> removes it for good. Versions are saved when you start or finish a rewrite, restore one, replace the original, or open a session with another copy of the text. Identical texts are saved once.</en><es><b>versiones</b>, arriba a la derecha: el original (el texto como estaba la última vez que hiciste clic en ortografía) y cada versión guardada del texto que tenés abierto, numerada, con fecha, hora y el motivo por el que se guardó. <b>Ver</b> la abre en el panel de notas; <b>Restaurar</b> la pone en el editor, y el texto que tenías también se guarda; <b>Borrar</b> la elimina para siempre. Las versiones se guardan al empezar o terminar una reescritura, al restaurar una, al reemplazar el original o al abrir una sesión con otra copia del texto. Un texto idéntico se guarda una sola vez.</es></p>
+      <p><en><b>versions</b>, top right: the original (the text as it was when you last clicked spellcheck) and every saved version of the text you're in, numbered, with date, time and the reason it was saved. <b>View</b> opens it in the notes panel; <b>Restore</b> puts it in the editor, and the text you had is saved too; <b>Delete</b> removes it for good. Versions are saved when you start or finish a rewrite, restore one, replace the original, or when a session or Dropbox brings another copy of the text. Identical texts are saved once.</en><es><b>versiones</b>, arriba a la derecha: el original (el texto como estaba la última vez que hiciste clic en ortografía) y cada versión guardada del texto que tenés abierto, numerada, con fecha, hora y el motivo por el que se guardó. <b>Ver</b> la abre en el panel de notas; <b>Restaurar</b> la pone en el editor, y el texto que tenías también se guarda; <b>Borrar</b> la elimina para siempre. Las versiones se guardan al empezar o terminar una reescritura, al restaurar una, al reemplazar el original o cuando una sesión o Dropbox trae otra copia del texto. Un texto idéntico se guarda una sola vez.</es></p>
+    </div>
+    <div class="step" id="sync">
+      <div class="art"><div class="pop">
+        <div class="it"><span><en>Save session</en><es>Guardar sesión</es></span><small>Ctrl + S</small></div>
+        <hr>
+        <div class="it ring cur"><span><en>Connect Dropbox</en><es>Conectar Dropbox</es></span></div>
+      </div></div>
+      <h3><span class="n">5</span><en>Connect your Dropbox</en><es>Conectá tu Dropbox</es></h3>
+      <p><en>To have the same texts on all your devices. Floppy icon, <b>Connect Dropbox</b>: sign in on Dropbox's page and allow it. Do it once in each browser. Your texts go to your own account, and Draftshell can only open its own folder there, <b>Apps/Draftshell</b>. <b>Disconnect Dropbox</b>, in the same menu, leaves your texts where they are, in both places.</en><es>Para tener los mismos textos en todos tus dispositivos. Ícono de disquete, <b>Conectar Dropbox</b>: entrá a tu cuenta en la página de Dropbox y dale permiso. Se hace una vez en cada navegador. Tus textos van a tu propia cuenta, y Draftshell solo puede abrir su carpeta, <b>Apps/Draftshell</b>. <b>Desconectar Dropbox</b>, en el mismo menú, deja tus textos donde están, en los dos lados.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="text-align:center">
+        <div class="status" style="margin-bottom:9px;opacity:.6"><en>Syncing…</en><es>Sincronizando…</es></div>
+        <div class="status"><span class="ring"><en>Synced</en><es>Sincronizado</es></span></div>
+      </div></div>
+      <h3><span class="n">6</span><en>Change devices</en><es>Cambiá de dispositivo</es></h3>
+      <p><en>What you write goes out a few seconds after you stop. Wait for <b>Synced</b>, bottom left, and carry on from the other device: it brings in what's new when you open it or come back to it, during a pause in your typing. If you change the same text on both before they sync, the newest stays open and the other goes to its versions. Images and PDFs from your computer stay there; links work everywhere.</en><es>Lo que escribís sale unos segundos después de que parás. Esperá a que diga <b>Sincronizado</b>, abajo a la izquierda, y seguí en el otro dispositivo: trae lo nuevo cuando lo abrís o volvés a él, en una pausa de tu escritura. Si cambiás el mismo texto en los dos antes de que se sincronicen, el más nuevo queda abierto y el otro va a sus versiones. Las imágenes y los PDF de tu computadora se quedan ahí; los links funcionan en todos lados.</es></p>
     </div>
   </div>
-  <div class="tip"><p><en><b>Two computers.</b> Save the session on one and open it on the other. Do the same on the way back, and each text stays in its newest version.</en><es><b>Dos computadoras.</b> Guardá la sesión en una y abrila en la otra. Hacé lo mismo a la vuelta, y cada texto queda en su versión más nueva.</es></p><p><en><b>Two tabs.</b> If you open Draftshell in two tabs, both show the same text: what you write in one appears in the other, and changing texts in one changes both.</en><es><b>Dos pestañas.</b> Si abrís Draftshell en dos pestañas, las dos muestran el mismo texto: lo que escribís en una aparece en la otra, y si cambiás de texto en una, cambia en las dos.</es></p></div>
+  <div class="tip"><p><en><b>Two computers without Dropbox.</b> Save the session on one and open it on the other. Do the same on the way back, and each text stays in its newest version.</en><es><b>Dos computadoras sin Dropbox.</b> Guardá la sesión en una y abrila en la otra. Hacé lo mismo a la vuelta, y cada texto queda en su versión más nueva.</es></p><p><en><b>Two tabs.</b> If you open Draftshell in two tabs, both show the same text: what you write in one appears in the other, and changing texts in one changes both.</en><es><b>Dos pestañas.</b> Si abrís Draftshell en dos pestañas, las dos muestran el mismo texto: lo que escribís en una aparece en la otra, y si cambiás de texto en una, cambia en las dos.</es></p></div>
 </section>
 
 <!-- ============ SETTINGS ============ -->
@@ -1093,6 +1112,7 @@ https://…</es></div></div>
   <table>
     <tr><th><en>Problem</en><es>Problema</es></th><th><en>What to do</en><es>Qué hacer</es></th></tr>
     <tr><td><en>My text is gone</en><es>Desapareció mi texto</es></td><td><en>Look in <b>my texts</b> first, and in <b>deleted</b>, under the list. If it's in neither, remember that texts live in the browser where you wrote them. Another browser, a private window or clearing browsing data starts empty. Your last saved session has it. Save one with <kbd>Ctrl</kbd>+<kbd>S</kbd> now and then.</en><es>Buscalo primero en <b>mis textos</b>, y en <b>borrados</b>, debajo de la lista. Si no está en ninguno, acordate de que los textos viven en el navegador donde los escribiste. Otro navegador, una ventana privada o borrar los datos de navegación arrancan vacíos. Tu última sesión guardada lo tiene. Guardá una con <kbd>Ctrl</kbd>+<kbd>S</kbd> cada tanto.</es></td></tr>
+    <tr><td><en>It says “not synced”</en><es>Dice «no sincronizado»</es></td><td><en>Your text is still saved in this browser, and Draftshell tries again by itself. If it says <b>Dropbox disconnected</b>, open the floppy menu and connect again. If it says the file can't be read, delete <b>Draftshell.txt</b> from Apps/Draftshell in your Dropbox: Draftshell sends a new one.</en><es>Tu texto sigue guardado en este navegador, y Draftshell vuelve a intentarlo solo. Si dice <b>Dropbox desconectado</b>, abrí el menú del disquete y conectalo de nuevo. Si dice que no se puede leer el archivo, borrá <b>Draftshell.txt</b> de Apps/Draftshell en tu Dropbox: Draftshell manda uno nuevo.</es></td></tr>
     <tr><td><en>Two unrelated words in one family</en><es>Dos palabras sin relación en una familia</es></td><td><en>The root rules joined them. Check the forms listed in the map.</en><es>Las reglas de raíz las juntaron. Mirá las formas que lista el mapa.</es></td></tr>
     <tr><td><en>I went back to the wrong text</en><es>Volví al texto equivocado</es></td><td><en>Click <b>Undo</b> in the message at the bottom. Later, open <b>versions</b>: the text you left is there, ready to restore.</en><es>Hacé clic en <b>Deshacer</b> en el mensaje de abajo. Más tarde, abrí <b>versiones</b>: el texto que dejaste está ahí, listo para restaurar.</es></td></tr>
     <tr><td><en>My notes are gone</en><es>Desaparecieron mis notas</es></td><td><en>Each text shows its own notes: open the text where you wrote them, and pin the ones you want everywhere. If the browser runs out of room for them, a message says so and offers to save the session. Your last session has them too.</en><es>Cada texto muestra sus propias notas: abrí el texto donde las escribiste, y fijá las que quieras ver en todos. Si el navegador se queda sin lugar para ellas, un mensaje lo avisa y te ofrece guardar la sesión. Tu última sesión también las tiene.</es></td></tr>
@@ -1119,13 +1139,13 @@ https://…</es></div></div>
     var L = pick === 'auto' ? dev() : pick;
     r.dataset.lang = L; r.lang = L;
     document.querySelectorAll('#langSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === pick); });
-    try { localStorage.setItem('proofrender-ref-lang', pick); } catch(e){}
+    try { localStorage.setItem('draftshell-ref-lang', pick); } catch(e){}
   }
   document.querySelectorAll('#langSeg button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.l); }; });
   setLang(r.dataset.pick || 'auto');
   document.getElementById('themeBtn').onclick = function(){
     var t = r.dataset.theme === 'dark' ? 'light' : 'dark'; r.dataset.theme = t;
-    try { localStorage.setItem('proofrender-ref-theme', t); } catch(e){}
+    try { localStorage.setItem('draftshell-ref-theme', t); } catch(e){}
   };
   // the drop in "Notes and references": theme colours, inverted, original, in the editor's order
   var sk = document.getElementById('skin');

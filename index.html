@@ -524,6 +524,8 @@ body.dragging .mf{pointer-events:none}
   <button class="item" data-dl="links"><span data-t="dlLinks"></span></button>
   <hr>
   <button class="item" data-dl="session"><span data-t="dlAll"></span><small data-k="S"></small></button>
+  <hr id="dbxHr">
+  <button class="item" id="dbxBtn"></button>
 </div>
 
 <div class="pop" id="setPop" style="min-width:min(280px,calc(100vw - 16px))">
@@ -673,7 +675,7 @@ const T = {
   textDeleted:'Text deleted: {0}', textGone:'That text is no longer in this browser', noRoom:'This browser couldn’t save it. Nothing has changed: save the session to a file.', openedText:'Opened: {0}', already:'It was already in my texts: {0}',
   sNew:'Added: {0}', sUpd:'Updated: {0}', sOld:'Older copies, now in versions: {0}', sSame:'Nothing new in that file: you already had it all', partSave:'Couldn’t read your other texts. The file only has the current one',
   tPin:'Pin: show this note in every text', tUnpin:'Pinned: it shows in every text. Click to keep it only in this one', pinned:'This note now shows in every text', unpinned:'This note is now only in this text', gPins:'In every text', toNoteB:'To note',
-  rFile:'the other copy, when a session was opened', rNote:'note: {0}', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
+  rFile:'the other copy, when a session was opened', rSync:'the other copy, when syncing', rNote:'note: {0}', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
   versions:'versions', tVers:'Original, earlier versions and discarded texts',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
@@ -687,7 +689,8 @@ const T = {
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced', rTab:'written in another tab',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
-  dlAll:'Save session', dlText:'Export as .txt', dlWord:'Export as .docx', dlLinks:'Export links',
+  dlAll:'Save session', dbxOn:'Connect Dropbox', dbxOff:'Disconnect Dropbox', dbxAgain:'Connect Dropbox again', syOk:'Synced', syBusy:'Syncing…', syOff:'No connection: not synced', syAuth:'Dropbox disconnected', syFull:'Dropbox is full: not synced', syBad:'Not synced: the file in Dropbox can’t be read', syErr:'Dropbox isn’t answering: not synced',
+  dbxHi:'Connected. Your texts are also in your Dropbox, in the Draftshell folder', dbxBye:'Disconnected. Your texts stay here and in Dropbox', dbxNo:'Dropbox wasn’t connected', dbxLost:'Dropbox was disconnected. Your texts are still here', dbxFull:'There’s no room left in your Dropbox. Your texts are still saved in this browser', dbxBad:'The Draftshell file in your Dropbox can’t be read. Delete it there and Draftshell sends a new one', syClash:'“{0}” was changed on two devices. The other copy is in versions', syGone:'“{0}” was deleted on another device', syWarn:'Draftshell keeps this file in sync. Changes made here by hand are lost.', dlText:'Export as .txt', dlWord:'Export as .docx', dlLinks:'Export links',
   fWarn:'Draftshell needs everything below this line. Please don’t change it.', listTop:'one link per line; what comes before the link is its title',
   listTitle:'A list of links', listHas:'“{0}” has {1} links.', listHas1:'“{0}” has 1 link.', listDup:'{0} of them are already in the panel.', listDup1:'One of them is already in the panel.', listDupAll:'All of them are already in the panel.',
   listAsk:'Add each one as a separate reference, or open the file as a text?', listText:'Open as text', listAdd:'Add {0} links', listAdd1:'Add 1 link', listDoneN:'{0} links added', listDone1:'1 link added',
@@ -749,7 +752,7 @@ const T = {
   textDeleted:'Texto borrado: {0}', textGone:'Ese texto ya no está en este navegador', noRoom:'Este navegador no pudo guardarlo. No cambió nada: guardá la sesión en un archivo.', openedText:'Abierto: {0}', already:'Ya estaba en mis textos: {0}',
   sNew:'Agregados: {0}', sUpd:'Actualizados: {0}', sOld:'Copias más viejas, ahora en versiones: {0}', sSame:'No hay nada nuevo en ese archivo: ya tenías todo', partSave:'No pude leer tus otros textos. El archivo solo tiene el actual',
   tPin:'Fijar: mostrar esta nota en todos los textos', tUnpin:'Fijada: se ve en todos los textos. Clic para dejarla solo en este', pinned:'Esta nota ahora se ve en todos los textos', unpinned:'Esta nota ahora está solo en este texto', gPins:'En todos los textos', toNoteB:'A nota',
-  rFile:'la otra copia, al abrir una sesión', rNote:'nota: {0}', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
+  rFile:'la otra copia, al abrir una sesión', rSync:'la otra copia, al sincronizar', rNote:'nota: {0}', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
   versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
@@ -763,7 +766,8 @@ const T = {
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado', rTab:'escrito en otra pestaña',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
-  dlAll:'Guardar sesión', dlText:'Exportar como .txt', dlWord:'Exportar como .docx', dlLinks:'Exportar links',
+  dlAll:'Guardar sesión', dbxOn:'Conectar Dropbox', dbxOff:'Desconectar Dropbox', dbxAgain:'Volver a conectar Dropbox', syOk:'Sincronizado', syBusy:'Sincronizando…', syOff:'Sin conexión: no sincronizado', syAuth:'Dropbox desconectado', syFull:'Dropbox está lleno: no sincronizado', syBad:'No sincronizado: no se puede leer el archivo de Dropbox', syErr:'Dropbox no responde: no sincronizado',
+  dbxHi:'Conectado. Tus textos también están en tu Dropbox, en la carpeta Draftshell', dbxBye:'Desconectado. Tus textos quedan acá y en Dropbox', dbxNo:'Dropbox no se conectó', dbxLost:'Dropbox se desconectó. Tus textos siguen acá', dbxFull:'No queda lugar en tu Dropbox. Tus textos siguen guardados en este navegador', dbxBad:'No se puede leer el archivo de Draftshell en tu Dropbox. Borralo ahí y Draftshell manda uno nuevo', syClash:'«{0}» cambió en dos dispositivos. La otra copia está en versiones', syGone:'«{0}» se borró en otro dispositivo', syWarn:'Draftshell sincroniza este archivo. Los cambios hechos a mano acá se pierden.', dlText:'Exportar como .txt', dlWord:'Exportar como .docx', dlLinks:'Exportar links',
   fWarn:'Draftshell necesita todo lo que sigue. Por favor, no lo cambies.', listTop:'un link por línea; lo que va antes del link es su título',
   listTitle:'Una lista de links', listHas:'«{0}» tiene {1} links.', listHas1:'«{0}» tiene 1 link.', listDup:'{0} ya están en el panel.', listDup1:'Uno ya está en el panel.', listDupAll:'Todos ya están en el panel.',
   listAsk:'¿Agregás cada uno como una referencia o abrís el archivo como texto?', listText:'Abrir como texto', listAdd:'Agregar {0} links', listAdd1:'Agregar 1 link', listDoneN:'{0} links agregados', listDone1:'1 link agregado',
@@ -838,13 +842,13 @@ let uid = 1;
 let rwShown = false;   // the rewrite button, once shown, stays until the editor is empty
 
 /* ---------- storage ---------- */
-const LS = 'proofrender:v1';
+const LS = 'draftshell';
 /* localStorage holds about 5 million characters, shared by every page of the site. When everything doesn't fit there,
    the bulky part (notes, versions, original, text before a rewrite) stays only in IndexedDB.
    The text you are writing always stays in localStorage.
    Every text has its record in IndexedDB, 't:' + its id, with all that belongs to it. The open one is copied there a moment after each
    save, and the others live only there. The pinned notes belong to no text and have a record of their own */
-const BULK = '!bulk', PINS = '!pins', TX = 't:';   // BULK: from before there were several texts, only read
+const PINS = '!pins', TX = 't:';
 let ready = false;       // nothing is saved until the saved work has been read
 let bulkIn = null;       // {id, s}: the text whose bulky part IndexedDB has, and that part as it is there
 let idbT = 0, lastDoc = '', moving = false;   // moving: changing from one text to another
@@ -875,7 +879,7 @@ window.addEventListener('focus', checkTabs); window.addEventListener('pageshow',
 /* leaving the page: save the last keys typed */
 const flush = () => { if (dirty) persist(); if (ready && !moving && idbT) putDoc().catch(() => {}); };
 window.addEventListener('pagehide', flush);
-document.addEventListener('visibilitychange', () => document.hidden ? flush() : checkTabs());
+document.addEventListener('visibilitychange', () => { if (document.hidden){ flush(); syncOut(); } else checkTabs(); });
 /* both tabs changed at once: the other tab's text becomes a version, and its notes and versions join these */
 function keepOther(){
   try {
@@ -902,7 +906,7 @@ function persist(){
   if (!ready) return;
   if (lsRev() !== rev) keepOther();
   dirty = false;
-  touch(); save(); markRev();
+  touch(); save(); markRev(); syncSoon();
 }
 
 /* ---------- the texts ---------- */
@@ -1022,7 +1026,7 @@ const bringBack = (id, open) => move(async () => {
 });
 const deleteForGood = id => move(async () => {
   const x = state.texts.find(o => o.id === id);
-  await dbDo('readwrite', s => s.delete(TX + id)); undoDel = undoDel.filter(o => o.id !== id);
+  await dbDo('readwrite', s => s.delete(TX + id)); await syncDead([id]); undoDel = undoDel.filter(o => o.id !== id);
   state.texts = state.texts.filter(o => o.id !== id); render(); persist();
   if (x) toast(t('textForGood', short(labelT(x), 30)));
 });
@@ -1030,6 +1034,7 @@ const deleteForGood = id => move(async () => {
 async function dropGone(){
   const old = x => x && x.gone && Date.now() - Date.parse(x.gone) > KEEP_GONE, l = [];
   for (const x of state.texts.filter(old)) if (x.id !== state.id && old(await getRec(x.id))){ await dbDo('readwrite', s => s.delete(TX + x.id)); l.push(x.id); }
+  if (l.length) await syncDead(l);
   if (l.length && !moving){ state.texts = state.texts.filter(x => !l.includes(x.id)); render(); persist(); }
 }
 /* the question before deleting. Deleting for good always asks */
@@ -1066,7 +1071,7 @@ async function otherDocs(all){
   return out.sort((a, b) => !!a.gone - !!b.gone);
 }
 function save(){
-  const { refs, history, original, rewrite, ...rest } = state, core = { text: ta.value, ...rest, langV2: true };
+  const { refs, history, original, rewrite, ...rest } = state, core = { text: ta.value, ...rest };
   if (bulkStuck){ putLS({ ...core, big: true }); setStatus(t('refsUnsaved')); return; }   // the notes couldn't be read: leave their copy alone
   const bulk = JSON.stringify({ refs, history, original, rewrite });
   if (putLS(JSON.stringify(core).slice(0, -1) + ',' + bulk.slice(1))){
@@ -1097,28 +1102,24 @@ async function restore(){
     const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
     take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt','voices','rate']);
-    if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
       ta.readOnly = true; applyTheme(); showPlain(bd, ta.value);
       const get = async () => {
-        const v = d.id ? await dbDo('readonly', x => x.get(TX + d.id)) : undefined;
-        if (!v) return dbDo('readonly', x => x.get(BULK)).then(b => b && JSON.parse(b.json));
+        const v = await dbDo('readonly', x => x.get(TX + d.id)); if (!v) return;
         const p = await dbDo('readonly', x => x.get(PINS)), { refs, history, original, rewrite } = JSON.parse(v.json);
         return { refs: joinRefs(p ? JSON.parse(p.json) : [], refs || []), history, original, rewrite };
       };
       try {
         const v = await get().catch(() => new Promise(ok => setTimeout(ok, 400)).then(() => { dbP = null; return get(); }));
-        if (v){ Object.assign(d, v); if (d.id) bulkIn = { id: d.id, s: '' }; }
+        if (v){ Object.assign(d, v); bulkIn = { id: d.id, s: '' }; }
       } catch(e){ bulkStuck = true; }
       ta.readOnly = false;
     }
     take(['original','history','rewrite','refs']);
-    oneText = !d.id;
   } catch(e){}
   cleanState(); lastDoc = docKey();
 }
-let oneText = false;   // what was saved comes from before there were several texts
 /* whatever comes from the browser or a session file is checked before it is used */
 const SEVS = ['error','punct','style'];
 const asStr = (x, d = '') => typeof x === 'string' ? x : d;
@@ -2370,6 +2371,7 @@ function caretInfo(){
   if (k){ const occ = famOcc(k); const lab = labelOf(occ); bits.push(t('famStatus', lab[0][0], lab.length > 1 ? t('family') : '', occ.length, occ.filter(o => o.close).length)); }
   const Ls = sentRanges.find(r => r.start <= p && r.end >= p);
   if (Ls) bits.push(`${L() === 'es' ? 'oración' : 'sentence'}: ${Ls.words} ${t('words')}`);
+  const w = syncWord(); if (w) bits.unshift(...(statusBase === t('refsUnsaved') ? [statusBase, w] : [w]));
   $('#status').textContent = bits.length ? bits.join('  ·  ') : (statusBase || t('unsaved'));
 }
 
@@ -3233,7 +3235,7 @@ let themeV = null, frameN = 0, srcFor = null, reading = null;
 
 /* the browser copy */
 let dbP = null;
-const db = () => dbP || (dbP = new Promise((ok, no) => { const q = indexedDB.open('draftshell', 1);
+const db = () => dbP || (dbP = new Promise((ok, no) => { const q = indexedDB.open('draftshell-texts', 1);
   q.onupgradeneeded = () => q.result.createObjectStore('files'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }));
 const dbDo = (mode, fn) => db().then(d => new Promise((ok, no) => { const tx = d.transaction('files', mode), q = fn(tx.objectStore('files'));
   tx.oncomplete = () => ok(q && q.result); tx.onerror = tx.onabort = () => no(tx.error); }));
@@ -3244,11 +3246,10 @@ async function dbTidy(){
   try {
     await dropGone();
     const old = Date.now() - 183 * 864e5, cand = [];
-    await dbDo('readonly', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (!String(c.key).startsWith(TX) && c.key !== PINS && !(c.value.at > old)) cand.push(c.key); c.continue(); }; return null; });
+    await dbDo('readonly', s => { const q = s.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (!/^(t:|!)/.test(c.key) && !(c.value.at > old)) cand.push(c.key); c.continue(); }; return null; });
     if (!cand.length) return;
-    // the files of every text are in use, not only those of the open one. The old single copy goes once the text has its own record
+    // the files of every text are in use, not only those of the open one
     const keep = new Set([...state.refs, ...(await otherDocs(true)).flatMap(d => d.refs || [])].flatMap(r => [r.id, 'r:' + r.id]));
-    if (!await getRec(state.id)) keep.add(BULK);
     await dbDo('readwrite', s => { cand.forEach(k => { if (!keep.has(k)) s.delete(k); }); return null; });
   } catch(e){}
 }
@@ -4080,7 +4081,7 @@ function togglePop(id, btn){
   p.style.display = 'block';
   if (btn){ const r = btn.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(r.left, window.innerWidth - p.offsetWidth - 8)) + 'px'; }
 }
-$('#saveBtn').onclick = e => { e.stopPropagation(); $('#savePop [data-dl=links]').style.display = linkRefs().length ? '' : 'none';
+$('#saveBtn').onclick = e => { e.stopPropagation(); $('#savePop [data-dl=links]').style.display = linkRefs().length ? '' : 'none'; dbxMenu();
   $$('#savePop [data-k]').forEach(x => x.textContent = (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + ' + x.dataset.k); togglePop('#savePop', e.currentTarget); };
 $('#setBtn').onclick = e => { e.stopPropagation(); syncSettings(); togglePop('#setPop', e.currentTarget); };
 $$('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
@@ -4206,6 +4207,13 @@ function download(kind){
 const fileRef = ({ id, name, text, locked, media, url, file, skin, reader, fresh, at }) => media
   ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined, fresh: fresh || undefined, at } : { id, name, text, locked: locked !== false, at };
 /* the session: first the texts, for people, then everything as data. With several texts, each one has a line over it with its title */
+const sessDoc = d => ({ id: d.id, name: d.name, at: d.at, text: d.text, suggestions: stripAI(d.ai), ignored: d.ignored,
+  original: d.original, textLang: d.textLang, history: d.history, vn: d.vn, refs: (d.refs || []).map(fileRef), rewrite: d.rewrite ? { before: d.rewrite.before, at: d.rewrite.at, ai: stripAI(d.rewrite.ai) } : null, ...(d.gone ? { gone: d.gone } : {}) });
+function sessionText(docs, more = {}, warn = 'fWarn'){
+  const many = docs.length > 1, texts = docs.map((d, i) => ({ ...sessDoc(d), head: many ? `===== ${i + 1} · ${labelT(entryOf(d))} =====` : undefined }));
+  const data = { app: 'Draftshell', version: 2, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pinAt: state.pinAt || undefined, pins: pins().map(fileRef), texts, ...more };
+  return texts.map(d => (many ? d.head + '\n\n' : '') + d.text).join('\n\n\n\n') + '\n\n\n\n<!-- draftshell\n=== ' + t(warn) + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n';
+}
 async function saveSession(){
   if (dirty) persist();
   const cur = docNow(), order = listed().map(x => x.id); let docs = [], part = false;
@@ -4213,22 +4221,19 @@ async function saveSession(){
   if (!isBlank(cur)) docs.push(cur);
   if (!docs.length && !pins().length){ toast(t('needText')); return; }
   docs.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-  const many = docs.length > 1, texts = docs.map((d, i) => ({ id: d.id, name: d.name, at: d.at, head: many ? `===== ${i + 1} · ${labelT(entryOf(d))} =====` : undefined, text: d.text, suggestions: stripAI(d.ai), ignored: d.ignored,
-    original: d.original, textLang: d.textLang, history: d.history, vn: d.vn, refs: (d.refs || []).map(fileRef), rewrite: d.rewrite ? { before: d.rewrite.before, at: d.rewrite.at, ai: stripAI(d.rewrite.ai) } : null }));
-  const data = { app: 'Draftshell', version: 2, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pinAt: state.pinAt || undefined, pins: pins().map(fileRef), texts };
-  giveFile(texts.map(d => (many ? d.head + '\n\n' : '') + d.text).join('\n\n\n\n') + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n', `Draftshell ${stamp()}.txt`);
+  giveFile(sessionText(docs), `Draftshell ${stamp()}.txt`);
   if (part) toast(t('partSave'));
 }
 $$('[data-dl]').forEach(b => b.onclick = () => download(b.dataset.dl));
 $('#openBtn').onclick = () => $('#fileIn').click();
 $('#fileIn').onchange = e => { const l = [...e.target.files]; e.target.value = ''; loadFiles(l); };
 async function loadFiles(l){ for (const f of l) await loadFile(f); }
-/* the session data at the end of a .md: only the last marker counts, so the text itself may mention it */
+/* the session data at the end of a file: only the last marker counts, so the text itself may mention it */
 function splitSession(text){
-  const re = /<!--\s*(?:proofrender|draftshell)\b/g; let m, last = null;
+  const re = /<!--\s*draftshell\b/g; let m, last = null;
   while ((m = re.exec(text)) !== null) last = m;
   if (!last) return null;
-  const mm = text.slice(last.index).match(/^<!--\s*(?:proofrender|draftshell)\s*([\s\S]*?)-->\s*$/);
+  const mm = text.slice(last.index).match(/^<!--\s*draftshell\s*([\s\S]*?)-->\s*$/);
   if (!mm) return null;
   let s = last.index; while (s > 0 && text[s - 1] === '\n') s--;
   return { body: text.slice(0, s), json: mm[1].slice(Math.max(0, mm[1].indexOf('{'))) };   // a line for people comes before the data
@@ -4245,7 +4250,7 @@ async function loadFile(f){
   let d = null;
   if (sess){
     text = sess.body;   // the session data never goes into the editor, even when it can't be read
-    try { d = JSON.parse(sess.json); if (!d || typeof d !== 'object' || Array.isArray(d)) d = null; } catch(e){}
+    try { d = JSON.parse(sess.json); if (!d || !Array.isArray(d.texts)) d = null; } catch(e){ d = null; }
   }
   if (!isBlank(docNow())) keepStorage();
   return move(() => d ? openSession(d, text, f) : openPlain(text, f, !!sess));
@@ -4291,13 +4296,13 @@ function orderLike(A, B){
   return A.map(x => at.has(x.id) ? l[i++] : x);
 }
 /* w keeps its place; everything only l has goes to its versions. Returns how many versions that made */
-function joinDocs(w, l){
+function joinDocs(w, l, why = 'rFile'){
   let n = 0;
   const keep = (text, reason, at, name) => { if (!text || !text.trim() || text === w.text || w.history.some(h => h.text === text)) return; n++; w.vn++; w.history.push({ id: w.vn, v: w.vn, at: at || new Date().toISOString(), reason, text, ...(reason === 'rNote' ? { name: name || '' } : {}) }); };
   l.history.forEach(h => keep(h.text, h.reason, h.at, h.name));
   if (l.original !== null && l.original !== w.original) keep(l.original, 'rOrig', l.at);
   if (l.rewrite && (!w.rewrite || l.rewrite.before !== w.rewrite.before)) keep(l.rewrite.before, 'rBefore', l.rewrite.at);
-  keep(l.text, 'rFile', l.at); joinNotes(w.refs, l.refs, keep);
+  keep(l.text, why, l.at); joinNotes(w.refs, l.refs, keep);
   return n;
 }
 /* two copies with the same words: the title, the suggestions and the order of the notes of l, when it's the newer one, go to w */
@@ -4311,9 +4316,8 @@ function joinSame(w, l){
 }
 /* the texts of a session join the ones here. For a text that is in both places, the newer copy stays open and the other goes to its versions */
 async function openSession(d, body, f){
-  const v1 = !Array.isArray(d.texts);
-  const inc = (v1 ? [{ ...d, id: '', name: '', at: d.saved, text: body }] : d.texts.filter(x => x && typeof x.text === 'string')).map(x => ({ ...x, ai: x.suggestions }));
-  const hand = v1 ? null : bodiesOf(inc, body);
+  const inc = d.texts.filter(x => x && typeof x.text === 'string').map(x => ({ ...x, ai: x.suggestions }));
+  const hand = bodiesOf(inc, body);
   if (hand) hand.forEach((x, i) => { if (x !== null){ inc[i].text = x; inc[i].at = new Date(f.lastModified || Date.now()).toISOString(); } });
   inc.forEach(x => { for (const k of ['gone', 'suggestions', 'head', 'app', 'version', 'saved', 'lang', 'longN', 'repN', 'show', 'pins', 'pinAt', 'open']) delete x[k]; x.original = x.original ?? null; const had = !!x.id; cleanDoc(x); x.side = x.rewrite ? { kind: 'before' } : null; x.own = had; });
   const P = cleanDoc({ refs: Array.isArray(d.pins) ? d.pins.map(r => ({ ...r, pin: true })) : [] }).refs;
@@ -4380,14 +4384,284 @@ window.addEventListener('drop', e => {
   } else loadFiles(fs);
 });
 
+/* ---------- Dropbox ----------
+   Each person connects their own Dropbox. Draftshell can only touch its own folder there, and keeps one session file in it.
+   The browser's copy is still the main one: Dropbox only carries it from one device to another.
+   The record '!dbx' has the key Dropbox gave to this browser and, for each text and pinned note, how both copies were the last time they
+   matched (base). With that it's clear which side changed. Only when both did are the two copies joined, and nothing written is lost */
+const DBX = '!dbx', DBX_GO = '!dbxgo', DBX_KEY = 'rrk2s92z7qp2qrm', DBX_HOME = 'https://jeronimovis.github.io/draftshell/', DBX_FILE = '/Draftshell.txt';
+const dbxHere = location.href.split(/[?#]/)[0].replace(/index\.html$/, '') === DBX_HOME;
+let dbx = false, sySt = 'syOk', syBusy = false, syAgain = 0, syT = 0, syFrom = 0, syRetry = 0, syLook = 0, syTold = '';   // dbx: this browser is connected
+let syN = 0, sySent = 0;     // saves so far, and the last one that is known to be in Dropbox
+let syLast = null;           // {rev, json}: the file as it is in Dropbox
+let lastKey = 0;
+['keydown', 'input', 'pointerdown'].forEach(k => document.addEventListener(k, () => lastKey = Date.now(), true));
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+const syncWord = () => !dbx ? '' : t(sySt === 'syOk' && (dirty || syN !== sySent) ? 'syBusy' : sySt);
+const setSync = s => { sySt = s; caretInfo(); };
+/* the record is read and changed in one go, so two tabs don't undo each other. fn: null deletes it, undefined leaves it */
+const dbxEdit = fn => db().then(d => new Promise((ok, no) => {
+  const tx = d.transaction('files', 'readwrite'), s = tx.objectStore('files'), q = s.get(DBX); let v;
+  q.onsuccess = () => { v = fn(q.result); if (v === null) s.delete(DBX); else if (v) s.put(v, DBX); };
+  tx.oncomplete = () => ok(v); tx.onerror = tx.onabort = () => no(tx.error);
+}));
+/* a short mark of what something contains, to see whether it changed. The date doesn't count */
+function fp(x){
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < x.length; i++){ const c = x.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (b >>> 0).toString(36) + (a >>> 0).toString(36) + x.length.toString(36);
+}
+const sig = x => { const { at, head, ...d } = x; return fp(JSON.stringify(d)); };
+
+/* connecting: Dropbox asks on its own page and comes back here with a code, which is changed for a key (OAuth with PKCE) */
+const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const rnd = n => b64(crypto.getRandomValues(new Uint8Array(n)));
+class SyncError extends Error { constructor(k){ super(k); this.k = k; } }
+async function dbxConnect(){
+  if (dirty) persist();
+  const verifier = rnd(48), st = rnd(18);
+  try {
+    if (!bulkStuck) await putDoc();
+    await dbDo('readwrite', s => s.put({ verifier, st, at: Date.now() }, DBX_GO));
+    const c = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
+    location.href = 'https://www.dropbox.com/oauth2/authorize?' + new URLSearchParams({ client_id: DBX_KEY, response_type: 'code', token_access_type: 'offline', code_challenge: c, code_challenge_method: 'S256', redirect_uri: DBX_HOME, state: st });
+  } catch(e){ toast(t('dbxNo')); }
+}
+async function dbxToken(form){
+  let r; try { r = await fetch('https://api.dropboxapi.com/oauth2/token', { method: 'POST', body: new URLSearchParams({ client_id: DBX_KEY, ...form }) }); } catch(e){ throw new SyncError('syOff'); }
+  if (r.status === 400 || r.status === 401) throw new SyncError('syAuth');
+  if (!r.ok) throw new SyncError('syErr');
+  const d = await r.json(); return { tok: d.access_token, exp: Date.now() + (d.expires_in - 300) * 1000, ...(d.refresh_token ? { key: d.refresh_token } : {}) };
+}
+async function dbxStart(){
+  const q = new URLSearchParams(location.search), back = q.has('state') && (q.has('code') || q.has('error'));
+  if (back) history.replaceState(null, '', location.pathname);
+  let hi = false;
+  if (back && dbxHere) try {
+    const go = await dbDo('readonly', s => s.get(DBX_GO)); await dbDo('readwrite', s => s.delete(DBX_GO));
+    if (!go || go.st !== q.get('state') || !q.get('code')) throw 0;
+    const k = await dbxToken({ grant_type: 'authorization_code', code: q.get('code'), code_verifier: go.verifier, redirect_uri: DBX_HOME });
+    await dbxEdit(v => ({ rev: '', base: {}, pins: {}, dead: {}, ...v, ...k })); hi = true; keepStorage();
+  } catch(e){ toast(t('dbxNo')); }
+  dbx = !!await dbGet(DBX); if (!dbx) return;
+  if (hi) syTold = 'hi';
+  setSync('syBusy');
+  sync(true);
+}
+async function dbxLeave(){
+  const k = dbxTok; await dbxEdit(() => null).catch(() => {}); dbx = false; dbxTok = null; syLast = null; clearTimeout(syT); clearTimeout(syRetry); if (!bulkStuck) persist(); toast(t('dbxBye'));
+  if (k) fetch('https://api.dropboxapi.com/2/auth/token/revoke', { method: 'POST', headers: { Authorization: 'Bearer ' + k } }).catch(() => {});
+}
+function dbxMenu(){
+  $('#dbxHr').style.display = $('#dbxBtn').style.display = dbxHere || dbx ? '' : 'none';
+  $('#dbxBtn').textContent = t(!dbx ? 'dbxOn' : sySt === 'syAuth' ? 'dbxAgain' : 'dbxOff');
+}
+$('#dbxBtn').onclick = () => { closeAll(); !dbx || sySt === 'syAuth' ? dbxConnect() : dbxLeave(); };
+
+/* talking to Dropbox. An answer with .no is a "no" that whoever asked knows how to handle */
+let dbxTok = null;
+async function dbxCall(host, path, arg, body, again){
+  if (navigator.onLine === false) throw new SyncError('syOff');
+  let c = await dbDo('readonly', s => s.get(DBX)); if (!c) throw new SyncError('gone');
+  if (again || !(c.exp > Date.now())){
+    const k = await dbxToken({ grant_type: 'refresh_token', refresh_token: c.key });
+    c = await dbxEdit(v => v && { ...v, ...k }); if (!c) throw new SyncError('gone');
+  }
+  dbxTok = c.tok;
+  const api = host === 'api', off = new AbortController(), tm = setTimeout(() => off.abort(), 90000);
+  try {
+    const r = await fetch(`https://${host}.dropboxapi.com/2/files/${path}`, { method: 'POST', signal: off.signal, body: api ? JSON.stringify(arg) : body, keepalive: document.hidden && !!body && body.size < 60000,
+      headers: { Authorization: 'Bearer ' + c.tok, ...(api ? { 'Content-Type': 'application/json' } : { 'Dropbox-API-Arg': JSON.stringify(arg) }), ...(body ? { 'Content-Type': 'application/octet-stream' } : {}) } });
+    if (r.status === 401){ if (again) throw new SyncError('syAuth'); clearTimeout(tm); return dbxCall(host, path, arg, body, true); }
+    if (r.status === 409) return { no: (await r.json().catch(() => ({}))).error_summary || '' };
+    if (!r.ok) throw new SyncError('syErr');
+    return path === 'download' ? { text: await r.text(), head: r.headers.get('Dropbox-API-Result') } : await r.json();
+  } catch(e){ throw e instanceof SyncError ? e : new SyncError('syOff'); }
+  finally { clearTimeout(tm); }
+}
+/* the file's mark of version, or null when there's no file */
+async function dbxRev(){ const r = await dbxCall('api', 'get_metadata', { path: DBX_FILE }); if (r.no === undefined) return r.rev; if (/not_found/.test(r.no)) return null; throw new SyncError('syErr'); }
+async function dbxGet(rev){
+  const r = await dbxCall('content', 'download', { path: DBX_FILE }); if (r.no !== undefined) throw new SyncError('syErr');
+  try { rev = JSON.parse(r.head).rev || rev; } catch(e){}
+  try { const json = splitSession(r.text).json, d = JSON.parse(json); if (!Array.isArray(d.texts)) throw 0; return syLast = { rev, json }; } catch(e){ throw new SyncError('syBad'); }
+}
+const syncData = () => { const d = JSON.parse(syLast.json); return { ...d, docs: [...d.texts, ...(Array.isArray(d.deleted) ? d.deleted : [])].filter(x => x && typeof x.text === 'string' && typeof x.id === 'string' && x.id).map(({ head, ...x }) => x), dead: d.dead && typeof d.dead === 'object' ? d.dead : {} }; };
+
+/* every text of this browser, as it is now. The open one only when it has something */
+async function syncHere(){
+  for (;;){
+    while (moving || !ready) await wait(50);
+    if (dirty) persist(); else if (lsRev() !== rev){ await adopt(); continue; }
+    const n = syN, id = state.id, cur = JSON.parse(JSON.stringify(docNow())), P = JSON.parse(JSON.stringify(pins())), l = await otherDocs(true);
+    if (moving || id !== state.id) continue;
+    if (!isBlank(cur)) l.unshift(cur);
+    return { n, open: id, docs: new Map(l.map(d => [d.id, d])), pins: P };
+  }
+}
+/* what comes from Dropbox, checked like everything that comes from outside */
+function syncDoc(x){
+  const d = cleanDoc({ ...x, ai: x.suggestions, original: x.original ?? null }), gone = asStr(x.gone); delete d.suggestions; delete d.gone; if (gone) d.gone = gone;
+  d.ai = stripAI(d.ai); if (d.rewrite) d.rewrite.ai = stripAI(d.rewrite.ai); d.side = d.rewrite ? { kind: 'before' } : null; return d;
+}
+/* a text changed on both sides. If only one side touched the words, those are the ones; otherwise the newer ones, and the others go to versions */
+function syncJoin(h, x, b){
+  const mine = !b || fp(h.text) !== b.t, its = !b || fp(x.text) !== b.t, at = x.at > h.at ? x.at : h.at, same = h.text === x.text;
+  const [w, l] = !h.gone !== !x.gone ? (h.gone ? [x, h] : [h, x]) : mine !== its ? (mine ? [h, x] : [x, h]) : x.at > h.at ? [x, h] : [h, x];
+  const name = b ? (h.name !== b.n ? h.name : x.name) : w.name || l.name, gone = h.gone && x.gone;
+  if (b && fp(l.text) === b.t) l.text = w.text;   // the words from before: nothing to keep
+  const clash = l.text !== w.text && !!l.text.trim() && !!w.text.trim();
+  joinDocs(w, l, 'rSync'); if (same) joinSame(w, l);
+  w.name = name; w.at = at; if (!gone) delete w.gone;
+  return [w, clash];
+}
+/* the file in Dropbox is newer: bring in what changed there. It waits for a pause in the typing */
+async function syncTake(c){
+  const calm = () => document.hidden || (!dirty && Date.now() - lastKey > 2500 && !saying && !renaming && !$$('.modal').some(m => getComputedStyle(m).display !== 'none'));
+  let H; do { while (!calm()) await wait(300); H = await syncHere(); } while (!calm() || moving || syN !== H.n || state.id !== H.open);
+  moving = true; ta.readOnly = $('#sta').readOnly = true;
+  const say = [];
+  try {
+    const R = syncData(), first = !c.rev, base = { ...c.base }, bp = { ...c.pins }, dead = { ...c.dead }, put = [], drop = []; let open = null, shut = false;
+    const mark = (r, l, x) => ({ l, r, t: fp(x.text), n: x.name });
+    const take = (d, r, x, changed) => { put.push(d); base[d.id] = mark(r, changed ? '' : sig(sessDoc(d)), x); delete dead[d.id]; if (d.id === H.open){ if (d.gone) shut = true; else open = d; } };
+    for (const x of R.docs){
+      const r = sig(x), b = base[x.id], h = H.docs.get(x.id), l = h && sig(sessDoc(h));
+      if (!h ? b && b.r === r : l !== r && b && b.r === r) continue;   // only this side changed: it goes out next
+      if (l === r){ base[x.id] = mark(r, l, x); continue; }
+      const d = syncDoc(x);
+      if (!h) take(d, r, x);
+      else if (b && b.l === l){
+        const older = d.at < h.at && d.text !== h.text && joinDocs(d, h, 'rSync') > 0;   // an older file was put back in Dropbox: keep what was here
+        if (d.gone && !h.gone && d.id === H.open) say.push(['syGone', d]);
+        take(d, r, x, older);
+      } else { const [w, clash] = syncJoin(h, d, b); if (clash) say.push(['syClash', w]); take(w, r, x, true); }
+    }
+    const there = new Set(R.docs.map(x => x.id));
+    Object.keys(base).forEach(id => {
+      if (there.has(id)) return;
+      const h = H.docs.get(id);
+      if (h && R.dead[id] && base[id].l === sig(sessDoc(h))){ drop.push(id); if (id === H.open){ shut = true; say.push(['syGone', h]); } }   // deleted for good on another device
+      delete base[id];
+    });
+    Object.entries(R.dead).forEach(([id, at]) => { if (!dead[id] && !H.docs.has(id)) dead[id] = asStr(at); }); drop.forEach(id => dead[id] = asStr(R.dead[id]));
+    // the pinned notes, one by one
+    let P = H.pins; const lost = [], was = JSON.stringify(P), its = cleanDoc({ refs: (Array.isArray(R.pins) ? R.pins : []).map(y => ({ ...y, pin: true })) }).refs;
+    for (const y of its){
+      const r = sig(fileRef(y)), b = bp[y.id], i = P.findIndex(o => o.id === y.id), a = P[i], l = a && sig(fileRef(a));
+      if (l !== r && b && b.r === r) continue;
+      if (!a) P.push(y);
+      else if (l !== r && b && b.l === l) P[i] = y;
+      else if (l !== r){ const [w, o] = (y.at || '') > (a.at || '') ? [y, a] : [a, y]; P[i] = w; if (!isMedia(o) && o.text.trim() && o.text !== w.text) lost.push(o); bp[y.id] = { l: '', r }; continue; }
+      bp[y.id] = { l: r, r };
+    }
+    P = P.filter(a => { if (its.some(y => y.id === a.id)) return true; const b = bp[a.id]; delete bp[a.id]; return !b || b.l !== sig(fileRef(a)); });
+    Object.keys(bp).forEach(id => { if (!its.some(y => y.id === id)) delete bp[id]; });
+    if (asStr(R.pinAt) > state.pinAt){ P = orderLike(P, its); state.pinAt = R.pinAt; }
+    // the records first, all at once; then what's on the screen
+    if (put.length || drop.length) await dbDo('readwrite', s => { put.forEach(d => s.put({ json: JSON.stringify(d), at: Date.now() }, TX + d.id)); drop.forEach(id => s.delete(TX + id)); return null; });
+    state.texts = state.texts.filter(x => !drop.includes(x.id)); setEntry(...put.map(entryOf));
+    const pinned = JSON.stringify(P) !== was; if (pinned) state.refs = [...P, ...ownRefs()];
+    if (shut || (first && !open && !H.docs.has(H.open))){   // the open text is gone, or this browser was empty: open the latest one
+      const n = listed().find(x => x.id !== H.open), d = n && await getRec(n.id);
+      if (shut || d){ if (!shut) state.texts = state.texts.filter(x => x.id !== H.open); open = d || {}; }
+    }
+    if (open){
+      const f = document.activeElement, el = $('#sta'), at = [el.selectionStart, el.selectionEnd], S = state.side, last = open.id === H.open && ta.value && ta.selectionStart === ta.value.length;
+      if (open.id === H.open && S && (S.kind === 'before' ? open.rewrite : S.kind === 'orig' ? open.original !== null : [...open.refs, ...P, ...open.history].some(o => o.id === S.id))) open.side = S;
+      setDoc(open); if (last) ta.setSelectionRange(ta.value.length, ta.value.length);   // at the end of the text, stay at the end
+      if (f === el){ el.focus({ preventScroll: true }); el.setSelectionRange(...at); }
+    } else if (pinned || put.length || drop.length){ forgetGone(); render(); persist(); if (pinned) wakeReaders(); }
+    if (lost.length){ lost.forEach(o => { if (state.history.some(h => h.text === o.text)) return; state.vn++; state.history.push({ id: state.vn, v: state.vn, at: o.at || new Date().toISOString(), reason: 'rNote', text: o.text, name: o.name || '' }); }); persist(); }
+    c = await dbxEdit(v => v && { ...v, rev: syLast.rev, base, pins: bp, dead: { ...v.dead, ...dead }, pinAt: asStr(R.pinAt) });
+  } finally { moving = false; ta.readOnly = $('#sta').readOnly = false; }
+  if (say.length){ const [k, d] = say[say.length - 1]; toast(t(k, short(labelT(entryOf(d)), 30)), k === 'syClash' && d.id === state.id ? [t('versions'), openVersions] : undefined, 7000); }
+  return c;
+}
+async function syncRun(look){
+  let c = await dbDo('readonly', s => s.get(DBX)); if (!c) throw new SyncError('gone');
+  for (let i = 0; i < 8; i++){
+    if (look || !c.rev){
+      const r = await dbxRev(); look = false;
+      if (r === null){ if (c.rev || Object.keys(c.base).length) c = await dbxEdit(v => v && { ...v, rev: '', base: {}, pins: {} }); syLast = null; }   // deleted from Dropbox: it's sent again
+      else if (r !== c.rev){ setSync('syBusy'); await dbxGet(r); c = await syncTake(c); }
+      if (!c) throw new SyncError('gone');
+    }
+    let H = await syncHere(); c = await dbDo('readonly', s => s.get(DBX)); if (!c) throw new SyncError('gone');
+    // texts that were left empty here: their last copy goes to the deleted ones. The open one waits, you may be about to write
+    const empty = Object.keys(c.base).filter(id => !H.docs.has(id) && !c.dead[id]); let held = [];
+    if (empty.length){
+      if (!syLast || syLast.rev !== c.rev){ await dbxGet(c.rev); if (syLast.rev !== c.rev){ look = true; continue; } }
+      const l = syncData().docs.filter(x => empty.includes(x.id)), away = l.filter(x => x.id !== state.id && x.id !== H.open).map(x => { const d = syncDoc(x); d.gone = d.gone || new Date().toISOString(); return d; });
+      held = l.filter(x => x.id === H.open);
+      if (away.length){ await putRec(...away); setEntry(...away.map(entryOf)); render(); away.forEach(d => H.docs.set(d.id, d)); }
+    }
+    const docs = [...H.docs.values()], marks = new Map(docs.map(d => [d.id, sig(sessDoc(d))])), pm = new Map(H.pins.map(p => [p.id, sig(fileRef(p))]));
+    const news = !c.rev || docs.some(d => (c.base[d.id] || {}).l !== marks.get(d.id)) || Object.keys(c.base).some(id => !marks.has(id) && !held.some(x => x.id === id))
+      || [...pm].some(([id, m]) => (c.pins[id] || {}).l !== m) || Object.keys(c.pins).some(id => !pm.has(id)) || asStr(state.pinAt) !== asStr(c.pinAt);
+    if (!news){ sySent = H.n; return; }
+    setSync('syBusy');
+    const pinAt = state.pinAt, old = new Date(Date.now() - 365 * 864e5).toISOString(), dead = Object.fromEntries(Object.entries(c.dead).filter(([id, at]) => !H.docs.has(id) && at > old));
+    const order = listed().map(x => x.id), all = [...docs, ...held.map(syncDoc)], live = all.filter(d => !d.gone).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    const text = sessionText(live, { pins: H.pins.map(fileRef), pinAt: pinAt || undefined, deleted: all.filter(d => d.gone).map(sessDoc), dead }, 'syWarn');
+    const r = await dbxCall('content', 'upload', { path: DBX_FILE, mode: c.rev ? { '.tag': 'update', update: c.rev } : 'add', autorename: false, mute: true }, new Blob([text]));
+    if (r.no !== undefined){ if (/insufficient_space/.test(r.no)) throw new SyncError('syFull'); if (!/conflict|not_found/.test(r.no)) throw new SyncError('syErr'); look = true; continue; }   // it changed there meanwhile
+    syLast = { rev: r.rev, json: splitSession(text).json };
+    const base = Object.fromEntries(all.map(d => { const m = marks.get(d.id) || sig(sessDoc(d)); return [d.id, { l: m, r: m, t: fp(d.text), n: d.name }]; }));
+    c = await dbxEdit(v => v && { ...v, rev: r.rev, base, pins: Object.fromEntries([...pm].map(([id, m]) => [id, { l: m, r: m }])), dead: { ...dead, ...Object.fromEntries(Object.entries(v.dead).filter(([id]) => !c.dead[id])) }, pinAt });
+    if (!c) throw new SyncError('gone');
+    sySent = H.n; return;
+  }
+  throw new SyncError('syErr');
+}
+/* one at a time, also between tabs. look: ask Dropbox whether there's something newer */
+async function sync(look){
+  if (!dbx || !ready || bulkStuck) return;
+  if (syBusy){ syAgain = Math.max(syAgain, look ? 2 : 1); return; }
+  syBusy = true; clearTimeout(syT); clearTimeout(syRetry); syFrom = 0; if (look) syLook = Date.now();
+  try {
+    await (navigator.locks ? navigator.locks.request('draftshell-sync', () => syncRun(look)) : syncRun(look));
+    setSync('syOk'); if (syTold === 'hi') toast(t('dbxHi'), undefined, 6000); syTold = '';
+  } catch(e){
+    const k = e instanceof SyncError ? e.k : 'syErr'; if (!(e instanceof SyncError)) console.error(e);
+    if (k === 'gone'){ dbx = false; caretInfo(); }   // disconnected in another tab
+    else {
+      setSync(k);
+      if (syTold !== k){ if (k === 'syAuth') toast(t('dbxLost'), [t('dbxAgain'), dbxConnect]); else if (k === 'syFull' || k === 'syBad') toast(t(k === 'syFull' ? 'dbxFull' : 'dbxBad'), undefined, 8000); if (syTold !== 'hi' || k === 'syAuth') syTold = k; }
+      if (k !== 'syAuth') syRetry = setTimeout(() => sync(true), 30000);
+    }
+  }
+  syBusy = false;
+  if (syAgain){ const l = syAgain > 1; syAgain = 0; if (dbx && sySt !== 'syAuth') sync(l); }
+}
+/* after each save: a few seconds after the last key, and at least every 45 seconds while you write without stopping */
+function syncSoon(){
+  syN++; if (!dbx || sySt === 'syAuth') return;
+  clearTimeout(syT); syFrom = syFrom || Date.now();
+  syT = setTimeout(() => sync(), Math.max(0, Math.min(4000, syFrom + 45000 - Date.now())));
+  caretInfo();
+}
+const syncOut = () => { if (dbx && sySt !== 'syAuth' && syN !== sySent) sync(); };
+const syncIn = async () => {
+  if (document.hidden || !ready) return;
+  if (!dbx && !(dbx = !!await dbGet(DBX))) return;
+  if (sySt !== 'syAuth' && Date.now() - syLook > 1500){ if (Date.now() - syLook > 60000) setSync('syBusy'); sync(true); }
+};
+/* deleted for good: the other devices have to know, or they would send it back */
+const syncDead = ids => dbxEdit(v => { if (!v) return; const at = new Date().toISOString(); ids.forEach(id => { if (v.base[id]) v.dead[id] = at; }); return v; }).catch(() => {});
+document.addEventListener('visibilitychange', syncIn); window.addEventListener('focus', syncIn); window.addEventListener('pageshow', syncIn);
+window.addEventListener('online', () => { if (dbx && sySt !== 'syAuth') sync(true); });
+setInterval(() => { if (dbx) syncIn(); }, 30000);
+
 /* toast */
 let tt = null;
-function toast(s, act){
+function toast(s, act, ms = act ? 7000 : 2200){
   const el = $('#toast'); el.textContent = s;
   el.classList.toggle('act', !!act);
   if (act){ const b = document.createElement('button'); b.textContent = act[0]; b.onclick = () => { el.classList.remove('on', 'act'); clearTimeout(tt); act[1](); }; el.appendChild(b); }
   el.classList.add('on'); clearTimeout(tt);
-  tt = setTimeout(() => el.classList.remove('on', 'act'), act ? 7000 : 2200);
+  tt = setTimeout(() => el.classList.remove('on', 'act'), ms);
 }
 
 /* start */
@@ -4395,8 +4669,7 @@ rev = lsRev();
 restore().then(() => {
   ready = true;
   if (narrow()) state.sideOn = false; applyTheme(); syncSettings(); render();
-  if (oneText && !bulkStuck) persist();   // the text from before gets its place in the list
-  checkList(); wakeReaders(); if (!bulkStuck) setTimeout(dbTidy, 4000);
+  checkList(); dbxStart(); wakeReaders(); if (!bulkStuck) setTimeout(dbTidy, 4000);
   if (document.fonts) document.fonts.ready.then(() => { fitLayers(); autosize(); sizeSta(); if (mapKey) drawMap(); });
   ta.focus();
   if (bulkStuck) toast(t('bulkStuck'), ['↻', () => location.reload()]);

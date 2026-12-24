@@ -38,6 +38,7 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 - **Fiction toolbar.** Raya, « », “ ”, …, ¿ ?, ¡ !, plus one-click dialogue and quote conversion.
 - **Dictionaries.** Ctrl + right-click a word, or press F2, to look it up in the RAE's DLE, WordReference or Cambridge: definitions, synonyms and translation, in a new tab. Spanish dictionaries come first in a Spanish text, English ones in an English text.
 - **Files and versions.** Export the text you're in as .txt or as a Word file with your formatting, or export the links in your notes panel as a list. Save the session to keep all your texts in one .txt file and continue later, on this computer or another. File names carry the date and time, so every save is a copy you can go back to. Every text you replace is kept in versions, with date and time.
+- **Sync with your Dropbox.** Connect your own Dropbox from the save menu and your texts are the same on your computer and your phone. Draftshell can only open its own folder there. Without it, everything stays in your browser.
 - **Spanish and English.** The interface and the rules follow your device's language, or the one you choose.
 - **Eight colour themes, three modes.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox and Typewriter, each in light, mid and dark. Alt + T changes the theme. Draftshell dark by default. High contrast, in settings, brightens the buttons and labels in all of them.
 - **Keyboard shortcuts.** Italics, bold, find, accept, ignore, move between suggestions, save and more. Press Ctrl + K to see them all.
@@ -50,7 +51,7 @@ It runs in the browser: open the page and start writing. There is nothing to ins
 3. Click **notes** to open the side panel and write notes. In a blank note, **open…** adds a file or a link as a reference.
 4. To spellcheck, click **spellcheck**, pick an AI from the menu and paste the prompt there. Copy the AI's whole answer, click **results**, paste it and click **Apply**. Then click the underlines to accept or ignore each suggestion.
 5. Click **new** to start another text. The one you had stays in **my texts**, in the side panel.
-6. Press **Ctrl + S** to save the session: one file with all your texts. To continue later or on another computer, open it with the folder icon.
+6. Press **Ctrl + S** to save the session: one file with all your texts. To continue later or on another computer, open it with the folder icon. Or click the floppy icon and choose **Connect Dropbox**, once in each browser, and your texts travel by themselves.
 7. For the final layout, copy your text and paste it into Word or Google Docs, or click the floppy icon and choose **Export as .docx**.
 
 The full guide is in the [reference](https://jeronimovis.github.io/draftshell/reference.html).
@@ -91,6 +92,7 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 - **Barra para ficción.** Raya, « », “ ”, …, ¿ ?, ¡ !, y conversión de diálogos y comillas con un clic.
 - **Diccionarios.** Ctrl + clic derecho sobre una palabra, o F2, para buscarla en el DLE de la RAE, WordReference o Cambridge: definiciones, sinónimos y traducción, en una pestaña nueva. En un texto en español van primero los diccionarios en español; en uno en inglés, los de inglés.
 - **Archivos y versiones.** Exportá el texto que tenés abierto como .txt o como un archivo de Word con tu formato, o exportá los links de tu panel de notas en una lista. Guardá la sesión para tener todos tus textos en un solo archivo .txt y seguir después, en esta computadora o en otra. Los nombres llevan la fecha y la hora, así cada vez que guardás tenés una copia a la que podés volver. Cada texto que reemplazás queda en versiones, con fecha y hora.
+- **Sincronización con tu Dropbox.** Conectá tu propio Dropbox desde el menú de guardar y tus textos son los mismos en la computadora y en el teléfono. Draftshell solo puede abrir su carpeta. Si no lo conectás, todo queda en tu navegador.
 - **Español e inglés.** La interfaz y las reglas siguen el idioma de tu dispositivo, o el que elijas.
 - **Ocho temas de colores, tres modos.** Draftshell, Phosphor, Amber, WordPerfect, Commodore, Solarized, Gruvbox y Typewriter, cada uno en claro, medio y oscuro. Alt + T cambia el tema. Draftshell oscuro por defecto. El alto contraste, en ajustes, hace más brillantes los botones y las etiquetas en todos.
 - **Atajos de teclado.** Itálicas, negrita, buscar, aceptar, ignorar, pasar de una sugerencia a otra, guardar y más. Apretá Ctrl + K para verlos todos.
@@ -103,7 +105,7 @@ Funciona en el navegador: abrís la página y empezás a escribir. No hay nada q
 3. Hacé clic en **notas** para abrir el panel lateral y escribir notas. En una nota en blanco, **abrir…** agrega un archivo o un link como referencia.
 4. Para revisar la ortografía, hacé clic en **ortografía**, elegí una IA del menú y pegá ahí el prompt. Copiá la respuesta completa de la IA, hacé clic en **resultados**, pegala y hacé clic en **Aplicar**. Después hacé clic en los subrayados para aceptar o ignorar cada sugerencia.
 5. Hacé clic en **nuevo** para empezar otro texto. El que tenías queda en **mis textos**, en el panel lateral.
-6. Apretá **Ctrl + S** para guardar la sesión: un archivo con todos tus textos. Para seguir después o en otra computadora, abrila con el ícono de carpeta.
+6. Apretá **Ctrl + S** para guardar la sesión: un archivo con todos tus textos. Para seguir después o en otra computadora, abrila con el ícono de carpeta. O hacé clic en el ícono de disquete y elegí **Conectar Dropbox**, una vez en cada navegador, y tus textos viajan solos.
 7. Para armar la versión final, copiá tu texto y pegalo en Word o Google Docs, o hacé clic en el ícono de disquete y elegí **Exportar como .docx**.
 
 La guía completa está en la [referencia](https://jeronimovis.github.io/draftshell/reference.html).

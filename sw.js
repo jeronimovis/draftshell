@@ -1,6 +1,6 @@
 /* Draftshell service worker: lets the app install and open offline.
    Change VERSION whenever you upload new files, so old copies are replaced. */
-const VERSION = 'draftshell-v1';
+const VERSION = 'draftshell-v2';
 const FILES = [
   './',
   'index.html',
@@ -30,7 +30,8 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate'){
     // pages: newest version when online, saved copy when offline
     e.respondWith(fetch(req).then(res => {
-      const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy));
+      // an address with something after the ? is the way back from Dropbox: it isn't kept
+      if (!new URL(req.url).search){ const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
     return;
