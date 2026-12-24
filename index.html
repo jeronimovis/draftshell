@@ -101,6 +101,10 @@ html{scrollbar-color:var(--faint) transparent}
 .count i{display:inline-block;width:8px;height:8px}
 .count[data-n="0"]{opacity:.35}
 #unplacedBtn{padding:5px 8px;display:none}
+#marksOff{padding:5px 8px;display:none}
+#marksOff:hover{background:var(--hover);color:var(--fg)}
+body.nomarks .count{display:none}
+body.nomarks #marksOff{display:inline-block}
 #unplacedBtn:hover{background:var(--hover);color:var(--fg)}
 
 /* find and replace, and reading aloud: a bar under the top one */
@@ -515,6 +519,7 @@ body.dragging .mf{pointer-events:none}
     <button class="count" data-sev="error" data-tt="tErr"><i style="background:var(--err)"></i><span>0</span></button>
     <button class="count" data-sev="punct" data-tt="tPunct"><i style="background:var(--punct)"></i><span>0</span></button>
     <button class="count" data-sev="style" data-tt="tStyle"><i style="background:var(--style)"></i><span>0</span></button>
+    <button id="marksOff" data-tt="tMarks" data-t="marksOff"></button>
     <button id="words" style="margin-left:6px" data-tt="tWords"></button>
   </div>
 </div>
@@ -537,6 +542,7 @@ body.dragging .mf{pointer-events:none}
   <div class="row"><label for="longN" data-t="longFrom"></label><span><input type="number" id="longN" min="10" max="120"> <span data-t="wordsU"></span></span></div>
   <div class="row"><label for="repN" data-t="repRange"></label><span><input type="number" id="repN" min="10" max="400"> <span data-t="wordsU"></span></span></div>
   <hr>
+  <div class="row"><label for="showMarks" data-t="sMarks"></label><input type="checkbox" id="showMarks"></div>
   <div class="row"><label for="showAI" data-t="sAI"></label><input type="checkbox" id="showAI"></div>
   <div class="row"><label for="showRules" data-t="sRules"></label><input type="checkbox" id="showRules"></div>
   <div class="row"><label for="showRep" data-t="sRep"></label><input type="checkbox" id="showRep"></div>
@@ -654,7 +660,7 @@ const T = {
   tUnplaced:"Suggestions that couldn't be placed in the text", tErr:'Errors — click for next', tPunct:'Punctuation & typography — click for next',
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
-  sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words', sFmt:'Formatting (*italics*, # headings)',
+  sHC:'High contrast', sMarks:'Show marks', marksOff:'marks hidden', marksGone:'Marks hidden', marksOn:'Marks shown', marksNone:'No marks are ticked in Settings', tMarks:'Show the marks (Alt + M)', kMarks:'Hide the marks / show the ones ticked in Settings', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words', sFmt:'Formatting (*italics*, # headings)',
   clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use; while reading aloud: next / previous sentence)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save the session: all your texts, to continue later', kSaveT:'Export the current text as .txt', kEsc:'Close the card, a window, a bar or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
@@ -731,7 +737,7 @@ const T = {
   tUnplaced:'Sugerencias que no se pudieron ubicar en el texto', tErr:'Errores — clic para el siguiente', tPunct:'Puntuación y tipografía — clic para el siguiente',
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
-  sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas', sFmt:'Formato (*itálicas*, # títulos)',
+  sHC:'Alto contraste', sMarks:'Mostrar marcas', marksOff:'marcas ocultas', marksGone:'Marcas ocultas', marksOn:'Marcas a la vista', marksNone:'No hay marcas activadas en Ajustes', tMarks:'Mostrar las marcas (Alt + M)', kMarks:'Ocultar las marcas / mostrar las activadas en Ajustes', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas', sFmt:'Formato (*itálicas*, # títulos)',
   clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior; al leer en voz alta: oración siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar la sesión: todos tus textos, para seguir después', kSaveT:'Exportar el texto actual como .txt', kEsc:'Cerrar la tarjeta, una ventana, una barra o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
@@ -810,6 +816,7 @@ function applyI18n(){
 const state = {
   lang: 'auto', longN: 30, repN: 50, hc: false,
   show: { ai: true, rules: true, rep: true, long: true, over: true, fmt: true },
+  marks: true,     // false hides every mark in show but fmt, and leaves the boxes as they are
   ai: [],          // {id, find, replace, type, severity, note, before}
   ignored: [],     // keys
   original: null,
@@ -1159,7 +1166,7 @@ async function restore(){
     if (!d){ cleanState(); lastDoc = docKey(); return; }
     const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
-    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt','voices','rate']);
+    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt','voices','rate','marks']);
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
       ta.readOnly = true; applyTheme(); showPlain(bd, ta.value);
@@ -1193,7 +1200,7 @@ function cleanState(){
   if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false; S.pinAt = asStr(S.pinAt);
   S.voices = S.voices && typeof S.voices === 'object' ? { es: asStr(S.voices.es), en: asStr(S.voices.en) } : {}; S.rate = Math.min(2, Math.max(.5, num(S.rate, 1)));
   cleanDoc(S);
-  S.sideOn = !!S.sideOn;
+  S.sideOn = !!S.sideOn; S.marks = S.marks !== false;
   S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
   S.mainDim = [0, 1, 2, 3].includes(+S.mainDim) ? +S.mainDim : 0;
 }
@@ -1308,6 +1315,7 @@ function detectLang(text){
 const mainLang = () => state.textLang === 'auto' ? detectLang(ta.value) : state.textLang;
 
 /* ---------- analysis ---------- */
+const shown = k => state.marks && state.show[k];   // is this kind of mark on screen?
 const WORD_RE = /[\p{L}\p{M}][\p{L}\p{M}'’\-]*/gu;
 function colorFor(k){ let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return REP_COLORS[h % REP_COLORS.length]; }
 const REP_COLORS = [[229,115,122],[227,185,100],[127,159,240],[120,200,150],[200,130,220],[90,190,200],[240,150,90],[170,170,90]];
@@ -1316,7 +1324,7 @@ function analyzeText(text, lang){
   const stem = stemFor(lang);
   let sentRanges = [], repRanges = [], TOK, FAM, OVER, overTh;
   // sentences
-  if (state.show.long){
+  if (shown('long')){
     const re = /[^.!?…\n]*(?:[.!?…]+["»”’)\]]*|\n|$)/g; let m;
     while ((m = re.exec(text)) !== null){
       if (m[0] === '') { re.lastIndex++; if (re.lastIndex > text.length) break; continue; }
@@ -1333,10 +1341,10 @@ function analyzeText(text, lang){
   TOK.forEach((t, i) => { if (t.st){ if (!FAM.has(t.st)) FAM.set(t.st, []); FAM.get(t.st).push(i); } });
   overTh = Math.max(4, Math.ceil(TOK.length * 0.006));
   OVER = new Set();
-  if (state.show.over) for (const [k, l] of FAM) if (l.length >= overTh) OVER.add(k);
+  if (shown('over')) for (const [k, l] of FAM) if (l.length >= overTh) OVER.add(k);
 
   // repetitions close together
-  if (state.show.rep){
+  if (shown('rep')){
     const toks = TOK;
     const covered = new Array(toks.length).fill(false);
     const groups = new Map();
@@ -1919,8 +1927,8 @@ function render(){
   MA = analyzeText(text, curLang);
   ({ TOK, FAM, OVER, overTh, sentRanges, repRanges } = MA);
   syncAccepted(text);
-  const ai = state.show.ai ? placeAI(text) : (placeAI(text), []);
-  const rules = state.show.rules ? ruleSuggestions(text) : [];
+  const ai = shown('ai') ? placeAI(text) : (placeAI(text), []);
+  const rules = shown('rules') ? ruleSuggestions(text) : [];
   // AI wins over rules on overlap; between rules the earlier (then longer) one wins, the other shows up once it's fixed
   const rs = [];
   rules.filter(r => !ai.some(a => r.start < a.end && r.end > a.start))
@@ -1987,7 +1995,7 @@ function sideSource(){
   if (!src){ src = opts[0]; state.side = { kind: src.kind, id: src.id }; }
   return src;
 }
-const cfgKey = () => [state.longN, state.repN, state.show.rep, state.show.long, state.show.over, state.show.fmt].join(',');
+const cfgKey = () => [state.longN, state.repN, state.marks, state.show.rep, state.show.long, state.show.over, state.show.fmt].join(',');
 /* analyse the side text (only when it or the settings change) */
 function ensureSide(){
   if (!state.sideOn || state.panel === 'texts'){ SA = null; return null; }
@@ -2139,14 +2147,15 @@ function offsetAt(x, y, root){
 function autosize(){ const y = window.scrollY, x = window.scrollX; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; if (window.scrollY !== y) window.scrollTo(x, y); }
 
 function updateBars(){
+  document.body.classList.toggle('nomarks', !state.marks);
   const c = { error:0, punct:0, style:0 };
   placed.forEach(p => c[p.severity] = (c[p.severity] || 0) + 1);
   $$('.count').forEach(b => { const n = c[b.dataset.sev] || 0; b.dataset.n = n; b.querySelector('span').textContent = n; });
   const w = (ta.value.match(WORD_RE) || []).length;
   $('#words').textContent = w + ' ' + (w === 1 ? t('word') : t('words'));
-  const un = state.show.ai ? state.ai.filter(s => s.unplaced).length : 0;
+  const un = shown('ai') ? state.ai.filter(s => s.unplaced).length : 0;
   const ub = $('#unplacedBtn'); ub.style.display = un ? 'inline-block' : 'none'; ub.textContent = t('unplaced', un);
-  const wt = state.show.ai ? state.ai.filter(s => s.waiting).length : 0;
+  const wt = shown('ai') ? state.ai.filter(s => s.waiting).length : 0;
   const wb = $('#waiting'); wb.style.display = wt ? 'inline-block' : 'none'; wb.textContent = t('waiting', wt);
   $('#ignN').textContent = state.ignored.length ? '(' + state.ignored.length + ')' : '';
   if (!ta.value.trim()) rwShown = false; else if (w >= 20) rwShown = true;
@@ -2564,6 +2573,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyR'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) sayToggle(); return; }
   if (saying && e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key) && !$$('.modal.on').length){ e.preventDefault(); sayStep(e.key === 'ArrowDown' ? 1 : -1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyM'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) toggleMarks(); return; }
   if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
   if (mod && !e.shiftKey && !e.altKey && (k === 'b' || k === 'i') && state.show.fmt){
@@ -2577,7 +2587,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !mod && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && document.activeElement !== $('#sta')){
     e.preventDefault();
     const dir = e.key === 'ArrowDown' ? 1 : -1;
-    if (mapKey) jumpOcc(mapIdx + dir); else stepSug(dir);
+    if (mapKey) jumpOcc(mapIdx + dir); else { if (!state.marks) setMarks(true); stepSug(dir); }
   }
 });
 window.addEventListener('resize', () => { sideMemo = ''; autosize(); sizeSta(); if (finding) seekAll(); else if (saying) sizeBar(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
@@ -2626,6 +2636,7 @@ function toggleKeys(){
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'T'), t('kTheme')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'G'), t('kDimS')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'Shift', 'G'), t('kDimM')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'M'), t('kMarks')],
     [kb(C, 'K'), t('kKeys')]
   ];
   $('#keysTable').innerHTML = rows.map(([a, b]) => a === 'sec' ? `<tr class="sec"><td colspan="2">${b}</td></tr>` : `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
@@ -2968,6 +2979,7 @@ $('#applyPaste').onclick = () => {
     added++;
   }
   if (state.original === null) state.original = text;
+  state.marks = true; $('#showMarks').checked = true;   // the results have to be seen
   closeAll(); render(); persist();
   const un = state.ai.filter(s => s.unplaced).length;
   const wt = state.ai.filter(s => s.waiting).length;
@@ -3807,7 +3819,7 @@ window.addEventListener('message', e => {
   const d = e.data; if (!d || !d.ds || ![...frames.values()].some(f => f.el.contentWindow && f.el.contentWindow === e.source)) return;
   if (d.ds === 'rel') toast(t('relLink'));
   if (d.ds !== 'key') return;
-  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side');
+  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side'); else if (d.k === 'marks') toggleMarks();
   else if (d.k === 'save') download(d.shift ? 'txt' : 'session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
 });
 /* what can't be recoloured from inside. Images: a filter from black and white to two theme colours, keeping a little hue.
@@ -3853,7 +3865,7 @@ function frameKit(V){
   D.addEventListener('keydown', e => {
     if (e.defaultPrevented) return;
     const alt = e.altKey && !e.ctrlKey && !e.metaKey, mod = (e.ctrlKey || e.metaKey) && !e.altKey;
-    const k = alt && e.code === 'KeyT' ? 'theme' : alt && e.code === 'KeyG' ? 'dim' : mod && e.key.toLowerCase() === 's' ? 'save' : e.key === 'Escape' ? 'esc' : '';
+    const k = alt && e.code === 'KeyT' ? 'theme' : alt && e.code === 'KeyG' ? 'dim' : alt && !e.shiftKey && !e.repeat && e.code === 'KeyM' ? 'marks' : mod && e.key.toLowerCase() === 's' ? 'save' : e.key === 'Escape' ? 'esc' : '';
     if (!k) return;
     if (k !== 'esc') e.preventDefault();
     tell({ ds: 'key', k, shift: e.shiftKey });
@@ -4152,7 +4164,7 @@ function syncSettings(){
   $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.lang));
   $$('#tlangSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === state.textLang));
   $('#longN').value = state.longN; $('#repN').value = state.repN;
-  $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
+  $('#showMarks').checked = state.marks; $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
   $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#showFmt').checked = state.show.fmt; $('#highC').checked = !!state.hc; $('#askDel').checked = state.askDel;
   applyI18n(); if (saying) sayBar();
   if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
@@ -4181,7 +4193,20 @@ $$('#tlangSeg button').forEach(b => b.onclick = () => { state.textLang = b.datas
 [['#longN', 'longN', 30], ['#repN', 'repN', 50]].forEach(([s, k, d]) => $(s).onchange = e => {
   const x = e.target; x.value = state[k] = Math.min(+x.max, Math.max(+x.min, Math.round(+x.value) || d)); render(); persist(); });
 [['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over'],['#showFmt','fmt']].forEach(([s,k]) =>
-  $(s).onchange = e => { state.show[k] = e.target.checked; hideCard(); render(); persist(); });
+  $(s).onchange = e => { state.show[k] = e.target.checked; if (k !== 'fmt' && e.target.checked) setMarks(true); else { hideCard(); render(); persist(); } });
+/* all the marks at once: Alt + M, the box in settings, or "marks hidden" at the bottom. What you ticked stays ticked */
+function setMarks(on){
+  state.marks = on; $('#showMarks').checked = on;
+  activeId = null; card.style.display = 'none'; if (!on) closeMap(true);
+  render(); persist();
+}
+function toggleMarks(){
+  if (state.marks && !['ai','rules','rep','long','over'].some(k => state.show[k])){ toast(t('marksNone')); return; }
+  setMarks(!state.marks); toast(t(state.marks ? 'marksOn' : 'marksGone'));
+}
+$('#showMarks').onchange = e => setMarks(e.target.checked);
+$('#marksOff').addEventListener('mousedown', e => e.preventDefault());   // keep the cursor where it was
+$('#marksOff').onclick = e => { const had = document.activeElement === e.currentTarget; toggleMarks(); if (had) ta.focus(); };
 $('#paraDim').onchange = e => { state.mainDim = e.target.checked ? 3 : 0; applyDim(); persist(); };
 $('#askDel').onchange = e => { state.askDel = e.target.checked; persist(); };
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
