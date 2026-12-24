@@ -16,6 +16,7 @@
 :root{
   --font:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --barH:38px;   /* height of the bottom bar */
+  --findH:0px;   /* height of the find bar, when it's open */
 }
 /* colours: Draftshell dark until the script sets the chosen theme (see THEMES) */
 html{--bg:#191919;--fg:#d2d2d2;--dim:#6a6a6a;--faint:#3a3a3a;--line:#2a2a2a;--panel:#1f1f1f;--hover:#262626;--caret:#e8e8e8;--sel:rgba(255,255,255,.14);--err:#e5737a;--punct:#e3b964;--style:#7f9ff0;--long:rgba(255,255,255,.045);--vlong:rgba(255,255,255,.085);--repA:.24;--brand:#a3a3a3}
@@ -102,6 +103,27 @@ html{scrollbar-color:var(--faint) transparent}
 #unplacedBtn{padding:5px 8px;display:none}
 #unplacedBtn:hover{background:var(--hover);color:var(--fg)}
 
+/* find and replace: a bar under the top one */
+#find{position:fixed;top:44px;left:0;right:0;z-index:27;display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding:6px 18px;
+  background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+body.finding #find{display:flex}
+#find .fg{display:flex;align-items:center;gap:4px}
+#find input[type=text]{width:190px;min-width:0;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:4px 8px;outline:none}
+#find input[type=text]:focus{border-color:var(--dim)}
+#find input::placeholder{color:var(--dim)}
+#find button{padding:4px 8px;white-space:nowrap}
+#find button:hover{color:var(--fg);background:var(--hover)}
+#find button:disabled{opacity:.4;pointer-events:none}
+#find label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap} #find label input{accent-color:var(--fg)}
+#fdN{min-width:56px;padding:0 4px;white-space:nowrap}
+#bd .hit{outline:1px solid var(--dim)}
+#bd .hit.cur{outline:2px solid var(--fg)}
+
+/* only the paragraph with the cursor at full strength, and its neighbours at half */
+body[data-mdim="3"] #bd > div{opacity:.24;transition:opacity .15s}
+body[data-mdim="3"] #bd > .near{opacity:.5}
+body[data-mdim="3"] #bd > .lit{opacity:1}
+
 /* card */
 #card{position:absolute;z-index:30;width:330px;background:var(--panel);border:1px solid var(--line);
   box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:12.5px;display:none}
@@ -163,7 +185,7 @@ html{scrollbar-color:var(--faint) transparent}
 .keep input{accent-color:var(--fg)}
 
 /* repetition map */
-#map{position:fixed;right:18px;top:60px;bottom:calc(var(--barH) + 14px);width:210px;display:none;flex-direction:column;background:var(--bg);
+#map{position:fixed;right:18px;top:calc(60px + var(--findH));bottom:calc(var(--barH) + 14px);width:210px;display:none;flex-direction:column;background:var(--bg);
   border-left:1px solid var(--line);padding:4px 0 0 16px;font-size:11.5px;color:var(--dim);z-index:15}
 #map.on{display:flex}
 #map .mhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -201,7 +223,7 @@ html{scrollbar-color:var(--faint) transparent}
 /* side panel: before rewrite, references, versions */
 :root{--sideW:clamp(320px,34vw,600px);--mapW:0px}
 body.mapon{--mapW:250px}
-#side{position:fixed;left:18px;top:60px;bottom:calc(var(--barH) + 14px);width:var(--sideW);display:none;flex-direction:column;z-index:15;
+#side{position:fixed;left:18px;top:calc(60px + var(--findH));bottom:calc(var(--barH) + 14px);width:var(--sideW);display:none;flex-direction:column;z-index:15;
   background:var(--bg);border-right:1px solid var(--line)}
 #side.on{display:flex}
 /* the switch at the top: notes / my texts */
@@ -237,7 +259,22 @@ body.mapon{--mapW:250px}
 #side #sideTexts .mb{width:28px;height:28px;font-size:15px}
 @media (hover:hover){#sideTexts .tx:not(:hover,:focus-within) .mb{opacity:0}}
 #side .shd{display:flex;align-items:center;gap:4px;padding:0 14px 8px 0;font-size:12px}
-#side select{flex:1;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;padding:5px 6px;outline:none}
+#side #sideSel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;color:var(--fg);border:1px solid var(--line);padding:5px 8px}
+#side #sideSel:hover{background:var(--hover)} #sideSel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #sideSel i{font-style:normal;color:var(--dim)}
+/* the list of notes: each group in your order, with a handle to drag by */
+#notePop{bottom:auto;max-width:none;overflow-y:auto;overscroll-behavior:contain}
+#notePop .hd2{padding:10px 12px 5px;color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+#notePop .nr{position:relative;display:flex;align-items:stretch;border-left:3px solid transparent}
+#notePop .nr.on{border-left-color:var(--punct)} #notePop .nr.on .item{font-weight:600}
+#notePop .nr:hover,#notePop .nr:focus-within{background:var(--hover)}
+#notePop .nr .item{flex:1;min-width:0;padding:8px 12px 8px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #notePop .nr .item:focus{outline:none}
+#notePop .nr .item:hover{background:none}
+#notePop .hd{flex:none;width:26px;display:flex;align-items:center;justify-content:center;color:var(--dim);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#notePop .hd:hover{color:var(--fg)} #notePop .hd.no{visibility:hidden} #notePop .hd svg{width:8px;height:14px;fill:currentColor}
+#notePop .nr.drag{opacity:.4} #notePop.dragging,#notePop.dragging *{cursor:grabbing}
+#notePop .nr.up::before,#notePop .nr.down::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--punct)}
+#notePop .nr.up::before{top:-1px} #notePop .nr.down::after{bottom:-1px}
+@media (hover:none){#notePop .hd{width:40px} #notePop .nr .item{padding-top:11px;padding-bottom:11px}}
 #side .sb{width:28px;height:28px;color:var(--dim);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
 #side .sb:hover{color:var(--fg);background:var(--hover)}
 #side .ssr{display:flex;align-items:center;gap:8px;padding:0 14px 10px 0}
@@ -278,7 +315,7 @@ body.sideedit:not(.noteon):not([data-sdim]) #sideScroll{opacity:.6}
   body.noteon[data-sdim] #sideScroll,body.mediaon[data-sdim] #sideScroll{opacity:1}
   /* dimming your text dims the interface too (bars, logo, notes header), except in high contrast. The mouse or Tab brings a bar back */
   #top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#sideTexts,#map > *{transition:opacity .2s}
-  html:not([data-contrast="high"]) body[data-mdim="1"] :is(#top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#map > *){opacity:.55}
+  html:not([data-contrast="high"]) body:is([data-mdim="1"],[data-mdim="3"]) :is(#top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#map > *){opacity:.55}
   html:not([data-contrast="high"]) body[data-mdim="2"] :is(#top .grp,#bottom > *,#side .swr,#side .shd,#side .ssr,#map > *){opacity:.25}
   html:not([data-contrast="high"]) body[data-mdim] :is(#top:hover .grp,#bottom:hover > *,#side .swr:hover,#side .shd:hover,#side .ssr:hover,#map:hover > *,
     #top:has(:focus-visible) .grp,#bottom:has(:focus-visible) > *,#side .swr:has(:focus-visible),#side .shd:has(:focus-visible),#side .ssr:has(:focus-visible),#map:has(:focus-visible) > *){opacity:1}
@@ -341,7 +378,7 @@ body.dragging .mf{pointer-events:none}
   body.sideon .page{margin-left:calc(var(--sideW) + 18px + max(16px, (100vw - var(--sideW) - 18px - var(--mapW) - 740px) / 2));margin-right:var(--mapW)}
 }
 @media (max-width:1000px){
-  #side{left:0;right:0;top:44px;bottom:var(--barH);width:auto;padding:12px 0 0 16px;z-index:25;border-right:0;border-top:1px solid var(--line);
+  #side{left:0;right:0;top:calc(44px + var(--findH));bottom:var(--barH);width:auto;padding:12px 0 0 16px;z-index:25;border-right:0;border-top:1px solid var(--line);
     box-shadow:0 10px 30px rgba(0,0,0,.28)}
   body.sideon #map{z-index:26}
   #sideDim{display:none}
@@ -387,6 +424,8 @@ body.dragging .mf{pointer-events:none}
   #status{grid-area:1 / 1;margin:0 4px}
   #bottom .grp{gap:2px}
   #bottom .grp:last-child > *{padding:5px !important;margin:0 !important}
+  #find{padding:6px 10px;justify-content:flex-start} #find .fg{flex:0 0 100%;min-width:0} #find #fdX{margin-left:auto} #find .fg button{padding:4px 7px} #find .fg input[type=text]{flex:1;width:auto;font-size:16px} #fdN{min-width:0}
+  body.finding .page{padding-top:calc(50px + var(--findH))}
   #waiting{max-width:52px;overflow:hidden;text-overflow:ellipsis}
 }
 </style>
@@ -417,6 +456,13 @@ body.dragging .mf{pointer-events:none}
     <span class="sep"></span>
     <button id="showVers" class="tic" data-tt="tVers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span data-t="versions"></span></button>
   </div>
+</div>
+
+<div id="find" role="search">
+  <div class="fg"><input type="text" id="fdQ" data-tp="fdQ" autocomplete="off" autocapitalize="off" spellcheck="false"><span id="fdN" aria-live="polite"></span><button id="fdPrev" data-tt="prev">↑</button><button id="fdNext" data-tt="next">↓</button></div>
+  <div class="fg"><input type="text" id="fdR" data-tp="fdR" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="fdDo" data-t="fdDo"></button><button id="fdAll" data-t="fdAll"></button></div>
+  <label><input type="checkbox" id="fdW" checked> <span data-t="fdW"></span></label>
+  <button id="fdX" data-tt="closeEsc">×</button>
 </div>
 
 <div class="page">
@@ -482,6 +528,7 @@ body.dragging .mf{pointer-events:none}
   <div class="row"><label data-t="sLong"></label><input type="checkbox" id="showLong"></div>
   <div class="row"><label data-t="sOver"></label><input type="checkbox" id="showOver"></div>
   <div class="row"><label data-t="sFmt"></label><input type="checkbox" id="showFmt"></div>
+  <div class="row"><label data-t="sPara"></label><input type="checkbox" id="paraDim"></div>
   <hr>
   <div class="row"><label data-t="sAskDel"></label><input type="checkbox" id="askDel"></div>
   <button class="item" id="clearIgnored"><span data-t="clearIgn"></span> <small id="ignN"></small></button>
@@ -499,6 +546,7 @@ body.dragging .mf{pointer-events:none}
 <div class="pop" id="aiPop"></div>
 <div class="pop" id="dicPop"></div>
 <div class="pop" id="srcPop"></div>
+<div class="pop" id="notePop"></div>
 
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
@@ -508,7 +556,7 @@ body.dragging .mf{pointer-events:none}
 
 <aside id="side">
   <div class="swr"><button class="tab" id="tabNotes" data-t="side"></button><button class="tab" id="tabTexts" data-t="myTexts"></button><button class="sb" id="sideClose" data-tt="close">×</button></div>
-  <div class="shd"><select id="sideSel"></select><button class="sb" id="sidePin"><svg viewBox="0 0 24 24"><path d="M9 4h6v7l3 3H6l3-3z"/><path d="M12 14v7"/></svg></button><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button></div>
+  <div class="shd"><button id="sideSel" aria-haspopup="true" aria-expanded="false"><span></span><i>▾</i></button><button class="sb" id="sidePin"><svg viewBox="0 0 24 24"><path d="M9 4h6v7l3 3H6l3-3z"/><path d="M12 14v7"/></svg></button><button class="sb" id="sideLock"></button><button class="sb" id="sideIns" data-tt="tInsert"><svg viewBox="0 0 24 24"><path d="M4 12h11M11 8l4 4-4 4M19 5v14"/></svg></button><button class="sb" id="sideAdd" data-tt="tAddRef">+</button><button class="sb" id="sideDel" data-tt="tDelRef">−</button></div>
   <div class="ssr"><input id="sideFind" type="text" data-tp="findPh" autocomplete="off"><span id="sideFindN"></span><button id="mdSrc"></button><button class="mb" id="mdSkin"><svg viewBox="0 0 24 24"><path class="a" stroke="none" d="M12 3s-6.500 7-6.500 11.500a6.500 6.500 0 0 0 6.500 6.500z"/><path class="b" stroke="none" d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-6.500 6.500z"/><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg></button><button class="mb" id="mdRead"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10"/></svg></button><button class="mb" id="mdLoad"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.300L20 9.400"/><path d="M20 4v5.400h-5.400"/></svg></button><button class="mb" id="mdOut" data-tt="tMdOut"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></button><button id="sideDim" data-l="0"><i></i></button></div>
   <div id="sideTexts"></div>
   <div id="sideScroll">
@@ -650,7 +698,8 @@ const T = {
   movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note',
   dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + G (Alt + Shift + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
   kFmt:'Formatting', kItal:'Italics: *word*', kBold:'Bold: **word**', kStrike:'Strikethrough: ~~word~~', kHead:'Heading, at the start of a line and with a space after it', kQuote:'Quote, at the start of a line and with a space after it', kBar:'A bar between sections, alone on its line',
-  kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / dim / ghost'
+  kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / current paragraph / dim / ghost', tMoveN:'Drag to move it. From the keyboard, Alt + ↑ ↓', kMoveN:'In the list of notes, move a note up or down', dimP:'current paragraph', sPara:'Dim all but the current paragraph',
+  fdT:'Find and replace', fdQ:'Find', fdR:'Replace with', fdDo:'replace', fdAll:'replace all', fdW:'whole words', fdIn:'0 · {0} inside other words', fdNone:'nothing found', fdDone:'{0} replaced', kFind:'Find and replace. From a note, search in it'
  },
  es: {
   tRaya:'Raya (diálogo)', tAngle:'Comillas angulares', tCurly:'Comillas inglesas', tEll:'Puntos suspensivos', tQ:'Signos de pregunta', tEx:'Signos de exclamación',
@@ -723,7 +772,8 @@ const T = {
   movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva',
   dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + G (Alt + Shift + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
   kFmt:'Formato', kItal:'Itálicas: *palabra*', kBold:'Negrita: **palabra**', kStrike:'Tachado: ~~palabra~~', kHead:'Título, al principio de la línea y con un espacio después', kQuote:'Cita, al principio de la línea y con un espacio después', kBar:'Barra entre secciones, sola en su línea',
-  kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / atenuado / fantasma'
+  kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / párrafo actual / atenuado / fantasma', tMoveN:'Arrastrá para moverla. Con el teclado, Alt + ↑ ↓', kMoveN:'En la lista de notas, mover una nota hacia arriba o abajo', dimP:'párrafo actual', sPara:'Atenuar todo menos el párrafo actual',
+  fdT:'Buscar y reemplazar', fdQ:'Buscar', fdR:'Reemplazar por', fdDo:'reemplazar', fdAll:'reemplazar todo', fdW:'palabras enteras', fdIn:'0 · {0} dentro de otras palabras', fdNone:'sin resultados', fdDone:'Reemplazos: {0}', kFind:'Buscar y reemplazar. Desde una nota, buscar en ella'
  }
 };
 const L = () => state.lang === 'auto' ? ((navigator.languages?.[0] || navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en') : state.lang;
@@ -752,9 +802,10 @@ const state = {
   side: null,        // what the side panel shows {kind:'before'|'ref'|'orig'|'ver', id}
   sideOn: false,
   panel: 'notes',    // what the panel is on: notes / texts
-  sideDim: 0, mainDim: 0,  // 0 normal, 1 dim, 2 ghost
+  sideDim: 0, mainDim: 0,  // 0 normal, 1 dim, 2 ghost; mainDim also 3, all but the current paragraph
   id: '', name: '', at: '',  // the open text: its id, the title you gave it ('' = automatic), when it last changed
   texts: [],         // the list: {id, name, title, at, n: words, rw: rewriting, gone: when it was deleted}
+  pinAt: '',         // when the pinned notes were last put in another order
   askDel: true,      // ask before deleting a text
   asked: false       // the browser was asked to keep the texts
 };
@@ -898,7 +949,7 @@ const places = new Map();   // where you were in each text
 function setDoc(d){
   places.set(state.id, { y: window.scrollY, s: ta.selectionStart, e: ta.selectionEnd });
   clearTimeout(tmr); clearTimeout(sideTmr); clearTimeout(idbT); idbT = 0; clearTimeout(tt); $('#toast').classList.remove('on', 'act');
-  acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll(); staKey = tiKey = ''; findQ = ''; $('#sideFind').value = ''; rwShown = false;
+  acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll(); staKey = tiKey = ''; fdDone = []; fdFrom = fdIdx = 0; findQ = ''; $('#sideFind').value = ''; rwShown = false;
   const P = pins(), shown = state.side && state.side.kind === 'ref' && P.some(r => r.id === state.side.id) ? state.side : null;
   bulkIn = d.id ? { id: d.id, s: '' } : null;
   Object.assign(state, { id: d.id || newId(), name: d.name || '', at: d.at || '', textLang: d.textLang || 'auto', ai: d.ai, ignored: d.ignored, original: d.original ?? null, history: d.history, vn: d.vn,
@@ -1028,7 +1079,7 @@ async function restore(){
     if (!d){ cleanState(); lastDoc = docKey(); return; }
     const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
-    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel']);
+    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt']);
     if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
@@ -1063,11 +1114,11 @@ function cleanState(){
   S.longN = num(S.longN, 30); S.repN = num(S.repN, 50); S.hc = !!S.hc;
   for (const k of Object.keys(S.show)) S.show[k] = S.show[k] !== false;
   S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
-  if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false;
+  if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false; S.pinAt = asStr(S.pinAt);
   cleanDoc(S);
   S.sideOn = !!S.sideOn;
   S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
-  S.mainDim = [0, 1, 2].includes(+S.mainDim) ? +S.mainDim : 0;
+  S.mainDim = [0, 1, 2, 3].includes(+S.mainDim) ? +S.mainDim : 0;
 }
 /* what belongs to one text */
 function cleanDoc(S){
@@ -1802,13 +1853,18 @@ function render(){
   mapOcc = mapKey ? famOcc(mapKey, mapSide === 'side' ? SA : MA) : [];
   if (mapKey && !mapOcc.length) closeMap(true);
   if (mapIdx >= mapOcc.length) mapIdx = Math.max(0, mapOcc.length - 1);
-  const onMain = mapSide === 'main';
-  paint(bd, text, buildRows(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: [],
-    key: mapKey, idx: mapIdx }));
+  paintMain();
   renderSide();
   autosize();
   updateBars();
   if (mapKey) updateMap();
+}
+
+function paintMain(){
+  const text = ta.value, onMain = mapSide === 'main'; seekAll();
+  paint(bd, text, buildRows(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: fdHits, hitIdx: fdIdx,
+    key: mapKey, idx: mapIdx }));
+  light();
 }
 
 /* accepted AI suggestions come back when Ctrl + Z brings their words back, and leave again on redo */
@@ -1838,7 +1894,7 @@ const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 function sideOptions(){
   const o = [];
   if (state.rewrite) o.push({ kind: 'before', key: 'before', label: t('sBefore'), text: state.rewrite.before });
-  state.refs.forEach(r => o.push({ kind: 'ref', id: r.id, pin: !!r.pin, key: 'ref:' + r.id, label: r.name || t('untitled'), text: isMedia(r) ? (r.reader && readers.get(r.id)) || '' : r.text, blank: isMedia(r) && !r.reader }));
+  [...pins(), ...ownRefs()].forEach(r => o.push({ kind: 'ref', id: r.id, pin: !!r.pin, key: 'ref:' + r.id, label: r.name || t('untitled'), text: isMedia(r) ? (r.reader && readers.get(r.id)) || '' : r.text, blank: isMedia(r) && !r.reader }));
   if (state.original !== null) o.push({ kind: 'orig', key: 'orig', label: t('sOrig'), text: state.original });
   if (state.side?.kind === 'ver'){ const v = verOf(state.side.id); if (v) o.push({ kind: 'ver', id: v.id, key: 'ver:' + v.id, label: `v${v.v} · ${verName(v)}`, text: v.text }); }
   return o;
@@ -1893,14 +1949,8 @@ function renderSide(){
   const list = state.panel === 'texts';
   el.classList.toggle('texts', list); $('#tabNotes').classList.toggle('on', !list); $('#tabTexts').classList.toggle('on', list);
   if (!state.sideOn || list){ document.body.classList.remove('sideedit'); el.classList.remove('media'); $('#sed').classList.remove('editing'); staKey = tiKey = ''; renderMedia(null); if (state.sideOn) renderTexts(); return; }
-  const opts = sideOptions(), sel = $('#sideSel');
-  const opt = o => `<option value="${esc(o.key)}">${esc(short(o.label, 60))}</option>`;
-  const notes = opts.filter(o => o.kind === 'ref' && !o.pin), pinned = opts.filter(o => o.pin), mine = opts.filter(o => o.kind !== 'ref');
-  const ohtml = (SA ? '' : '<option value="" disabled>—</option>') + (pinned.length ? `<optgroup label="${esc(t('gPins'))}">${pinned.map(opt).join('')}</optgroup>` : '') + (notes.length ? `<optgroup label="${esc(t('gNotes'))}">${notes.map(opt).join('')}</optgroup>` : '') +
-    (mine.length ? `<optgroup label="${esc(t('gText'))}">${mine.map(opt).join('')}</optgroup>` : '') +
-    `<option value="__add">${esc(t('addRefOpt'))}</option>`;
-  if (sel.dataset.h !== ohtml){ sel.innerHTML = ohtml; sel.dataset.h = ohtml; }
-  sel.value = SA ? SA.srcKey : '';
+  const sel = $('#sideSel');
+  sel.firstChild.textContent = SA ? SA.label : '—'; sel.title = SA ? SA.label : '';
   // a note: title line, padlock, and (when unlocked) an editable text
   const ref = curRefObj(), media = isMedia(ref), editable = !!ref && !media && !isLocked(ref);
   const lk = $('#sideLock');
@@ -2029,10 +2079,141 @@ function updateBars(){
   caretInfo();
 }
 
+/* ---------- the current paragraph ----------
+   Every line of the text is a paragraph. With mainDim 3, the one with the cursor (or all the selected ones) is lit, and the nearest one on each side is half lit */
+let litEls = [];
+/* the row of each line. Until the full redraw comes, a line break just typed is still inside its old row */
+function rowsOf(b, v){
+  const R = bd.children; let n = 1; for (let i = v.indexOf('\n'); i !== -1; i = v.indexOf('\n', i + 1)) n++;
+  if (R.length === n) return R;
+  const out = []; for (const el of R){ const x = el.textContent; let i = x.indexOf('\n'); do { out.push(el); i = i < 0 ? -1 : x.indexOf('\n', i + 1); } while (i !== -1); if (out.length > b + 60) break; }
+  return out;
+}
+function light(){
+  const on = state.mainDim === 3, was = litEls; let now = []; litEls = [];
+  if (on && bd.childElementCount){
+    const v = ta.value, h = finding && document.activeElement !== ta && fdHits[fdIdx];
+    let s = h ? h.s : ta.selectionStart, e = h ? h.e : ta.selectionEnd; if (e > s && v[e - 1] === '\n') e--;
+    let a = 0; for (let i = v.indexOf('\n'); i !== -1 && i < s; i = v.indexOf('\n', i + 1)) a++;
+    let b = a; for (let i = v.indexOf('\n', s); i !== -1 && i < e; i = v.indexOf('\n', i + 1)) b++;
+    const R = rowsOf(b, v), near = (i, d) => { while (R[i] && !R[i].textContent.trim()) i += d; if (R[i]) now.push([R[i], 'near']); };
+    near(a - 1, -1); near(b + 1, 1);
+    for (let i = a; i <= b && R[i]; i++) now.push([R[i], 'lit']);
+  }
+  const keep = new Map(now);   // a row that is both counts as lit
+  now = now.filter(([el, c]) => keep.get(el) === c);
+  was.forEach(([el, c]) => { if (keep.get(el) !== c) el.classList.remove(c); });
+  now.forEach(([el, c]) => el.classList.add(c));
+  litEls = now;
+}
+document.addEventListener('selectionchange', () => { if (state.mainDim === 3) light(); });
+
+/* ---------- find and replace ---------- */
+let finding = false, fdHits = [], fdIdx = 0, fdFrom = 0, fdLoose = 0, fdDone = [], fdT = 0, inBulk = false;   // fdFrom: where the search starts · fdDone: the replacements made, for Ctrl + Z · inBulk: many changes at once, drawn when they're all in
+const topH = () => 44 + (finding ? $('#find').offsetHeight : 0);
+/* capitals don't count and accents do. An accent may be a character of its own, and an apostrophe may be straight or curly */
+function seek(text, q, whole){
+  if (!q) return [];
+  const L = '[\\p{L}\\p{M}\\p{N}]', src = x => [...x].map(c => /['’]/.test(c) ? "['’]" : c === ' ' ? '[ \\u00a0]' : c.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('');
+  const re = new RegExp((whole && isLet(q[0]) ? `(?<!${L})` : '') + '(?:' + [...new Set([q, q.normalize('NFC'), q.normalize('NFD')])].map(src).join('|') + ')' +
+    (isLet(q[q.length - 1]) ? `(?!${whole ? L : '\\p{M}'})` : ''), 'giu');
+  return [...text.matchAll(re)].map(m => ({ s: m.index, e: m.index + m[0].length }));
+}
+function seekAll(){
+  const q = finding ? $('#fdQ').value : '', whole = $('#fdW').checked;
+  fdHits = seek(ta.value, q, whole); fdLoose = q && whole && !fdHits.length ? seek(ta.value, q, false).length : 0;
+  if (fdIdx >= fdHits.length) fdIdx = 0;
+  if (!finding) return;
+  $('#fdN').textContent = !q ? '' : fdHits.length ? `${fdIdx + 1} / ${fdHits.length}` : fdLoose ? t('fdIn', fdLoose) : t('fdNone');
+  ['#fdPrev', '#fdNext', '#fdDo', '#fdAll'].forEach(x => $(x).disabled = !fdHits.length);
+  const h = $('#find').offsetHeight + 'px'; if (document.body.style.getPropertyValue('--findH') !== h) document.body.style.setProperty('--findH', h);
+}
+/* the match at or after position p becomes the current one */
+function fdAt(p, show = true){
+  clearTimeout(fdT); fdT = 0;
+  seekAll(); const i = fdHits.findIndex(h => h.s >= p); fdIdx = i < 0 ? 0 : i;
+  paintMain(); if (show) fdShow();
+}
+function fdShow(){
+  const el = bd.querySelector('.hit.cur'); if (!el) return;
+  const r = el.getBoundingClientRect(); if (r.top < topH() + 26 || r.bottom > window.innerHeight - barH() - 40) window.scrollBy({ top: r.top - window.innerHeight / 3 });
+}
+function fdStep(d){ if (fdT) return fdAt(fdFrom); seekAll();   // still typing: the first match
+  if (!fdHits.length) return; fdIdx = (fdIdx + d + fdHits.length) % fdHits.length; fdFrom = fdHits[fdIdx].s; paintMain(); fdShow(); }
+function openFind(){
+  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd), q = $('#fdQ'), was = finding, y = window.scrollY;
+  hideCard(); closeAll(); if (narrow() && state.sideOn) closeSide();
+  finding = true; document.body.classList.add('finding');
+  if (sel.trim() && sel.length <= 80 && !sel.includes('\n') && document.activeElement !== $('#fdQ') && document.activeElement !== $('#fdR')) q.value = sel.trim();
+  if (!was) fdFrom = ta.selectionStart;
+  q.focus({ preventScroll: true }); q.select(); fdAt(fdFrom, false);
+  if (!was && y && window.innerWidth <= 720) window.scrollTo(0, y + $('#find').offsetHeight - 40);
+  if (q.value) fdShow();
+}
+/* the cursor goes to the match you were on */
+function closeFind(){
+  if (!finding) return;
+  clearTimeout(fdT); fdT = 0; const h = document.activeElement !== ta && fdHits[fdIdx], y = window.scrollY, top = $('#find').offsetHeight;
+  finding = false; document.body.classList.remove('finding'); document.body.style.removeProperty('--findH');
+  ta.focus({ preventScroll: true }); if (h) ta.setSelectionRange(h.s, h.e);
+  paintMain(); if (y && window.innerWidth <= 720) window.scrollTo(0, Math.max(0, y - top + 40));
+}
+/* does a sentence start at p? */
+function startsAt(v, p){
+  const b = v.slice(v.lastIndexOf('\n', p - 1) + 1, p).replace(/[\s*_~#>«“"'‘(\[¿¡—–-]+$/, '');
+  return !b || /[.!?…]["»”’)\]*_~]*$/.test(b);
+}
+/* the new word follows the capitals of the old one: Casa → Hogar, CASA → HOGAR. A capital you typed yourself always stays,
+   and a name replaced by ordinary words (Juan → el portero) only gets one where a sentence starts */
+function fdWord(v, h, q, r){
+  const m = v.slice(h.s, h.e), low = x => x.toLowerCase(), up = x => x.toUpperCase(), first = x => (x.match(/\p{L}/u) || [''])[0], a = first(m), b = first(r);
+  if (!a || !b || low(q) === low(r)) return r;
+  if (m.length > 1 && m === up(m) && [...m].filter(isLet).length > 1 && q !== up(q)) return up(r);
+  if (a === low(a) || b !== low(b)) return r;
+  return first(q) === low(first(q)) || startsAt(v, h.s) ? r.replace(/\p{L}/u, up) : r;
+}
+/* one replacement, or all of them in a single step of undo */
+function fdReplace(all){
+  if (ta.readOnly) return; if (fdT) fdAt(fdFrom, false); seekAll(); if (!fdHits.length) return;
+  const v = ta.value, q = $('#fdQ').value, r = $('#fdR').value, l = all ? fdHits : [fdHits[fdIdx]], back = document.activeElement, y = window.scrollY;
+  const s = l[0].s, e = l[l.length - 1].e, cur = ta.selectionStart; let out = '', at = s, n = 0, move = 0;
+  for (const h of l){ const w = fdWord(v, h, q, r); if (w !== v.slice(h.s, h.e)) n++; out += v.slice(at, h.s) + w; at = h.e; if (h.e <= cur) move += w.length - (h.e - h.s); }
+  if (n){
+    inBulk = true; try { replaceRange(s, e, out); } finally { inBulk = false; }
+    fdDone.push({ before: v, after: ta.value }); if (fdDone.length > 50) fdDone.shift();
+    const c = Math.min(cur + move, ta.value.length); ta.setSelectionRange(c, c);
+    window.scrollTo(0, y); afterEdit(true);
+  }
+  if (all){ if (n) fdAt(0, false); toast(n ? t('fdDone', n) : t('nothingChange'), n ? [t('undo'), fdUndo] : undefined); ta.focus({ preventScroll: true }); }
+  else { fdAt(fdFrom = s + out.length); if (back && back !== document.body) back.focus({ preventScroll: true }); }
+}
+function fdUndo(){
+  const x = fdDone.pop(); if (!x || ta.value !== x.after || ta.readOnly) return false;
+  const a = document.activeElement, y = window.scrollY; ta.focus({ preventScroll: true });
+  inBulk = true; try { document.execCommand('undo'); } catch(e){} finally { inBulk = false; }
+  if (ta.value !== x.before) ta.value = x.before;
+  window.scrollTo(0, y); afterEdit(true); if (a && a !== document.body) a.focus({ preventScroll: true });
+  return true;
+}
+$('#fdQ').addEventListener('input', () => { fdDone = []; clearTimeout(fdT); fdT = setTimeout(() => fdAt(fdFrom), 90); });
+$('#fdR').addEventListener('input', () => { fdDone = []; });
+$('#fdW').onchange = () => fdAt(fdFrom);
+$('#fdPrev').onclick = () => fdStep(-1); $('#fdNext').onclick = () => fdStep(1);
+$('#fdDo').onclick = () => fdReplace(false); $('#fdAll').onclick = () => fdReplace(true); $('#fdX').onclick = closeFind;
+$$('#find button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));   // the cursor stays in its field
+$('#find').addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); closeFind(); }
+  else if (e.key === 'Enter' && !mod && !e.altKey && e.target.matches('input[type=text]')){ e.preventDefault(); e.stopPropagation(); if (e.isComposing) return;
+    if (e.target.id === 'fdQ')fdStep(e.shiftKey ? -1 : 1); else fdReplace(false); }
+  else if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z' && fdDone.length && fdUndo()){ e.preventDefault(); e.stopPropagation(); }
+});
+
 /* ---------- caret info & card ---------- */
 let statusBase = '';
 function setStatus(s){ statusBase = s; caretInfo(); }
 function caretInfo(){
+  light();
   const p = ta.selectionStart; const bits = [];
   const k = keyAt(p);
   if (k){ const occ = famOcc(k); const lab = labelOf(occ); bits.push(t('famStatus', lab[0][0], lab.length > 1 ? t('family') : '', occ.length, occ.filter(o => o.close).length)); }
@@ -2061,7 +2242,7 @@ function showCard(sug){
   let top = r.bottom + window.scrollY + 8;
   if (r.bottom + card.offsetHeight + 60 > window.innerHeight){
     const up = r.top + window.scrollY - card.offsetHeight - 8;
-    if (up >= window.scrollY + 52) top = up;   // above only if it clears the top bar
+    if (up >= window.scrollY + topH() + 8) top = up;   // above only if it clears the top bar
   }
   card.style.left = left + 'px'; card.style.top = top + 'px';
 }
@@ -2119,7 +2300,7 @@ function nextAfter(pos, sev, quiet){
   ta.focus(); ta.setSelectionRange(n.ms, n.ms);
   showCard(n);
   const el = bd.querySelector(`[data-s="${CSS.escape(String(n.id))}"]`);
-  if (el){ const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200) window.scrollBy({ top: r.top - window.innerHeight/3, behavior: 'smooth' }); afterScroll(() => { const s = current(); if (s) showCard(s); }); }
+  if (el){ const r = el.getBoundingClientRect(); if (r.top < topH() + 26 || r.bottom > window.innerHeight - 200) window.scrollBy({ top: r.top - window.innerHeight/3, behavior: 'smooth' }); afterScroll(() => { const s = current(); if (s) showCard(s); }); }
 }
 
 /* ---------- events ---------- */
@@ -2129,7 +2310,7 @@ function afterEdit(now){
   const go = () => { render(); persist(); };
   if (now) go(); else { dirty = true; autosize(); tmr = setTimeout(go, 140); }
 }
-ta.addEventListener('input', () => { patchLayer(bd, ta.value); if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
+ta.addEventListener('input', () => { if (inBulk) return; patchLayer(bd, ta.value); light(); if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
 function checkCaret(){
   caretInfo();
   if (ta.selectionStart !== ta.selectionEnd){ if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; render(); } return; }
@@ -2151,17 +2332,20 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){
     const other = card.style.display === 'block' || $$('.modal.on').length || $$('.pop').some(x => x.style.display === 'block');
     const inNote = document.activeElement === $('#sta') || document.activeElement === $('#sideTitle');
-    if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
+    if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (finding) closeFind(); else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
     hideCard(); closeAll();
   }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (e.getModifierState && e.getModifierState('AltGraph')) return;
   // with a window open, the shortcuts that act on the text wait. The list of shortcuts closes and lets them work
-  if ($$('.modal.on').length && (e.key === 'F2' || (e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key)) || (mod && e.shiftKey && k === 'l') || (mod && !e.altKey && (e.code === 'Period' || e.key === '.')))){
+  if ($$('.modal.on').length && (e.key === 'F2' || (e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key)) || (mod && e.shiftKey && k === 'l') || (mod && !e.shiftKey && !e.altKey && k === 'f') || (mod && !e.altKey && (e.code === 'Period' || e.key === '.')))){
     if (!$('#keysModal').classList.contains('on')) return;
     closeAll();
   }
   if (mod && !e.shiftKey && !e.altKey && k === 'z' && undoDel.length && !renaming && !$$('.modal.on').length){ e.preventDefault(); if (!moving){ const x = undoDel[undoDel.length - 1]; bringBack(x.id, x.open); } return; }
+  if (mod && !e.shiftKey && !e.altKey && k === 'f'){   // in a note, its own search
+    e.preventDefault(); const f = $('#sideFind'); if ($('#side').contains(document.activeElement) && f.offsetParent){ f.focus(); f.select(); } else openFind(); return;
+  }
   if (e.key === 'F2'){ e.preventDefault(); dicHere(); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(e.shiftKey ? -1 : 1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
@@ -2181,7 +2365,7 @@ document.addEventListener('keydown', e => {
     if (mapKey) jumpOcc(mapIdx + dir); else stepSug(dir);
   }
 });
-window.addEventListener('resize', () => { sideMemo = ''; autosize(); sizeSta(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
+window.addEventListener('resize', () => { sideMemo = ''; autosize(); sizeSta(); if (finding) seekAll(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
 
 /* next / previous suggestion of any colour */
 function stepSug(dir){
@@ -2192,7 +2376,7 @@ function stepSug(dir){
   if (!n) n = dir > 0 ? list[0] : list[list.length - 1];
   ta.focus(); ta.setSelectionRange(n.ms, n.ms); showCard(n);
   const el = bd.querySelector(`[data-s="${CSS.escape(String(n.id))}"]`);
-  if (el){ const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 200){ window.scrollBy({ top: r.top - window.innerHeight / 3 }); showCard(n); } }
+  if (el){ const r = el.getBoundingClientRect(); if (r.top < topH() + 26 || r.bottom > window.innerHeight - 200){ window.scrollBy({ top: r.top - window.innerHeight / 3 }); showCard(n); } }
 }
 /* keyboard shortcuts list (Ctrl + K) */
 function toggleKeys(){
@@ -2213,9 +2397,11 @@ function toggleKeys(){
     [kb('&gt;'), t('kQuote')],
     [kb('---'), t('kBar')],
     ['sec', t('kGen')],
+    [kb(C, 'F'), t('kFind')],
     [kb(C, 'Shift', 'L'), t('kCopy')],
     [kb(C, '.'), t('kNote')],
     [kb(C, 'Shift', '.'), t('kMove')],
+    [kb('Alt', '↑') + ' ' + kb('Alt', '↓'), t('kMoveN')],
     [kb('F2'), t('kDic')],
     [kb(C, 'S'), t('kSave')],
     [kb(C, 'Shift', 'S'), t('kSaveT')],
@@ -2339,7 +2525,7 @@ function jumpOcc(j){
   ta.focus(); ta.setSelectionRange(o.s, o.s);
   render(); caretInfo();
   const el = bd.querySelector(`[data-f="${mapIdx}"]`);
-  if (el){ const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight - 80) window.scrollBy({ top: r.top - window.innerHeight / 3 }); }
+  if (el){ const r = el.getBoundingClientRect(); if (r.top < topH() + 26 || r.bottom > window.innerHeight - 80) window.scrollBy({ top: r.top - window.innerHeight / 3 }); }
   drawMap();
 }
 $('#mPrev').onclick = () => jumpOcc(mapIdx - 1);
@@ -2363,7 +2549,8 @@ $('#words').onclick = e => {
   const pop = $('#freqPop');
   if (pop.style.display === 'block'){ pop.style.display = 'none'; return; }
   const fams = [...FAM.entries()].filter(([, l]) => l.length >= 2).sort((a, b) => b[1].length - a[1].length).slice(0, 25);
-  pop.innerHTML = `<div class="hd2">${t('mostUsed', overTh)}</div>` + (fams.length ? '' : `<div class="row"><label>${t('noRep')}</label></div>`);
+  pop.innerHTML = `<button class="item" id="fdOpen"><span>${t('fdT')}</span><span>${matchMedia('(hover:none)').matches ? '' : (/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + F'}</span></button><hr><div class="hd2">${t('mostUsed', overTh)}</div>` + (fams.length ? '' : `<div class="row"><label>${t('noRep')}</label></div>`);
+  $('#fdOpen').onclick = openFind;
   fams.forEach(([k, l]) => {
     const lab = labelOf(l.map(i => ({ w: TOK[i].w })));
     const b = document.createElement('button'); b.className = 'item';
@@ -2686,12 +2873,76 @@ $('#sideBtn').onclick = () => {
 };
 $('#sideClose').onclick = closeSide;
 $('#sideAdd').onclick = () => { newNote(); focusTitle(); };
-$('#sideSel').onchange = e => {
-  const v = e.target.value;
-  if (v === '__add'){ e.target.value = SA ? SA.srcKey : ''; newNote(); focusTitle(); return; }
+/* the list of notes. A note moves within its own group; the text before a rewrite, the original and the versions stay put */
+const GRIP = '<svg viewBox="0 0 8 14"><path d="M0 0h2v2H0zM6 0h2v2H6zM0 6h2v2H0zM6 6h2v2H6zM0 12h2v2H0zM6 12h2v2H6z"/></svg>';
+function drawNotes(focus){
+  const pop = $('#notePop'), opts = sideOptions(), y = pop.scrollTop;
+  const group = (g, name, l) => !l.length ? '' : `<div class="hd2">${esc(t(name))}</div>` + l.map(o => `<div class="nr${SA && o.key === SA.srcKey ? ' on' : ''}" data-key="${esc(o.key)}"${g ? ` data-g="${g}"` : ''}><span class="hd${g && l.length > 1 ? '" title="' + esc(t('tMoveN')) : ' no'}">${GRIP}</span><button class="item" title="${esc(o.label)}"${SA && o.key === SA.srcKey ? ' aria-current="true"' : ''}>${esc(o.label)}</button></div>`).join('');
+  pop.innerHTML = group('pin', 'gPins', opts.filter(o => o.pin)) + group('own', 'gNotes', opts.filter(o => o.kind === 'ref' && !o.pin)) + group('', 'gText', opts.filter(o => o.kind !== 'ref')) +
+    `${opts.length ? '<hr>' : ''}<div class="nr" data-key="__add"><span class="hd no">${GRIP}</span><button class="item">${esc(t('addRefOpt'))}</button></div>`;
+  pop.scrollTop = y;
+  const f = focus && [...pop.querySelectorAll('.nr')].find(x => x.dataset.key === focus); if (f){ f.lastChild.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
+}
+function openNotes(){
+  const pop = $('#notePop'), b = $('#sideSel').getBoundingClientRect(), sc = $('#side').getBoundingClientRect();
+  closeAll(); pop.style.display = 'block'; $('#sideSel').setAttribute('aria-expanded', 'true');
+  pop.style.left = b.left + 'px'; pop.style.top = b.bottom + 4 + 'px'; pop.style.width = Math.max(b.width, Math.min(sc.right - b.left - 14, 420)) + 'px';
+  pop.style.maxHeight = Math.max(160, window.innerHeight - barH() - b.bottom - 16) + 'px';
+  pop.scrollTop = 0; drawNotes(SA ? SA.srcKey : '__add');
+}
+function closeNotes(){ $('#notePop').style.display = 'none'; $('#sideSel').setAttribute('aria-expanded', 'false'); }
+$('#sideSel').onclick = e => { e.stopPropagation(); if ($('#notePop').style.display === 'block') closeNotes(); else openNotes(); };
+$('#sideSel').addEventListener('keydown', e => { if (!e.altKey && !e.ctrlKey && !e.metaKey && /^Arrow(Up|Down)$/.test(e.key)){ e.preventDefault(); openNotes(); } });
+function pickNote(v){
+  closeNotes();
+  if (v === '__add'){ newNote(); focusTitle(); return; }
   const c = v.indexOf(':'), kind = c < 0 ? v : v.slice(0, c), id = c < 0 ? undefined : v.slice(c + 1);   // an id may have a colon too
-  openSide({ kind, id: kind === 'ver' ? +id : id });
-};
+  openSide({ kind, id: kind === 'ver' ? +id : id }); $('#sideSel').focus({ preventScroll: true });
+}
+/* put a note in place n of its group */
+function moveNote(id, n){
+  const r = state.refs.find(x => x.id === id); if (!r) return false;
+  const P = pins(), O = ownRefs(), l = r.pin ? P : O, i = l.indexOf(r); n = Math.max(0, Math.min(n, l.length - 1)); if (i === n) return false;
+  l.splice(i, 1); l.splice(n, 0, r); state.refs = [...P, ...O]; if (r.pin) state.pinAt = new Date().toISOString();
+  render(); persist(); return true;
+}
+$('#notePop').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) pickNote(b.parentNode.dataset.key); });
+$('#notePop').addEventListener('keydown', e => {
+  const items = $$('#notePop .item'), i = items.indexOf(document.activeElement), row = i < 0 ? null : items[i].parentNode, mod = e.ctrlKey || e.metaKey, up = e.key === 'ArrowUp';
+  const go = x => { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'nearest' }); };
+  if (e.key === 'Escape' || e.key === 'Tab'){ e.preventDefault(); if (noteDrag) noteDrag.end(false); else { closeNotes(); $('#sideSel').focus({ preventScroll: true }); } }
+  else if (!mod && (up || e.key === 'ArrowDown')){ e.preventDefault();
+    if (!e.altKey) go(items[(i + (up ? -1 : 1) + items.length) % items.length]);
+    else if (row && row.dataset.g && !noteDrag){ const g = [...$('#notePop').querySelectorAll(`[data-g="${row.dataset.g}"]`)]; if (moveNote(row.dataset.key.slice(4), g.indexOf(row) + (up ? -1 : 1))) drawNotes(row.dataset.key); } }
+  else if (e.key === 'Home' || e.key === 'End'){ e.preventDefault(); go(items[e.key === 'Home' ? 0 : items.length - 1]); }
+  else if (e.key.length === 1 && e.key !== ' ' && !mod && !e.altKey){ const c = deacc(e.key.toLowerCase()), l = [...items.slice(i + 1), ...items.slice(0, i + 1)], x = l.find(o => deacc(o.textContent.toLowerCase()).startsWith(c)); if (x) go(x); }
+  else return;
+  e.stopPropagation();
+});
+/* dragging by the handle, with the mouse, a pen or a finger. A line shows where the note will land */
+let noteDrag = null;
+$('#notePop').addEventListener('pointerdown', e => {
+  const h = e.target.closest('.hd:not(.no)'); if (!h || e.button || noteDrag) return;
+  e.preventDefault();
+  const pop = $('#notePop'), row = h.parentNode, key = row.dataset.key, g = [...pop.querySelectorAll(`[data-g="${row.dataset.g}"]`)], from = g.indexOf(row); let to = from, y = e.clientY, raf = 0;
+  const mark = () => {
+    const over = g.filter(x => { const b = x.getBoundingClientRect(); return b.top + b.height / 2 < y; }).length;   // the gap under the pointer
+    to = over > from ? over - 1 : over;
+    g.forEach((x, i) => { x.classList.toggle('up', to !== from && i === over); x.classList.toggle('down', to !== from && over === g.length && i === over - 1); });
+  };
+  const roll = () => { const b = pop.getBoundingClientRect(), d = y < b.top + 28 ? -7 : y > b.bottom - 28 ? 7 : 0; if (d){ pop.scrollTop += d; mark(); } raf = requestAnimationFrame(roll); };
+  const move = ev => { if (ev.pointerId !== e.pointerId) return; y = ev.clientY; mark(); };
+  const up = ev => { if (ev.pointerId === e.pointerId) noteDrag.end(ev.type === 'pointerup'); };
+  noteDrag = { end(ok){
+    noteDrag = null; cancelAnimationFrame(raf); pop.classList.remove('dragging');
+    h.removeEventListener('pointermove', move); ['pointerup', 'pointercancel'].forEach(n => h.removeEventListener(n, up));
+    try { h.releasePointerCapture(e.pointerId); } catch(_){}
+    if (ok) moveNote(key.slice(4), to);
+    if (pop.style.display === 'block') drawNotes(key);
+  } };
+  row.lastChild.focus({ preventScroll: true }); row.classList.add('drag'); pop.classList.add('dragging'); h.setPointerCapture(e.pointerId);
+  h.addEventListener('pointermove', move); ['pointerup', 'pointercancel'].forEach(n => h.addEventListener(n, up)); raf = requestAnimationFrame(roll);
+});
 /* a new note: empty and editable, unless it comes from a file */
 function newNote(text = '', name = '', locked = false){
   const id = 'n' + Date.now().toString(36) + (uid++);
@@ -2995,7 +3246,7 @@ async function settle(r){
   render(); persist();
 }
 /* the links of the panel as a list that opens again here */
-const linkRefs = () => state.refs.filter(r => isMedia(r) && r.url);
+const linkRefs = () => [...pins(), ...ownRefs()].filter(r => isMedia(r) && r.url);
 const listText = () => LIST_TAG + t('listTop') + '\n\n' + linkRefs().map(r => {
   const n = short((r.name || '').replace(/\s+/g, ' ').trim(), 110);
   return n && n !== nameOf(r.url) && !/https?:\/\/|^#/i.test(n) ? n + ': ' + r.url : r.url;
@@ -3666,7 +3917,7 @@ $('#dropUnplaced').onclick = () => { state.ai = state.ai.filter(s => !s.unplaced
 
 /* modals / popovers */
 function openModal(sel){ hideCard(); closeAll(); $(sel).classList.add('on'); }
-function closeAll(){ if (listDone){ const f = listDone; listDone = null; f(null); } $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
+function closeAll(){ if (noteDrag) noteDrag.end(false); $('#sideSel').setAttribute('aria-expanded', 'false'); if (listDone){ const f = listDone; listDone = null; f(null); } $$('.modal').forEach(m => m.classList.remove('on')); $$('.pop').forEach(p => p.style.display = 'none'); }
 $$('[data-close]').forEach(b => b.onclick = closeAll);
 $$('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target === m) closeAll(); }));
 function togglePop(id, btn){
@@ -3693,17 +3944,18 @@ function syncSettings(){
   applyDim();
 }
 /* dimming: the notes panel (Alt + G, or the square next to the search) and your text (Alt + Shift + G). Desktop only */
-const DIMS = ['dimN', 'dimD', 'dimG'];
+const DIMS = ['dimN', 'dimD', 'dimG', 'dimP'], NEXT_MAIN = [3, 2, 0, 1];   // your text: normal, current paragraph, dim, ghost
 function applyDim(){
   const b = document.body;
   if (state.sideDim) b.dataset.sdim = state.sideDim; else delete b.dataset.sdim;
   if (state.mainDim) b.dataset.mdim = state.mainDim; else delete b.dataset.mdim;
+  $('#paraDim').checked = state.mainDim === 3; light();
   const btn = $('#sideDim'); btn.dataset.l = state.sideDim; btn.title = t('tDim', t(DIMS[state.sideDim]));
 }
 function cycleDim(which){
   if (narrow()) return;
   const k = which === 'main' ? 'mainDim' : 'sideDim';
-  state[k] = (state[k] + 1) % 3;
+  state[k] = k === 'mainDim' ? NEXT_MAIN[state[k]] : (state[k] + 1) % 3;
   applyDim(); persist();
   toast(t(which === 'main' ? 'dimMain' : 'dimSide', t(DIMS[state[k]])));
 }
@@ -3715,6 +3967,7 @@ $('#longN').onchange = e => { state.longN = Math.max(5, +e.target.value || 30); 
 $('#repN').onchange = e => { state.repN = Math.max(5, +e.target.value || 50); render(); persist(); };
 [['#showAI','ai'],['#showRules','rules'],['#showRep','rep'],['#showLong','long'],['#showOver','over'],['#showFmt','fmt']].forEach(([s,k]) =>
   $(s).onchange = e => { state.show[k] = e.target.checked; hideCard(); render(); persist(); });
+$('#paraDim').onchange = e => { state.mainDim = e.target.checked ? 3 : 0; applyDim(); persist(); };
 $('#askDel').onchange = e => { state.askDel = e.target.checked; persist(); };
 $('#clearIgnored').onclick = () => { if (!state.ignored.length) return; if (!confirm(t('cClearIgn'))) return; state.ignored = []; render(); persist(); toast(t('ignCleared')); };
 /* only when the browser can't keep several texts: ask before the open one is replaced, and say what else goes with it */
@@ -3808,7 +4061,7 @@ async function saveSession(){
   docs.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const many = docs.length > 1, texts = docs.map((d, i) => ({ id: d.id, name: d.name, at: d.at, head: many ? `===== ${i + 1} · ${labelT(entryOf(d))} =====` : undefined, text: d.text, suggestions: stripAI(d.ai), ignored: d.ignored,
     original: d.original, textLang: d.textLang, history: d.history, vn: d.vn, refs: (d.refs || []).map(fileRef), rewrite: d.rewrite ? { before: d.rewrite.before, at: d.rewrite.at, ai: stripAI(d.rewrite.ai) } : null }));
-  const data = { app: 'Draftshell', version: 2, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pins: pins().map(fileRef), texts };
+  const data = { app: 'Draftshell', version: 2, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pinAt: state.pinAt || undefined, pins: pins().map(fileRef), texts };
   giveFile(texts.map(d => (many ? d.head + '\n\n' : '') + d.text).join('\n\n\n\n') + '\n\n\n\n<!-- draftshell\n=== ' + t('fWarn') + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n', `Draftshell ${stamp()}.txt`);
   if (part) toast(t('partSave'));
 }
@@ -3878,6 +4131,11 @@ function joinNotes(A, B, keep){
     if (w === b) Object.assign(a, { text: b.text, name: b.name, at: b.at });
   });
 }
+/* the notes both have, in the order of B; the others keep their place */
+function orderLike(A, B){
+  const at = new Map(B.map((x, i) => [x.id, i])), l = A.filter(x => at.has(x.id)).sort((a, b) => at.get(a.id) - at.get(b.id)); let i = 0;
+  return A.map(x => at.has(x.id) ? l[i++] : x);
+}
 /* w keeps its place; everything only l has goes to its versions. Returns how many versions that made */
 function joinDocs(w, l){
   let n = 0;
@@ -3888,14 +4146,14 @@ function joinDocs(w, l){
   keep(l.text, 'rFile', l.at); joinNotes(w.refs, l.refs, keep);
   return n;
 }
-/* two copies with the same words: the title and the suggestions of l, when it's the newer one, join those of w */
+/* two copies with the same words: the title, the suggestions and the order of the notes of l, when it's the newer one, go to w */
 function joinSame(w, l){
   const newer = l.at > w.at; if (l.name && (newer || !w.name)) w.name = l.name;
   if (!newer) return;
   const key = s => aiKey(s.find, s.replace), n = (d, k) => d.ai.filter(s => key(s) === k).length;
   w.ai = w.ai.filter(s => n(l, key(s)) || !l.ignored.includes(key(s)));
   l.ai.forEach(s => { const k = key(s); if (n(w, k) < n(l, k) && !w.ignored.includes(k)) w.ai.push(s); });
-  w.ignored = [...new Set([...w.ignored, ...l.ignored])]; w.at = l.at;
+  w.ignored = [...new Set([...w.ignored, ...l.ignored])]; w.refs = orderLike(w.refs, l.refs); w.at = l.at;
 }
 /* the texts of a session join the ones here. For a text that is in both places, the newer copy stays open and the other goes to its versions */
 async function openSession(d, body, f){
@@ -3903,7 +4161,7 @@ async function openSession(d, body, f){
   const inc = (v1 ? [{ ...d, id: '', name: '', at: d.saved, text: body }] : d.texts.filter(x => x && typeof x.text === 'string')).map(x => ({ ...x, ai: x.suggestions }));
   const hand = v1 ? null : bodiesOf(inc, body);
   if (hand) hand.forEach((x, i) => { if (x !== null){ inc[i].text = x; inc[i].at = new Date(f.lastModified || Date.now()).toISOString(); } });
-  inc.forEach(x => { for (const k of ['gone', 'suggestions', 'head', 'app', 'version', 'saved', 'lang', 'longN', 'repN', 'show', 'pins', 'open']) delete x[k]; x.original = x.original ?? null; const had = !!x.id; cleanDoc(x); x.side = x.rewrite ? { kind: 'before' } : null; x.own = had; });
+  inc.forEach(x => { for (const k of ['gone', 'suggestions', 'head', 'app', 'version', 'saved', 'lang', 'longN', 'repN', 'show', 'pins', 'pinAt', 'open']) delete x[k]; x.original = x.original ?? null; const had = !!x.id; cleanDoc(x); x.side = x.rewrite ? { kind: 'before' } : null; x.own = had; });
   const P = cleanDoc({ refs: Array.isArray(d.pins) ? d.pins.map(r => ({ ...r, pin: true })) : [] }).refs;
   if (dirty || lsRev() !== rev) persist();
   let docs; try { docs = await otherDocs(true); } catch(e){
@@ -3929,7 +4187,8 @@ async function openSession(d, body, f){
     }
     done.add(to); if (!open || wanted) open = to;
   }
-  const mine = pins(), had = mine.length, lost = []; joinNotes(mine, P, (text, reason, at, name) => lost.push({ text, reason, at, name }));
+  let mine = pins(), turned = false; const had = mine.length, lost = []; joinNotes(mine, P, (text, reason, at, name) => lost.push({ text, reason, at, name }));
+  if (asStr(d.pinAt) > state.pinAt){ const l = orderLike(mine, P); turned = l.some((x, i) => x !== mine[i]); mine = l; state.pinAt = d.pinAt; }   // the pinned notes were put in another order there
   if (!open) open = here.find(x => x === cur) || { };
   lost.forEach(x => { if (open.history && !open.history.some(h => h.text === x.text)){ open.vn++; open.history.push({ id: open.vn, v: open.vn, at: x.at || new Date().toISOString(), reason: 'rNote', text: x.text, name: x.name || '' }); done.add(open); } });
   // everything is written at once, the text you were on included, before anything changes on screen
@@ -3939,9 +4198,10 @@ async function openSession(d, body, f){
   setEntry(...all.map(entryOf)); if (!all.some(x => x.id === state.id)) state.texts = state.texts.filter(x => x.id !== state.id);
   state.refs = [...mine.map(r => ({ ...r, pin: true })), ...ownRefs()]; settingsOf(d);
   if (inc.length > 1){ state.panel = 'texts'; state.sideOn = !narrow(); } else if (open.rewrite){ state.panel = 'notes'; state.sideOn = !narrow(); }
+  state.side = null; if (open.id) open.side = open.rewrite ? { kind: 'before' } : null;   // the panel starts with the first note
   setDoc(open);
   const bits = [add && inc.length > 1 && t('sNew', add), upd + more && t('sUpd', upd + more), old && t('sOld', old)].filter(Boolean);
-  const same = !add && !upd && !more && !old && mine.length === had && !lost.length;
+  const same = !add && !upd && !more && !old && mine.length === had && !lost.length && !turned;
   if (upd || old) toast(bits.join(' · '), [t('versions'), openVersions]);
   else toast(same ? t('sSame') : bits.join(' · ') || t('openedText', short(labelT(curEntry()), 40)));
   if (!upd && !old) askMissing();
