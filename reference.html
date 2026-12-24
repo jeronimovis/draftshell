@@ -160,6 +160,13 @@ li{margin-bottom:4px}
 .split .sd{width:44%;flex:none;border-right:1px solid var(--a-line);padding-right:9px}
 .split .ed{flex:1;min-width:0}
 .sel{border:1px solid var(--a-line);padding:2px 6px;display:flex;justify-content:space-between;font-size:9.5px;margin-bottom:7px;color:var(--a-fg)}
+.tabs{display:flex;gap:12px;font-size:9.5px;color:var(--a-dim);margin-bottom:8px}
+.tabs b{font-weight:400;color:var(--a-fg);border-bottom:1px solid var(--a-fg)}
+.tabs i{font-style:normal;margin-left:auto}
+.tx{border-bottom:1px solid var(--a-line);border-left:2px solid transparent;padding:4px 0 5px 8px;line-height:1.45}
+.tx.on{border-left-color:var(--punct)}
+.tx.on span:first-child{font-weight:600}
+.tx small{display:block;font-size:9px;color:var(--a-dim)}
 .srch{border:1px solid var(--a-line);padding:2px 6px;font-size:9.5px;margin-bottom:7px;color:var(--a-dim);display:flex;justify-content:space-between}
 .tg{color:var(--punct)}
 .hit{outline:1px solid var(--a-dim)}.hit.c{outline:2px solid var(--a-fg)}
@@ -222,6 +229,7 @@ footer a{color:var(--fg)}
     <li><a href="#rewrite"><en>Rewriting</en><es>Reescritura</es></a></li>
     <li><a href="#spell"><en>Spellcheck</en><es>Revisión ortográfica</es></a></li>
     <li><a href="#notes"><en>Notes and references</en><es>Notas y referencias</es></a></li>
+    <li><a href="#texts"><en>My texts</en><es>Mis textos</es></a></li>
     <li><a href="#format"><en>Formatting</en><es>Formato</es></a></li>
     <li><a href="#tools"><en>Writing tools</en><es>Herramientas de escritura</es></a></li>
     <li><a href="#files"><en>Files and versions</en><es>Archivos y versiones</es></a></li>
@@ -252,7 +260,7 @@ footer a{color:var(--fg)}
         <div class="bar bot"><span class="ring" style="outline-color:var(--punct)">▭ ▭ ⚙ ◐ ■ ?</span><span class="ring" style="outline-color:#78c896"><i style="color:var(--err)">■</i> <i style="color:var(--punct)">■</i> <i style="color:var(--style)">■</i> 318</span></div>
       </div></div>
       <h3><span class="n">2</span><en>The screen</en><es>La pantalla</es></h3>
-      <p><en>Top: fiction toolbar (left); new, notes, rewrite, spellcheck, results and versions, each with its icon (right). Rewrite shows up once your text has 20 words. On a phone the order changes: new and notes first, then the fiction buttons, then rewrite, spellcheck, results and versions as icons; swipe the bar to see them all. Bottom: open, download, settings, mode, theme, help (left); counters and word count (right).</en><es>Arriba: barra para ficción (izquierda); nuevo, notas, reescribir, ortografía, resultados y versiones, cada uno con su ícono (derecha). Reescribir aparece cuando tu texto llega a 20 palabras. En el teléfono cambia el orden: nuevo y notas primero, después la barra para ficción, y al final reescribir, ortografía, resultados y versiones como íconos; deslizá la barra para verlos todos. Abajo: abrir, descargar, ajustes, modo, tema, ayuda (izquierda); contadores y palabras (derecha).</es></p>
+      <p><en>Top: fiction toolbar (left); new, notes, rewrite, spellcheck, results and versions, each with its icon (right). Rewrite shows up once your text has 20 words. On a phone the order changes: new and notes first, then the fiction buttons, then rewrite, spellcheck, results and versions as icons; swipe the bar to see them all. Bottom: open, save, settings, mode, theme, help (left); counters and word count (right).</en><es>Arriba: barra para ficción (izquierda); nuevo, notas, reescribir, ortografía, resultados y versiones, cada uno con su ícono (derecha). Reescribir aparece cuando tu texto llega a 20 palabras. En el teléfono cambia el orden: nuevo y notas primero, después la barra para ficción, y al final reescribir, ortografía, resultados y versiones como íconos; deslizá la barra para verlos todos. Abajo: abrir, guardar, ajustes, modo, tema, ayuda (izquierda); contadores y palabras (derecha).</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col" style="text-align:center">
@@ -262,7 +270,7 @@ footer a{color:var(--fg)}
         </div>
       </div></div>
       <h3><span class="n">3</span><en>Keep a copy</en><es>Guardá una copia</es></h3>
-      <p><en>The browser copy stays on that computer. To move a text or keep it safe, press <kbd>Ctrl</kbd>+<kbd>S</kbd>: it downloads a file with everything in it (see Files).</en><es>La copia del navegador queda en esa computadora. Para llevar un texto a otro lado o tenerlo seguro, apretá <kbd>Ctrl</kbd>+<kbd>S</kbd>: descarga un archivo con todo (ver Archivos).</es></p>
+      <p><en>The browser copy stays on that computer. To move your texts or keep them safe, press <kbd>Ctrl</kbd>+<kbd>S</kbd>: it downloads one file with all of them (see <a href="#files">Files</a>).</en><es>La copia del navegador queda en esa computadora. Para llevar tus textos a otro lado o tenerlos seguros, apretá <kbd>Ctrl</kbd>+<kbd>S</kbd>: descarga un solo archivo con todos (ver <a href="#files">Archivos</a>).</es></p>
     </div>
   </div>
   <div class="tip"><p><en><b>Private.</b> Your text stays in your browser: Draftshell doesn't send it anywhere. It only leaves when you take it somewhere yourself, for example when you paste it into an AI chat to check the spelling.</en><es><b>Privado.</b> Tu texto queda en tu navegador: Draftshell no lo manda a ningún lado. Solo sale cuando lo llevás vos, por ejemplo cuando lo pegás en un chat de IA para revisar la ortografía.</es></p><p><en><b>Works offline.</b> After your first visit, Draftshell also opens without internet. To have it as an app with its own icon, use your browser's option to install it or add it to the home screen. Web links, dictionaries and AI chats still need a connection.</en><es><b>Funciona sin conexión.</b> Después de tu primera visita, Draftshell también se abre sin internet. Para tenerlo como una aplicación con su ícono, usá la opción de tu navegador para instalarlo o agregarlo a la pantalla de inicio. Los links web, los diccionarios y los chats de IA sí necesitan conexión.</es></p></div>
@@ -543,7 +551,9 @@ footer a{color:var(--fg)}
   <p class="lead"><en>The panel on the left also holds your notes: things you write down while you work (a character's background, a scene for later) and references: a text, a web page, a PDF, an image or a video you want at hand for information or for a style you want to follow. Notes never count in your text's word count, repetitions or spellcheck prompt.</en><es>El panel de la izquierda también tiene tus notas: lo que anotás mientras trabajás (la historia de un personaje, una escena para más adelante) y referencias: un texto, una página web, un PDF, una imagen o un video que quieras tener a mano por la información o por un estilo que querés seguir. Las notas nunca cuentan en las palabras, las repeticiones ni el prompt de revisión de tu texto.</es></p>
   <div class="steps">
     <div class="step">
-      <div class="art"><div class="col"><div class="pop" style="min-width:0">
+      <div class="art"><div class="col"><div class="tabs"><b><en>notes</en><es>notas</es></b><span><en>my texts</en><es>mis textos</es></span><i>×</i></div><div class="pop" style="min-width:0">
+        <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>In every text</en><es>En todos los textos</es></div>
+        <div class="it"><span><en>My links</en><es>Mis links</es></span></div>
         <div class="it lab" style="font-size:9px;text-transform:uppercase;letter-spacing:.08em"><en>Notes</en><es>Notas</es></div>
         <div class="it ring"><span>Quique</span><small>✓</small></div>
         <div class="it"><span><en>wikipedia.org</en><es>es.wikipedia.org</es></span></div>
@@ -553,12 +563,12 @@ footer a{color:var(--fg)}
         <hr><div class="it lab"><span><en>+ New note</en><es>+ Nota nueva</es></span></div>
       </div></div></div>
       <h3><span class="n">1</span><en>The notes panel</en><es>El panel de notas</es></h3>
-      <p><en><b>notes</b>, top right, opens and closes the panel. The list at its top has two groups: <b>Notes</b> (everything you add) and <b>Your text</b> (the text before the rewrite, the original and any version you open from versions). Your text can only be read there. Notes get the same repetition colours as your text, and the map counts in both.</en><es><b>notas</b>, arriba a la derecha, abre y cierra el panel. La lista de arriba tiene dos grupos: <b>Notas</b> (todo lo que agregás) y <b>Tu texto</b> (el texto antes de reescribir, el original y cualquier versión que abras desde versiones). Tu texto ahí solo se lee. Las notas tienen los mismos colores de repetición que tu texto, y el mapa cuenta en los dos.</es></p>
+      <p><en><b>notes</b>, top right, opens and closes the panel. The switch at its top goes from your notes to <a href="#texts">my texts</a>. The list below it has your <b>Notes</b> (the ones you pinned come first, under <b>In every text</b>) and <b>Your text</b> (the text before the rewrite, the original and any version you open from versions). Your text can only be read there. Notes get the same repetition colours as your text, and the map counts in both.</en><es><b>notas</b>, arriba a la derecha, abre y cierra el panel. Arriba de todo pasás de tus notas a <a href="#texts">mis textos</a>. La lista de abajo tiene tus <b>Notas</b> (las que fijaste van primero, en <b>En todos los textos</b>) y <b>Tu texto</b> (el texto antes de reescribir, el original y cualquier versión que abras desde versiones). Tu texto ahí solo se lee. Las notas tienen los mismos colores de repetición que tu texto, y el mapa cuenta en los dos.</es></p>
     </div>
     <div class="step wide">
       <div class="art"><div class="split">
         <div class="sd" style="width:52%">
-          <div class="sel"><span><en>Lighthouses of Patagonia</en><es>Faros de la Patagonia</es></span><span>▾ &nbsp;+ − ×</span></div>
+          <div class="sel"><span><en>Lighthouses of Patagonia</en><es>Faros de la Patagonia</es></span><span>▾ &nbsp;+ −</span></div>
           <div class="bar" style="margin-bottom:7px"><span><en>a web page</en><es>una página web</es></span><span class="ring"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-1px"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg> <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-1px"><path d="M4 6h16M4 11h16M4 16h10"/></svg></span></div>
           <div style="display:flex;gap:9px"><svg viewBox="0 0 60 60" width="62" height="62" style="flex:none;background:var(--a-panel);border:1px solid var(--a-line)" aria-hidden="true"><path d="M0 48h60v12H0z" fill="var(--a-faint)"/><path d="M26 22h8l3 26H23z" fill="var(--a-fg)"/><path d="M25 31h10M24 40h12" stroke="var(--err)" stroke-width="4"/><path d="M27 14h6v7h-6z" fill="var(--punct)"/><path d="M33 15l20-5v13l-20-4z" fill="var(--punct)" opacity=".25"/></svg><div style="flex:1;min-width:0"><div class="ln" style="margin-top:3px"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div></div></div>
           <div class="ln"></div><div class="ln m"></div>
@@ -572,7 +582,7 @@ footer a{color:var(--fg)}
       <div class="art"><div class="split" id="skin" data-l="1">
         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="sk1" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="0.3010 0.3554 0.0690 0 0.0980 0.1810 0.4754 0.0690 0 0.0980 0.1810 0.3554 0.1890 0 0.0980 0 0 0 1 0"/></filter><filter id="sk2" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix" values="-0.1328 -0.4963 -0.0964 0 0.8235 -0.2528 -0.3763 -0.0964 0 0.8235 -0.2528 -0.4963 0.0236 0 0.8235 0 0 0 1 0"/></filter></defs></svg>
         <div class="sd" style="width:52%">
-          <div class="sel"><span><en>Lighthouse</en><es>Faro</es></span><span>▾ &nbsp;+ − ×</span></div>
+          <div class="sel"><span><en>Lighthouse</en><es>Faro</es></span><span>▾ &nbsp;+ −</span></div>
           <div class="bar" style="margin-bottom:9px"><span><span class="k k1"><en>theme colours</en><es>colores del tema</es></span><span class="k k2"><en>theme colours, inverted</en><es>colores del tema, invertidos</es></span><span class="k k0"><en>original colours</en><es>colores originales</es></span></span><button type="button" class="ring cur"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="a" stroke="none" d="M12 3s-6.500 7-6.500 11.500a6.500 6.500 0 0 0 6.500 6.500z"/><path class="b" stroke="none" d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-6.500 6.500z"/><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg><span class="vh"><en>Change the colours of the drawing</en><es>Cambiar los colores del dibujo</es></span></button></div>
           <div class="pic"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h320v130H0z" fill="#cfe5f0"/><circle cx="262" cy="30" r="13" fill="#f6c95a"/><path d="M40 34h46M58 41h44M196 52h40" stroke="#fff" stroke-width="5"/><path d="M0 92h320v38H0z" fill="#3f82a8"/><path d="M10 104q10-5 20 0t20 0 20 0M210 108q10-5 20 0t20 0 20 0 20 0M60 120q10-5 20 0t20 0 20 0" fill="none" stroke="#9cc7dc" stroke-width="2"/><path d="M104 130q14-32 56-34 44 2 60 34z" fill="#5d7f4e"/><path d="M147 38h26l7 62h-40z" fill="#fff"/><path d="M145.200 54h29.600l1.700 15h-33zM142 83h36l1.900 17h-39.800z" fill="#cf3f3a"/><path d="M148 20h24v18h-24z" fill="#f6c95a"/><path d="M144 36h32v4h-32zM146 20l14-11 14 11z" fill="#2b3a42"/><path d="M156 100v-10h8v10z" fill="#2b3a42"/></svg></div>
         </div>
@@ -592,7 +602,7 @@ footer a{color:var(--fg)}
     </div>
     <div class="step">
       <div class="art"><div class="col" style="max-width:220px">
-        <div class="sel"><span>Quique</span><span>▾ &nbsp;<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg> → + − ×</span></div>
+        <div class="sel"><span>Quique</span><span>▾ &nbsp;<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg> → + −</span></div>
         <div style="font-weight:600;margin-bottom:4px">Quique</div>
         <div><en>Pablo's younger brother. Lies all the time</en><es>Hermano menor de Pablo. Miente siempre</es><span class="caret"></span></div>
       </div></div>
@@ -634,18 +644,77 @@ Mapa: https://…
 Entrevista: https://…
 https://…</es></div></div>
       <h3><span class="n">9</span><en>Many links at once</en><es>Muchos links juntos</es></h3>
-      <p><en>Open a text file with one link per line; what comes before a link becomes its title. Blank lines and lines starting with # are skipped. Draftshell asks if you want each link as a separate reference or the file as a text. <b>My links</b>, in the download menu, saves the links in your panel as one of these lists.</en><es>Abrí un archivo de texto con un link por línea; lo que va antes de un link pasa a ser su título. Las líneas vacías y las que empiezan con # se saltean. Draftshell te pregunta si querés cada link como una referencia o el archivo como texto. <b>Mis links</b>, en el menú de descargar, guarda los links de tu panel en una lista como esas.</es></p>
+      <p><en>Open a text file with one link per line; what comes before a link becomes its title. Blank lines and lines starting with # are skipped. Draftshell asks if you want each link as a separate reference or the file as a text. <b>Export links</b>, in the save menu, turns the links in your panel into one of these lists.</en><es>Abrí un archivo de texto con un link por línea; lo que va antes de un link pasa a ser su título. Las líneas vacías y las que empiezan con # se saltean. Draftshell te pregunta si querés cada link como una referencia o el archivo como texto. <b>Exportar links</b>, en el menú de guardar, arma una lista como esas con los links de tu panel.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="col" style="max-width:150px;border:1px solid var(--a-line);padding:8px">
-        <div class="sel"><span>Wikipedia</span><span>× </span></div>
+        <div class="tabs" style="gap:8px"><b><en>notes</en><es>notas</es></b><span><en>my texts</en><es>mis textos</es></span><i>×</i></div>
+        <div class="sel"><span>Wikipedia</span><span>▾</span></div>
         <div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln xs"></div>
       </div></div>
       <h3><span class="n">10</span><en>On a phone</en><es>En el teléfono</es></h3>
-      <p><en>The panel covers the whole screen. Open it with <b>notes</b> when you need it; × or <kbd>Esc</kbd> brings you back to your page. A rewrite starts on the blank page, with the old text waiting behind <b>notes</b>.</en><es>El panel ocupa toda la pantalla. Abrilo con <b>notas</b> cuando lo necesites; × o <kbd>Esc</kbd> te devuelven a tu página. Una reescritura empieza en la página en blanco, con el texto viejo esperando detrás de <b>notas</b>.</es></p>
+      <p><en>The panel covers the whole screen. Open it with <b>notes</b> when you need it; × or <kbd>Esc</kbd> brings you back to your page. A rewrite starts on the blank page, with the old text waiting behind <b>notes</b>. In my texts, tap a title and the panel closes with that text open.</en><es>El panel ocupa toda la pantalla. Abrilo con <b>notas</b> cuando lo necesites; × o <kbd>Esc</kbd> te devuelven a tu página. Una reescritura empieza en la página en blanco, con el texto viejo esperando detrás de <b>notas</b>. En mis textos, tocá un título y el panel se cierra con ese texto abierto.</es></p>
     </div>
   </div>
   <div class="tip"><p><en>While you type in a note, your text fades a little, and the note fades when you go back to your text, so you always know where you're writing. The note you're typing in always shows at full strength, even with the panel dimmed. <kbd>Esc</kbd> in a note takes you back to your text.</en><es>Mientras escribís en una nota, tu texto se atenúa un poco, y la nota se atenúa cuando volvés a tu texto, así siempre sabés dónde estás escribiendo. La nota en la que estás escribiendo siempre se ve entera, aunque el panel esté atenuado. <kbd>Esc</kbd> en una nota te devuelve a tu texto.</es></p></div>
+</section>
+
+<!-- ============ MY TEXTS ============ -->
+<section id="texts">
+  <h2><en>My texts</en><es>Mis textos</es> <small><en>all of them in one list, each with its own things</en><es>todos en una lista, cada uno con sus cosas</es></small></h2>
+  <p class="lead"><en>A story, an essay, the letter you never finish. They all live in the panel on the left, and each one keeps its own notes, versions, suggestions and any rewrite in progress.</en><es>Un cuento, un ensayo, la carta que nunca terminás. Todos viven en el panel de la izquierda, y cada uno guarda sus propias notas, versiones y sugerencias, y la reescritura que tenga en curso.</es></p>
+  <div class="steps">
+    <div class="step wide">
+      <div class="art"><div class="split">
+        <div class="sd" style="width:52%">
+          <div class="tabs"><span><en>notes</en><es>notas</es></span><b class="ring"><en>my texts</en><es>mis textos</es></b><i>×</i></div>
+          <div class="lab" style="color:var(--a-dim);margin-bottom:3px"><en>+ new text</en><es>+ texto nuevo</es></div>
+          <div class="tx on"><span><en>The lighthouse</en><es>El faro</es></span><small><en>23 Dec, 15:56 · 1840 words</en><es>23 dic, 15:56 · 1840 palabras</es></small></div>
+          <div class="tx"><span class="ring cur"><en>Dear Nata</en><es>Querida Ñata</es></span><small><en>20 Dec, 21:10 · 312 words</en><es>20 dic, 21:10 · 312 palabras</es></small></div>
+          <div class="tx"><span><en>Quique’s bag</en><es>El bolso de Quique</es></span><small><en>18 Dec, 17:50 · 640 words</en><es>18 dic, 17:50 · 640 palabras</es> · <span class="tg"><en>● rewriting</en><es>● reescribiendo</es></span></small></div>
+        </div>
+        <div class="ed"><span class="fh"><span class="fm">#</span> <en>The lighthouse</en><es>El faro</es></span><br><en>It hadn’t worked for years, but someone still climbed up every night</en><es>No funcionaba hacía años, pero alguien seguía subiendo todas las noches</es></div>
+      </div></div>
+      <h3><span class="n">1</span><en>The list</en><es>La lista</es></h3>
+      <p><en>Open the panel with <b>notes</b> and click <b>my texts</b>. The one you're in is marked in yellow, and the last one you changed comes first. Click another title and the page changes to that text. <b>new</b>, top right, starts a blank one and keeps the rest.</en><es>Abrí el panel con <b>notas</b> y hacé clic en <b>mis textos</b>. El que tenés abierto está marcado en amarillo, y el último que cambiaste va primero. Hacé clic en otro título y la página pasa a ese texto. <b>nuevo</b>, arriba a la derecha, empieza uno en blanco y conserva los demás.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="max-width:220px">
+        <div class="tx on" style="display:flex;align-items:center;gap:8px;border-top:1px solid var(--a-line)"><span style="flex:1"><en>The lighthouse</en><es>El faro</es></span><span class="ring cur" style="font-weight:400"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><span style="font-weight:400;color:var(--a-dim);padding-left:10px">−</span></div>
+        <div style="text-align:center;margin:6px 0" class="arrow">↓</div>
+        <div class="srch" style="color:var(--a-fg)"><span><en>Lighthouse, for Thursday</en><es>El faro, para el jueves</es><span class="caret"></span></span></div>
+      </div></div>
+      <h3><span class="n">2</span><en>Titles</en><es>Títulos</es></h3>
+      <p><en>The title is the first heading of the text, or its first words. To give it another one, point at it and click the pencil. Clear it and the automatic one comes back.</en><es>El título es el primer encabezado del texto, o sus primeras palabras. Para ponerle otro, señalalo y hacé clic en el lápiz. Si dejás el título vacío, vuelve el automático.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="max-width:220px">
+        <div class="sel"><span><en>My links</en><es>Mis links</es></span><span>▾ &nbsp;<span class="ring cur"><svg viewBox="0 0 24 24" width="11" height="11" fill="var(--punct)" stroke="var(--punct)" stroke-width="1.6" style="vertical-align:-1px"><path d="M9 4h6v7l3 3H6l3-3z"/><path d="M12 14v7"/></svg></span></span></div>
+        <div style="font-weight:600;margin-bottom:4px"><en>My links</en><es>Mis links</es></div>
+        <div style="color:var(--a-dim)"><en>The ones I always want at hand</en><es>Los que quiero siempre a mano</es></div>
+      </div></div>
+      <h3><span class="n">3</span><en>The pin</en><es>El pin</es></h3>
+      <p><en>A note belongs to the text where you wrote it. Click the pin and it shows up in all of them, at the top of the list. Click it again and it stays only in the text you're in.</en><es>Una nota pertenece al texto donde la escribiste. Hacé clic en el pin y aparece en todos, arriba en la lista. Hacé clic otra vez y queda solo en el texto que tenés abierto.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="modal">
+        <div class="hd"><en>Delete text</en><es>Borrar texto</es></div>
+        <div class="bd"><en>Delete “Dear Nata”?</en><es>¿Borrar «Querida Ñata»?</es><div style="color:var(--a-dim);margin-top:5px"><en>You can restore it from my texts for 30 days.</en><es>Podés recuperarlo desde mis textos durante 30 días.</es></div></div>
+        <div class="ft" style="align-items:center"><span style="margin-right:auto;color:var(--a-dim);font-size:9.5px">▢ <en>Don’t ask again</en><es>No volver a preguntar</es></span><span class="btn"><en>Cancel</en><es>Cancelar</es></span><span class="btn pri ring cur"><en>Delete</en><es>Borrar</es></span></div>
+      </div></div>
+      <h3><span class="n">4</span><en>Delete</en><es>Borrá</es></h3>
+      <p><en>Point at a text and click <b>−</b>. Changed your mind? <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back, as long as you haven't typed anything since. If you ticked <b>Don't ask again</b> and miss the question, turn it on in Settings.</en><es>Señalá un texto y hacé clic en <b>−</b>. ¿Te arrepentiste? <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo trae de vuelta, mientras no hayas escrito nada después. Si marcaste <b>No volver a preguntar</b> y extrañás la pregunta, activala en Ajustes.</es></p>
+    </div>
+    <div class="step">
+      <div class="art"><div class="col" style="max-width:230px">
+        <div style="margin-bottom:5px">▾ <en>deleted (1)</en><es>borrados (1)</es></div>
+        <div style="border-bottom:1px solid var(--a-line);padding-bottom:7px;color:var(--a-dim)"><en>Dear Nata</en><es>Querida Ñata</es><div style="font-size:9px"><en>deleted 23 Dec · 30 days left</en><es>borrado el 23 dic · quedan 30 días</es></div><div style="font-size:9.5px;color:var(--a-fg);margin-top:4px"><span class="u ring cur" style="text-decoration-thickness:1px"><en>restore</en><es>recuperar</es></span><span class="u" style="text-decoration-thickness:1px;margin-left:26px"><en>delete for good</en><es>borrar para siempre</es></span></div></div>
+      </div></div>
+      <h3><span class="n">5</span><en>Get it back</en><es>Recuperalo</es></h3>
+      <p><en>Deleted texts wait for 30 days under the list, in <b>deleted</b>, with their notes and versions. <b>restore</b> puts one back. <b>delete for good</b> removes it now, and nothing can bring it back.</en><es>Los textos borrados esperan 30 días debajo de la lista, en <b>borrados</b>, con sus notas y versiones. <b>recuperar</b> devuelve uno a la lista. <b>borrar para siempre</b> lo elimina en el momento, y ya no hay forma de recuperarlo.</es></p>
+    </div>
+  </div>
+  <div class="tip"><p><en><b>They live in this browser.</b> When you start your second text, Firefox may ask if Draftshell can store data: say yes, so the browser doesn't clear your texts when the disk fills up. Clearing your browsing data deletes them all the same, so save the session now and then.</en><es><b>Viven en este navegador.</b> Cuando empezás tu segundo texto, Firefox puede preguntarte si Draftshell puede guardar datos: decile que sí, así el navegador no borra tus textos cuando se llena el disco. Borrar los datos de navegación los borra igual, así que guardá la sesión cada tanto.</es></p></div>
 </section>
 
 <!-- ============ FORMATTING ============ -->
@@ -691,7 +760,7 @@ https://…</es></div></div>
         <div class="paper"><b><en>The lighthouse</en><es>El faro</es></b><en><i>Nobody goes up there</i>, I thought.</en><es><i>Ahí no sube nadie</i>, pensé.</es></div>
       </div>
       <h3><span class="n">4</span><en>Take it to Word or Google Docs</en><es>Llevalo a Word o Google Docs</es></h3>
-      <p><en>Select your text, copy it and paste it there: the symbols become formatting. Or click the floppy icon and choose <b>For Word or Google Docs</b> to download a Word file (.docx, A5 page); in Google Docs, upload it to Drive and open it. Headings arrive as Heading 1 to Heading 6, so they show up in the outline, can build a table of contents, and change all together when you edit the style. Programs that only take plain text, like Notepad, get the text with its symbols.</en><es>Seleccioná tu texto, copialo y pegalo ahí: los símbolos se convierten en formato. O hacé clic en el ícono de disquete y elegí <b>Para Word o Google Docs</b> para descargar un archivo de Word (.docx, página A5); en Google Docs, subilo a Drive y abrilo. Los títulos llegan como Título 1 a Título 6, así que aparecen en el esquema, pueden armar un índice y cambian todos juntos cuando editás el estilo. Los programas que solo aceptan texto plano, como el Bloc de notas, reciben el texto con sus símbolos.</es></p>
+      <p><en>Select your text, copy it and paste it there: the symbols become formatting. Or click the floppy icon and choose <b>Export as .docx</b> to get a Word file (A5 page); in Google Docs, upload it to Drive and open it. Headings arrive as Heading 1 to Heading 6, so they show up in the outline, can build a table of contents, and change all together when you edit the style. Programs that only take plain text, like Notepad, get the text with its symbols.</en><es>Seleccioná tu texto, copialo y pegalo ahí: los símbolos se convierten en formato. O hacé clic en el ícono de disquete y elegí <b>Exportar como .docx</b> para tener un archivo de Word (página A5); en Google Docs, subilo a Drive y abrilo. Los títulos llegan como Título 1 a Título 6, así que aparecen en el esquema, pueden armar un índice y cambian todos juntos cuando editás el estilo. Los programas que solo aceptan texto plano, como el Bloc de notas, reciben el texto con sus símbolos.</es></p>
     </div>
   </div>
 
@@ -797,34 +866,34 @@ https://…</es></div></div>
 
 <!-- ============ FILES ============ -->
 <section id="files">
-  <h2><en>Files and versions</en><es>Archivos y versiones</es> <small><en>download, open, versions</en><es>descargar, abrir, versiones</es></small></h2>
+  <h2><en>Files and versions</en><es>Archivos y versiones</es> <small><en>export, save, open, versions</en><es>exportar, guardar, abrir, versiones</es></small></h2>
   <div class="steps two">
     <div class="step">
       <div class="art">
         <div class="pop">
-          <div class="it ring cur"><span><en>Everything, to continue later</en><es>Todo, para seguir después</es></span><small>Ctrl + S</small></div>
-          <div class="it"><span><en>Only the text</en><es>Solo el texto</es></span><small>Ctrl + Shift + S</small></div>
-          <div class="it"><span><en>For Word or Google Docs</en><es>Para Word o Google Docs</es></span><small>.docx</small></div>
-          <div class="it"><span><en>My links</en><es>Mis links</es></span></div>
+          <div class="it"><span><en>Export as .txt</en><es>Exportar como .txt</es></span><small>Ctrl + Shift + S</small></div>
+          <div class="it"><span><en>Export as .docx</en><es>Exportar como .docx</es></span></div>
+          <div class="it"><span><en>Export links</en><es>Exportar links</es></span></div>
+          <hr>
+          <div class="it ring cur"><span><en>Save session</en><es>Guardar sesión</es></span><small>Ctrl + S</small></div>
         </div>
       </div>
-      <h3><span class="n">1</span><en>Download</en><es>Descargar</es></h3>
-      <p><en>The floppy icon. <b>Everything, to continue later</b> is the session: text, pending suggestions, ignored list, original, versions, a rewrite in progress, notes and settings. <b>Only the text</b> opens in Notepad or any other program, with your formatting symbols as you typed them. <b>For Word or Google Docs</b> is a Word file with the formatting done (see <a href="#format">Formatting</a>). <b>My links</b> shows up when the notes panel has links. All of them are .txt files except the Word one.</en><es>El ícono de disquete. <b>Todo, para seguir después</b> es la sesión: texto, sugerencias pendientes, ignoradas, original, versiones, una reescritura en curso, notas y ajustes. <b>Solo el texto</b> se abre en el Bloc de notas o en cualquier otro programa, con tus símbolos de formato como los escribiste. <b>Para Word o Google Docs</b> es un archivo de Word con el formato ya hecho (ver <a href="#format">Formato</a>). <b>Mis links</b> aparece cuando el panel de notas tiene links. Todos son archivos .txt menos el de Word.</es></p>
+      <h3><span class="n">1</span><en>Export or save</en><es>Exportá o guardá</es></h3>
+      <p><en>The floppy icon. You export the text you're in: <b>.txt</b> opens in Notepad or any other program, with your formatting symbols as you typed them, and <b>.docx</b> is a Word file with the formatting done (see <a href="#format">Formatting</a>). <b>Export links</b> shows up when the notes panel has links. <b>Save session</b> keeps all your texts, to continue later.</en><es>El ícono de disquete. Exportás el texto que tenés abierto: el <b>.txt</b> se abre en el Bloc de notas o en cualquier otro programa, con tus símbolos de formato como los escribiste, y el <b>.docx</b> es un archivo de Word con el formato ya hecho (ver <a href="#format">Formato</a>). <b>Exportar links</b> aparece cuando el panel de notas tiene links. <b>Guardar sesión</b> conserva todos tus textos, para seguir después.</es></p>
     </div>
     <div class="step">
       <div class="art">
-        <div><div class="file s"><b>.txt</b></div><span class="cap"><en>Opening the windows was session.txt</en><es>Lo de abrir las sesión.txt</es></span></div>
-        <div class="code" style="font-size:9.5px;max-width:150px"><en>Opening the
-windows was…</en><es>Lo de abrir las
-ventanas fue…</es>
+        <div><div class="file s"><b>.txt</b></div><span class="cap">Draftshell 2026-12-23 15.56.txt</span></div>
+        <div class="code" style="font-size:9.5px;max-width:170px">== 1 · <en>The lighthouse</en><es>El faro</es> ==
+<en>It hadn’t worked…</en><es>No funcionaba…</es>
 
-&lt;!-- draftshell
-=== … ===
-{ "suggestions": …
---&gt;</div>
+== 2 · <en>Dear Nata</en><es>Querida Ñata</es> ==
+<en>I’m writing from…</en><es>Te escribo desde…</es>
+
+&lt;!-- draftshell …</div>
       </div>
       <h3><span class="n">2</span><en>The session file</en><es>El archivo de sesión</es></h3>
-      <p><en>Named after the first words. It opens in any program: your text first, then a line asking you to leave the rest as it is, and the session data below it. For a page, image or PDF opened from your computer it keeps only the file name: on another computer, Draftshell asks you for the file or a link to it.</en><es>Lleva el nombre de las primeras palabras. Se abre en cualquier programa: primero tu texto, después una línea que te pide dejar el resto como está, y debajo los datos de la sesión. De una página, imagen o PDF de tu computadora guarda solo el nombre del archivo: en otra computadora, Draftshell te pide el archivo o un link.</es></p>
+      <p><en>All your texts, each with its notes, versions, suggestions and any rewrite in progress. The name has the date and time, so every save is a copy you can go back to. It opens in any program: your texts first, then a line asking you to leave the rest as it is. For a page, image or PDF opened from your computer it keeps only the file name: on another computer, Draftshell asks you for the file or a link to it. Deleted texts stay out.</en><es>Todos tus textos, cada uno con sus notas, versiones y sugerencias, y la reescritura que tenga en curso. El nombre lleva la fecha y la hora, así cada vez que guardás tenés una copia a la que podés volver. Se abre en cualquier programa: primero tus textos, después una línea que te pide dejar el resto como está. De una página, imagen o PDF de tu computadora guarda solo el nombre del archivo: en otra computadora, Draftshell te pide el archivo o un link. Los textos borrados quedan afuera.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="drop">
@@ -832,7 +901,7 @@ ventanas fue…</es>
         <p style="margin:8px 0 0;color:var(--a-dim)"><en>Folder icon, or drag the file onto the page</en><es>Ícono de carpeta, o arrastrá el archivo a la página</es></p>
       </div></div>
       <h3><span class="n">3</span><en>Open</en><es>Abrir</es></h3>
-      <p><en>A session file brings back everything it saved; a rewrite in progress continues where you left it. Its notes join the ones you already have, padlocks included. A plain .txt or .md starts clean, and your notes stay. To open a file as a note instead, drag it onto the notes panel. The editor opens .txt and .md files under 5 MB, older .md sessions included.</en><es>Un archivo de sesión recupera todo lo que guardó; una reescritura en curso sigue donde la dejaste. Sus notas se suman a las que ya tenés, con su candado. Un .txt o .md común empieza de cero, y tus notas se quedan. Para abrir un archivo como nota, arrastralo al panel de notas. El editor abre archivos .txt y .md de menos de 5 MB, también las sesiones viejas en .md.</es></p>
+      <p><en>Whatever you open joins <a href="#texts">my texts</a>, and the ones you had stay. A plain .txt or .md becomes a new text. A session brings back all of its texts; if you already have one of them and the two are different, the newer one stays open and the older goes to its versions. To open a file as a note, drag it onto the notes panel. Plain files can be up to 5 MB, and your old sessions still open.</en><es>Todo lo que abrís se suma a <a href="#texts">mis textos</a>, y los que tenías se quedan. Un .txt o .md común pasa a ser un texto nuevo. Una sesión trae todos sus textos; si ya tenés alguno y son distintos, queda abierto el más nuevo y el más viejo va a sus versiones. Para abrir un archivo como nota, arrastralo al panel de notas. Los archivos comunes pueden tener hasta 5 MB, y tus sesiones viejas se siguen abriendo.</es></p>
     </div>
     <div class="step">
       <div class="art"><div class="modal" style="max-width:300px">
@@ -844,10 +913,10 @@ ventanas fue…</es>
         </div>
       </div></div>
       <h3><span class="n">4</span><en>Versions</en><es>Versiones</es></h3>
-      <p><en><b>versions</b>, top right: the original (the text as it was when you last clicked spellcheck) and every saved version, numbered, with date, time and the reason it was saved. <b>View</b> opens it in the notes panel; <b>Restore</b> puts it in the editor, and the text you had is saved too; <b>Delete</b> removes it for good. Versions are saved when you start or finish a rewrite, restore one, or replace the original. Identical texts are saved once.</en><es><b>versiones</b>, arriba a la derecha: el original (el texto como estaba la última vez que hiciste clic en ortografía) y cada versión guardada, numerada, con fecha, hora y el motivo por el que se guardó. <b>Ver</b> la abre en el panel de notas; <b>Restaurar</b> la pone en el editor, y el texto que tenías también se guarda; <b>Borrar</b> la elimina para siempre. Las versiones se guardan al empezar o terminar una reescritura, al restaurar una o al reemplazar el original. Un texto idéntico se guarda una sola vez.</es></p>
+      <p><en><b>versions</b>, top right: the original (the text as it was when you last clicked spellcheck) and every saved version of the text you're in, numbered, with date, time and the reason it was saved. <b>View</b> opens it in the notes panel; <b>Restore</b> puts it in the editor, and the text you had is saved too; <b>Delete</b> removes it for good. Versions are saved when you start or finish a rewrite, restore one, replace the original, or open a session with another copy of the text. Identical texts are saved once.</en><es><b>versiones</b>, arriba a la derecha: el original (el texto como estaba la última vez que hiciste clic en ortografía) y cada versión guardada del texto que tenés abierto, numerada, con fecha, hora y el motivo por el que se guardó. <b>Ver</b> la abre en el panel de notas; <b>Restaurar</b> la pone en el editor, y el texto que tenías también se guarda; <b>Borrar</b> la elimina para siempre. Las versiones se guardan al empezar o terminar una reescritura, al restaurar una, al reemplazar el original o al abrir una sesión con otra copia del texto. Un texto idéntico se guarda una sola vez.</es></p>
     </div>
   </div>
-  <div class="tip"><p><en><b>Before you start or open another text,</b> press <kbd>Ctrl</kbd>+<kbd>S</kbd> if you want to keep this one. <b>new</b>, top right, and opening a file both replace the text in the editor and delete its versions and any rewrite in progress. Draftshell asks first. Your notes stay.</en><es><b>Antes de empezar o abrir otro texto,</b> apretá <kbd>Ctrl</kbd>+<kbd>S</kbd> si querés conservar este. <b>nuevo</b>, arriba a la derecha, y abrir un archivo reemplazan el texto del editor y borran sus versiones y la reescritura en curso. Draftshell te pregunta primero. Tus notas se quedan.</es></p><p><en><b>Two tabs.</b> If you open Draftshell in two tabs, both show the same work: what you write in one appears in the other.</en><es><b>Dos pestañas.</b> Si abrís Draftshell en dos pestañas, las dos muestran el mismo trabajo: lo que escribís en una aparece en la otra.</es></p></div>
+  <div class="tip"><p><en><b>Two computers.</b> Save the session on one and open it on the other. Do the same on the way back, and each text stays in its newest version.</en><es><b>Dos computadoras.</b> Guardá la sesión en una y abrila en la otra. Hacé lo mismo a la vuelta, y cada texto queda en su versión más nueva.</es></p><p><en><b>Two tabs.</b> If you open Draftshell in two tabs, both show the same text: what you write in one appears in the other, and changing texts in one changes both.</en><es><b>Dos pestañas.</b> Si abrís Draftshell en dos pestañas, las dos muestran el mismo texto: lo que escribís en una aparece en la otra, y si cambiás de texto en una, cambia en las dos.</es></p></div>
 </section>
 
 <!-- ============ SETTINGS ============ -->
@@ -873,12 +942,13 @@ ventanas fue…</es>
         <tr><th><en>Setting</en><es>Ajuste</es></th><th><en>What it does</en><es>Qué hace</es></th></tr>
         <tr><td><en>Interface language</en><es>Idioma de la interfaz</es></td><td><en>The language of buttons and messages. Auto follows the device; ES or EN fixes it.</en><es>El idioma de los botones y mensajes. Auto sigue al dispositivo; ES o EN lo fijan.</es></td></tr>
         <tr><td><en>High contrast</en><es>Alto contraste</es></td><td><en>Makes buttons, labels and lines bright, and stops the top bar from fading. Works in every theme and mode.</en><es>Hace brillantes los botones, las etiquetas y las líneas, y la barra de arriba deja de atenuarse. Funciona en todos los temas y modos.</es></td></tr>
-        <tr><td><en>Text language</en><es>Idioma del texto</es></td><td><en>Spanish or English, for the rules, the word families and the quotes button. Auto detects it from your text; ES or EN fixes it. Each note detects its own.</en><es>Español o inglés, para las reglas, las familias de palabras y el botón de comillas. Auto lo detecta en tu texto; ES o EN lo fijan. Cada nota detecta el suyo.</es></td></tr>
+        <tr><td><en>Text language</en><es>Idioma del texto</es></td><td><en>Spanish or English, for the rules, the word families and the quotes button. Auto detects it from your text; ES or EN fixes it for the text you're in. Each note detects its own.</en><es>Español o inglés, para las reglas, las familias de palabras y el botón de comillas. Auto lo detecta en tu texto; ES o EN lo fijan para el texto que tenés abierto. Cada nota detecta el suyo.</es></td></tr>
         <tr><td><en>Long sentence from</en><es>Oración larga desde</es></td><td><en>Words that make a sentence long. 30.</en><es>Palabras a partir de las cuales una oración es larga. 30.</es></td></tr>
         <tr><td><en>Repetition range</en><es>Rango de repetición</es></td><td><en>How far apart two uses still count as close. 50.</en><es>A qué distancia dos apariciones siguen contando como cercanas. 50.</es></td></tr>
         <tr><td><en>Show</en><es>Mostrar</es></td><td><en>AI suggestions, built-in rules, repetitions, long sentences, overused words: switch each kind of mark on or off.</en><es>Sugerencias de la IA, reglas, repeticiones, oraciones largas, sobreusadas: activá o desactivá cada tipo de marca.</es></td></tr>
         <tr><td><en>Formatting</en><es>Formato</es></td><td><en>Shows headings, italics, bold and the rest. Switched off, the symbols are ordinary text, also in copies and in the Word file.</en><es>Muestra títulos, itálicas, negritas y lo demás. Desactivado, los símbolos son texto común, también en las copias y en el archivo de Word.</es></td></tr>
-        <tr><td><en>Clear ignored list</en><es>Vaciar ignoradas</es></td><td><en>Forgets every suggestion you ignored.</en><es>Olvida todas las sugerencias que ignoraste.</es></td></tr>
+        <tr><td><en>Ask before deleting</en><es>Preguntar al borrar</es></td><td><en>The question before you delete a text. It comes back on here if you ticked <b>Don't ask again</b>.</en><es>La pregunta antes de borrar un texto. Si marcaste <b>No volver a preguntar</b>, la activás de nuevo acá.</es></td></tr>
+        <tr><td><en>Clear ignored list</en><es>Vaciar ignoradas</es></td><td><en>Forgets every suggestion you ignored in this text.</en><es>Olvida todas las sugerencias que ignoraste en este texto.</es></td></tr>
       </table>
     </div>
   </div>
@@ -925,9 +995,9 @@ ventanas fue…</es>
     <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td><en>Show or hide the list of shortcuts in the editor</en><es>Mostrar u ocultar la lista de atajos en el editor</es></td></tr>
     <tr><td><kbd>Esc</kbd></td><td><en>Close the card, a window or the map; from a note, back to your text; on a phone, the notes panel</en><es>Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto; en el teléfono, el panel de notas</es></td></tr>
     <tr><td><kbd>Enter</kbd> <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><en>In the notes panel search: next / previous match</en><es>En el buscador del panel de notas: coincidencia siguiente / anterior</es></td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><en>Save everything, to continue later (the session)</en><es>Guardar todo, para seguir después (la sesión)</es></td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td><en>Save only the text</en><es>Guardar solo el texto</es></td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><en>Undo, accepted suggestions included</en><es>Deshacer, también las sugerencias aceptadas</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><en>Save the session: all your texts, to continue later</en><es>Guardar la sesión: todos tus textos, para seguir después</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td><en>Export the text you're in as .txt</en><es>Exportar el texto que tenés abierto como .txt</es></td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td><en>Undo, accepted suggestions included. Right after deleting a text, it brings it back</en><es>Deshacer, también las sugerencias aceptadas. Justo después de borrar un texto, lo recupera</es></td></tr>
     <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td><en>Moving the cursor onto an underline opens its card</en><es>Al mover el cursor sobre un subrayado se abre su tarjeta</es></td></tr>
   </table>
   <p style="color:var(--dim)"><en>On a Mac, use ⌘ in place of Ctrl, and ⌥ in place of Alt.</en><es>En Mac, usá ⌘ en lugar de Ctrl, y ⌥ en lugar de Alt.</es></p>
@@ -956,13 +1026,13 @@ ventanas fue…</es>
   </div>
   <table>
     <tr><th><en>Problem</en><es>Problema</es></th><th><en>What to do</en><es>Qué hacer</es></th></tr>
-    <tr><td><en>My text is gone</en><es>Desapareció mi texto</es></td><td><en>It lives in the browser where you wrote it. Another browser, a private window or clearing browsing data starts empty. Save a copy with <kbd>Ctrl</kbd>+<kbd>S</kbd> now and then.</en><es>Vive en el navegador donde lo escribiste. Otro navegador, una ventana privada o borrar los datos de navegación arrancan vacíos. Guardá una copia con <kbd>Ctrl</kbd>+<kbd>S</kbd> cada tanto.</es></td></tr>
+    <tr><td><en>My text is gone</en><es>Desapareció mi texto</es></td><td><en>Look in <b>my texts</b> first, and in <b>deleted</b>, under the list. If it's in neither, remember that texts live in the browser where you wrote them. Another browser, a private window or clearing browsing data starts empty. Your last saved session has it. Save one with <kbd>Ctrl</kbd>+<kbd>S</kbd> now and then.</en><es>Buscalo primero en <b>mis textos</b>, y en <b>borrados</b>, debajo de la lista. Si no está en ninguno, acordate de que los textos viven en el navegador donde los escribiste. Otro navegador, una ventana privada o borrar los datos de navegación arrancan vacíos. Tu última sesión guardada lo tiene. Guardá una con <kbd>Ctrl</kbd>+<kbd>S</kbd> cada tanto.</es></td></tr>
     <tr><td><en>Two unrelated words in one family</en><es>Dos palabras sin relación en una familia</es></td><td><en>The root rules joined them. Check the forms listed in the map.</en><es>Las reglas de raíz las juntaron. Mirá las formas que lista el mapa.</es></td></tr>
     <tr><td><en>I went back to the wrong text</en><es>Volví al texto equivocado</es></td><td><en>Click <b>Undo</b> in the message at the bottom. Later, open <b>versions</b>: the text you left is there, ready to restore.</en><es>Hacé clic en <b>Deshacer</b> en el mensaje de abajo. Más tarde, abrí <b>versiones</b>: el texto que dejaste está ahí, listo para restaurar.</es></td></tr>
-    <tr><td><en>My notes are gone</en><es>Desaparecieron mis notas</es></td><td><en>They live in the browser where you wrote them, like your text. If the browser runs out of room for them, a message says so and offers to save everything to a file. Open your last session download: it has them.</en><es>Viven en el navegador donde las escribiste, como tu texto. Si el navegador se queda sin lugar para ellas, un mensaje lo avisa y te ofrece guardar todo en un archivo. Abrí tu última descarga de sesión: ahí están.</es></td></tr>
+    <tr><td><en>My notes are gone</en><es>Desaparecieron mis notas</es></td><td><en>Each text shows its own notes: open the text where you wrote them, and pin the ones you want everywhere. If the browser runs out of room for them, a message says so and offers to save the session. Your last session has them too.</en><es>Cada texto muestra sus propias notas: abrí el texto donde las escribiste, y fijá las que quieras ver en todos. Si el navegador se queda sin lugar para ellas, un mensaje lo avisa y te ofrece guardar la sesión. Tu última sesión también las tiene.</es></td></tr>
     <tr><td><en>I can't edit a note</en><es>No puedo editar una nota</es></td><td><en>It's locked. Click the padlock at the top of the panel.</en><es>Está bloqueada. Hacé clic en el candado de arriba del panel.</es></td></tr>
     <tr><td><en>My asterisks turned into italics</en><es>Mis asteriscos se convirtieron en itálicas</es></td><td><en>Asterisks around a word are the symbol for italics. To keep them as asterisks, switch off <b>Formatting</b> in Settings.</en><es>Los asteriscos alrededor de una palabra son el símbolo de las itálicas. Para que queden como asteriscos, desactivá <b>Formato</b> en Ajustes.</es></td></tr>
-    <tr><td><en>The symbols show up in Word or Google Docs</en><es>Los símbolos aparecen en Word o Google Docs</es></td><td><en>The text was pasted without formatting. Copy it again in Draftshell and paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd>, or download it with <b>For Word or Google Docs</b>.</en><es>El texto se pegó sin formato. Copialo de nuevo en Draftshell y pegalo con <kbd>Ctrl</kbd>+<kbd>V</kbd>, o descargalo con <b>Para Word o Google Docs</b>.</es></td></tr>
+    <tr><td><en>The symbols show up in Word or Google Docs</en><es>Los símbolos aparecen en Word o Google Docs</es></td><td><en>The text was pasted without formatting. Copy it again in Draftshell and paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd>, or use <b>Export as .docx</b>.</en><es>El texto se pegó sin formato. Copialo de nuevo en Draftshell y pegalo con <kbd>Ctrl</kbd>+<kbd>V</kbd>, o usá <b>Exportar como .docx</b>.</es></td></tr>
     <tr><td><en>The dictionary doesn't find the word</en><es>El diccionario no encuentra la palabra</es></td><td><en>Change it in the menu's box to its basic form (infinitive, singular) before picking the dictionary.</en><es>Cambiala en el recuadro del menú por su forma básica (infinitivo, singular) antes de elegir el diccionario.</es></td></tr>
     <tr><td><en>A file won't open</en><es>Un archivo no se abre</es></td><td><en>The editor takes .txt and .md files under 5 MB; the notes panel also takes .html, images (25 MB) and .pdf (100 MB). For a Word or Google Docs document, copy its text and paste it into Draftshell: headings, italics and bold come along.</en><es>El editor acepta archivos .txt y .md de menos de 5 MB; el panel de notas también acepta .html, imágenes (25 MB) y .pdf (100 MB). De un documento de Word o Google Docs, copiá el texto y pegalo en Draftshell: los títulos, las itálicas y las negritas vienen con él.</es></td></tr>
     <tr><td><en>Too many colours</en><es>Demasiados colores</es></td><td><en>Lower the repetition range, or switch Repetitions off for a while.</en><es>Bajá el rango de repetición, o desactivá Repeticiones por un rato.</es></td></tr>
