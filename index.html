@@ -16,7 +16,7 @@
 :root{
   --font:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --barH:38px;   /* height of the bottom bar */
-  --findH:0px;   /* height of the find bar, when it's open */
+  --findH:0px;   /* height of the bar to find or to read aloud, when it's open */
 }
 /* colours: Draftshell dark until the script sets the chosen theme (see THEMES) */
 html{--bg:#191919;--fg:#d2d2d2;--dim:#6a6a6a;--faint:#3a3a3a;--line:#2a2a2a;--panel:#1f1f1f;--hover:#262626;--caret:#e8e8e8;--sel:rgba(255,255,255,.14);--err:#e5737a;--punct:#e3b964;--style:#7f9ff0;--long:rgba(255,255,255,.045);--vlong:rgba(255,255,255,.085);--repA:.24;--brand:#a3a3a3}
@@ -103,16 +103,20 @@ html{scrollbar-color:var(--faint) transparent}
 #unplacedBtn{padding:5px 8px;display:none}
 #unplacedBtn:hover{background:var(--hover);color:var(--fg)}
 
-/* find and replace: a bar under the top one */
-#find{position:fixed;top:44px;left:0;right:0;z-index:27;display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding:6px 18px;
+/* find and replace, and reading aloud: a bar under the top one */
+#find,#say{position:fixed;top:44px;left:0;right:0;z-index:27;display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding:6px 18px;
   background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
-body.finding #find{display:flex}
-#find .fg{display:flex;align-items:center;gap:4px}
+body.finding #find,body.saying #say{display:flex}
+:is(#find,#say) .fg{display:flex;align-items:center;gap:4px}
 #find input[type=text]{width:190px;min-width:0;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:4px 8px;outline:none}
 #find input[type=text]:focus{border-color:var(--dim)}
 #find input::placeholder{color:var(--dim)}
-#find button{padding:4px 8px;white-space:nowrap}
-#find button:hover{color:var(--fg);background:var(--hover)}
+#say button{display:inline-flex;align-items:center;min-height:26px} #say svg{width:13px;height:13px;fill:currentColor}
+#say select{max-width:260px;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit;padding:4px 6px;outline:none}
+#saN{min-width:64px;padding:0 4px;white-space:nowrap} #saRate{min-width:34px;text-align:center;color:var(--fg)}
+#say[data-on="1"] .pl,#say[data-on="0"] .pa{display:none} #saPlay{color:var(--fg)}
+:is(#find,#say) button{padding:4px 8px;white-space:nowrap}
+:is(#find,#say) button:hover{color:var(--fg);background:var(--hover)}
 #find button:disabled{opacity:.4;pointer-events:none}
 #find label{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap} #find label input{accent-color:var(--fg)}
 #fdN{min-width:56px;padding:0 4px;white-space:nowrap}
@@ -425,7 +429,8 @@ body.dragging .mf{pointer-events:none}
   #bottom .grp{gap:2px}
   #bottom .grp:last-child > *{padding:5px !important;margin:0 !important}
   #find{padding:6px 10px;justify-content:flex-start} #find .fg{flex:0 0 100%;min-width:0} #find #fdX{margin-left:auto} #find .fg button{padding:4px 7px} #find .fg input[type=text]{flex:1;width:auto;font-size:16px} #fdN{min-width:0}
-  body.finding .page{padding-top:calc(50px + var(--findH))}
+  #say{padding:6px 10px;justify-content:flex-start} #say .fg:has(select){flex:1 1 100%;order:3} #say select{flex:1;max-width:none;font-size:16px} #say #saX{margin-left:auto} #say button{min-height:32px}
+  body:is(.finding,.saying) .page{padding-top:calc(50px + var(--findH))}
   #waiting{max-width:52px;overflow:hidden;text-overflow:ellipsis}
 }
 </style>
@@ -463,6 +468,13 @@ body.dragging .mf{pointer-events:none}
   <div class="fg"><input type="text" id="fdR" data-tp="fdR" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="fdDo" data-t="fdDo"></button><button id="fdAll" data-t="fdAll"></button></div>
   <label><input type="checkbox" id="fdW" checked> <span data-t="fdW"></span></label>
   <button id="fdX" data-tt="closeEsc">×</button>
+</div>
+
+<div id="say" role="group" data-on="0">
+  <div class="fg"><button id="saPrev" data-tt="saPrev"><svg viewBox="0 0 24 24"><path d="M20 4v16L8 12zM4 4h3v16H4z"/></svg></button><button id="saPlay"><svg class="pl" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button id="saNext" data-tt="saNext"><svg viewBox="0 0 24 24"><path d="M4 4v16l12-8zM17 4h3v16h-3z"/></svg></button><span id="saN"></span></div>
+  <div class="fg"><button id="saSlow" data-tt="saSlow">−</button><span id="saRate"></span><button id="saFast" data-tt="saFast">+</button></div>
+  <div class="fg"><select id="saVoice" data-tt="saVoice"></select></div>
+  <button id="saX" data-tt="closeEsc">×</button>
 </div>
 
 <div class="page">
@@ -640,7 +652,7 @@ const T = {
   aiPick:'Prompt copied. Paste it into:', aiFail:'Could not copy the prompt.', tStyle:'Style — click for next', tWords:'Most used words', text:'Text', session:'Editing session',
   language:'Interface language', auto:'Auto', longFrom:'Long sentence from', repRange:'Repetition range', wordsU:'words',
   sHC:'High contrast', sAI:'AI suggestions', sRules:'Built-in rules', sRep:'Repetitions', sLong:'Long sentences', sOver:'Overused words', sFmt:'Formatting (*italics*, # headings)',
-  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save the session: all your texts, to continue later', kSaveT:'Export the current text as .txt', kEsc:'Close the card, a window or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
+  clearIgn:'Clear ignored list', prev:'Previous', next:'Next', cancel:'Cancel', apply:'Apply', keepOld:'Keep current suggestions', keysTitle:'Keyboard shortcuts', kSug:'Suggestions', kAcc:'Accept the open suggestion', kIgn:'Ignore the open suggestion', kNav:'Next / previous suggestion (with the map open: next / previous use; while reading aloud: next / previous sentence)', kGen:'General', kCopy:'Spellcheck: copy the prompt and open the AI menu', kSave:'Save the session: all your texts, to continue later', kSaveT:'Export the current text as .txt', kEsc:'Close the card, a window, a bar or the map; from a note, back to your text', kKeys:'Show or hide this list', kArrows:'Moving the cursor onto an underline opens its card',
   unplacedTitle:"Couldn't place these", discardAll:'Discard all', discard:'Discard',
   unsaved:'Unsaved', saved:'Saved in this browser', word:'word', words:'words', unplaced:'{0} unplaced', waiting:'+{0} waiting',
   famStatus:'“{0}”{1} ×{2} in text, {3} close', family:' family', inText:'{0} in text · {1} close', overused:'overused',
@@ -699,6 +711,8 @@ const T = {
   dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + G (Alt + Shift + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
   kFmt:'Formatting', kItal:'Italics: *word*', kBold:'Bold: **word**', kStrike:'Strikethrough: ~~word~~', kHead:'Heading, at the start of a line and with a space after it', kQuote:'Quote, at the start of a line and with a space after it', kBar:'A bar between sections, alone on its line',
   kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / current paragraph / dim / ghost', tMoveN:'Drag to move it. From the keyboard, Alt + ↑ ↓', kMoveN:'In the list of notes, move a note up or down', dimP:'current paragraph', sPara:'Dim all but the current paragraph',
+  saT:'Read aloud', saPlay:'Read (Alt + R)', saPause:'Pause (Alt + R)', saPrev:'Previous sentence (Alt + ↑)', saNext:'Next sentence (Alt + ↓)', saSlow:'Slower', saFast:'Faster', saVoice:'Voice', saHere:'On this device', saOnline:'Online: they send your text out', saPick:'Choose a voice',
+  saNone:'This browser has no {0} voice', saOnly:'The {0} voices here are online: they send your text out. Choose one if that’s fine', saFail:'The voice stopped. Try another one', l_es:'Spanish', l_en:'English', kSay:'Read aloud from the cursor, or the selected part. Again: pause, and go on',
   fdT:'Find and replace', fdQ:'Find', fdR:'Replace with', fdDo:'replace', fdAll:'replace all', fdW:'whole words', fdIn:'0 · {0} inside other words', fdNone:'nothing found', fdDone:'{0} replaced', kFind:'Find and replace. From a note, search in it'
  },
  es: {
@@ -714,7 +728,7 @@ const T = {
   aiPick:'Prompt copiado. Pegalo en:', aiFail:'No se pudo copiar el prompt.', tStyle:'Estilo — clic para el siguiente', tWords:'Palabras más usadas', text:'Texto', session:'Sesión de edición',
   language:'Idioma de la interfaz', auto:'Auto', longFrom:'Oración larga desde', repRange:'Rango de repetición', wordsU:'palabras',
   sHC:'Alto contraste', sAI:'Sugerencias de la IA', sRules:'Reglas incorporadas', sRep:'Repeticiones', sLong:'Oraciones largas', sOver:'Palabras sobreusadas', sFmt:'Formato (*itálicas*, # títulos)',
-  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar la sesión: todos tus textos, para seguir después', kSaveT:'Exportar el texto actual como .txt', kEsc:'Cerrar la tarjeta, una ventana o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
+  clearIgn:'Vaciar lista de ignoradas', prev:'Anterior', next:'Siguiente', cancel:'Cancelar', apply:'Aplicar', keepOld:'Conservar las sugerencias actuales', keysTitle:'Atajos de teclado', kSug:'Sugerencias', kAcc:'Aceptar la sugerencia abierta', kIgn:'Ignorar la sugerencia abierta', kNav:'Sugerencia siguiente / anterior (con el mapa abierto: aparición siguiente / anterior; al leer en voz alta: oración siguiente / anterior)', kGen:'General', kCopy:'Ortografía: copiar el prompt y abrir el menú de IA', kSave:'Guardar la sesión: todos tus textos, para seguir después', kSaveT:'Exportar el texto actual como .txt', kEsc:'Cerrar la tarjeta, una ventana, una barra o el mapa; desde una nota, volver a tu texto', kKeys:'Mostrar u ocultar esta lista', kArrows:'Al mover el cursor sobre un subrayado se abre su tarjeta',
   unplacedTitle:'No se pudieron ubicar', discardAll:'Descartar todas', discard:'Descartar',
   unsaved:'Sin guardar', saved:'Guardado en este navegador', word:'palabra', words:'palabras', unplaced:'{0} sin ubicar', waiting:'+{0} en espera',
   famStatus:'«{0}»{1} ×{2} en el texto, {3} cerca', family:' (familia)', inText:'{0} en el texto · {1} cerca', overused:'sobreusada',
@@ -773,6 +787,8 @@ const T = {
   dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + G (Alt + Shift + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
   kFmt:'Formato', kItal:'Itálicas: *palabra*', kBold:'Negrita: **palabra**', kStrike:'Tachado: ~~palabra~~', kHead:'Título, al principio de la línea y con un espacio después', kQuote:'Cita, al principio de la línea y con un espacio después', kBar:'Barra entre secciones, sola en su línea',
   kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / párrafo actual / atenuado / fantasma', tMoveN:'Arrastrá para moverla. Con el teclado, Alt + ↑ ↓', kMoveN:'En la lista de notas, mover una nota hacia arriba o abajo', dimP:'párrafo actual', sPara:'Atenuar todo menos el párrafo actual',
+  saT:'Leer en voz alta', saPlay:'Leer (Alt + R)', saPause:'Pausar (Alt + R)', saPrev:'Oración anterior (Alt + ↑)', saNext:'Oración siguiente (Alt + ↓)', saSlow:'Más lento', saFast:'Más rápido', saVoice:'Voz', saHere:'En este dispositivo', saOnline:'Online: mandan tu texto a internet', saPick:'Elegí una voz',
+  saNone:'Este navegador no tiene una voz en {0}', saOnly:'Las voces en {0} de acá son online: mandan tu texto a internet. Elegí una si te parece bien', saFail:'La voz se cortó. Probá con otra', l_es:'español', l_en:'inglés', kSay:'Leer en voz alta desde el cursor, o lo seleccionado. Otra vez: pausar, y seguir',
   fdT:'Buscar y reemplazar', fdQ:'Buscar', fdR:'Reemplazar por', fdDo:'reemplazar', fdAll:'reemplazar todo', fdW:'palabras enteras', fdIn:'0 · {0} dentro de otras palabras', fdNone:'sin resultados', fdDone:'Reemplazos: {0}', kFind:'Buscar y reemplazar. Desde una nota, buscar en ella'
  }
 };
@@ -806,6 +822,7 @@ const state = {
   id: '', name: '', at: '',  // the open text: its id, the title you gave it ('' = automatic), when it last changed
   texts: [],         // the list: {id, name, title, at, n: words, rw: rewriting, gone: when it was deleted}
   pinAt: '',         // when the pinned notes were last put in another order
+  voices: {}, rate: 1,  // reading aloud: the voice chosen for each language, and the speed
   askDel: true,      // ask before deleting a text
   asked: false       // the browser was asked to keep the texts
 };
@@ -949,7 +966,7 @@ const places = new Map();   // where you were in each text
 function setDoc(d){
   places.set(state.id, { y: window.scrollY, s: ta.selectionStart, e: ta.selectionEnd });
   clearTimeout(tmr); clearTimeout(sideTmr); clearTimeout(idbT); idbT = 0; clearTimeout(tt); $('#toast').classList.remove('on', 'act');
-  acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll(); staKey = tiKey = ''; fdDone = []; fdFrom = fdIdx = 0; findQ = ''; $('#sideFind').value = ''; rwShown = false;
+  acceptedAI = []; activeId = null; card.style.display = 'none'; closeMap(true); closeAll(); staKey = tiKey = ''; fdDone = []; fdFrom = fdIdx = 0; closeSay(); findQ = ''; $('#sideFind').value = ''; rwShown = false;
   const P = pins(), shown = state.side && state.side.kind === 'ref' && P.some(r => r.id === state.side.id) ? state.side : null;
   bulkIn = d.id ? { id: d.id, s: '' } : null;
   Object.assign(state, { id: d.id || newId(), name: d.name || '', at: d.at || '', textLang: d.textLang || 'auto', ai: d.ai, ignored: d.ignored, original: d.original ?? null, history: d.history, vn: d.vn,
@@ -1079,7 +1096,7 @@ async function restore(){
     if (!d){ cleanState(); lastDoc = docKey(); return; }
     const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
-    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt']);
+    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt','voices','rate']);
     if (!d.langV2) state.lang = 'auto';
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
@@ -1115,6 +1132,7 @@ function cleanState(){
   for (const k of Object.keys(S.show)) S.show[k] = S.show[k] !== false;
   S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
   if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false; S.pinAt = asStr(S.pinAt);
+  S.voices = S.voices && typeof S.voices === 'object' ? { es: asStr(S.voices.es), en: asStr(S.voices.en) } : {}; S.rate = Math.min(2, Math.max(.5, num(S.rate, 1)));
   cleanDoc(S);
   S.sideOn = !!S.sideOn;
   S.sideDim = [0, 1, 2].includes(+S.sideDim) ? +S.sideDim : 0;
@@ -1751,7 +1769,7 @@ function buildRows(text, o){
   const add = (l, sk, ek) => l.forEach(r => { pts.add(r[sk]); pts.add(r[ek]); });
   const F = fmtRanges(text), qs = new Set(F.quotes.map(q => q.s)), qe = new Set(F.quotes.map(q => q.e));
   add(F.segs, 's', 'e'); add(F.quotes, 's', 'e');
-  add(o.sent, 'start', 'end'); add(o.rep, 'start', 'end'); add(o.placed, 'ms', 'me'); add(o.occ, 's', 'e'); add(o.ov, 's', 'e'); add(o.hits, 's', 'e');
+  add(o.sent, 'start', 'end'); add(o.rep, 'start', 'end'); add(o.placed, 'ms', 'me'); add(o.occ, 's', 'e'); add(o.ov, 's', 'e'); add(o.hits, 's', 'e'); const say = o.say || []; add(say, 's', 'e');
   const cuts = [...pts].sort((a,b) => a-b);
   let html = ''; const rows = [];
   // segments come in order, so each list is walked once with a pointer
@@ -1764,7 +1782,7 @@ function buildRows(text, o){
     };
   };
   const atL = walker(o.sent, 'start', 'end'), atR = walker(o.rep, 'start', 'end'), atS = walker(o.placed, 'ms', 'me'),
-        atF = walker(o.occ, 's', 'e'), atO = walker(o.ov, 's', 'e'), atH = walker(o.hits, 's', 'e'), atM = walker(F.segs, 's', 'e');
+        atF = walker(o.occ, 's', 'e'), atO = walker(o.ov, 's', 'e'), atH = walker(o.hits, 's', 'e'), atM = walker(F.segs, 's', 'e'), atV = walker(say, 's', 'e');
   const mc = o.key ? colorFor(o.key).join(',') : '';
   for (let k = 0; k < cuts.length - 1; k++){
     const a = cuts[k], b = cuts[k+1];
@@ -1776,14 +1794,15 @@ function buildRows(text, o){
     const Lr = o.sent[atL(a, b)];
     const R = o.rep[atR(a, b)];
     const S = o.placed[atS(a, b)];
-    const fi = atF(a, b), hi = atH(a, b);
+    const fi = atF(a, b), hi = atH(a, b), vi = atV(a, b);
     const oi = atO(a, b), O = !S && oi >= 0;
-    if (!Lr && !R && !S && fi < 0 && !O && hi < 0 && !M){ html += esc(seg); continue; }
+    if (!Lr && !R && !S && fi < 0 && !O && hi < 0 && vi < 0 && !M){ html += esc(seg); continue; }
     const bgs = [];
     if (R) bgs.push(`linear-gradient(rgba(${R.color.join(',')},var(--repA)),rgba(${R.color.join(',')},var(--repA)))`);
     if (Lr) bgs.push(`linear-gradient(var(${Lr.very ? '--vlong' : '--long'}),var(${Lr.very ? '--vlong' : '--long'}))`);
     let cls = S ? `u-${SEVS.includes(S.severity) ? S.severity : 'style'}${S.id === activeId ? ' u-active' : ''}` : (O ? 'ov' : '');
     if (M) cls += ' ' + M.c;
+    if (vi >= 0){ cls += ' say'; bgs.unshift('linear-gradient(var(--sel),var(--sel))'); }
     if (hi >= 0) cls += ' hit' + (hi === o.hitIdx ? ' cur' : '');
     let st = bgs.length ? `background:${bgs.join(',')};` : '';
     if (fi >= 0) st += `box-shadow:inset 0 0 0 ${fi === o.idx ? 2 : 1}px rgb(${mc});`;
@@ -1835,6 +1854,7 @@ const overOf = A => A.OVER.size ? A.TOK.filter(t => t.st && A.OVER.has(t.st)) : 
 
 function render(){
   const text = ta.value;
+  if (saying && saying.text !== text) sayOld();
   curLang = mainLang();
   MA = analyzeText(text, curLang);
   ({ TOK, FAM, OVER, overTh, sentRanges, repRanges } = MA);
@@ -1862,7 +1882,7 @@ function render(){
 
 function paintMain(){
   const text = ta.value, onMain = mapSide === 'main'; seekAll();
-  paint(bd, text, buildRows(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: fdHits, hitIdx: fdIdx,
+  paint(bd, text, buildRows(text, { sent: sentRanges, rep: repRanges, placed, occ: onMain ? mapOcc : [], ov: overOf(MA), hits: fdHits, hitIdx: fdIdx, say: saying && !saying.old && saying.l[saying.i] ? [saying.l[saying.i]] : [],
     key: mapKey, idx: mapIdx }));
   light();
 }
@@ -2092,7 +2112,7 @@ function rowsOf(b, v){
 function light(){
   const on = state.mainDim === 3, was = litEls; let now = []; litEls = [];
   if (on && bd.childElementCount){
-    const v = ta.value, h = finding && document.activeElement !== ta && fdHits[fdIdx];
+    const v = ta.value, h = saying && !saying.old && (saying.on || saying.at === ta.selectionStart) ? saying.l[saying.i] : finding && document.activeElement !== ta && fdHits[fdIdx];
     let s = h ? h.s : ta.selectionStart, e = h ? h.e : ta.selectionEnd; if (e > s && v[e - 1] === '\n') e--;
     let a = 0; for (let i = v.indexOf('\n'); i !== -1 && i < s; i = v.indexOf('\n', i + 1)) a++;
     let b = a; for (let i = v.indexOf('\n', s); i !== -1 && i < e; i = v.indexOf('\n', i + 1)) b++;
@@ -2110,7 +2130,7 @@ document.addEventListener('selectionchange', () => { if (state.mainDim === 3) li
 
 /* ---------- find and replace ---------- */
 let finding = false, fdHits = [], fdIdx = 0, fdFrom = 0, fdLoose = 0, fdDone = [], fdT = 0, inBulk = false;   // fdFrom: where the search starts · fdDone: the replacements made, for Ctrl + Z · inBulk: many changes at once, drawn when they're all in
-const topH = () => 44 + (finding ? $('#find').offsetHeight : 0);
+const topBar = () => finding ? $('#find') : saying ? $('#say') : null, topH = () => 44 + (topBar() ? topBar().offsetHeight : 0);
 /* capitals don't count and accents do. An accent may be a character of its own, and an apostrophe may be straight or curly */
 function seek(text, q, whole){
   if (!q) return [];
@@ -2126,8 +2146,9 @@ function seekAll(){
   if (!finding) return;
   $('#fdN').textContent = !q ? '' : fdHits.length ? `${fdIdx + 1} / ${fdHits.length}` : fdLoose ? t('fdIn', fdLoose) : t('fdNone');
   ['#fdPrev', '#fdNext', '#fdDo', '#fdAll'].forEach(x => $(x).disabled = !fdHits.length);
-  const h = $('#find').offsetHeight + 'px'; if (document.body.style.getPropertyValue('--findH') !== h) document.body.style.setProperty('--findH', h);
+  sizeBar();
 }
+function sizeBar(){ const b = topBar(), h = (b ? b.offsetHeight : 0) + 'px'; if (document.body.style.getPropertyValue('--findH') !== h) document.body.style.setProperty('--findH', h); }
 /* the match at or after position p becomes the current one */
 function fdAt(p, show = true){
   clearTimeout(fdT); fdT = 0;
@@ -2142,7 +2163,7 @@ function fdStep(d){ if (fdT) return fdAt(fdFrom); seekAll();   // still typing: 
   if (!fdHits.length) return; fdIdx = (fdIdx + d + fdHits.length) % fdHits.length; fdFrom = fdHits[fdIdx].s; paintMain(); fdShow(); }
 function openFind(){
   const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd), q = $('#fdQ'), was = finding, y = window.scrollY;
-  hideCard(); closeAll(); if (narrow() && state.sideOn) closeSide();
+  hideCard(); closeAll(); closeSay(); if (narrow() && state.sideOn) closeSide();
   finding = true; document.body.classList.add('finding');
   if (sel.trim() && sel.length <= 80 && !sel.includes('\n') && document.activeElement !== $('#fdQ') && document.activeElement !== $('#fdR')) q.value = sel.trim();
   if (!was) fdFrom = ta.selectionStart;
@@ -2208,6 +2229,136 @@ $('#find').addEventListener('keydown', e => {
     if (e.target.id === 'fdQ')fdStep(e.shiftKey ? -1 : 1); else fdReplace(false); }
   else if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z' && fdDone.length && fdUndo()){ e.preventDefault(); e.stopPropagation(); }
 });
+
+/* ---------- reading aloud ----------
+   The browser's own voices, one sentence at a time: online voices break in long stretches, and not every browser tells which word it's on.
+   A pause stops the voice, and going on starts that sentence again. Voices that send the text to a server are used only if you choose them */
+const SY = window.speechSynthesis || null;
+let saying = null;   // {text, l: [{s, e, p: line, x: what is said, '' for a silence}], i, on, at: the cursor at the pause, old: the text changed since}
+let sayRun = 0, sayT = 0, sayU = null;   // sayRun: which attempt is speaking. What the earlier ones report is ignored
+const ABBR = /(?:^|[\s(«“"¿¡—])(?:Sr|Sra|Srta|Dr|Dra|Mr|Mrs|Ms|Prof|Ud|Uds|St|Ing|Lic|\p{Lu})\.$/u;
+/* the words as they should be said: without symbols, quotation marks or addresses, and with a short stop for each raya */
+const spoken = x => x.replace(/https?:\/\/(?:www\.)?([^\s\/]+)\S*/gi, '$1').replace(/[«»“”"]/g, '').replace(/^[\s—–\-*+•]+(?=\S)/, '').replace(/\s*—\s*|\s+[–-]\s+|\s+–|–\s+/g, ', ')
+  .replace(/([.!?…:;,])\s*,/g, '$1').replace(/,\s*([.!?…:;])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+/* the sentences between two points of the text. What follows in lowercase (—¿Qué? —dijo) belongs to the same one */
+function sentencesOf(text, from, to){
+  const out = []; let off = 0, p = 0;
+  for (const l of text.split('\n')){
+    const f = state.show.fmt ? fmtLine(l) : null, a = off, z = off + l.length; off = z + 1; p++;
+    if (z < from || a >= to || !l.trim()) continue;
+    if ((f && (f.bar || f.stars)) || F_STARS.test(l)){ out.push({ s: a, e: z, p, x: '' }); continue; }
+    const cs = f && f.segs ? charsOf(l) : [...Array(l.length).keys()].map(i => ({ t: l[i], at: i })), cuts = [];
+    for (const m of l.matchAll(/[.!?…]+["»”’)\]*_~]*(?=\s|$)/g)){
+      const k = m.index + m[0].length, rest = l.slice(k).replace(/^[\s—–\-"«“'‘(*_~¿¡]+/, '');
+      if (rest && (/^\p{Ll}/u.test(rest) || (m[0][0] === '.' && ABBR.test(l.slice(0, m.index + 1))))) continue;
+      cuts.push(k);
+    }
+    if (cuts[cuts.length - 1] !== l.length) cuts.push(l.length);
+    let b = 0;
+    for (const k of cuts){
+      let s = b, e = k; b = k; while (s < e && /\s/.test(l[s])) s++; while (e > s && /\s/.test(l[e - 1])) e--;
+      s = Math.max(s, from - a); e = Math.min(e, to - a); if (s >= e) continue;
+      const x = spoken(cs.filter(c => c.at >= s && c.at < e).map(c => c.t).join(''));
+      if (/[\p{L}\p{N}]/u.test(x)) out.push({ s: a + s, e: a + e, p, x });
+    }
+  }
+  return out;
+}
+/* voices. Firefox on Android writes the language its own way (spa-MEX, eng-US) */
+const vLang = v => { const l = (v.lang || '').toLowerCase(); return /^(es|spa)\b|^(es|spa)[-_]/.test(l) ? 'es' : /^(en|eng)\b|^(en|eng)[-_]/.test(l) ? 'en' : ''; };
+const vOut = v => v.localService === false || /\bonline\b/i.test(v.name);
+function voicesFor(lang){
+  const own = (navigator.languages || [navigator.language || '']).map(x => x.toLowerCase()).filter(x => x.startsWith(lang + '-')), reg = v => (v.lang || '').toLowerCase().replace('_', '-');
+  const rank = v => { const i = own.indexOf(reg(v)); return i < 0 ? 9 : i; };
+  return (SY ? SY.getVoices() : []).filter(v => vLang(v) === lang).sort((a, b) => rank(a) - rank(b) || !!b.default - !!a.default || a.name.localeCompare(b.name));
+}
+const voiceNow = () => { const l = voicesFor(saying ? saying.lang : curLang), id = state.voices[saying ? saying.lang : curLang]; return l.find(v => v.voiceURI === id) || l.find(v => !vOut(v)) || null; };
+/* the list of voices may take a moment to arrive */
+const voicesReady = () => new Promise(ok => { if (SY.getVoices().length) return ok(); const end = () => { clearTimeout(tm); SY.removeEventListener?.('voiceschanged', end); ok(); }, tm = setTimeout(end, 1500); SY.addEventListener?.('voiceschanged', end); });
+function sayBar(){
+  const S = saying; if (!S) return;
+  $('#say').dataset.on = S.on ? 1 : 0; const pb = $('#saPlay'); pb.title = t(S.on ? 'saPause' : 'saPlay'); pb.setAttribute('aria-label', pb.title);
+  $('#saN').textContent = S.old ? '' : `${S.i + 1} / ${S.l.length}`; $('#saRate').textContent = String(state.rate).replace('.', L() === 'es' ? ',' : '.') + '×';
+  const vs = voicesFor(S.lang), now = voiceNow(), opt = v => `<option value="${esc(v.voiceURI)}">${esc(v.name.replace(/^Microsoft /, '') + (/[(（]/.test(v.name) ? '' : ' (' + v.lang.replace('_', '-') + ')'))}</option>`, here = vs.filter(v => !vOut(v)), out = vs.filter(vOut);
+  const h = (now ? '' : `<option value="" disabled>${esc(t(vs.length ? 'saPick' : 'saNone', t('l_' + S.lang)))}</option>`) + (here.length ? `<optgroup label="${esc(t('saHere'))}">${here.map(opt).join('')}</optgroup>` : '') + (out.length ? `<optgroup label="${esc(t('saOnline'))}">${out.map(opt).join('')}</optgroup>` : '');
+  const sel = $('#saVoice'); if (sel.dataset.h !== h){ sel.innerHTML = h; sel.dataset.h = h; } sel.value = now ? now.voiceURI : '';
+}
+/* from the cursor, or only the selected part. With nothing left after the cursor, from the top */
+function sayFrom(sel){
+  const v = ta.value, s = ta.selectionStart, e = ta.selectionEnd;
+  if (sel && s !== e && v.slice(s, e).trim()) return { l: sentencesOf(v, s, e), i: 0 };
+  const l = sentencesOf(v, 0, v.length), i = l.findIndex(x => x.e > s); return { l, i: i < 0 ? 0 : i };
+}
+async function sayStart(){
+  if (!ta.value.trim()){ toast(t('needText')); return; }
+  if (!SY){ toast(t('saNone', t('l_' + curLang))); return; }
+  const S = { ...sayFrom(true), text: ta.value, lang: curLang, on: true, at: ta.selectionStart, old: false }; if (!S.l.some(x => x.x)){ toast(t('needText')); return; }
+  hideCard(); closeAll(); const y = window.scrollY, s0 = ta.selectionStart, e0 = ta.selectionEnd;
+  if (finding){ closeFind(); ta.setSelectionRange(s0, e0); } if (narrow() && state.sideOn) closeSide();
+  saying = S; document.body.classList.add('saying'); sayBar(); sizeBar(); if (y && window.innerWidth <= 720) window.scrollTo(0, y + $('#say').offsetHeight - 40);
+  if (!SY.getVoices().length){ await voicesReady(); if (saying !== S) return; sayBar(); sizeBar(); }
+  if (!voiceNow()){ S.on = false; const any = voicesFor(S.lang).length; sayBar(); if (any) paintMain(); else closeSay(); toast(t(any ? 'saOnly' : 'saNone', t('l_' + S.lang))); return; }
+  sayNow();
+}
+const hush = () => { sayRun++; clearTimeout(sayT); if (SY && (SY.speaking || SY.pending)) SY.cancel(); sayU = null; };
+/* online voices take pieces of a few seconds; a long sentence goes in several, cut at a comma if there is one */
+function pieces(x, v){
+  const max = vOut(v) ? Math.round(170 * Math.min(1, state.rate)) : 2000, out = [];
+  while (x.length > max){ const h = x.slice(0, max), c = Math.max(h.lastIndexOf(', '), h.lastIndexOf('; '), h.lastIndexOf(': ')), k = c > max / 3 ? c + 1 : h.lastIndexOf(' ') > 0 ? h.lastIndexOf(' ') : max; out.push(x.slice(0, k)); x = x.slice(k).trim(); }
+  out.push(x); return out;
+}
+/* say the current sentence, and then the next ones */
+function sayNow(){
+  const S = saying; if (!S) return;
+  const busy = SY.speaking || SY.pending; hush(); const run = sayRun, c = S.l[S.i], v = voiceNow(); if (!c || !v) return;
+  S.on = true; sayBar(); paintMain(); sayShow();
+  const mine = () => saying === S && run === sayRun, next = () => { if (!mine()) return;
+    if (S.i >= S.l.length - 1){ closeSay(); return; }
+    const n = S.l[S.i + 1], gap = n.p === c.p ? 0 : n.p === c.p + 1 ? 150 : 350; sayT = setTimeout(() => { if (mine()){ S.i++; sayNow(); } }, gap); };
+  if (!c.x){ sayT = setTimeout(next, 700); return; }
+  const ps = pieces(c.x, v), say = () => {
+    if (!mine()) return; const u = sayU = new SpeechSynthesisUtterance(ps.shift()); u.voice = v; u.lang = v.lang; u.rate = state.rate;
+    const fail = () => { if (!mine()) return; hush(); S.on = false; S.at = ta.selectionStart; sayBar(); toast(t('saFail')); };
+    clearTimeout(sayT); sayT = setTimeout(fail, 9000);   // a voice that never starts
+    u.onstart = () => { if (mine()) clearTimeout(sayT); };
+    u.onend = () => { if (!mine()) return; clearTimeout(sayT); if (ps.length) say(); else next(); };
+    u.onerror = e => { if (mine() && !/^(interrupted|canceled)$/.test(e.error)) fail(); };
+    SY.speak(u);
+  };
+  if (busy) sayT = setTimeout(say, 80); else say();   // some browsers lose what comes right after a cancel. Phones want the first one at once
+}
+function sayShow(){
+  const el = bd.querySelector('.say'); if (!el) return; const l = [...bd.querySelectorAll('.say')], r = el.getBoundingClientRect(), z = l[l.length - 1].getBoundingClientRect();
+  if (r.top < topH() + 26 || z.bottom > window.innerHeight - barH() - 40) window.scrollBy({ top: r.top - topH() - (window.innerHeight - topH()) / 4, behavior: 'smooth' });
+}
+/* a pause leaves the cursor on the sentence, ready to fix something. If you move it or change the text, reading goes on from there */
+function sayPause(){ const S = saying; if (!S) return; hush(); S.on = false; if (!S.old && S.l[S.i]) ta.setSelectionRange(S.l[S.i].s, S.l[S.i].s); S.at = ta.selectionStart; sayBar(); paintMain(); }
+function sayPlay(){
+  const S = saying; if (!S) return; if (!voiceNow()){ toast(t('saOnly', t('l_' + S.lang))); return; }
+  if (S.old || S.at !== ta.selectionStart || ta.selectionEnd !== ta.selectionStart){ clearTimeout(tmr); if (dirty){ render(); persist(); } Object.assign(S, sayFrom(true), { text: ta.value, old: false }); if (!S.l.length){ closeSay(); return; } }
+  sayNow();
+}
+const sayToggle = () => { if (!saying) sayStart(); else if (saying.on) sayPause(); else sayPlay(); };
+/* the text changed: the marks no longer match */
+function sayOld(){ hush(); saying.on = false; saying.old = true; sayBar(); }
+function sayStep(d){
+  const S = saying; if (!S) return; if (S.old){ sayPlay(); return; }
+  let i = S.i + d; while (S.l[i] && !S.l[i].x) i += d; if (!S.l[i]) return; S.i = i;
+  if (S.on) sayNow(); else { ta.setSelectionRange(S.l[i].s, S.l[i].s); S.at = ta.selectionStart; sayBar(); paintMain(); sayShow(); }
+}
+/* go: the cursor goes to the sentence you were hearing */
+function closeSay(go){
+  const S = saying; if (!S) return; hush(); const c = !S.old && S.l[S.i], y = window.scrollY, top = $('#say').offsetHeight;
+  saying = null; document.body.classList.remove('saying'); sizeBar();
+  if (go){ ta.focus({ preventScroll: true }); if (c && (S.on || S.at === ta.selectionStart)) ta.setSelectionRange(c.s, c.s); }
+  paintMain(); if (y && window.innerWidth <= 720) window.scrollTo(0, Math.max(0, y - top + 40));
+}
+$('#saPlay').onclick = sayToggle; $('#saPrev').onclick = () => sayStep(-1); $('#saNext').onclick = () => sayStep(1); $('#saX').onclick = () => closeSay(true);
+const sayRate = d => { state.rate = Math.min(2, Math.max(.5, Math.round((state.rate + d) * 10) / 10)); sayBar(); persist(); if (saying && saying.on) sayNow(); };
+$('#saSlow').onclick = () => sayRate(-.1); $('#saFast').onclick = () => sayRate(.1);
+$('#saVoice').onchange = e => { state.voices = { ...state.voices, [saying.lang]: e.target.value }; persist(); if (saying.old) sayBar(); else sayNow(); };
+$$('#say button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));   // the cursor stays in the text
+if (SY){ SY.addEventListener?.('voiceschanged', () => sayBar()); window.addEventListener('pagehide', hush); }
 
 /* ---------- caret info & card ---------- */
 let statusBase = '';
@@ -2310,7 +2461,7 @@ function afterEdit(now){
   const go = () => { render(); persist(); };
   if (now) go(); else { dirty = true; autosize(); tmr = setTimeout(go, 140); }
 }
-ta.addEventListener('input', () => { if (inBulk) return; patchLayer(bd, ta.value); light(); if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
+ta.addEventListener('input', () => { if (inBulk) return; if (saying && !saying.old) sayOld(); patchLayer(bd, ta.value); light(); if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; } setStatus(t('unsaved')); afterEdit(false); });
 function checkCaret(){
   caretInfo();
   if (ta.selectionStart !== ta.selectionEnd){ if (card.style.display === 'block'){ activeId = null; card.style.display = 'none'; render(); } return; }
@@ -2332,7 +2483,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){
     const other = card.style.display === 'block' || $$('.modal.on').length || $$('.pop').some(x => x.style.display === 'block');
     const inNote = document.activeElement === $('#sta') || document.activeElement === $('#sideTitle');
-    if (!other){ if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (finding) closeFind(); else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
+    if (!other){ if (saying) closeSay(true); else if (inNote){ if (narrow()) closeSide(); ta.focus(); } else if (finding) closeFind(); else if (mapKey) closeMap(); else if (state.sideOn && narrow()) closeSide(); }
     hideCard(); closeAll();
   }
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
@@ -2348,6 +2499,8 @@ document.addEventListener('keydown', e => {
   }
   if (e.key === 'F2'){ e.preventDefault(); dicHere(); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(e.shiftKey ? -1 : 1); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyR'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) sayToggle(); return; }
+  if (saying && e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key) && !$$('.modal.on').length){ e.preventDefault(); sayStep(e.key === 'ArrowDown' ? 1 : -1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
   if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
@@ -2365,7 +2518,7 @@ document.addEventListener('keydown', e => {
     if (mapKey) jumpOcc(mapIdx + dir); else stepSug(dir);
   }
 });
-window.addEventListener('resize', () => { sideMemo = ''; autosize(); sizeSta(); if (finding) seekAll(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
+window.addEventListener('resize', () => { sideMemo = ''; autosize(); sizeSta(); if (finding) seekAll(); else if (saying) sizeBar(); const s = current(); if (s) showCard(s); if (mapKey) drawMap(); });
 
 /* next / previous suggestion of any colour */
 function stepSug(dir){
@@ -2398,6 +2551,7 @@ function toggleKeys(){
     [kb('---'), t('kBar')],
     ['sec', t('kGen')],
     [kb(C, 'F'), t('kFind')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'R'), t('kSay')],
     [kb(C, 'Shift', 'L'), t('kCopy')],
     [kb(C, '.'), t('kNote')],
     [kb(C, 'Shift', '.'), t('kMove')],
@@ -2549,8 +2703,8 @@ $('#words').onclick = e => {
   const pop = $('#freqPop');
   if (pop.style.display === 'block'){ pop.style.display = 'none'; return; }
   const fams = [...FAM.entries()].filter(([, l]) => l.length >= 2).sort((a, b) => b[1].length - a[1].length).slice(0, 25);
-  pop.innerHTML = `<button class="item" id="fdOpen"><span>${t('fdT')}</span><span>${matchMedia('(hover:none)').matches ? '' : (/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + F'}</span></button><hr><div class="hd2">${t('mostUsed', overTh)}</div>` + (fams.length ? '' : `<div class="row"><label>${t('noRep')}</label></div>`);
-  $('#fdOpen').onclick = openFind;
+  pop.innerHTML = `<button class="item" id="fdOpen"><span>${t('fdT')}</span><span>${matchMedia('(hover:none)').matches ? '' : (/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' + F'}</span></button>${SY ? `<button class="item" id="saOpen"><span>${t('saT')}</span><span>${matchMedia('(hover:none)').matches ? '' : (/Mac/.test(navigator.platform) ? '⌥' : 'Alt') + ' + R'}</span></button>` : ''}<hr><div class="hd2">${t('mostUsed', overTh)}</div>` + (fams.length ? '' : `<div class="row"><label>${t('noRep')}</label></div>`);
+  $('#fdOpen').onclick = openFind; if (SY) $('#saOpen').onclick = () => { closeAll(); if (saying) sayPlay(); else sayStart(); };
   fams.forEach(([k, l]) => {
     const lab = labelOf(l.map(i => ({ w: TOK[i].w })));
     const b = document.createElement('button'); b.className = 'item';
@@ -3939,7 +4093,7 @@ function syncSettings(){
   $('#longN').value = state.longN; $('#repN').value = state.repN;
   $('#showAI').checked = state.show.ai; $('#showRules').checked = state.show.rules;
   $('#showRep').checked = state.show.rep; $('#showLong').checked = state.show.long; $('#showOver').checked = state.show.over; $('#showFmt').checked = state.show.fmt; $('#highC').checked = !!state.hc; $('#askDel').checked = state.askDel;
-  applyI18n();
+  applyI18n(); if (saying) sayBar();
   if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
   applyDim();
 }
