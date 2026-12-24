@@ -244,7 +244,7 @@ body.mapon{--mapW:250px}
 #sideTexts{display:none;flex:1;min-height:0;overflow-y:auto;padding:0 14px 30px 0;font-size:12.5px}
 #side.texts :is(.shd,.ssr,#sideScroll){display:none}
 #side.texts #sideTexts{display:block}
-#sideTexts .tx{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+#sideTexts .tx{display:flex;flex-wrap:wrap;align-items:center;gap:2px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
 #sideTexts .tx.on{border-left-color:var(--punct)}
 #sideTexts .tx:hover,#sideTexts .tx:focus-within{background:var(--hover)}
 #sideTexts .go{flex:1;min-width:0;text-align:left;padding:10px 6px 10px 11px;line-height:1.5}
@@ -262,8 +262,15 @@ body.mapon{--mapW:250px}
 #sideTexts .gone{padding:9px 6px 10px 0;border-bottom:1px solid var(--line);line-height:1.5}
 #sideTexts .gone b{display:block;font-weight:400;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sideTexts .gone small{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--dim)}
-#sideTexts .gone button{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-@media (max-width:720px){#sideTexts .gone span{flex:1 0 100%} #sideTexts .gone button{padding:7px 0;margin-right:10px}}
+#sideTexts :is(.gone,.ver) button{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+/* the versions of a text, folded under its title */
+#sideTexts .vs{flex:0 0 100%;min-width:0;padding:0 6px 0 11px;font-size:11px;color:var(--dim)}
+#sideTexts .vf{display:block;margin-top:-4px;padding:0 10px 10px 0;color:var(--dim)}
+#sideTexts .vf:hover{color:var(--fg)}
+#sideTexts .ver{padding:8px 0 9px;border-top:1px solid var(--line);line-height:1.5}
+#sideTexts .ver b{display:block;font-weight:400;font-size:12.5px;color:var(--fg)}
+#sideTexts .ver div{display:flex;gap:14px;margin-top:3px}
+@media (max-width:720px){#sideTexts .gone span{flex:1 0 100%} #sideTexts :is(.gone,.ver) button{padding:7px 0;margin-right:10px} #sideTexts .vf{padding:4px 14px 13px 0}}
 #sideTexts .hint{padding:12px 0 0;line-height:1.6}
 #side #sideTexts .mb{width:28px;height:28px;font-size:15px}
 @media (hover:hover){#sideTexts .tx:not(:hover,:focus-within) .mb{opacity:0}}
@@ -399,10 +406,6 @@ body.dragging .mf{pointer-events:none}
 #top #rwTop.going,#top #rwTop.going:hover{color:var(--punct)}
 #rwTag{display:none;padding:5px 8px;color:var(--punct);white-space:nowrap}
 #rwTag:hover{background:var(--hover)}
-.box .hd .vt{display:flex;min-width:0;margin-right:12px} #verT{color:var(--fg);font-weight:400;text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#verT:not(:empty)::before{content:'·';margin:0 8px;color:var(--dim)}
-.ulist .vbtns{display:flex;gap:6px;flex-shrink:0}
-.ulist .vbtns .btn{padding:5px 9px}
 .box p{margin:0 0 12px;line-height:1.65}
 .box input.txt{width:100%;background:transparent;border:1px solid var(--line);color:var(--fg);font:inherit;padding:8px 10px;outline:none;margin-bottom:10px}
 
@@ -413,18 +416,18 @@ body.dragging .mf{pointer-events:none}
 #toast button{margin-left:14px;color:inherit;font-weight:600;text-decoration:underline}
 #drop{position:fixed;inset:0;border:2px dashed var(--dim);z-index:70;display:none;pointer-events:none}
 /* a window too narrow for every word: icons, and the words of texts and of a rewrite to finish */
-@media (min-width:721px) and (max-width:1280px){
+@media (min-width:721px) and (max-width:1180px){
   #top .grp{flex:none} #top button{white-space:nowrap}
   #top .tic span{display:none} #top #textsBtn span,#top #rwTop.going span{display:inline}
 }
 @media (min-width:721px) and (max-width:880px){#top{overflow-x:auto} #top button{padding:6px 5px} #top .sep{margin:0 3px}}
 @media (max-width:720px){
-  /* phone: nuevo, textos (with its word), notas, the fiction buttons, then reescribir, ortografía, resultados, versiones; bigger icons, no fading */
+  /* phone: nuevo, textos (with its word), notas, the fiction buttons, then reescribir, ortografía, resultados; bigger icons, no fading */
   #top{opacity:1;justify-content:flex-start}
   #top .grp{display:contents}
   #top .grp > *{order:3;flex:none}
   #newDoc{order:1 !important} #textsBtn,#sideBtn{order:2 !important}
-  #rwTop{order:4 !important} #copyPrompt{order:5 !important} #pasteResult{order:6 !important} #showVers{order:7 !important}
+  #rwTop{order:4 !important} #copyPrompt{order:5 !important} #pasteResult{order:6 !important}
   #top #rwTop.later{display:none}
   #top .grp:last-child .sep{display:none}
   #top button{white-space:nowrap}
@@ -432,7 +435,6 @@ body.dragging .mf{pointer-events:none}
   #top .tic{padding:8px 10px} #top .tic svg{width:17px;height:17px}
   #sideBtn{margin-right:6px}
 }
-@media (max-width:720px){#verList .it{flex-direction:column;gap:8px}}
 @media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}
   /* the bottom bar in two rows: status, counters and words over the icons, so all of them fit */
   :root{--barH:66px}
@@ -473,8 +475,6 @@ body.dragging .mf{pointer-events:none}
     <span class="sep"></span>
     <button id="copyPrompt" class="tic" data-tt="tCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span data-t="copyPrompt"></span></button>
     <button id="pasteResult" class="tic" data-tt="pasteTitle"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16"/><path d="M9 3h6v4H9z"/></svg><span data-t="pasteResult"></span></button>
-    <span class="sep"></span>
-    <button id="showVers" class="tic" data-tt="tVers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span data-t="versions"></span></button>
   </div>
 </div>
 
@@ -625,12 +625,6 @@ body.dragging .mf{pointer-events:none}
   <div class="ft"><label class="keep" id="delKeep"><input type="checkbox" id="delNoAsk"> <span data-t="noAsk"></span></label><button class="btn" id="delNo" data-close data-t="cancel"></button><button class="btn pri" id="delYes"></button></div>
 </div></div>
 
-<div class="modal" id="verModal"><div class="box">
-  <div class="hd"><span class="vt"><span data-t="versTitle"></span><b id="verT"></b></span><button class="x btn" data-close>×</button></div>
-  <div class="bd"><div class="ulist" id="verList"></div></div>
-  <div class="ft"><button class="btn pri" data-close data-t="close"></button></div>
-</div></div>
-
 <input type="file" id="refFile" accept=".md,.txt,.html,.htm,.pdf,.png,.jpg,.jpeg,.gif,.webp,.svg,.avif,.bmp,text/plain,text/markdown,text/html,image/*" multiple hidden>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fImg1" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix"/></filter><filter id="fImg2" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix type="matrix"/></filter></defs></svg>
 
@@ -691,17 +685,16 @@ const T = {
   renameHelp:'Leave it empty to use the heading or the first words', newDone:'New text. The other one is saved', textsHint:'Your texts are kept in this browser. To have a copy, save the session{0}.',
   textDeleted:'Text deleted: {0}', textGone:'That text is no longer in this browser', noRoom:'This browser couldn’t save it. Nothing has changed: save the session to a file.', openedText:'Opened: {0}', already:'It was already in my texts: {0}',
   sNew:'Added: {0}', sUpd:'Updated: {0}', sOld:'Older copies, now in versions: {0}', sSame:'Nothing new in that file: you already had it all', partSave:'Couldn’t read your other texts. The file only has the current one',
-  tPin:'Pin: show this note in every text', tUnpin:'Pinned: it shows in every text. Click to keep it only in this one', pinned:'This note now shows in every text', unpinned:'This note is now only in this text', gPins:'In every text', toNoteB:'To note',
+  tPin:'Pin: show this note in every text', tUnpin:'Pinned: it shows in every text. Click to keep it only in this one', pinned:'This note now shows in every text', unpinned:'This note is now only in this text', gPins:'In every text', toNoteB:'to note',
   rFile:'the other copy, when a session was opened', rSync:'the other copy, when syncing', rNote:'note: {0}', tRewrite:'Start again on a blank page, with this text beside you to read. It’s also saved in versions.', tFinishRw:'Finish the rewrite and choose which text to keep.',
   rewriting:'● rewriting', tRwTag:'Rewrite mode is on — click to finish', side:'notes', textsTop:'texts', tTexts:'Show my texts: the list of everything you are writing', tSide:'Show the notes panel: your notes and references, the text before the rewrite, or an older version',
-  versions:'versions', tVers:'Original, earlier versions and discarded texts',
+  versions:'versions',
   rwTitle:'Rewrite mode', rwExplain1:'Your current text moves to the side as a read-only text, and you start on a blank page.',
   rwExplain2:'Nothing is deleted: the current text is also saved in versions. When you finish, you choose which text to keep.',
   start:'Start rewrite', rwEndTitle:'Finish rewrite', rwEndQ:'Which text do you want to keep working on? The other one is saved in versions.',
   keepNew:'Keep the new text', goBack:'Go back to the old text', stay:'Keep rewriting', undo:'Undo',
   rwStarted:'Rewrite mode on', rwKept:'Kept the new text', rwBack:'Back to the old text — the new one is in versions', rwEmptyBack:'Rewrite closed — back to your text',
-  versTitle:'Versions', vSame:'same as the current text', vOrig:'Original (before the last spellcheck)', vCurrent:'Current text', view:'View', restoreB:'Restore', del:'Delete',
-  noVers:'No saved versions yet. They are saved when you start a rewrite, finish one, restore a version or replace the original.',
+  vSame:'same as the current text', vOrig:'Original (before the last spellcheck)', view:'view', restoreB:'restore', delB:'delete', del:'Delete',
   cDelVer:'Delete {0} for good?', restored:'Restored {0} — the text you had is in versions',
   rBefore:'before rewrite', rDiscard:'discarded (went back to the old text)', rReplaced:'replaced by a restore', rOrig:'original replaced', rTab:'written in another tab',
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
@@ -720,7 +713,7 @@ const T = {
   tMdSrc:'{0} · click to change the file or link', tMdSkin:'Colours: {0} · click to change', skTheme:'theme colours', skInv:'theme colours, inverted', skOrig:'original colours',
   tMdRead:'Reader view: only the text, with search and repetitions', tMdReadW:'Reader view: only the text, with search and repetitions. If the site doesn’t allow it, r.jina.ai reads the page', tMdPage:'Back to the page', tMdOut:'Open in a new tab', tMdLoad:'Reload the page', docsGo:'Text copied. Paste it into the new document', noteGo:'Text copied. Paste it into a new note in Simplenote', docsBlock:'Text copied. The browser blocked the new tab', docsFail:'Couldn’t copy the text', tMdLoadF:'Reload “{0}” from your computer', reloaded:'Reloaded', pickAgain:'Find “{0}” once more to update it', noAccess:'The browser didn’t allow reading the file', sameFile:'Added as a new note. Another note has “{0}” too', updOld:'Update that one instead',
   reading:'Reading the page…', noRead:'Couldn’t get the text of this page', relLink:'That link goes to another file on your computer',
-  openFile:'open…', reference:'Reference', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
+  openFile:'open…', mText:'Text', mRw:'Rewrite', closeN:'{0} close',
   refsUnsaved:'Text saved — notes and versions not saved',
   bulkFail:'This browser has no room for your notes and versions. Save the session to a file.', bulkStuck:'Your notes and versions couldn’t be loaded. Reload the page.', kSaveB:'Save',
   gNotes:'Notes', gText:'Your text', untitled:'Untitled note', titlePh:'Title', notePh:'Write here, paste a text, or drag a file onto this panel.',
@@ -728,7 +721,7 @@ const T = {
   fileAdded:'Added {0} (locked)', noteDeleted:'Note deleted: {0}', tInsert:'Insert into your text at the cursor (the selected part, or all of it)',
   inserted:'Inserted into your text', toNote:'to note', tToNote:'Copy the selected text to a new note (Ctrl + Shift + . moves it). With nothing selected: new note',
   movedToNote:'Moved to a note', copiedToNote:'Copied to a note', notText:'Only .txt or .md files (under 5 MB)', dic:'dict.', tDic:'Look up the selected word in a dictionary (F2, or Ctrl + right-click on a word)', kDic:'Look up the word at the cursor in a dictionary (or Ctrl + right-click it)', noWord:'Put the cursor on a word first', dDefSyn:'definition & synonyms', dDef:'definition', dSyn:'synonyms', kNote:'Copy the selected text to a new note (nothing selected: new note)', kMove:'Move the selected text to a new note',
-  dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + G (Alt + Shift + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
+  dimN:'normal', dimD:'dim', dimG:'ghost', tDim:'Notes panel: {0} · Alt + Shift + G (Alt + G: your text)', dimSide:'Notes panel: {0}', dimMain:'Your text: {0}',
   kFmt:'Formatting', kItal:'Italics: *word*', kBold:'Bold: **word**', kStrike:'Strikethrough: ~~word~~', kHead:'Heading, at the start of a line and with a space after it', kQuote:'Quote, at the start of a line and with a space after it', kBar:'A bar between sections, alone on its line',
   kDimS:'Notes panel: normal / dim / ghost', kDimM:'Your text: normal / current paragraph / dim / ghost', tMoveN:'Drag to move it. From the keyboard, Alt + ↑ ↓', kMoveN:'In the list of notes, move a note up or down', dimP:'current paragraph', sPara:'Dim all but the current paragraph',
   saT:'Read aloud', saPlay:'Read (Alt + R)', saPause:'Pause (Alt + R)', saPrev:'Previous sentence (Alt + ↑)', saNext:'Next sentence (Alt + ↓)', saSlow:'Slower', saFast:'Faster', saVoice:'Voice', saHere:'On this device', saOnline:'Online: they send your text out', saPick:'Choose a voice',
@@ -768,17 +761,16 @@ const T = {
   renameHelp:'Dejalo vacío para usar el encabezado o las primeras palabras', newDone:'Texto nuevo. El otro quedó guardado', textsHint:'Tus textos se guardan en este navegador. Para tener una copia, guardá la sesión{0}.',
   textDeleted:'Texto borrado: {0}', textGone:'Ese texto ya no está en este navegador', noRoom:'Este navegador no pudo guardarlo. No cambió nada: guardá la sesión en un archivo.', openedText:'Abierto: {0}', already:'Ya estaba en mis textos: {0}',
   sNew:'Agregados: {0}', sUpd:'Actualizados: {0}', sOld:'Copias más viejas, ahora en versiones: {0}', sSame:'No hay nada nuevo en ese archivo: ya tenías todo', partSave:'No pude leer tus otros textos. El archivo solo tiene el actual',
-  tPin:'Fijar: mostrar esta nota en todos los textos', tUnpin:'Fijada: se ve en todos los textos. Clic para dejarla solo en este', pinned:'Esta nota ahora se ve en todos los textos', unpinned:'Esta nota ahora está solo en este texto', gPins:'En todos los textos', toNoteB:'A nota',
+  tPin:'Fijar: mostrar esta nota en todos los textos', tUnpin:'Fijada: se ve en todos los textos. Clic para dejarla solo en este', pinned:'Esta nota ahora se ve en todos los textos', unpinned:'Esta nota ahora está solo en este texto', gPins:'En todos los textos', toNoteB:'a nota',
   rFile:'la otra copia, al abrir una sesión', rSync:'la otra copia, al sincronizar', rNote:'nota: {0}', tRewrite:'Empezá de nuevo en una página en blanco, con este texto al lado para leer. También queda guardado en versiones.', tFinishRw:'Terminar la reescritura y elegir con qué texto quedarte.',
   rewriting:'● reescribiendo', tRwTag:'El modo reescritura está activo — clic para terminar', side:'notas', textsTop:'textos', tTexts:'Mostrar mis textos: la lista de todo lo que estás escribiendo', tSide:'Mostrar el panel de notas: tus notas y referencias, el texto antes de reescribir o una versión anterior',
-  versions:'versiones', tVers:'Original, versiones anteriores y textos descartados',
+  versions:'versiones',
   rwTitle:'Modo reescritura', rwExplain1:'Tu texto actual pasa al costado, como texto de solo lectura, y empezás en una página en blanco.',
   rwExplain2:'No se borra nada: el texto actual también se guarda en versiones. Cuando terminás, elegís con qué texto quedarte.',
   start:'Empezar a reescribir', rwEndTitle:'Terminar la reescritura', rwEndQ:'¿Con qué texto querés seguir trabajando? El otro queda guardado en versiones.',
   keepNew:'Quedarme con el texto nuevo', goBack:'Volver al texto anterior', stay:'Seguir reescribiendo', undo:'Deshacer',
   rwStarted:'Modo reescritura activado', rwKept:'Te quedaste con el texto nuevo', rwBack:'Volviste al texto anterior — el nuevo está en versiones', rwEmptyBack:'Reescritura cerrada — volviste a tu texto',
-  versTitle:'Versiones', vSame:'igual al texto actual', vOrig:'Original (antes de la última revisión)', vCurrent:'Texto actual', view:'Ver', restoreB:'Restaurar', del:'Borrar',
-  noVers:'Todavía no hay versiones guardadas. Se guardan al empezar o terminar una reescritura, al restaurar una versión o al reemplazar el original.',
+  vSame:'igual al texto actual', vOrig:'Original (antes de la última revisión)', view:'ver', restoreB:'restaurar', delB:'borrar', del:'Borrar',
   cDelVer:'¿Borrar {0} para siempre?', restored:'Restauraste {0} — el texto que tenías está en versiones',
   rBefore:'antes de reescribir', rDiscard:'descartado (volviste al texto anterior)', rReplaced:'reemplazado al restaurar', rOrig:'original reemplazado', rTab:'escrito en otra pestaña',
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
@@ -797,7 +789,7 @@ const T = {
   tMdSrc:'{0} · clic para cambiar el archivo o el link', tMdSkin:'Colores: {0} · clic para cambiar', skTheme:'colores del tema', skInv:'colores del tema, invertidos', skOrig:'colores originales',
   tMdRead:'Vista de lectura: solo el texto, con buscador y repeticiones', tMdReadW:'Vista de lectura: solo el texto, con buscador y repeticiones. Si el sitio no lo permite, r.jina.ai lee la página', tMdPage:'Volver a la página', tMdOut:'Abrir en otra pestaña', tMdLoad:'Recargar la página', docsGo:'Texto copiado. Pegalo en el documento nuevo', noteGo:'Texto copiado. Pegalo en una nota nueva de Simplenote', docsBlock:'Texto copiado. El navegador bloqueó la pestaña nueva', docsFail:'No se pudo copiar el texto', tMdLoadF:'Recargar «{0}» desde tu computadora', reloaded:'Recargado', pickAgain:'Buscá «{0}» una vez más para actualizarlo', noAccess:'El navegador no permitió leer el archivo', sameFile:'Agregado como nota nueva. Otra nota también tiene «{0}»', updOld:'Mejor actualizar esa',
   reading:'Leyendo la página…', noRead:'No pude obtener el texto de esta página', relLink:'Ese link va a otro archivo de tu computadora',
-  openFile:'abrir…', reference:'Referencia', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
+  openFile:'abrir…', mText:'Texto', mRw:'Reescritura', closeN:'{0} cerca',
   refsUnsaved:'Texto guardado — notas y versiones sin guardar',
   bulkFail:'No hay lugar en este navegador para tus notas y versiones. Guardá la sesión en un archivo.', bulkStuck:'No pude cargar tus notas y versiones. Recargá la página.', kSaveB:'Guardar',
   gNotes:'Notas', gText:'Tu texto', untitled:'Nota sin título', titlePh:'Título', notePh:'Escribí acá, pegá un texto o arrastrá un archivo a este panel.',
@@ -805,7 +797,7 @@ const T = {
   fileAdded:'Agregado: {0} (bloqueada)', noteDeleted:'Nota borrada: {0}', tInsert:'Insertar en tu texto, en el cursor (lo seleccionado, o todo)',
   inserted:'Insertado en tu texto', toNote:'a nota', tToNote:'Copiar el texto seleccionado a una nota nueva (Ctrl + Shift + . lo pasa). Sin nada seleccionado: nota nueva',
   movedToNote:'Pasado a una nota', copiedToNote:'Copiado a una nota', notText:'Solo archivos .txt o .md (de menos de 5 MB)', dic:'dicc.', tDic:'Buscar la palabra seleccionada en un diccionario (F2, o Ctrl + clic derecho sobre una palabra)', kDic:'Buscar en un diccionario la palabra del cursor (o Ctrl + clic derecho sobre ella)', noWord:'Primero poné el cursor sobre una palabra', dDefSyn:'definición y sinónimos', dDef:'definición', dSyn:'sinónimos', kNote:'Copiar el texto seleccionado a una nota nueva (sin selección: nota nueva)', kMove:'Pasar el texto seleccionado a una nota nueva',
-  dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + G (Alt + Shift + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
+  dimN:'normal', dimD:'atenuado', dimG:'fantasma', tDim:'Panel de notas: {0} · Alt + Shift + G (Alt + G: tu texto)', dimSide:'Panel de notas: {0}', dimMain:'Tu texto: {0}',
   kFmt:'Formato', kItal:'Itálicas: *palabra*', kBold:'Negrita: **palabra**', kStrike:'Tachado: ~~palabra~~', kHead:'Título, al principio de la línea y con un espacio después', kQuote:'Cita, al principio de la línea y con un espacio después', kBar:'Barra entre secciones, sola en su línea',
   kDimS:'Panel de notas: normal / atenuado / fantasma', kDimM:'Tu texto: normal / párrafo actual / atenuado / fantasma', tMoveN:'Arrastrá para moverla. Con el teclado, Alt + ↑ ↓', kMoveN:'En la lista de notas, mover una nota hacia arriba o abajo', dimP:'párrafo actual', sPara:'Atenuar todo menos el párrafo actual',
   saT:'Leer en voz alta', saPlay:'Leer (Alt + R)', saPause:'Pausar (Alt + R)', saPrev:'Oración anterior (Alt + ↑)', saNext:'Oración siguiente (Alt + ↓)', saSlow:'Más lento', saFast:'Más rápido', saVoice:'Voz', saHere:'En este dispositivo', saOnline:'Online: mandan tu texto a internet', saPick:'Elegí una voz',
@@ -842,7 +834,7 @@ const state = {
   panel: 'notes',    // what the panel is on: notes / texts
   sideDim: 0, mainDim: 0,  // 0 normal, 1 dim, 2 ghost; mainDim also 3, all but the current paragraph
   id: '', name: '', at: '',  // the open text: its id, the title you gave it ('' = automatic), when it last changed
-  texts: [],         // the list: {id, name, title, at, n: words, rw: rewriting, gone: when it was deleted}
+  texts: [],         // the list: {id, name, title, at, n: words, rw: rewriting, v: how many versions, gone: when it was deleted}
   pinAt: '',         // when the pinned notes were last put in another order
   voices: {}, rate: 1,  // reading aloud: the voice chosen for each language, and the speed
   askDel: true,      // ask before deleting a text
@@ -952,7 +944,9 @@ function autoTitle(d){
   const w = s.split(' '), k = short(w.slice(0, 6).join(' '), 60);
   return w.length > 6 && !k.endsWith('…') ? k.replace(/[\s,.;:—–-]+$/, '') + '…' : k;
 }
-const entryOf = d => ({ id: d.id, name: d.name || '', title: autoTitle(d), at: d.at, n: ((d.text || '').match(WORD_RE) || []).length, rw: !!d.rewrite, ...(d.gone ? { gone: d.gone } : {}) });
+/* its versions, for the list: the original, the saved ones from the last to the first, and the text before a rewrite if it isn't among them */
+const versOf = d => { const h = d.history || []; return [...(d.original != null ? [{ id: 'orig', text: d.original }] : []), ...[...h].reverse(), ...(d.rewrite && !h.some(x => x.text === d.rewrite.before) ? [{ id: 'before', at: d.rewrite.at, text: d.rewrite.before }] : [])]; };
+const entryOf = d => ({ id: d.id, name: d.name || '', title: autoTitle(d), at: d.at, n: ((d.text || '').match(WORD_RE) || []).length, rw: !!d.rewrite, v: versOf(d).length, ...(d.gone ? { gone: d.gone } : {}) });
 const curEntry = () => entryOf({ ...state, text: ta.value });
 const labelT = x => x.name || x.title || t('noTitle');
 const setEntry = (...l) => { state.texts = [...l, ...state.texts.filter(x => !l.some(o => o.id === x.id))]; };
@@ -1050,7 +1044,7 @@ function setDoc(d, from){
 /* the windows that show something of the text, when it changes from outside while they're open */
 function freshWindows(){
   const on = x => $(x).classList.contains('on');
-  if (on('#verModal')) openVersions(); else if ((on('#rwEndModal') && !state.rewrite) || (on('#rwStartModal') && state.rewrite)) closeAll();
+  if ((on('#rwEndModal') && !state.rewrite) || (on('#rwStartModal') && state.rewrite)) closeAll();
   if ($('#notePop').style.display === 'block') drawNotes();
 }
 /* the browser may clear a site's data when the disk fills up, unless the site asks. Firefox shows the question, so it waits for the second text */
@@ -1130,7 +1124,7 @@ async function checkList(){
   try {
     for (let n = 0; n < 5; n++){
       const was = state.texts, ks = (await dbDo('readonly', s => s.getAllKeys())).filter(k => typeof k === 'string' && k.startsWith(TX)).map(k => k.slice(TX.length)), found = [];
-      for (const id of ks) if (id !== state.id && !state.texts.some(x => x.id === id)){ const d = await getRec(id); if (d) found.push(entryOf(d)); }
+      for (const id of ks) if (id !== state.id && !state.texts.some(x => x.id === id && x.v >= 0)){ const d = await getRec(id); if (d) found.push(entryOf(d)); }
       if (moving || !ready) return;
       if (state.texts !== was) continue;   // you went on to another text meanwhile: look again
       const l = state.texts.filter(x => x.id === state.id || ks.includes(x.id));
@@ -1206,7 +1200,7 @@ function cleanState(){
   if (!['auto','es','en'].includes(S.lang)) S.lang = 'auto';
   S.longN = num(S.longN, 30); S.repN = num(S.repN, 50); S.hc = !!S.hc;
   for (const k of Object.keys(S.show)) S.show[k] = S.show[k] !== false;
-  S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
+  S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(x.v >= 0 ? { v: +x.v } : {}), ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
   if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false; S.pinAt = asStr(S.pinAt);
   S.voices = S.voices && typeof S.voices === 'object' ? { es: asStr(S.voices.es), en: asStr(S.voices.en) } : {}; S.rate = Math.min(2, Math.max(.5, num(S.rate, 1)));
   cleanDoc(S);
@@ -2116,11 +2110,43 @@ function goneRows(){
   const left = x => { const n = Math.ceil((Date.parse(x.gone) + KEEP_GONE - Date.now()) / 864e5); return n > 1 ? t('goneIn', n) : t('goneIn1'); };
   return `<button class="fold" data-a="fold" aria-expanded="${goneOpen}">${goneOpen ? '▾' : '▸'} ${esc(t('goneT'))} (${l.length})</button>` + (goneOpen ? l.map(x => `<div class="gone" data-id="${esc(x.id)}"><b title="${esc(labelT(x))}">${esc(labelT(x))}</b><small><span>${esc(t('goneAt', new Date(x.gone).toLocaleDateString(L() === 'es' ? 'es-AR' : 'en-GB', { day: 'numeric', month: 'short' })))} · ${esc(left(x))}</span><button data-a="back">${esc(t('restoreT'))}</button><button data-a="good">${esc(t('forGood'))}</button></small></div>`).join('') : '');
 }
+/* the versions under a text, one text at a time. Those of a text that isn't open are read from its record */
+let verOpen = '', verDoc = null, verKey = '';
+function verRows(x){
+  if (!x.v) return '';
+  const on = verOpen === x.id, d = !on ? null : x.id === state.id ? docNow() : verDoc && verDoc.id === x.id ? verDoc : null;
+  if (on && x.id !== state.id && verKey !== x.id + x.at + x.v){   // not read yet, or changed since
+    const k = verKey = x.id + x.at + x.v; getRec(x.id).catch(() => null).then(r => { if (r && verKey === k){ verDoc = r; if (state.sideOn && state.panel === 'texts') renderTexts(); } });
+  }
+  const row = v => { const own = v.id === 'orig' || v.id === 'before', b = (a, k) => `<button data-a="${a}">${esc(t(k))}</button>`;
+    return `<div class="ver" data-v="${esc(String(v.id))}"><b>${esc(v.id === 'orig' ? t('vOrig') : v.id === 'before' ? t('sBefore') : `v${v.v} · ${verName(v)}`)}</b>${esc((v.at ? fmtDate(v.at) + ' · ' : '') + wc(v.text) + (v.text === d.text ? ' · ' + t('vSame') : ''))}<div>` +
+      b('view', 'view') + (v.reason === 'rNote' ? b('vnote', 'toNoteB') : v.id === 'before' ? '' : b('rest', 'restoreB')) + (own ? '' : b('vdel', 'delB')) + '</div></div>'; };
+  return `<div class="vs"><button class="vf" data-a="vers" aria-expanded="${on}">${on ? '▾' : '▸'} ${esc(t('versions'))} (${x.v})</button>${d ? versOf(d).map(row).join('') : ''}</div>`;
+}
+/* view, restore and "to note" work on the text you're in, so another one is opened first */
+async function verDo(a, id, vid){
+  if (a === 'vdel') return delVersion(id, +vid);
+  if (id !== state.id) await openText(id);
+  if (id !== state.id) return;   // it couldn't be opened
+  const v = versOf(docNow()).find(x => String(x.id) === vid); if (!v) return;
+  if (a === 'view') return openSide(vid === 'orig' || vid === 'before' ? { kind: vid } : { kind: 'ver', id: v.id });
+  if (a === 'vnote') return newNote(v.text, v.name || '', true);
+  if (narrow()) state.sideOn = false;   // on a phone, to see the text that came back
+  restoreText(v.text, vid === 'orig' ? t('sOrig') : 'v' + v.v);
+}
+async function delVersion(id, vid){
+  const own = id === state.id, x = (own ? docNow() : verDoc).history.find(h => h.id === vid); if (!x || !confirm(t('cDelVer', 'v' + x.v))) return;
+  if (own) state.history = state.history.filter(h => h.id !== vid);
+  else await move(async () => { const d = await getRec(id); if (!d) return; d.history = d.history.filter(h => h.id !== vid); await putRec(d); verDoc = d; setEntry(entryOf(d)); });
+  render(); persist();
+}
+/* "versions" in a message: the list, with those of the open text in view */
+function showVersions(){ verOpen = state.id; showTexts(); $('#sideTexts .tx.on')?.scrollIntoView({ block: 'nearest' }); }
 function renderTexts(){
   if (renaming) return;
   const l = listed(), only = l.length === 1 && isBlank(docNow());
   const h = `<div class="tx add"><button class="go add" data-a="new">${esc(t('addText'))}</button></div>` + l.map(x => `<div class="tx${x.id === state.id ? ' on' : ''}" data-id="${esc(x.id)}"><button class="go" data-a="open"${x.id === state.id ? ' aria-current="true"' : ''} title="${esc(labelT(x))}"><b>${esc(labelT(x))}</b><small>${esc((x.at && x.n ? fmtDate(x.at) + ' · ' : '') + x.n + ' ' + t(x.n === 1 ? 'word' : 'words'))}${x.rw ? ` · <i>${esc(t('rewriting'))}</i>` : ''}</small></button>` +
-    (only ? '' : `<button class="mb" data-a="name" title="${esc(t('rename'))}"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button class="mb" data-a="del" title="${esc(t('delText'))}">−</button>`) + '</div>').join('') +
+    (only ? '' : `<button class="mb" data-a="name" title="${esc(t('rename'))}"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button class="mb" data-a="del" title="${esc(t('delText'))}">−</button>`) + verRows(x) + '</div>').join('') +
     goneRows() + `<div class="hint">${esc(t('textsHint', matchMedia('(hover:none)').matches ? '' : ` (${/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} + S)`))}</div>`;
   if (h !== textsMemo){ textsMemo = h; const el = $('#sideTexts'), y = el.scrollTop; el.innerHTML = h; el.scrollTop = y; }
 }
@@ -2137,6 +2163,8 @@ $('#sideTexts').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a, row = b.closest('[data-id]'), x = row && state.texts.concat(listed()).find(o => o.id === row.dataset.id);
   if (a === 'fold'){ goneOpen = !goneOpen; renderTexts(); $('#sideTexts .fold')?.focus(); }
+  else if (a === 'vers'){ verOpen = verOpen === row.dataset.id ? '' : row.dataset.id; renderTexts(); $(`#sideTexts .tx[data-id="${CSS.escape(row.dataset.id)}"] .vf`)?.focus(); }
+  else if (b.closest('.ver')) verDo(a, row.dataset.id, b.closest('.ver').dataset.v);
   else if (a === 'back') bringBack(row.dataset.id); else if (a === 'good') askDelete(x, true);
   else if (a === 'new') newText(); else if (a === 'open') openText(row.dataset.id); else if (a === 'name') renameBox(row); else askDelete(x);
 });
@@ -2582,7 +2610,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyT'){ e.preventDefault(); nextPalette(e.shiftKey ? -1 : 1); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyR'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) sayToggle(); return; }
   if (saying && e.altKey && !mod && /^Arrow(Up|Down)$/.test(e.key) && !$$('.modal.on').length){ e.preventDefault(); sayStep(e.key === 'ArrowDown' ? 1 : -1); return; }
-  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'main' : 'side'); return; }
+  if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyG'){ e.preventDefault(); cycleDim(e.shiftKey ? 'side' : 'main'); return; }
   if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === 'KeyM'){ e.preventDefault(); if (!e.repeat && !$$('.modal.on').length) toggleMarks(); return; }
   if (e.altKey && !mod && e.key === 'Enter' && !$$('.modal.on').length){ e.preventDefault(); if (!e.repeat) sendOut(e.shiftKey ? 'https://docs.new/' : 'https://app.simplenote.com/', e.shiftKey ? 'docsGo' : 'noteGo'); return; }
   if (card.style.display === 'block' && !$$('.modal.on').length && mod && e.key === 'Enter'){ e.preventDefault(); e.shiftKey ? ignore() : accept(); return; }
@@ -2644,8 +2672,8 @@ function toggleKeys(){
     [kb(C, 'Z'), t('kUndo')],
     [kb('Esc'), t('kEsc')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'T'), t('kTheme')],
-    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'G'), t('kDimS')],
-    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'Shift', 'G'), t('kDimM')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'G'), t('kDimM')],
+    [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'Shift', 'G'), t('kDimS')],
     [kb(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌥' : 'Alt', 'M'), t('kMarks')],
     [kb(C, 'K'), t('kKeys')]
   ];
@@ -3026,36 +3054,6 @@ function restoreText(text, label){
   render(); persist(); window.scrollTo(0, 0);
   toast(t('restored', label), [t('undo'), () => unsnap(sv, text)]);
 }
-function openVersions(){
-  const list = $('#verList'), now = curEntry(); list.innerHTML = '';
-  $('#verT').textContent = $('#verT').title = now.name || now.title || '';
-  const size = x => wc(x) + (x === ta.value ? ' · ' + t('vSame') : '');
-  const row = (title, sub, btns) => {
-    const d = document.createElement('div'); d.className = 'it';
-    d.innerHTML = `<div>${esc(title)}<br><small>${esc(sub)}</small></div>`;
-    const g = document.createElement('div'); g.className = 'vbtns';
-    btns.forEach(([lab, fn]) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = lab; b.onclick = fn; g.appendChild(b); });
-    d.appendChild(g); list.appendChild(d);
-  };
-  row(state.rewrite ? t('mRw') : t('vCurrent'), wc(ta.value), []);
-  if (state.rewrite) row(t('sBefore'), fmtDate(state.rewrite.at) + ' · ' + wc(state.rewrite.before),
-    [[t('view'), () => { closeAll(); openSide({ kind: 'before' }); }]]);
-  if (state.original !== null) row(t('vOrig'), size(state.original),
-    [[t('view'), () => { closeAll(); openSide({ kind: 'orig' }); }], [t('restoreB'), () => restoreText(state.original, t('sOrig'))]]);
-  const hs = [...state.history].reverse();
-  if (!hs.length){ const m = document.createElement('div'); m.className = 'msg'; m.textContent = t('noVers'); list.appendChild(m); }
-  hs.forEach(h => row(`v${h.v} · ${verName(h)}`, fmtDate(h.at) + ' · ' + size(h.text), [
-    [t('view'), () => { closeAll(); openSide({ kind: 'ver', id: h.id }); }],
-    h.reason === 'rNote' ? [t('toNoteB'), () => { closeAll(); newNote(h.text, h.name || '', true); }] : [t('restoreB'), () => restoreText(h.text, 'v' + h.v)],
-    [t('del'), () => {
-      if (!confirm(t('cDelVer', 'v' + h.v))) return;
-      state.history = state.history.filter(x => x.id !== h.id);
-      render(); persist(); openVersions();
-    }]
-  ]));
-  openModal('#verModal');
-}
-$('#showVers').onclick = openVersions;
 
 /* ---------- rewrite mode ---------- */
 $('#rwTop').onclick = () => {
@@ -3831,7 +3829,7 @@ window.addEventListener('message', e => {
   const d = e.data; if (!d || !d.ds || ![...frames.values()].some(f => f.el.contentWindow && f.el.contentWindow === e.source)) return;
   if (d.ds === 'rel') toast(t('relLink'));
   if (d.ds !== 'key') return;
-  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'main' : 'side'); else if (d.k === 'marks') toggleMarks();
+  if (d.k === 'theme') nextPalette(d.shift ? -1 : 1); else if (d.k === 'dim') cycleDim(d.shift ? 'side' : 'main'); else if (d.k === 'marks') toggleMarks();
   else if (d.k === 'save') download(d.shift ? 'txt' : 'session'); else if (d.k === 'esc'){ if (narrow()) closeSide(); ta.focus(); }
 });
 /* what can't be recoloured from inside. Images: a filter from black and white to two theme colours, keeping a little hue.
@@ -4182,7 +4180,7 @@ function syncSettings(){
   if (THEMES[state.palette]) $('#palBtn').title = t('tPal', THEMES[state.palette][0]);
   applyDim();
 }
-/* dimming: the notes panel (Alt + G, or the square next to the search) and your text (Alt + Shift + G). Desktop only */
+/* dimming: your text (Alt + G) and the notes panel (Alt + Shift + G, or the square next to the search). Desktop only */
 const DIMS = ['dimN', 'dimD', 'dimG', 'dimP'], NEXT_MAIN = [3, 2, 0, 1];   // your text: normal, current paragraph, dim, ghost
 function applyDim(){
   const b = document.body;
@@ -4457,7 +4455,7 @@ async function openSession(d, body, f){
   setDoc(open);
   const bits = [add && inc.length > 1 && t('sNew', add), upd + more && t('sUpd', upd + more), old && t('sOld', old)].filter(Boolean);
   const same = !add && !upd && !more && !old && mine.length === had && !lost.length && !turned;
-  if (upd || old) toast(bits.join(' · '), [t('versions'), openVersions]);
+  if (upd || old) toast(bits.join(' · '), [t('versions'), showVersions]);
   else toast(same ? t('sSame') : bits.join(' · ') || t('openedText', short(labelT(curEntry()), 40)));
   if (!upd && !old) askMissing();
 }
@@ -4679,7 +4677,7 @@ async function syncTake(c){
     if (lost.length){ lost.forEach(o => { if (state.history.some(h => h.text === o.text)) return; state.vn++; state.history.push({ id: state.vn, v: state.vn, at: o.at || new Date().toISOString(), reason: 'rNote', text: o.text, name: o.name || '' }); }); persist(); }
     c = await dbxEdit(v => v && { ...v, rev: syLast.rev, base, pins: bp, dead: { ...v.dead, ...dead }, pinAt: asStr(R.pinAt) });
   } finally { moving = false; ta.readOnly = $('#sta').readOnly = false; }
-  if (say.length){ const [k, d] = say[say.length - 1]; toast(t(k, short(labelT(entryOf(d)), 30)), k === 'syClash' && d.id === state.id ? [t('versions'), openVersions] : undefined, 7000); }
+  if (say.length){ const [k, d] = say[say.length - 1]; toast(t(k, short(labelT(entryOf(d)), 30)), k === 'syClash' && d.id === state.id ? [t('versions'), showVersions] : undefined, 7000); }
   return c;
 }
 /* returns how long to wait before trying again, or nothing when all is done */
