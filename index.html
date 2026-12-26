@@ -278,7 +278,22 @@ body.mapon{--mapW:250px}
 @media (max-width:720px){#sideTexts .gone span{flex:1 0 100%} #sideTexts :is(.gone,.ver) button{padding:7px 0;margin-right:10px} #sideTexts .vf{padding:4px 14px 13px 0}}
 #sideTexts .hint{padding:12px 0 0;line-height:1.6}
 #side #sideTexts .mb{width:28px;height:28px;font-size:15px}
-@media (hover:hover){#sideTexts .tx:not(:hover,:focus-within) .mb{opacity:0}}
+@media (hover:hover){#sideTexts :is(.tx,.fh):not(:hover,:focus-within) .mb{opacity:0}}
+/* folders: a name over the texts that have it. While you drag one, the place where it will land lights up */
+#sideTexts .fh{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+#sideTexts .fh.on{border-left-color:var(--punct)}
+#sideTexts .fh:hover,#sideTexts .fh:focus-within{background:var(--hover)}
+#sideTexts .fn{flex:1;min-width:0;display:flex;gap:7px;text-align:left;padding:11px 6px 11px 0;font-size:13.5px;color:var(--fg)}
+#sideTexts .fn i,#sideTexts .fn small{font-style:normal;font-size:inherit;color:var(--dim)}
+#sideTexts .fn b{min-width:0;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sideTexts .fd .tx{margin-left:14px}
+#sideTexts .tx.drag{opacity:.4} #sideTexts.dragging,#sideTexts.dragging *{cursor:grabbing}
+#sideTexts.dragging .loose{min-height:48px}
+#sideTexts .drop{outline:2px solid var(--punct);outline-offset:-2px;background:var(--hover)}
+#foldPop{bottom:auto;overflow-y:auto;overscroll-behavior:contain}
+#foldPop .item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid transparent;padding-left:11px} #foldPop .item.on{border-left-color:var(--punct);font-weight:600}
+#foldPop .item:focus{outline:none;background:var(--hover)}
+@media (hover:none){#foldPop .item{padding-top:12px;padding-bottom:12px}}
 #side .shd{display:flex;align-items:center;gap:4px;padding:0 14px 8px 0;font-size:12px}
 #side #sideSel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;color:var(--fg);border:1px solid var(--line);padding:5px 8px}
 #side #sideSel:hover{background:var(--hover)} #sideSel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #sideSel i{font-style:normal;color:var(--dim)}
@@ -583,6 +598,7 @@ body.dragging .mf{pointer-events:none}
 <div class="pop" id="dicPop"></div>
 <div class="pop" id="srcPop"></div>
 <div class="pop" id="notePop"></div>
+<div class="pop" id="foldPop"></div>
 
 <div class="modal" id="pasteModal"><div class="box">
   <div class="hd"><span data-t="pasteTitle"></span><button class="x btn" data-close>×</button></div>
@@ -688,7 +704,9 @@ const T = {
   sTextLang:'Text language', rewrite:'rewrite', finishRw:'finish', newDocTop:'new', tNewDoc:'Start a new text. This one stays in my texts',
   myTexts:'my texts', addText:'+ new text', noTitle:'Untitled text', rename:'Rename', delText:'Delete this text', delTitle:'Delete text', delQ:'Delete “{0}”?', delNote:'You can restore it from my texts for 30 days.', noAsk:'Don’t ask again', sAskDel:'Ask before deleting a text',
   goneT:'deleted', goneAt:'deleted {0}', goneIn:'{0} days left', goneIn1:'last day', restoreT:'restore', forGood:'delete for good', forGoodT:'Delete for good', forGoodQ:'Delete “{0}” for good?', forGoodNote:'Its notes and versions go with it. Nothing can bring it back.', textBack:'Back in my texts: {0}', textForGood:'Deleted for good: {0}', kUndo:'Undo, accepted suggestions included. Right after deleting a text, it brings it back',
-  renameHelp:'Leave it empty to use the heading or the first words', newDone:'New text. The other one is saved', textsHint:'Your texts are kept in this browser. To have a copy, save the session{0}.',
+  renameHelp:'Leave it empty to use the heading or the first words',
+  tFolder:'Put it in a folder', newFolder:'New folder…', noFolder:'No folder', folderName:'Name of the folder', tAddF:'New text in this folder', tNameF:'Rename this folder', tDelF:'Remove this folder. Its texts stay in the list', movedTo:'Moved to {0}', movedOut:'Moved out of {0}', folderOff:'Folder removed: {0}. Its texts are still in the list',
+  newDone:'New text. The other one is saved', textsHint:'Your texts are kept in this browser. To have a copy, save the session{0}.',
   textDeleted:'Text deleted: {0}', textGone:'That text is no longer in this browser', noRoom:'This browser couldn’t save it. Nothing has changed: save the session to a file.', openedText:'Opened: {0}', already:'It was already in my texts: {0}',
   sNew:'Added: {0}', sUpd:'Updated: {0}', sOld:'Older copies, now in versions: {0}', sSame:'Nothing new in that file: you already had it all', partSave:'Couldn’t read your other texts. The file only has the current one',
   tPin:'Pin: show this note in every text', tUnpin:'Pinned: it shows in every text. Click to keep it only in this one', pinned:'This note now shows in every text', unpinned:'This note is now only in this text', gPins:'In every text', toNoteB:'to note',
@@ -764,7 +782,9 @@ const T = {
   sTextLang:'Idioma del texto', rewrite:'reescribir', finishRw:'terminar', newDocTop:'nuevo', tNewDoc:'Empezar un texto nuevo. Este queda en mis textos',
   myTexts:'mis textos', addText:'+ texto nuevo', noTitle:'Texto sin título', rename:'Cambiar el título', delText:'Borrar este texto', delTitle:'Borrar texto', delQ:'¿Borrar «{0}»?', delNote:'Podés recuperarlo desde mis textos durante 30 días.', noAsk:'No volver a preguntar', sAskDel:'Preguntar antes de borrar un texto',
   goneT:'borrados', goneAt:'borrado el {0}', goneIn:'quedan {0} días', goneIn1:'último día', restoreT:'recuperar', forGood:'borrar para siempre', forGoodT:'Borrar para siempre', forGoodQ:'¿Borrar «{0}» para siempre?', forGoodNote:'Sus notas y versiones se borran también. No hay forma de recuperarlo.', textBack:'De vuelta en mis textos: {0}', textForGood:'Borrado para siempre: {0}', kUndo:'Deshacer, también las sugerencias aceptadas. Justo después de borrar un texto, lo recupera',
-  renameHelp:'Dejalo vacío para usar el encabezado o las primeras palabras', newDone:'Texto nuevo. El otro quedó guardado', textsHint:'Tus textos se guardan en este navegador. Para tener una copia, guardá la sesión{0}.',
+  renameHelp:'Dejalo vacío para usar el encabezado o las primeras palabras',
+  tFolder:'Poner en una carpeta', newFolder:'Carpeta nueva…', noFolder:'Sin carpeta', folderName:'Nombre de la carpeta', tAddF:'Texto nuevo en esta carpeta', tNameF:'Cambiar el nombre de la carpeta', tDelF:'Quitar la carpeta. Sus textos siguen en la lista', movedTo:'Movido a {0}', movedOut:'Sacado de {0}', folderOff:'Carpeta quitada: {0}. Sus textos siguen en la lista',
+  newDone:'Texto nuevo. El otro quedó guardado', textsHint:'Tus textos se guardan en este navegador. Para tener una copia, guardá la sesión{0}.',
   textDeleted:'Texto borrado: {0}', textGone:'Ese texto ya no está en este navegador', noRoom:'Este navegador no pudo guardarlo. No cambió nada: guardá la sesión en un archivo.', openedText:'Abierto: {0}', already:'Ya estaba en mis textos: {0}',
   sNew:'Agregados: {0}', sUpd:'Actualizados: {0}', sOld:'Copias más viejas, ahora en versiones: {0}', sSame:'No hay nada nuevo en ese archivo: ya tenías todo', partSave:'No pude leer tus otros textos. El archivo solo tiene el actual',
   tPin:'Fijar: mostrar esta nota en todos los textos', tUnpin:'Fijada: se ve en todos los textos. Clic para dejarla solo en este', pinned:'Esta nota ahora se ve en todos los textos', unpinned:'Esta nota ahora está solo en este texto', gPins:'En todos los textos', toNoteB:'a nota',
@@ -840,7 +860,9 @@ const state = {
   panel: 'notes',    // what the panel is on: notes / texts
   sideDim: 0, mainDim: 0,  // 0 normal, 1 dim, 2 ghost; mainDim also 3, all but the current paragraph
   id: '', name: '', at: '',  // the open text: its id, the title you gave it ('' = automatic), when it last changed
-  texts: [],         // the list: {id, name, title, at, n: words, rw: rewriting, v: how many versions, gone: when it was deleted}
+  folder: '',        // the folder of the open text ('' = none). A folder is only a name its texts share: it lasts while it has any
+  foldOn: [],        // the folders left open in the list
+  texts: [],         // the list: {id, name, folder, title, at, n: words, rw: rewriting, v: how many versions, gone: when it was deleted}
   pinAt: '',         // when the pinned notes were last put in another order
   voices: {}, rate: 1,  // reading aloud: the voice chosen for each language, and the speed
   askDel: true,      // ask before deleting a text
@@ -917,7 +939,7 @@ async function stash(d){
     await putRec({ ...was, ...pick(d), ...(d.big ? {} : { refs: (d.refs || []).filter(r => !r.pin), history: d.history, original: d.original, rewrite: d.rewrite }) });
   } catch(e){}
 }
-const pick = ({ id, name, at, text, textLang, ai, ignored, vn, side }) => ({ id, name, at, text, textLang, ai, ignored, vn, side });
+const pick = ({ id, name, folder, at, text, textLang, ai, ignored, vn, side }) => ({ id, name, folder, at, text, textLang, ai, ignored, vn, side });
 function persist(){
   if (!ready) return;
   if (lsRev() !== rev) keepOther();
@@ -931,7 +953,7 @@ const pins = () => state.refs.filter(r => r.pin), ownRefs = () => state.refs.fil
 /* the open text with all that belongs to it */
 const docNow = () => ({ ...pick({ ...state, text: ta.value }), ai: stripAI(state.ai), original: state.original, history: state.history, refs: ownRefs(),
   rewrite: state.rewrite && { before: state.rewrite.before, at: state.rewrite.at, ai: stripAI(state.rewrite.ai) } });
-const docKey = () => { const { at, side, name, ...d } = docNow(); return JSON.stringify(d); };
+const docKey = () => { const { at, side, name, folder, ...d } = docNow(); return JSON.stringify(d); };
 const isBlank = d => !d.text.trim() && !d.name && d.original === null && !d.history.length && !d.rewrite && !d.refs.some(r => isMedia(r) || r.text.trim() || (r.name || '').trim());
 const putRec = (...l) => dbDo('readwrite', s => { let q; l.forEach(d => { q = s.put({ json: JSON.stringify(d), at: Date.now() }, TX + d.id); }); return q; });
 const getRec = id => dbDo('readonly', s => s.get(TX + id)).then(v => v ? JSON.parse(v.json) : null);
@@ -952,7 +974,7 @@ function autoTitle(d){
 }
 /* its versions, for the list: the original, the saved ones from the last to the first, and the text before a rewrite if it isn't among them */
 const versOf = d => { const h = d.history || []; return [...(d.original != null ? [{ id: 'orig', text: d.original }] : []), ...[...h].reverse(), ...(d.rewrite && !h.some(x => x.text === d.rewrite.before) ? [{ id: 'before', at: d.rewrite.at, text: d.rewrite.before }] : [])]; };
-const entryOf = d => ({ id: d.id, name: d.name || '', title: autoTitle(d), at: d.at, n: ((d.text || '').match(WORD_RE) || []).length, rw: !!d.rewrite, v: versOf(d).length, ...(d.gone ? { gone: d.gone } : {}) });
+const entryOf = d => ({ id: d.id, name: d.name || '', ...(d.folder ? { folder: d.folder } : {}), title: autoTitle(d), at: d.at, n: ((d.text || '').match(WORD_RE) || []).length, rw: !!d.rewrite, v: versOf(d).length, ...(d.gone ? { gone: d.gone } : {}) });
 const curEntry = () => entryOf({ ...state, text: ta.value });
 const labelT = x => x.name || x.title || t('noTitle');
 const setEntry = (...l) => { state.texts = [...l, ...state.texts.filter(x => !l.some(o => o.id === x.id))]; };
@@ -1038,9 +1060,9 @@ function setDoc(d, from){
   if (!hold){ closeMap(true); closeAll(); fdFrom = fdIdx = 0; closeSay(); findQ = ''; $('#sideFind').value = ''; rwShown = false; }
   const P = pins(), shown = state.side && state.side.kind === 'ref' && P.some(r => r.id === state.side.id) ? state.side : null;
   bulkIn = d.id ? { id: d.id, s: '' } : null;
-  Object.assign(state, { id: d.id || newId(), name: d.name || '', at: d.at || '', textLang: d.textLang || 'auto', ai: d.ai, ignored: d.ignored, original: d.original ?? null, history: d.history, vn: d.vn,
+  Object.assign(state, { id: d.id || newId(), name: d.name || '', folder: d.folder || '', at: d.at || '', textLang: d.textLang || 'auto', ai: d.ai, ignored: d.ignored, original: d.original ?? null, history: d.history, vn: d.vn,
     rewrite: d.rewrite || null, refs: joinRefs(P, Array.isArray(d.refs) ? d.refs : []), side: d.side || shown });
-  ta.value = d.text || ''; cleanState(); lastDoc = docKey(); forgetGone();
+  ta.value = d.text || ''; cleanState(); lastDoc = docKey(); forgetGone(); if (!hold) unfold(state.folder);
   syncSettings(); render(); persist(); wakeReaders();
   if (hold){ hold(); freshWindows(); return; }
   const w = places.get(state.id); window.scrollTo(0, w ? w.y : 0);
@@ -1058,13 +1080,14 @@ function keepStorage(){
   if (state.asked || !navigator.storage || !navigator.storage.persist) return;
   state.asked = true; navigator.storage.persist().catch(() => {});
 }
-function newText(){
-  if (isBlank(docNow())){ if (narrow() && state.sideOn) closeSide(); ta.focus(); return; }
+function newText(folder){
+  folder = asStr(folder);   // a button may call it with its click
+  if (isBlank(docNow())){ if (state.folder !== folder){ state.folder = folder; unfold(folder); render(); persist(); } if (narrow() && state.sideOn) closeSide(); ta.focus(); return; }
   keepStorage();
   return move(async () => {
     if (!await park(t('cNew'))) return;
     if (narrow()) state.sideOn = false;
-    setDoc({}); ta.focus();
+    setDoc({ folder }); ta.focus();
     if (listed().length > 1 && !(state.sideOn && state.panel === 'texts')) toast(t('newDone'), [t('myTexts'), showTexts]);
   });
 }
@@ -1125,6 +1148,43 @@ async function renameText(id, name){
   else await move(async () => { const d = await getRec(id); if (!d) return; d.name = name; await putRec(d); setEntry(entryOf(d)); });
   render(); persist();
 }
+/* folders. Each text carries the name of its own, so they travel with the session and Dropbox. Moving a text doesn't change its date */
+const oneLine = s => s.replace(/\s+/g, ' ').trim().slice(0, 60);
+const every = () => [curEntry(), ...state.texts.filter(x => x.id !== state.id)];   // the deleted ones too
+const folders = () => [...new Set(listed().map(x => x.folder).filter(Boolean))];
+const unfold = f => { if (f && !state.foldOn.includes(f)) state.foldOn = [...state.foldOn, f]; };
+/* "estela" goes to the folder "Estela" when there's one already */
+const folderNamed = (s, but) => { s = oneLine(s); return folders().find(f => f !== but && f.toLowerCase() === s.toLowerCase()) || s; };
+/* to: id -> folder. Returns where they were, or null if it couldn't be saved */
+async function setFolders(to){
+  const was = new Map(), rest = [...to.keys()].filter(id => id !== state.id); let ok = !rest.length;
+  if (rest.length) await move(async () => {
+    const l = (await Promise.all(rest.map(getRec))).filter(Boolean);
+    l.forEach(d => { was.set(d.id, d.folder || ''); d.folder = to.get(d.id); });
+    if (l.length) await putRec(...l);
+    setEntry(...l.map(entryOf)); ok = true;
+  });
+  if (!ok) return null;
+  if (to.has(state.id)){ was.set(state.id, state.folder); state.folder = to.get(state.id); unfold(state.folder); }
+  render(); persist(); return was;
+}
+async function putIn(id, f, made){
+  const x = listed().find(o => o.id === id), from = x && x.folder || ''; if (!x || from === f) return;
+  if (made) unfold(f);
+  const was = await setFolders(new Map([[id, f]]));
+  if (was) toast(f ? t('movedTo', short(f, 30)) : t('movedOut', short(from, 30)), [t('undo'), () => setFolders(was)]);
+}
+async function renameFolder(f, name){
+  name = folderNamed(name, f); if (!name || name === f) return renderTexts();
+  const joins = folders().includes(name), on = state.foldOn.includes(f);
+  const was = await setFolders(new Map(every().filter(x => x.folder === f).map(x => [x.id, name]))); if (!was) return renderTexts();
+  if (on) unfold(name); state.foldOn = state.foldOn.filter(x => x !== f); render(); persist();
+  if (joins) toast(t('movedTo', short(name, 30)), [t('undo'), () => setFolders(was)]);
+}
+async function dropFolder(f){
+  const was = await setFolders(new Map(every().filter(x => x.folder === f).map(x => [x.id, ''])));
+  if (was) toast(t('folderOff', short(f, 30)), [t('undo'), () => setFolders(was)]);
+}
 /* the list and the records should agree. They may not after a crash, or with two tabs open */
 async function checkList(){
   try {
@@ -1176,7 +1236,7 @@ async function restore(){
     if (!d){ cleanState(); lastDoc = docKey(); return; }
     const take = ks => { for (const k of ks) if (d[k] !== undefined) state[k] = d[k]; };
     ta.value = d.text || '';
-    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','at','texts','panel','asked','askDel','pinAt','voices','rate','marks']);
+    take(['lang','longN','repN','hc','ai','ignored','theme','palette','textLang','vn','side','sideOn','sideDim','mainDim','id','name','folder','at','texts','foldOn','panel','asked','askDel','pinAt','voices','rate','marks']);
     if (d.show && typeof d.show === 'object') Object.assign(state.show, d.show);
     if (d.big){
       ta.readOnly = true; applyTheme(); showPlain(bd, ta.value);
@@ -1206,7 +1266,8 @@ function cleanState(){
   if (!['auto','es','en'].includes(S.lang)) S.lang = 'auto';
   S.longN = num(S.longN, 30); S.repN = num(S.repN, 50); S.hc = !!S.hc;
   for (const k of Object.keys(S.show)) S.show[k] = S.show[k] !== false;
-  S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(x.v >= 0 ? { v: +x.v } : {}), ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
+  S.texts = (Array.isArray(S.texts) ? S.texts : []).filter(x => x && x.id && typeof x.id === 'string').map(x => ({ id: x.id, name: asStr(x.name), ...(asStr(x.folder) ? { folder: x.folder } : {}), title: asStr(x.title), at: asStr(x.at), n: num(x.n, 0), rw: !!x.rw, ...(x.v >= 0 ? { v: +x.v } : {}), ...(asStr(x.gone) ? { gone: x.gone } : {}) }));
+  S.foldOn = (Array.isArray(S.foldOn) ? S.foldOn : []).filter(x => typeof x === 'string' && x);
   if (S.panel !== 'texts') S.panel = 'notes'; S.asked = !!S.asked; S.askDel = S.askDel !== false; S.pinAt = asStr(S.pinAt);
   S.voices = S.voices && typeof S.voices === 'object' ? { es: asStr(S.voices.es), en: asStr(S.voices.en) } : {}; S.rate = Math.min(2, Math.max(.5, num(S.rate, 1)));
   cleanDoc(S);
@@ -1216,7 +1277,7 @@ function cleanState(){
 }
 /* what belongs to one text */
 function cleanDoc(S){
-  S.id = asStr(S.id) || newId(); S.name = asStr(S.name); S.at = asStr(S.at);
+  S.id = asStr(S.id) || newId(); S.name = asStr(S.name); S.folder = oneLine(asStr(S.folder)); S.at = asStr(S.at);
   if (!['auto','es','en'].includes(S.textLang)) S.textLang = 'auto';
   S.ai = cleanAI(S.ai);
   S.ignored = Array.isArray(S.ignored) ? S.ignored.filter(k => typeof k === 'string') : [];
@@ -2153,27 +2214,94 @@ async function delVersion(id, vid){
 }
 /* "versions" in a message: the list, with those of the open text in view */
 function showVersions(){ verOpen = state.id; showTexts(); $('#sideTexts .tx.on')?.scrollIntoView({ block: 'nearest' }); }
+const PENCIL = '<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>';
+/* folders first, then the texts without one. A folder takes the place of its latest text */
 function renderTexts(){
   if (renaming) return;
   const l = listed(), only = l.length === 1 && isBlank(docNow());
-  const h = `<div class="tx add"><button class="go add" data-a="new">${esc(t('addText'))}</button></div>` + l.map(x => `<div class="tx${x.id === state.id ? ' on' : ''}" data-id="${esc(x.id)}"><button class="go" data-a="open"${x.id === state.id ? ' aria-current="true"' : ''} title="${esc(labelT(x))}"><b>${esc(labelT(x))}</b><small>${esc((x.at && x.n ? fmtDate(x.at) + ' · ' : '') + x.n + ' ' + t(x.n === 1 ? 'word' : 'words'))}${x.rw ? ` · <i>${esc(t('rewriting'))}</i>` : ''}</small></button>` +
-    (only ? '' : `<button class="mb" data-a="name" title="${esc(t('rename'))}"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button><button class="mb" data-a="del" title="${esc(t('delText'))}">−</button>`) + verRows(x) + '</div>').join('') +
+  const mb = (a, k, x) => `<button class="mb" data-a="${a}" title="${esc(t(k))}" aria-label="${esc(t(k))}">${x}</button>`;
+  const row = x => `<div class="tx${x.id === state.id ? ' on' : ''}" data-id="${esc(x.id)}"><button class="go" data-a="open"${x.id === state.id ? ' aria-current="true"' : ''} title="${esc(labelT(x))}"><b>${esc(labelT(x))}</b><small>${esc((x.at && x.n ? fmtDate(x.at) + ' · ' : '') + x.n + ' ' + t(x.n === 1 ? 'word' : 'words'))}${x.rw ? ` · <i>${esc(t('rewriting'))}</i>` : ''}</small></button>` +
+    (only ? '' : mb('folder', 'tFolder', '<svg viewBox="0 0 24 24"><path d="M3 19V5h6l2 3h10v11z"/></svg>') + mb('name', 'rename', PENCIL) + mb('del', 'delText', '−')) + verRows(x) + '</div>';
+  const group = f => { const its = l.filter(x => x.folder === f), on = state.foldOn.includes(f);
+    return `<div class="fd" data-f="${esc(f)}"><div class="fh${!on && its.some(x => x.id === state.id) ? ' on' : ''}"><button class="fn" data-a="ffold" aria-expanded="${on}" title="${esc(f)}"><i>${on ? '▾' : '▸'}</i><b>${esc(f)}</b><small>(${its.length})</small></button>` +
+      mb('fadd', 'tAddF', '+') + mb('fname', 'tNameF', PENCIL) + mb('fdel', 'tDelF', '−') + '</div>' + (on ? its.map(row).join('') : '') + '</div>'; };
+  const h = `<div class="tx add"><button class="go add" data-a="new">${esc(t('addText'))}</button></div>` + folders().map(group).join('') + `<div class="loose">${l.filter(x => !x.folder).map(row).join('')}</div>` +
     goneRows() + `<div class="hint">${esc(t('textsHint', matchMedia('(hover:none)').matches ? '' : ` (${/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} + S)`))}</div>`;
   if (h !== textsMemo){ textsMemo = h; const el = $('#sideTexts'), y = el.scrollTop; el.innerHTML = h; el.scrollTop = y; }
 }
-function renameBox(row){
-  const id = row.dataset.id, x = listed().find(o => o.id === id); if (!x) return;
-  const i = document.createElement('input'); i.type = 'text'; i.value = labelT(x); i.placeholder = t('renameHelp'); i.title = t('renameHelp'); i.maxLength = 120;
+/* a box to write a name, in place of the row */
+function nameBox(row, value, help, done){
+  const i = document.createElement('input'); i.type = 'text'; i.value = value; i.placeholder = help; i.title = help; i.setAttribute('aria-label', help); i.maxLength = 120;
   let over = false; const was = i.value;
-  const end = ok => { if (over) return; over = true; renaming = false; textsMemo = ''; if (ok && i.value !== was) renameText(id, i.value); else renderTexts(); };
+  const end = ok => { if (over) return; over = true; renaming = false; textsMemo = ''; if (ok && i.value !== was) done(i.value); else renderTexts(); };
   renaming = true; row.replaceChildren(i); i.focus(); i.select();
   i.onblur = () => end(true);
   i.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); end(true); } else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); end(false); } };
 }
+function renameBox(row){
+  const id = row.dataset.id, x = listed().find(o => o.id === id); if (x) nameBox(row, labelT(x), t('renameHelp'), v => renameText(id, v));
+}
+const rowOf = id => $(`#sideTexts .tx[data-id="${CSS.escape(id)}"]`);
+/* the folder button of a text: your folders, a new one, or none */
+let foldFor = '', foldY = 0;
+function openFolders(b, id){
+  const x = listed().find(o => o.id === id), pop = $('#foldPop'); if (!x) return;
+  const l = folders().sort((a, b) => a.localeCompare(b)), item = (f, s, on) => `<button class="item${on ? ' on' : ''}" data-f="${esc(f)}"${on ? ' aria-current="true"' : ''} title="${esc(s)}">${esc(s)}</button>`;
+  closeAll(); foldFor = id; foldY = $('#sideTexts').scrollTop;
+  pop.innerHTML = l.map(f => item(f, f, f === x.folder)).join('') + (l.length ? '<hr>' : '') + `<button class="item" data-new>${esc(t('newFolder'))}</button>` + (x.folder ? item('', t('noFolder')) : '');
+  pop.style.maxHeight = ''; pop.style.display = 'block';
+  const r = b.getBoundingClientRect(), H = window.innerHeight - barH() - 8, up = r.top - 12, down = H - r.bottom - 4, over = pop.offsetHeight > down && up > down;
+  pop.style.maxHeight = Math.max(120, over ? up : down) + 'px';
+  pop.style.top = (over ? r.top - 4 - pop.offsetHeight : r.bottom + 4) + 'px';
+  pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, window.innerWidth - pop.offsetWidth - 8)) + 'px';
+  (pop.querySelector('.on') || pop.querySelector('.item')).focus({ preventScroll: true });
+}
+function closeFolders(back){ $('#foldPop').style.display = 'none'; if (back) rowOf(foldFor)?.querySelector('[data-a="folder"]')?.focus({ preventScroll: true }); }
+$('#foldPop').addEventListener('click', e => {
+  const b = e.target.closest('.item'), id = foldFor; if (!b) return;
+  closeFolders();
+  if (b.dataset.new === undefined) return putIn(id, b.dataset.f);
+  const row = rowOf(id); if (row) nameBox(row, '', t('folderName'), v => { v = folderNamed(v); if (v) putIn(id, v, true); else renderTexts(); });
+});
+$('#foldPop').addEventListener('keydown', e => {
+  const l = $$('#foldPop .item'), i = l.indexOf(document.activeElement), go = { ArrowDown: i + 1, ArrowUp: i - 1 + l.length, Home: 0, End: l.length - 1 }[e.key];
+  if (e.key === 'Escape' || e.key === 'Tab') closeFolders(true); else if (go !== undefined) l[go % l.length].focus(); else return;
+  e.preventDefault(); e.stopPropagation();
+});
+$('#sideTexts').addEventListener('scroll', () => { if ($('#foldPop').style.display === 'block' && Math.abs($('#sideTexts').scrollTop - foldY) > 4) closeFolders(); });
+/* with the mouse or a pen, a text can also be dragged to a folder, or out of one. On a phone the finger scrolls the list */
+let textDrag = null, dragged = 0;
+$('#sideTexts').addEventListener('pointerdown', e => {
+  const g = e.target.closest('.tx[data-id] > .go'), el = $('#sideTexts'); if (!g || e.button || e.pointerType === 'touch' || textDrag || !folders().length) return;
+  const id = g.parentNode.dataset.id, from = (listed().find(x => x.id === id) || {}).folder || ''; let on = false, to = null, x = e.clientX, y = e.clientY, raf = 0;
+  const mark = () => {
+    const at = document.elementFromPoint(x, y), box = at && el.contains(at) ? at.closest('.fd,.loose') : null, f = box ? box.dataset.f || '' : null;
+    to = f === from ? null : f; $$('#sideTexts .drop').forEach(b => { if (b !== box || to === null) b.classList.remove('drop'); }); if (to !== null) box.classList.add('drop');
+  };
+  const roll = () => { const b = el.getBoundingClientRect(), d = y < b.top + 28 ? -7 : y > b.bottom - 28 ? 7 : 0; if (d){ el.scrollTop += d; mark(); } raf = requestAnimationFrame(roll); };
+  const go = ev => {
+    if (ev.pointerId !== e.pointerId) return; x = ev.clientX; y = ev.clientY;
+    if (!on){ if (Math.hypot(x - e.clientX, y - e.clientY) < 6) return; on = true; closeAll(); try { el.setPointerCapture(e.pointerId); } catch(_){} el.classList.add('dragging'); rowOf(id)?.classList.add('drag'); raf = requestAnimationFrame(roll); }
+    mark();
+  };
+  const up = ev => { if (ev.pointerId === e.pointerId) textDrag.end(ev.type === 'pointerup'); };
+  const key = ev => { if (on && ev.key === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); textDrag.end(false); } };
+  textDrag = { end(ok){
+    textDrag = null; cancelAnimationFrame(raf); window.removeEventListener('pointermove', go); ['pointerup', 'pointercancel'].forEach(n => window.removeEventListener(n, up)); window.removeEventListener('keydown', key, true);
+    if (!on) return;
+    dragged = Date.now(); try { el.releasePointerCapture(e.pointerId); } catch(_){}
+    el.classList.remove('dragging'); $$('#sideTexts :is(.drop,.drag)').forEach(b => b.classList.remove('drop', 'drag'));
+    if (ok && to !== null) putIn(id, to);
+  } };
+  window.addEventListener('pointermove', go); ['pointerup', 'pointercancel'].forEach(n => window.addEventListener(n, up)); window.addEventListener('keydown', key, true);
+});
 $('#sideTexts').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b) return;
-  const a = b.dataset.a, row = b.closest('[data-id]'), x = row && state.texts.concat(listed()).find(o => o.id === row.dataset.id);
-  if (a === 'fold'){ goneOpen = !goneOpen; renderTexts(); $('#sideTexts .fold')?.focus(); }
+  const b = e.target.closest('[data-a]'); if (!b || Date.now() - dragged < 80) return;   // the click that ends a drag opens nothing
+  const a = b.dataset.a, f = b.closest('[data-f]')?.dataset.f, row = b.closest('[data-id]'), x = row && state.texts.concat(listed()).find(o => o.id === row.dataset.id);
+  if (a === 'folder'){ e.stopPropagation(); if ($('#foldPop').style.display === 'block' && foldFor === row.dataset.id) closeFolders(true); else openFolders(b, row.dataset.id); }
+  else if (a === 'ffold'){ if (state.foldOn.includes(f)) state.foldOn = state.foldOn.filter(x => x !== f); else unfold(f); renderTexts(); persist(); $(`#sideTexts .fd[data-f="${CSS.escape(f)}"] .fn`)?.focus({ preventScroll: true }); }
+  else if (a === 'fadd') newText(f); else if (a === 'fname') nameBox(b.parentNode, f, t('folderName'), v => renameFolder(f, v)); else if (a === 'fdel') dropFolder(f);
+  else if (a === 'fold'){ goneOpen = !goneOpen; renderTexts(); $('#sideTexts .fold')?.focus(); }
   else if (a === 'vers'){ verOpen = verOpen === row.dataset.id ? '' : row.dataset.id; renderTexts(); $(`#sideTexts .tx[data-id="${CSS.escape(row.dataset.id)}"] .vf`)?.focus(); }
   else if (b.closest('.ver')) verDo(a, row.dataset.id, b.closest('.ver').dataset.v);
   else if (a === 'back') bringBack(row.dataset.id); else if (a === 'good') askDelete(x, true);
@@ -4348,11 +4476,11 @@ function download(kind){
 const fileRef = ({ id, name, text, locked, media, url, file, skin, reader, fresh, at }) => media
   ? { id, name, text: '', locked: true, media, url: url || undefined, file: url ? undefined : file, skin, reader: reader || undefined, fresh: fresh || undefined, at } : { id, name, text, locked: locked !== false, at };
 /* the session: first the texts, for people, then everything as data. With several texts, each one has a line over it with its title */
-const sessDoc = d => ({ id: d.id, name: d.name, at: d.at, text: d.text, suggestions: stripAI(d.ai), ignored: d.ignored,
+const sessDoc = d => ({ id: d.id, name: d.name, folder: d.folder || undefined, at: d.at, text: d.text, suggestions: stripAI(d.ai), ignored: d.ignored,
   original: d.original, textLang: d.textLang, history: d.history, vn: d.vn, refs: (d.refs || []).map(fileRef), rewrite: d.rewrite ? { before: d.rewrite.before, at: d.rewrite.at, ai: stripAI(d.rewrite.ai) } : null, ...(d.gone ? { gone: d.gone } : {}) });
 function sessionText(docs, more = {}, warn = 'fWarn'){
   const many = docs.length > 1, texts = docs.map((d, i) => ({ ...sessDoc(d), head: many ? `===== ${i + 1} · ${labelT(entryOf(d))} =====` : undefined }));
-  const data = { app: 'Draftshell', version: 2, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pinAt: state.pinAt || undefined, pins: pins().map(fileRef), texts, ...more };
+  const data = { app: 'Draftshell', version: 2, folders: true, saved: new Date().toISOString(), lang: state.lang, longN: state.longN, repN: state.repN, show: state.show, open: state.id, pinAt: state.pinAt || undefined, pins: pins().map(fileRef), texts, ...more };
   return texts.map(d => (many ? d.head + '\n\n' : '') + d.text).join('\n\n\n\n') + '\n\n\n\n<!-- draftshell\n=== ' + t(warn) + ' ===\n' + JSON.stringify(data, null, 1).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') + '\n-->\n';
 }
 async function saveSession(){
@@ -4448,7 +4576,7 @@ function joinDocs(w, l, why = 'rFile'){
 }
 /* two copies with the same words: the title, the suggestions and the order of the notes of l, when it's the newer one, go to w */
 function joinSame(w, l){
-  const newer = l.at > w.at; if (l.name && (newer || !w.name)) w.name = l.name;
+  const newer = l.at > w.at; if (l.name && (newer || !w.name)) w.name = l.name; if (l.folder && (newer || !w.folder)) w.folder = l.folder;
   if (!newer) return;
   const key = s => aiKey(s.find, s.replace), n = (d, k) => d.ai.filter(s => key(s) === k).length;
   w.ai = w.ai.filter(s => n(l, key(s)) || !l.ignored.includes(key(s)));
@@ -4477,7 +4605,7 @@ async function openSession(d, body, f){
     if (!h){ add++; here.push(x); }
     else {
       const newer = x.text !== h.text && x.at > h.at, was = h.gone; delete h.gone; if (was) add++;   // a deleted text comes back
-      if (newer){ x.id = h.id; x.name = x.name || h.name; here[here.indexOf(h)] = x; if (!was) upd++; joinDocs(x, h); }
+      if (newer){ x.id = h.id; x.name = x.name || h.name; x.folder = x.folder || h.folder; here[here.indexOf(h)] = x; if (!was) upd++; joinDocs(x, h); }
       else if (x.text !== h.text){ to = h; old++; joinDocs(h, x); }
       else {
         const look = () => JSON.stringify({ ...h, at: '', ai: stripAI(h.ai) }), b4 = look(); to = h;
@@ -4654,17 +4782,17 @@ function syncDoc(x){
 function syncJoin(h, x, b){
   const mine = !b || fp(h.text) !== b.t, its = !b || fp(x.text) !== b.t, at = x.at > h.at ? x.at : h.at, same = h.text === x.text;
   const [w, l] = !h.gone !== !x.gone ? (h.gone ? [x, h] : [h, x]) : mine !== its ? (mine ? [h, x] : [x, h]) : x.at > h.at ? [x, h] : [h, x];
-  const name = b ? (h.name !== b.n ? h.name : x.name) : w.name || l.name, gone = h.gone && x.gone;
+  const name = b ? (h.name !== b.n ? h.name : x.name) : w.name || l.name, gone = h.gone && x.gone, folder = b ? ((h.folder || '') !== (b.f || '') ? h.folder : x.folder) : w.folder || l.folder;
   if (b && fp(l.text) === b.t) l.text = w.text;   // the words from before: nothing to keep
   const clash = l.text !== w.text && !!l.text.trim() && !!w.text.trim();
   joinDocs(w, l, 'rSync'); if (same) joinSame(w, l);
-  w.name = name; w.at = at; if (!gone) delete w.gone;
+  w.name = name; w.folder = folder || ''; w.at = at; if (!gone) delete w.gone;
   return [w, clash];
 }
 /* the file in Dropbox is newer: bring in what changed there. Only in a pause of the typing, and never in a text that is being read aloud.
    At a bad moment it returns null, and the next try comes soon */
 async function syncTake(c){
-  const calm = () => document.hidden || (!dirty && Date.now() - lastKey > 2500 && !renaming && !noteDrag);
+  const calm = () => document.hidden || (!dirty && Date.now() - lastKey > 2500 && !renaming && !noteDrag && !textDrag);
   if (!calm()) return null;
   const H = await syncHere(); if (!calm() || moving || syN !== H.n || state.id !== H.open) return null;
   if (saying && saying.on){ const R = syncData(), x = R.docs.find(x => x.id === H.open), b = c.base[H.open]; if (x ? !b || b.r !== sig(x) : R.dead[H.open]) return null; }
@@ -4672,18 +4800,23 @@ async function syncTake(c){
   const say = [];
   try {
     const R = syncData(), first = !c.rev, base = { ...c.base }, bp = { ...c.pins }, dead = { ...c.dead }, put = [], drop = []; let open = null, shut = false;
-    const mark = (r, l, x) => ({ l, r, t: fp(x.text), n: x.name });
+    const mark = (r, l, x) => ({ l, r, t: fp(x.text), n: x.name, f: x.folder || '' });
     const take = (d, r, x, changed) => { put.push(d); base[d.id] = mark(r, changed ? '' : sig(sessDoc(d)), x); delete dead[d.id]; if (d.id === H.open){ if (d.gone) shut = true; else open = d; } };
     for (const x of R.docs){
       const r = sig(x), b = base[x.id], h = H.docs.get(x.id), l = h && sig(sessDoc(h));
-      if (!h ? b && b.r === r : l !== r && b && b.r === r) continue;   // only this side changed: it goes out next
+      if (!h ? b && b.r === r : l !== r && b && b.r === r){   // only this side changed: it goes out next
+        // the marks are from before folders: this text has one there, and nobody here knew
+        if (b.f === undefined){ if (h && x.folder && !h.folder) take({ ...h, folder: oneLine(asStr(x.folder)) }, r, x, l !== b.l); else base[x.id] = { ...b, f: asStr(x.folder) }; }
+        continue;
+      }
       if (l === r){ base[x.id] = mark(r, l, x); continue; }
-      const d = syncDoc(x);
+      const d = syncDoc(x), kept = !R.folders && !!h && !!h.folder;   // sent by a Draftshell from before folders: they stay as they are here
+      if (kept) d.folder = h.folder;
       if (!h) take(d, r, x);
       else if (b && b.l === l){
         const older = d.at < h.at && d.text !== h.text && joinDocs(d, h, 'rSync') > 0;   // an older file was put back in Dropbox: keep what was here
         if (d.gone && !h.gone && d.id === H.open) say.push(['syGone', d]);
-        take(d, r, x, older);
+        take(d, r, x, older || kept);
       } else { const [w, clash] = syncJoin(h, d, b); if (clash) say.push(['syClash', w]); take(w, r, x, true); }
     }
     const there = new Set(R.docs.map(x => x.id));
@@ -4709,7 +4842,9 @@ async function syncTake(c){
     if (asStr(R.pinAt) > state.pinAt){ P = orderLike(P, its); state.pinAt = R.pinAt; }
     // the records first, all at once; then what's on the screen
     if (put.length || drop.length) await dbDo('readwrite', s => { put.forEach(d => s.put({ json: JSON.stringify(d), at: Date.now() }, TX + d.id)); drop.forEach(id => s.delete(TX + id)); return null; });
-    state.texts = state.texts.filter(x => !drop.includes(x.id)); setEntry(...put.map(entryOf));
+    // an older Draftshell may have kept a folder in a record and left it out of the list
+    const seen = new Map(state.texts.map(x => [x.id, x.folder || ''])), missed = [...H.docs.values()].filter(h => h.id !== H.open && !drop.includes(h.id) && !put.some(d => d.id === h.id) && seen.get(h.id) !== (h.folder || ''));
+    state.texts = state.texts.filter(x => !drop.includes(x.id)); setEntry(...put.map(entryOf), ...missed.map(entryOf));
     const pinned = JSON.stringify(P) !== was; if (pinned) state.refs = [...P, ...ownRefs()];
     if (shut || (first && !open && !H.docs.has(H.open))){   // the open text is gone, or this browser was empty: open the latest one
       const n = listed().find(x => x.id !== H.open), d = n && await getRec(n.id);
@@ -4719,7 +4854,7 @@ async function syncTake(c){
       const same = open.id === H.open, S = state.side;
       if (same && S && (S.kind === 'before' ? open.rewrite : S.kind === 'orig' ? open.original !== null : [...open.refs, ...P, ...open.history].some(o => o.id === S.id))) open.side = S;
       setDoc(open, same ? 'same' : 'other'); if (shut) ta.blur();   // another text is in its place: what you type next isn't for that one
-    } else if (pinned || put.length || drop.length){ const hold = holdNote(); forgetGone(); render(); persist(); hold(); freshWindows(); if (pinned) wakeReaders(); }
+    } else if (pinned || put.length || drop.length || missed.length){ const hold = holdNote(); forgetGone(); render(); persist(); hold(); freshWindows(); if (pinned) wakeReaders(); }
     if (lost.length){ lost.forEach(o => { if (state.history.some(h => h.text === o.text)) return; state.vn++; state.history.push({ id: state.vn, v: state.vn, at: o.at || new Date().toISOString(), reason: 'rNote', text: o.text, name: o.name || '' }); }); persist(); }
     c = await dbxEdit(v => v && { ...v, rev: syLast.rev, base, pins: bp, dead: { ...v.dead, ...dead }, pinAt: asStr(R.pinAt) });
   } finally { moving = false; ta.readOnly = $('#sta').readOnly = false; }
@@ -4730,11 +4865,12 @@ async function syncTake(c){
 async function syncRun(look){
   let c = await dbDo('readonly', s => s.get(DBX)); if (!c) throw new SyncError('gone');
   for (let i = 0; i < 8; i++){
+    const stale = Object.values(c.base).some(b => b.f === undefined);   // marks from before folders: read the file again before sending anything
     const here = !look && syWait && syLast && syLast.rev === syWait && syWait !== c.rev;   // it was already brought, and is waiting
-    if (look || !c.rev || here){
+    if (look || !c.rev || here || stale){
       const r = here ? syWait : await dbxRev(); look = false;
       if (r === null){ if (c.rev || Object.keys(c.base).length) c = await dbxEdit(v => v && { ...v, rev: '', base: {}, pins: {} }); syLast = null; }   // deleted from Dropbox: it's sent again
-      else if (r !== c.rev){ setSync('syBusy'); if (!syLast || syLast.rev !== r) await dbxGet(r); const n = await syncTake(c); if (n === null){ syWait = syLast.rev; return 1000; } syWait = ''; c = n; }
+      else if (r !== c.rev || stale){ setSync('syBusy'); if (!syLast || syLast.rev !== r) await dbxGet(r); const n = await syncTake(c); if (n === null){ syWait = syLast.rev; return 1000; } syWait = ''; c = n; }
       if (!c) throw new SyncError('gone');
     }
     let H = await syncHere(); c = await dbDo('readonly', s => s.get(DBX)); if (!c) throw new SyncError('gone');
@@ -4758,7 +4894,7 @@ async function syncRun(look){
     const r = await dbxCall('content', 'upload', { path: DBX_FILE, mode: c.rev ? { '.tag': 'update', update: c.rev } : 'add', autorename: false, mute: true }, new Blob([text]));
     if (r.no !== undefined){ if (/insufficient_space/.test(r.no)) throw new SyncError('syFull'); if (!/conflict|not_found/.test(r.no)) throw new SyncError('syErr'); look = true; continue; }   // it changed there meanwhile
     syLast = { rev: r.rev, json: splitSession(text).json }; sySentAt = Date.now(); syGap = Math.min(60000, text.length / 100);
-    const base = Object.fromEntries(all.map(d => { const m = marks.get(d.id) || sig(sessDoc(d)); return [d.id, { l: m, r: m, t: fp(d.text), n: d.name }]; }));
+    const base = Object.fromEntries(all.map(d => { const m = marks.get(d.id) || sig(sessDoc(d)); return [d.id, { l: m, r: m, t: fp(d.text), n: d.name, f: d.folder || '' }]; }));
     c = await dbxEdit(v => v && { ...v, rev: r.rev, base, pins: Object.fromEntries([...pm].map(([id, m]) => [id, { l: m, r: m }])), dead: { ...dead, ...Object.fromEntries(Object.entries(v.dead).filter(([id]) => !c.dead[id])) }, pinAt });
     if (!c) throw new SyncError('gone');
     sySent = H.n; return;
