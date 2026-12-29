@@ -175,6 +175,7 @@ body[data-mdim="3"] #bd > .lit{opacity:1}
 .box .bd{padding:16px 18px;overflow:auto}
 .box textarea{width:100%;min-height:260px;background:transparent;color:var(--fg);border:1px solid var(--line);font:inherit;
   padding:12px;resize:vertical;outline:none;line-height:1.6}
+:is(#say select,#pasteArea,#dicPop input,#sideTexts input,#side .ssr input,#srcPop input,.box input.txt):focus{border-color:var(--dim)}
 .box .ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .btn{padding:8px 14px;border:1px solid var(--line);color:var(--fg)}
 .btn:hover{background:var(--hover)}
@@ -455,6 +456,7 @@ body.dragging .mf{pointer-events:none}
   #top .tic{padding:8px 10px} #top .tic svg{width:17px;height:17px}
   #sideBtn{margin-right:6px}
 }
+@media (min-width:721px){body:is(.finding,.saying) .page{padding-top:max(110px,calc(48px + var(--findH)))}}   /* the bar can take two lines */
 @media (max-width:720px){#brand b{display:none}.page{padding:90px 20px 160px}#top{overflow-x:auto}
   /* the bottom bar in two rows: status, counters and words over the icons, so all of them fit */
   :root{--barH:66px}
@@ -724,7 +726,7 @@ const T = {
   sBefore:'Before rewrite', sOrig:'Original', addRefOpt:'+ New note', tAddRef:'New note', tDelRef:'Delete this note',
   findPh:'Search in this text', noSide:'No notes yet. Press + to write one or to open a file or link, or drag a file onto this panel.',
   dlAll:'Save session', dbxOn:'Connect Dropbox', dbxOff:'Disconnect Dropbox', dbxAgain:'Connect Dropbox again', syOk:'Synced', syBusy:'Syncing…', syOff:'No connection: not synced', syAuth:'Dropbox disconnected', syFull:'Dropbox is full: not synced', syBad:'Not synced: the file in Dropbox can’t be read', syErr:'Dropbox isn’t answering: not synced',
-  dbxHi:'Connected. Your texts are also in your Dropbox, in the Draftshell folder', dbxBye:'Disconnected. Your texts stay here and in Dropbox', dbxNo:'Dropbox wasn’t connected', dbxLost:'Dropbox was disconnected. Your texts are still here', dbxFull:'There’s no room left in your Dropbox. Your texts are still saved in this browser', dbxBad:'The Draftshell file in your Dropbox can’t be read. Delete it there and Draftshell sends a new one', syClash:'“{0}” was changed on two devices. The other copy is in versions', syGone:'“{0}” was deleted on another device', syWarn:'Draftshell keeps this file in sync. Changes made here by hand are lost.', dlText:'Export as .txt', dlWord:'Export as .docx', dlLinks:'Export links',
+  dbxHi:'Connected. Your texts are also in your Dropbox, in the Draftshell folder', dbxBye:'Disconnected. Your texts stay here and in Dropbox', dbxNo:'Dropbox wasn’t connected', dbxLost:'Dropbox was disconnected. Your texts are still here', dbxFull:'There’s no room left in your Dropbox. Your texts are still saved in this browser', dbxBad:'The Draftshell file in your Dropbox can’t be read. Delete it there and Draftshell sends a new one', syClash:'“{0}” was changed on two devices. The other copy is in versions', syNote:'A pinned note was changed on two devices. The other copy is in versions', syGone:'“{0}” was deleted on another device', syWarn:'Draftshell keeps this file in sync. Changes made here by hand are lost.', dlText:'Export as .txt', dlWord:'Export as .docx', dlLinks:'Export links',
   fWarn:'Draftshell needs everything below this line. Please don’t change it.', listTop:'one link per line; what comes before the link is its title',
   listTitle:'A list of links', listHas:'“{0}” has {1} links.', listHas1:'“{0}” has 1 link.', listDup:'{0} of them are already in the panel.', listDup1:'One of them is already in the panel.', listDupAll:'All of them are already in the panel.',
   listAsk:'Add each one as a separate reference, or open the file as a text?', listText:'Open as text', listAdd:'Add {0} links', listAdd1:'Add 1 link', listDoneN:'{0} links added', listDone1:'1 link added',
@@ -802,7 +804,7 @@ const T = {
   sBefore:'Antes de reescribir', sOrig:'Original', addRefOpt:'+ Nota nueva', tAddRef:'Nota nueva', tDelRef:'Borrar esta nota',
   findPh:'Buscar en este texto', noSide:'Todavía no hay notas. Tocá + para escribir una o abrir un archivo o un link, o arrastrá un archivo a este panel.',
   dlAll:'Guardar sesión', dbxOn:'Conectar Dropbox', dbxOff:'Desconectar Dropbox', dbxAgain:'Volver a conectar Dropbox', syOk:'Sincronizado', syBusy:'Sincronizando…', syOff:'Sin conexión: no sincronizado', syAuth:'Dropbox desconectado', syFull:'Dropbox está lleno: no sincronizado', syBad:'No sincronizado: no se puede leer el archivo de Dropbox', syErr:'Dropbox no responde: no sincronizado',
-  dbxHi:'Conectado. Tus textos también están en tu Dropbox, en la carpeta Draftshell', dbxBye:'Desconectado. Tus textos quedan acá y en Dropbox', dbxNo:'Dropbox no se conectó', dbxLost:'Dropbox se desconectó. Tus textos siguen acá', dbxFull:'No queda lugar en tu Dropbox. Tus textos siguen guardados en este navegador', dbxBad:'No se puede leer el archivo de Draftshell en tu Dropbox. Borralo ahí y Draftshell manda uno nuevo', syClash:'«{0}» cambió en dos dispositivos. La otra copia está en versiones', syGone:'«{0}» se borró en otro dispositivo', syWarn:'Draftshell sincroniza este archivo. Los cambios hechos a mano acá se pierden.', dlText:'Exportar como .txt', dlWord:'Exportar como .docx', dlLinks:'Exportar links',
+  dbxHi:'Conectado. Tus textos también están en tu Dropbox, en la carpeta Draftshell', dbxBye:'Desconectado. Tus textos quedan acá y en Dropbox', dbxNo:'Dropbox no se conectó', dbxLost:'Dropbox se desconectó. Tus textos siguen acá', dbxFull:'No queda lugar en tu Dropbox. Tus textos siguen guardados en este navegador', dbxBad:'No se puede leer el archivo de Draftshell en tu Dropbox. Borralo ahí y Draftshell manda uno nuevo', syClash:'«{0}» cambió en dos dispositivos. La otra copia está en versiones', syNote:'Una nota fijada cambió en dos dispositivos. La otra copia está en versiones', syGone:'«{0}» se borró en otro dispositivo', syWarn:'Draftshell sincroniza este archivo. Los cambios hechos a mano acá se pierden.', dlText:'Exportar como .txt', dlWord:'Exportar como .docx', dlLinks:'Exportar links',
   fWarn:'Draftshell necesita todo lo que sigue. Por favor, no lo cambies.', listTop:'un link por línea; lo que va antes del link es su título',
   listTitle:'Una lista de links', listHas:'«{0}» tiene {1} links.', listHas1:'«{0}» tiene 1 link.', listDup:'{0} ya están en el panel.', listDup1:'Uno ya está en el panel.', listDupAll:'Todos ya están en el panel.',
   listAsk:'¿Agregás cada uno como una referencia o abrís el archivo como texto?', listText:'Abrir como texto', listAdd:'Agregar {0} links', listAdd1:'Agregar 1 link', listDoneN:'{0} links agregados', listDone1:'1 link agregado',
@@ -836,7 +838,10 @@ const t = (k, ...a) => (T[L()][k] ?? T.en[k] ?? k).replace(/\{(\d)\}/g, (_, i) =
 function applyI18n(){
   document.documentElement.lang = L();
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  document.querySelectorAll('[data-tt]').forEach(e => e.title = t(e.dataset.tt));
+  document.querySelectorAll('[data-tt]').forEach(e => {
+    e.title = t(e.dataset.tt); const s = e.textContent.trim();
+    if (e.matches('button,a') && (s ? !/[\p{L}\p{N}]/u.test(s) : e.querySelector('svg'))) e.setAttribute('aria-label', e.title);   // × or ↑ say nothing to a screen reader
+  });
   document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
 }
 
@@ -918,6 +923,19 @@ window.addEventListener('focus', checkTabs); window.addEventListener('pageshow',
 const flush = () => { if (dirty) persist(); if (ready && !moving && idbT) putDoc().catch(() => {}); };
 window.addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', () => { if (document.hidden){ flush(); syncOut(); } else checkTabs(); });
+/* the notes of the other tab join these. Of a note that both changed the newer copy stays, or the one you are writing, and the other goes to versions */
+function keepNotes(l){
+  let drew = false;
+  l.forEach(x => {
+    if (!x || typeof x.text !== 'string') return;
+    const o = state.refs.find(o => o.id === x.id); if (!o){ state.refs.push(x); return; }
+    if (isMedia(o) || isMedia(x) || o.text === x.text) return;
+    const mine = (document.activeElement === $('#sta') && curRefObj() === o) || !((x.at || '') > (o.at || '')), was = mine ? x : { ...o };
+    if (!mine){ Object.assign(o, { text: x.text, name: x.name, at: x.at }); drew = true; }
+    if (was.text.trim() && !state.history.some(h => h.text === was.text)){ state.vn++; state.history.push({ id: state.vn, v: state.vn, at: was.at || new Date().toISOString(), reason: 'rNote', text: was.text, name: was.name || '' }); }
+  });
+  if (drew) setTimeout(render);   // once this is saved
+}
 /* both tabs changed at once: the other tab's text becomes a version, and its notes and versions join these */
 function keepOther(){
   try {
@@ -925,11 +943,11 @@ function keepOther(){
     (Array.isArray(d.texts) ? d.texts : []).forEach(x => { if (!x) return; const o = state.texts.find(o => o.id === x.id); if (!o) state.texts.push(x); else if (x.gone && x.id !== state.id) o.gone = x.gone; });
     // the other tab went on to another text: put what it has there in its record, and join only the pinned notes
     if (d.id && d.id !== state.id){
-      (Array.isArray(d.refs) ? d.refs : []).forEach(x => { if (x && x.pin && !state.refs.some(o => o.id === x.id)) state.refs.push(x); });
+      keepNotes((Array.isArray(d.refs) ? d.refs : []).filter(x => x && x.pin));
       stash(d); return;
     }
     (Array.isArray(d.history) ? d.history : []).forEach(h => { if (h && typeof h.text === 'string' && !state.history.some(x => x.text === h.text)){ state.vn++; state.history.push({ ...h, id: state.vn, v: state.vn }); } });
-    (Array.isArray(d.refs) ? d.refs : []).forEach(x => { if (x && typeof x.text === 'string' && !state.refs.some(o => o.id === x.id)) state.refs.push(x); });
+    keepNotes(Array.isArray(d.refs) ? d.refs : []);
     if (typeof d.text === 'string' && d.text !== ta.value) addVersion(d.text, 'rTab');
   } catch(e){}
 }
@@ -1509,8 +1527,9 @@ function listTest(lines, isItem){
   };
 }
 function ruleSuggestions(text){
-  const out = [];
+  const out = [], urls = [...text.matchAll(/(?:https?:\/\/|\bwww\.)\S+/gi)].map(m => [m.index, m.index + m[0].length]);
   const add = (start, end, replace, type, severity, note, rule) => {
+    if (urls.some(([a, z]) => start < z && end > a)) return;   // an address is left as it is
     const find = text.slice(start, end);
     const key = 'r|' + rule + '|' + text.slice(Math.max(0,start-12), start) + '|' + find;
     if (state.ignored.includes(key)) return;
@@ -1522,7 +1541,7 @@ function ruleSuggestions(text){
 
   run(/(?<=\S)( {2,})(?=\S)/g, m => add(m.index, m.index + m[1].length, ' ', 'spacing', 'punct', es ? 'Espacio doble.' : 'Double space.', 'dsp'));
   run(/\.\.\./g, m => add(m.index, m.index+3, '…', 'typography', 'punct', es ? 'Usá el carácter de puntos suspensivos (…).' : 'Use the ellipsis character (…).', 'ell'));
-  run(/(?<=[\p{L}\p{N}»”)])( +)([,.;:!?…])/gu, m => add(m.index, m.index + m[0].length, m[2], 'spacing', 'punct', es ? 'Sin espacio antes del signo.' : 'No space before punctuation.', 'spb'));
+  run(/(?<=[\p{L}\p{N}»”)]["*_~]{0,4})( +)([,.;:!?…])/gu, m => add(m.index, m.index + m[0].length, m[2], 'spacing', 'punct', es ? 'Sin espacio antes del signo.' : 'No space before punctuation.', 'spb'));
   run(/([,;])(?=[\p{L}])/gu, m => add(m.index, m.index+1, m[1] + ' ', 'spacing', 'punct', es ? 'Falta espacio después del signo.' : 'Missing space after punctuation.', 'spa'));
   run(/(?<![\p{L}\p{M}])([\p{L}\p{M}]+)(\s+)\1(?![\p{L}\p{M}])/giu, m => {
     if (/\n/.test(m[2])) return;
@@ -1536,7 +1555,7 @@ function ruleSuggestions(text){
     run(/^([ \t]*)— +(?=\S)/gm, m => add(m.index + m[1].length, m.index + m[0].length, '—', 'spacing', 'punct', 'Sin espacio después de la raya que abre el diálogo.', 'dsp2'));
   } else {
     // before a full stop, a quotation mark or a bracket only with words behind it: "i. First", (i) and the letter “i” are something else
-    run(/(?<![\p{L}\p{N}.'’])i(?=[\s,;:!?'’…—]|$)|(?<=[^\s][ \u00a0])i(?=[”"»)\]]|\.(?!\s?e\b|[\p{L}\p{N}]))/gu, m => add(m.index, m.index+1, 'I', 'spelling', 'error', 'The pronoun "I" is always capitalized.', 'ii'));
+    run(/(?<![\p{L}\p{N}.'’])i(?=[*_~]{0,3}(?:[\s,;:!?'’…—]|$))|(?<=[^\s][ \u00a0])i(?=[”"»)\]]|\.(?!\s?e\b|[\p{L}\p{N}]))/gu, m => add(m.index, m.index+1, 'I', 'spelling', 'error', 'The pronoun "I" is always capitalized.', 'ii'));
   }
   return out;
 }
@@ -1545,9 +1564,9 @@ function ruleSuggestions(text){
 function commonSuffix(a, b){ let n = 0; while (n < a.length && n < b.length && a[a.length-1-n] === b[b.length-1-n]) n++; return n; }
 /* all places where `find` occurs: exact first, then forgiving (quote styles, dashes, spaces) */
 function findAll(text, find){
-  const out = []; let from = 0, i;
+  const out = []; let from = 0, i; if (!find) return out;
   while ((i = text.indexOf(find, from)) !== -1){ out.push([i, find.length]); from = i + 1; }
-  if (out.length || !find) return out;
+  if (out.length) return out;
   const src = [...find].map(ch =>
     /["“”«»]/.test(ch) ? '["“”«»]' : /['’‘]/.test(ch) ? "['’‘]" : /[—–]/.test(ch) ? '[—–]' :
     /\s/.test(ch) ? '\\s+' : ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('').replace(/(\\s\+)+/g, '\\s+');
@@ -2080,12 +2099,21 @@ function ensureSide(){
   SA.label = src.label; SA.blank = !!src.blank;
   return src;
 }
+/* without accents, except for the ñ, which is another letter. at and to: where each character of the result is in the text */
+let foldWas = null;
+function fold(x){
+  if (foldWas && foldWas.x === x) return foldWas;
+  let out = ''; const at = [], to = [];
+  for (const m of x.matchAll(/[^\u0300-\u036f][\u0300-\u036f]*|[\u0300-\u036f]+/gu)){
+    const c = m[0].normalize('NFC').toLowerCase(), f = c === 'ñ' ? c : c.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    for (let i = 0; i < f.length; i++){ at.push(m.index); to.push(m.index + m[0].length); } out += f;
+  }
+  const r = { x, out, at, to }; if (x.length > 200) foldWas = r; return r;   // a long note isn't read again for each letter you search
+}
 function findHits(text, q){
-  const out = []; if (!q) return out;
-  const norm = x => deacc(x.toLowerCase());
-  const T = norm(text), Q = norm(q);
-  if (T.length !== text.length) return out;   // a character changed size: give up rather than mark the wrong place
-  let i = 0; while ((i = T.indexOf(Q, i)) !== -1){ out.push({ s: i, e: i + Q.length }); i += Q.length || 1; }
+  const out = [], Q = q && fold(q).out; if (!Q) return out;
+  const T = fold(text); let i = 0;
+  while ((i = T.out.indexOf(Q, i)) !== -1){ out.push({ s: T.at[i], e: T.to[i + Q.length - 1] }); i += Q.length; }
   return out;
 }
 /* notes: the references you add are notes; locked unless you unlock them */
@@ -2482,9 +2510,11 @@ $('#find').addEventListener('keydown', e => {
 const SY = window.speechSynthesis || null;
 let saying = null;   // {text, l: [{s, e, p: line, x: what is said, '' for a silence}], i, on, at: the cursor at the pause, old: the text changed since}
 let sayRun = 0, sayT = 0, sayU = null;   // sayRun: which attempt is speaking. What the earlier ones report is ignored
-const ABBR = /(?:^|[\s(«“"¿¡—])(?:Sr|Sra|Srta|Dr|Dra|Mr|Mrs|Ms|Prof|Ud|Uds|St|Ing|Lic|\p{Lu})\.$/u;
+const ABBR = /(?:^|[\s(«“"¿¡—])(?:Sr|Sra|Srta|Dr|Dra|Mr|Mrs|Ms|Prof|Ud|Uds|St|Ing|Lic|Av|Avda|Gral|Arq|[Pp]ágs?|[Nn]úm|\p{Lu})\.$/u;
+/* these, only before a number: “art.” can also end a sentence */
+const ABBR_N = /(?:^|[\s(«“"¿¡—])(?:[Aa]rt|[Cc]ap|[Ff]ig|[Vv]ol|pp?)\.$/u;
 /* the words as they should be said: without symbols, quotation marks or addresses, and with a short stop for each raya */
-const spoken = x => x.replace(/https?:\/\/(?:www\.)?([^\s\/]+)\S*/gi, '$1').replace(/[«»“”"]/g, '').replace(/^[\s—–\-*+•]+(?=\S)/, '').replace(/\s*—\s*|\s+[–-]\s+|\s+–|–\s+/g, ', ')
+const spoken = x => x.replace(/https?:\/\/(?:www\.)?([^\s\/)\]}]+)\S*?(?=[)\]}.,;:!?»”"']*(?:\s|$))/gi, '$1').replace(/[«»“”"]/g, '').replace(/^[\s—–\-*+•]+(?=\S)/, '').replace(/\s*—\s*|\s+[–-]\s+|\s+–|–\s+/g, ', ')
   .replace(/([.!?…:;,])\s*,/g, '$1').replace(/,\s*([.!?…:;])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
 /* the sentences between two points of the text. What follows in lowercase (—¿Qué? —dijo) belongs to the same one */
 function sentencesOf(text, from, to){
@@ -2496,7 +2526,7 @@ function sentencesOf(text, from, to){
     const cs = f && f.segs ? charsOf(l) : [...Array(l.length).keys()].map(i => ({ t: l[i], at: i })), cuts = [];
     for (const m of l.matchAll(/[.!?…]+["»”’)\]*_~]*(?=\s|$)/g)){
       const k = m.index + m[0].length, rest = l.slice(k).replace(/^[\s—–\-"«“'‘(*_~¿¡]+/, '');
-      if (rest && (/^\p{Ll}/u.test(rest) || (m[0][0] === '.' && ABBR.test(l.slice(0, m.index + 1))))) continue;
+      if (rest && (/^\p{Ll}/u.test(rest) || (m[0][0] === '.' && (ABBR.test(l.slice(0, m.index + 1)) || (/^\p{N}/u.test(rest) && ABBR_N.test(l.slice(0, m.index + 1))))))) continue;
       cuts.push(k);
     }
     if (cuts[cuts.length - 1] !== l.length) cuts.push(l.length);
@@ -2578,10 +2608,11 @@ function sayShow(){
   if (r.top < topH() + 26 || z.bottom > window.innerHeight - barH() - 40) window.scrollBy({ top: r.top - topH() - (window.innerHeight - topH()) / 4, behavior: 'smooth' });
 }
 /* a pause leaves the cursor on the sentence, ready to fix something. If you move it or change the text, reading goes on from there */
-function sayPause(){ const S = saying; if (!S) return; hush(); S.on = false; if (!S.old && S.l[S.i]) ta.setSelectionRange(S.l[S.i].s, S.l[S.i].s); S.at = ta.selectionStart; sayBar(); paintMain(); }
+function sayPause(){ const S = saying; if (!S) return; hush(); S.on = false; if (!S.old && S.l[S.i]) putCursor(ta, S.l[S.i].s, S.l[S.i].s); S.at = ta.selectionStart; sayBar(); paintMain(); }
 function sayPlay(){
   const S = saying; if (!S) return;
   if (S.old || S.at !== ta.selectionStart || ta.selectionEnd !== ta.selectionStart){ clearTimeout(tmr); if (dirty){ render(); persist(); } Object.assign(S, sayFrom(true), { text: ta.value, old: false, lang: curLang }); if (!S.l.length){ closeSay(); return; } }
+  S.lang = curLang;   // it may have been changed in the settings during the pause
   if (!voiceNow()){ sayBar(); toast(t('saOnly', t('l_' + S.lang))); return; }
   sayNow();
 }
@@ -2591,7 +2622,7 @@ function sayOld(){ hush(); saying.on = false; saying.old = true; sayBar(); }
 function sayStep(d){
   const S = saying; if (!S) return; if (S.old){ sayPlay(); return; }
   let i = S.i + d; while (S.l[i] && !S.l[i].x) i += d; if (!S.l[i]) return; S.i = i;
-  if (S.on) sayNow(); else { ta.setSelectionRange(S.l[i].s, S.l[i].s); S.at = ta.selectionStart; sayBar(); paintMain(); sayShow(); }
+  if (S.on) sayNow(); else { putCursor(ta, S.l[i].s, S.l[i].s); S.at = ta.selectionStart; sayBar(); paintMain(); sayShow(); }
 }
 /* go: the cursor goes to the sentence you were hearing */
 function closeSay(go){
@@ -3104,9 +3135,9 @@ $('#pasteResult').onclick = () => { $('#pasteArea').value = ''; $('#pasteMsg').t
 function parseAI(raw){
   let src = raw.trim();
   // a fenced block with the list wins over any [brackets] in the chat around it
-  const fenced = [...src.matchAll(/```[a-z]*[ \t]*\n?([\s\S]*?)```/gi)].map(m => m[1]).find(x => /\[\s*[{\]]/.test(x));
+  const FULL = /\[\s*\{/, EMPTY = /\[\s*\]/, blocks = [...src.matchAll(/```[a-z]*[ \t]*\n?([\s\S]*?)```/gi)].map(m => m[1]), fenced = blocks.find(x => FULL.test(x)) || blocks.find(x => EMPTY.test(x));
   if (fenced) src = fenced;
-  const a = src.search(/\[\s*[{\]]/);
+  const full = src.search(FULL), a = full >= 0 ? full : src.search(EMPTY);   // an empty [] in the chat isn't the list when there is a full one
   if (a < 0) throw new Error(t('noList'));
   const cands = [], e = balancedEnd(src, a), b = src.lastIndexOf(']');
   if (e > a) cands.push(src.slice(a, e + 1));
@@ -3135,20 +3166,20 @@ function repairJSON(t){
   let out = '', inStr = false;
   for (let i = 0; i < t.length; i++){
     const ch = t[i];
-    if (!inStr){ out += ch; if (ch === '"') inStr = true; continue; }
+    if (!inStr){ if (ch === ',' && /^\s*[\]}]/.test(t.slice(i + 1))) continue; out += ch; if (ch === '"') inStr = true; continue; }
     if (ch === '\\'){ out += ch + (t[i+1] ?? ''); i++; continue; }
     if (ch === '\n'){ out += '\\n'; continue; }
     if (ch === '\r') continue;
     if (ch === '"'){
       const rest = t.slice(i + 1);
       // a real closing quote is followed by : } ] or a comma that leads to the next key/object
-      if (/^[ \t]*(:|[}\]]|,\s*["{}\]]|,[ \t]*\r?\n|\r?\n|$)/.test(rest)){ out += ch; inStr = false; }
+      if (/^[ \t]*(:|[}\]]|,\s*(?:"[^"\n]*"\s*:|[{}\]])|,[ \t]*\r?\n|\r?\n|$)/.test(rest)){ out += ch; inStr = false; }
       else out += '\\"';
       continue;
     }
     out += ch;
   }
-  return out.replace(/,\s*([\]}])/g, '$1');
+  return out;
 }
 $('#applyPaste').onclick = () => {
   let items;
@@ -3164,7 +3195,7 @@ $('#applyPaste').onclick = () => {
   const sevOf = (sev, type) => ['error','punct','style'].includes(sev) ? sev :
     (/spell|gramm|agree|accent/i.test(type || '') ? 'error' : /punct|typo/i.test(type || '') ? 'punct' : 'style');
   for (const it of items){
-    if (!it || typeof it.find !== 'string' || typeof it.replace !== 'string' || it.find === it.replace){ skipped++; continue; }
+    if (!it || typeof it.find !== 'string' || !it.find || typeof it.replace !== 'string' || it.find === it.replace){ skipped++; continue; }
     if (isIgnoredAI(it.find, it.replace)){ skipped++; continue; }
     const hits = findAll(text, it.find), k = aiKey(it.find, it.replace), nth = (came.get(k) || 0) + 1; came.set(k, nth);
     if (nth <= pend.filter(x => x === k).length || nth > Math.max(1, hits.filter(([j, len]) => text.slice(j, j + len) !== it.replace).length)){ skipped++; continue; }
@@ -3548,7 +3579,7 @@ function normUrl(x){
   x = x.trim(); if (!x || /\s/.test(x) || /^(file:|[a-z]:[\\/]|\\\\|\/)/i.test(x)) return '';
   if (!/^[a-z][a-z\d+.-]*:\/\//i.test(x)) x = 'https://' + x;
   try { const u = new URL(x); if (!/^https?:$/.test(u.protocol) || !/\.|^localhost$/.test(u.hostname)) return '';
-    if (u.protocol === 'http:' && location.protocol === 'https:') u.protocol = 'https:';
+    if (u.protocol === 'http:' && location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(u.hostname)) u.protocol = 'https:';
     return u.href; } catch(e){ return ''; }
 }
 /* pages that have a version made for showing inside another page */
@@ -3565,7 +3596,7 @@ function special(url){
     }
   }
   if (h === 'drive.google.com' && (m = u.pathname.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]{20,})/))) return { kind: 'doc', name: 'Google Drive', src: `https://drive.google.com/file/d/${m[1]}/preview` };
-  m = h === 'youtu.be' ? u.pathname.match(/^\/([\w-]{11})/) : h === 'youtube.com' ? (u.pathname === '/watch' ? [0, u.searchParams.get('v')] : u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)) : null;
+  m = h === 'youtu.be' ? u.pathname.match(/^\/([\w-]{11})/) : h === 'youtube.com' ? (u.pathname === '/watch' ? (u.searchParams.get('v') || '').match(/^([\w-]{11})$/) : u.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})/)) : null;
   if (m && m[1]){ const [, hh, mm, ss] = (u.searchParams.get('t') || u.searchParams.get('start') || '').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/) || [], s = (+hh || 0) * 3600 + (+mm || 0) * 60 + (+ss || 0); return { kind: 'video', name: 'YouTube', src: `https://www.youtube.com/embed/${m[1]}${s ? '?start=' + s : ''}` }; }
   return null;
 }
@@ -3852,7 +3883,7 @@ async function reloadLink(r){
   if (files.get(r.id) === 'broken') files.delete(r.id);
   dropFrame(r.id);
   if (r.reader){
-    const tx = await readText(r);
+    const tx = await readText(r, true);
     if (tx){ readers.set(r.id, tx); if (r.media === 'web') dbPut('r:' + r.id, { text: tx }); }
     else r.reader = false;   // no text this time: show the page
   }
@@ -3891,10 +3922,10 @@ function mdText(md){
   }).map(l => l.replace(MDL, '$1').replace(/^\s*#{1,6}\s+/, '').replace(/^\s*[*+]\s+/, '- ').replace(/^\s*>\s?/, '').replace(/^\||\|$/g, '').replace(/ \| /g, '  ')
     .replace(/(\*\*|__)(?=\S)(.+?)\1/g, '$2').replace(/(^|[^\p{L}\p{N}\\])[*_](?=\S)([^*_]+?)[*_](?![\p{L}\p{N}])/gu, '$1$2').replace(/`([^`]+)`/g, '$1').replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, '$1')).join('\n'));
 }
-async function readText(r){
+async function readText(r, fresh){
   if (r.media === 'html'){ const st = await loadFileOf(r); return st.html !== undefined ? htmlText(st.html) : ''; }
   const sp = special(r.url);
-  const own = await fetchT(sp?.text || srcUrl(r), 8000, r.bust ? 'no-cache' : 'default').then(async x => { if (!x.ok) return ''; const c = x.headers.get('content-type') || '', b = await x.text();
+  const own = await fetchT(sp?.text || srcUrl(r), 8000, fresh || r.bust ? 'no-cache' : 'default').then(async x => { if (!x.ok) return ''; const c = x.headers.get('content-type') || '', b = await x.text();
     return /html/i.test(c) ? (sp ? '' : htmlText(b, true)) : /text\//i.test(c) ? b.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').trim() : ''; }).catch(() => '');
   if (own && (sp || own.length > 400)) return own;
   // most sites don't let another page read them: r.jina.ai reads the page and sends back its text
@@ -3994,7 +4025,7 @@ async function dropFile(f, link){
   if (!old || !r || r === old || !same(r)) return;
   toast(t('sameFile', short(f.name, 40)), [t('updOld'), () => {
     if (!state.refs.includes(old)) return;
-    state.refs = state.refs.filter(x => x !== r); dropFrame(r.id); addFileNote(f, old.id, h);
+    state.refs = state.refs.filter(x => x !== r); dropFrame(r.id); files.delete(r.id); dbDo('readwrite', s => { s.delete(r.id); return s.delete('r:' + r.id); }).catch(() => {}); addFileNote(f, old.id, h);
   }]);
 }
 /* messages from a local page in the panel: shortcuts pressed inside it */
@@ -4257,8 +4288,9 @@ function goDic(k){
 function closeDic(){ $('#dicPop').style.display = 'none'; if (dicFrom) dicFrom.focus(); dicFrom = null; }
 $('#dicPop').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) goDic(b.dataset.k); });
 $('#dicPop').addEventListener('keydown', e => {
-  const items = $$('#dicPop .item'), i = items.indexOf(document.activeElement);
-  if (/^[1-5]$/.test(e.key)){ e.preventDefault(); goDic(items[+e.key - 1].dataset.k); }
+  const items = $$('#dicPop .item'), i = items.indexOf(document.activeElement), w = $('#dicWord');
+  const typing = document.activeElement === w && !(w.value && w.selectionStart === 0 && w.selectionEnd === w.value.length);   // with the word still selected, a number chooses
+  if (/^[1-5]$/.test(e.key) && !typing){ e.preventDefault(); goDic(items[+e.key - 1].dataset.k); }
   else if (e.key === 'Enter' && i < 0){ e.preventDefault(); goDic(items[0].dataset.k); }
   else if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
     e.preventDefault(); const d = e.key === 'ArrowDown' ? 1 : -1;
@@ -4542,7 +4574,9 @@ function bodiesOf(texts, body){
     if (texts.length > 1){
       const h = texts[i].head, n = texts[i + 1] && texts[i + 1].head; if (!h) return null;
       a = body.startsWith(h + '\n', at) ? at : body.indexOf('\n' + h + '\n', at) + 1; if (!a && !body.startsWith(h + '\n')) return null;
-      a += h.length + 1; if (n){ z = body.indexOf('\n' + n, a - 1); if (z < 0) return null; z++; }
+      a += h.length + 1;
+      // the text itself may have a line like the heading of the next one: those are skipped
+      if (n){ z = a - 1; for (let k = texts[i].text.split('\n').filter(l => l === n).length; k >= 0; k--){ z = body.indexOf('\n' + n + '\n', z); if (z < 0) return null; z++; } }
       at = z;
     }
     out.push(bare(body.slice(a, z)) === bare(texts[i].text) ? null : bare(body.slice(a, z)));
@@ -4797,7 +4831,7 @@ async function syncTake(c){
   const H = await syncHere(); if (!calm() || moving || syN !== H.n || state.id !== H.open) return null;
   if (saying && saying.on){ const R = syncData(), x = R.docs.find(x => x.id === H.open), b = c.base[H.open]; if (x ? !b || b.r !== sig(x) : R.dead[H.open]) return null; }
   moving = true; ta.readOnly = $('#sta').readOnly = true;
-  const say = [];
+  const say = []; let kept = 0;
   try {
     const R = syncData(), first = !c.rev, base = { ...c.base }, bp = { ...c.pins }, dead = { ...c.dead }, put = [], drop = []; let open = null, shut = false;
     const mark = (r, l, x) => ({ l, r, t: fp(x.text), n: x.name, f: x.folder || '' });
@@ -4855,10 +4889,11 @@ async function syncTake(c){
       if (same && S && (S.kind === 'before' ? open.rewrite : S.kind === 'orig' ? open.original !== null : [...open.refs, ...P, ...open.history].some(o => o.id === S.id))) open.side = S;
       setDoc(open, same ? 'same' : 'other'); if (shut) ta.blur();   // another text is in its place: what you type next isn't for that one
     } else if (pinned || put.length || drop.length || missed.length){ const hold = holdNote(); forgetGone(); render(); persist(); hold(); freshWindows(); if (pinned) wakeReaders(); }
-    if (lost.length){ lost.forEach(o => { if (state.history.some(h => h.text === o.text)) return; state.vn++; state.history.push({ id: state.vn, v: state.vn, at: o.at || new Date().toISOString(), reason: 'rNote', text: o.text, name: o.name || '' }); }); persist(); }
+    if (lost.length){ lost.forEach(o => { if (state.history.some(h => h.text === o.text)) return; kept++; state.vn++; state.history.push({ id: state.vn, v: state.vn, at: o.at || new Date().toISOString(), reason: 'rNote', text: o.text, name: o.name || '' }); }); render(); persist(); }
     c = await dbxEdit(v => v && { ...v, rev: syLast.rev, base, pins: bp, dead: { ...v.dead, ...dead }, pinAt: asStr(R.pinAt) });
   } finally { moving = false; ta.readOnly = $('#sta').readOnly = false; }
   if (say.length){ const [k, d] = say[say.length - 1]; toast(t(k, short(labelT(entryOf(d)), 30)), k === 'syClash' && d.id === state.id ? [t('versions'), showVersions] : undefined, 7000); }
+  else if (kept) toast(t('syNote'), [t('versions'), showVersions], 7000);
   return c;
 }
 /* returns how long to wait before trying again, or nothing when all is done */
