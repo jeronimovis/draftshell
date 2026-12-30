@@ -1,6 +1,6 @@
 /* Draftshell service worker: lets the app install and open offline.
    Change VERSION whenever you upload new files, so old copies are replaced. */
-const VERSION = 'draftshell-v3';
+const VERSION = 'draftshell-v4';
 const FILES = [
   './',
   'index.html',
